@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound Splitters | A phonemic awareness game for 1 to 4 players | Global Sovereign University</title>
+<meta name="description" content="Sound Splitters: the phone says a word, and you find its sounds. Rhyme, beats, first sounds, blending, splitting and swapping, for one to four players on one phone or by room code. Free from Global Sovereign University.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/sound-splitters.html">
+<!-- GSU Sound Splitters v1.0.0 - Nov 30 2026 - Rule 17 teaching tool for the book Phonemic Awareness: The Sounds Inside the Words
+     (Reading Helix, Book 1). Built from the book's own content: Chapter 4 (rhyme), Chapter 5 (syllables, blending), Chapter 6
+     (isolation, segmentation, manipulation). Pass-and-play for 1 to 4 players on one phone, or each on their own phone with a
+     6-character room code (the code is a shared seed: every phone gets the same words in the same order; no server, nothing stored
+     but this device's career). Good/Better/Best roads; Best never ends. Fires gsu:tool-used 'sound-splitters'. -->
+<style>
+:root{--gold:#C9A84C;--gold2:#FFE7A8;--ink:#F3EEE3;--dim:#CFC6B4}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:var(--ink);font:17px/1.5 Georgia,'Times New Roman',serif}
+a{color:var(--gold2)}
+main{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:30px;line-height:1.15;margin:8px 0 4px;color:#fff;text-align:center}
+.sub{text-align:center;color:var(--dim);margin:0 0 14px;font-size:16px}
+.card{border:2px solid var(--gold);border-radius:14px;padding:16px;margin:0 0 14px;background:#000}
+.lab{font:700 13px/1.3 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+button{font:700 17px/1.2 Arial,sans-serif;border-radius:10px;cursor:pointer;min-height:48px}
+.btn{background:var(--gold);color:#000;border:0;padding:12px 18px}
+.btn2{background:#000;color:var(--gold2);border:2px solid var(--gold);padding:10px 16px}
+.btn:focus-visible,.btn2:focus-visible,.choice:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.roads{display:grid;gap:10px}
+.road{display:flex;gap:12px;align-items:center;text-align:left;background:#000;color:var(--ink);border:2px solid #5a4a1c;padding:12px}
+.road[aria-pressed="true"]{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold) inset}
+.road b{color:var(--gold2);font-size:19px}.road span{font:400 15px/1.35 Georgia,serif;color:var(--dim)}
+.ouro{width:46px;height:46px;border-radius:50%;flex:none}
+input[type=text]{font:700 20px Arial,sans-serif;background:#000;color:#fff;border:2px solid var(--gold);border-radius:10px;padding:10px;width:100%;min-height:48px}
+.players input{margin:0 0 8px}
+.prompt{display:flex;gap:12px;align-items:flex-start}
+.geno{width:58px;height:58px;border-radius:50%;flex:none;border:2px solid var(--gold);background:#111;object-fit:cover}
+.q{font-size:22px;line-height:1.35;color:#fff}
+.q em{color:var(--gold2);font-style:normal;font-weight:700}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#000;color:#fff;border:2px solid var(--gold);padding:12px 8px;font:700 24px/1.15 Arial,sans-serif;min-height:78px}
+.choice small{font:400 14px/1.2 Arial,sans-serif;color:var(--dim)}
+.choice.ok{border-color:#7CD67C;box-shadow:0 0 0 3px #7CD67C inset}
+.choice.no{border-color:#E06666;box-shadow:0 0 0 3px #E06666 inset}
+.hear{font:700 14px Arial,sans-serif;background:#000;color:var(--gold2);border:1px solid var(--gold);border-radius:8px;padding:6px 10px;min-height:34px}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:0 0 12px}
+.pl{border:1px solid #5a4a1c;border-radius:10px;padding:8px;text-align:center;font:600 15px Arial,sans-serif}
+.pl.now{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold) inset}
+.pl b{display:block;font-size:24px;color:var(--gold2)}
+.boxes{display:flex;gap:8px;justify-content:center;margin:10px 0 0}
+.boxes i{width:34px;height:34px;border:2px solid var(--gold);border-radius:6px;display:block}
+.fb{margin-top:12px;font-size:18px;min-height:27px}
+.hide{display:none!important}
+.big{font:800 44px/1 Arial,sans-serif;color:var(--gold2);letter-spacing:.12em;text-align:center;margin:8px 0}
+.small{font-size:15px;color:var(--dim)}
+.toggle{display:flex;gap:8px;align-items:center;font:600 15px Arial,sans-serif;color:var(--dim)}
+.toggle input{width:22px;height:22px}
+footer{text-align:center;font-size:14px;color:var(--dim);margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Sound Splitters</h1>
+  <p class="sub">The phone says a word. You find the sounds inside it.<br>From the book <a href="https://read.globalsovereignuniversity.org/phonemic-awareness.html"><i>Phonemic Awareness: The Sounds Inside the Words</i></a>.</p>
+
+  <!-- SETUP -->
+  <section id="setup">
+    <div class="card">
+      <div class="lab">1 · Choose your road</div>
+      <div class="roads" id="roads" style="margin-top:10px">
+        <button type="button" class="road" data-r="0" aria-pressed="true"><div><b>Good</b><br><span>Rhymes, beats in a word, first sounds, and putting beats back together. Chapters 4 and 5.</span></div></button>
+        <button type="button" class="road" data-r="1" aria-pressed="false"><div><b>Better</b><br><span>Last sounds, middle sounds, counting every sound, and blending a new word. Chapters 5 and 6.</span></div></button>
+        <button type="button" class="road" data-r="2" aria-pressed="false"><img class="ouro" src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ab43c6865f7a71bbb4c3c7e_gsu-infinity-snake-jeweled.webp" alt="The GSU Ouroboros, the jeweled snake of endless learning"><div><b>Best, and it never ends</b><br><span>Swap a sound, take a sound away, and catch the spelling traps. Play until each player has three misses. Chapter 6.</span></div></button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="lab">2 · Who is playing?</div>
+      <div class="row" style="margin:10px 0">
+        <button type="button" class="btn2" id="modeOne" aria-pressed="true">One phone, pass it around</button>
+        <button type="button" class="btn2" id="modeRoom" aria-pressed="false">Each on your own phone</button>
+      </div>
+      <div id="onePane" class="players">
+        <p class="small" style="margin:0 0 8px">Type one to four names. Hand the phone to each player when it says so.</p>
+        <input type="text" maxlength="14" placeholder="Player 1" aria-label="Player 1 name" value="">
+        <input type="text" maxlength="14" placeholder="Player 2 (optional)" aria-label="Player 2 name">
+        <input type="text" maxlength="14" placeholder="Player 3 (optional)" aria-label="Player 3 name">
+        <input type="text" maxlength="14" placeholder="Player 4 (optional)" aria-label="Player 4 name">
+      </div>
+      <div id="roomPane" class="hide">
+        <p class="small" style="margin:0 0 10px">One player makes a room code and reads it out. Everyone else types it in. Every phone gets the same words in the same order, so the race is fair. Compare scores at the end.</p>
+        <div class="row"><button type="button" class="btn2" id="makeCode">Make a room code</button></div>
+        <div id="codeOut" class="big hide" aria-live="polite"></div>
+        <p class="small" style="margin:12px 0 6px">Or join a room:</p>
+        <input type="text" id="codeIn" maxlength="6" placeholder="6-letter code" aria-label="Room code" autocomplete="off" style="text-transform:uppercase;letter-spacing:.15em">
+        <input type="text" id="roomName" maxlength="14" placeholder="Your name" aria-label="Your name" style="margin-top:8px">
+      </div>
+    </div>
+    <div class="card">
+      <label class="toggle"><input type="checkbox" id="earOnly"> Ear only: hide the question words and listen (closer to how the book teaches)</label>
+    </div>
+    <div class="row" style="justify-content:center"><button type="button" class="btn" id="start">Start the game</button></div>
+    <p class="small" id="noVoice"></p>
+  </section>
+
+  <!-- PASS -->
+  <section id="pass" class="hide">
+    <div class="card" style="text-align:center">
+      <div class="lab">Pass the phone</div>
+      <p class="q" id="passTo" style="margin:10px 0 16px"></p>
+      <button type="button" class="btn" id="ready">I am ready</button>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="play" class="hide">
+    <div class="score" id="board"></div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><span class="lab" id="kind"></span><span class="lab" id="count"></span></div>
+      <div class="prompt" style="margin-top:10px">
+        <img class="geno" src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6958183c01f7dfdad3fdb32b_Geno%20head.png" alt="GENO, the GSU tutor">
+        <div><div class="q" id="q"></div><div class="boxes hide" id="boxes"></div></div>
+      </div>
+      <div class="row" style="margin-top:12px"><button type="button" class="btn2" id="again">Say it again</button></div>
+      <div class="choices" id="choices"></div>
+      <div class="fb" id="fb" aria-live="polite"></div>
+      <div class="row" style="justify-content:flex-end"><button type="button" class="btn hide" id="next">Next</button></div>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section id="end" class="hide">
+    <div class="card" style="text-align:center">
+      <div class="lab">Game over</div>
+      <div id="result" style="margin:10px 0"></div>
+      <div class="row" style="justify-content:center"><button type="button" class="btn" id="replay">Play again</button><button type="button" class="btn2" id="toSetup">Change road or players</button></div>
+    </div>
+  </section>
+
+  <div class="card">
+    <div class="lab">How the book uses this game</div>
+    <p style="margin:8px 0 0">Every round is a skill from the book. <b>Rhyme</b> is the first place a learner hears that words have parts (Chapter 4). <b>Beats</b> make those parts something you can clap (Chapter 5). <b>Sounds</b> are the single units inside a word: you find them, blend them, split them and swap them (Chapter 6). The rule of the book applies here too: stay in sound, stop while it is still fun, and treat a wrong answer as data, not a grade.</p>
+  </div>
+  <footer>Global Sovereign University · free, no login, no ads · <a href="https://www.globalsovereignuniversity.org/readification">Readification</a> · <a href="https://read.globalsovereignuniversity.org/phonemic-awareness.html">The book</a></footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var GAME='sound-splitters';
+var sent=false;function used(){if(sent)return;sent=true;try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:GAME}}))}catch(e){}try{if(window.parent!==window)window.parent.postMessage({gsuToolUsed:GAME},'*')}catch(e){}}
+['pointerdown','keydown'].forEach(function(t){document.addEventListener(t,used,{capture:true})});
+
+/* ---------- speech ---------- */
+var voice=null;
+function pickVoice(){var v=(window.speechSynthesis&&speechSynthesis.getVoices())||[];voice=v.filter(function(x){return /^en[-_]US/i.test(x.lang)})[0]||v.filter(function(x){return /^en/i.test(x.lang)})[0]||null}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}else{$('noVoice').textContent='This browser cannot speak, so the words will show on the screen. Read them aloud for each other.';$('earOnly').disabled=true}
+function say(parts){if(!window.speechSynthesis)return;speechSynthesis.cancel();(Array.isArray(parts)?parts:[parts]).forEach(function(t){var u=new SpeechSynthesisUtterance(t);u.rate=.82;u.pitch=1;if(voice)u.voice=voice;u.lang='en-US';speechSynthesis.speak(u)})}
+
+/* ---------- the book's word bank ---------- */
+// first-sound keys: sound -> key word (we name a sound by a word that starts with it, never by a letter name)
+var KEY={m:'moon',s:'sun',t:'top',p:'pig',b:'ball',k:'kite',d:'dog',f:'fish',g:'goat',h:'hat',j:'jam',l:'leaf',n:'nest',r:'rug',v:'van',w:'web',y:'yes',z:'zip',sh:'shoe',ch:'chin',th:'thumb'};
+var FIRST=[['map','m'],['sun','s'],['top','t'],['pig','p'],['bed','b'],['cup','k'],['dog','d'],['fan','f'],['gum','g'],['hen','h'],['jet','j'],['leg','l'],['nut','n'],['rug','r'],['van','v'],['web','w'],['yell','y'],['zoo','z'],['ship','sh'],['chop','ch'],['thin','th'],['mop','m'],['sock','s'],['tub','t'],['pen','p'],['bus','b'],['kid','k'],['duck','d'],['fox','f'],['log','l'],['net','n'],['red','r'],['wig','w'],['shell','sh'],['cheese','ch']];
+var TRAPS=[['phone','f','The letters say p-h, but the first sound is the one in fish.'],['knee','n','The k is silent. The first sound is the one in nest.'],['write','r','The w is silent. The first sound is the one in rug.'],['city','s','This c sounds like the start of sun.'],['giant','j','This g sounds like the start of jam.'],['wrap','r','The w is silent. You hear the sound in rug.'],['know','n','The k is silent. You hear the sound in nest.'],['photo','f','p-h again: the first sound is the one in fish.'],['cent','s','This c sounds like the start of sun.'],['gem','j','This g sounds like the start of jam.']];
+var LAST=[['map','p'],['sun','n'],['cat','t'],['dog','g'],['bus','s'],['fish','sh'],['bed','d'],['ham','m'],['leaf','f'],['bell','l'],['bike','k'],['much','ch'],['bath','th'],['fox','s'],['web','b'],['five','v'],['rug','g'],['coat','t'],['moon','n'],['dish','sh'],['rich','ch'],['road','d'],['cake','k'],['seem','m'],['wolf','f']];
+var VKEY={a:'apple',e:'egg',i:'itch',o:'octopus',u:'up'};
+var MID=[['cat','a'],['bed','e'],['pig','i'],['hot','o'],['cup','u'],['sit','i'],['ten','e'],['mud','u'],['map','a'],['fox','o'],['jet','e'],['bug','u'],['lip','i'],['rock','o'],['bag','a'],['web','e'],['fin','i'],['pot','o'],['sun','u'],['hat','a']];
+var COUNT=[['go',2],['me',2],['up',2],['at',2],['shoe',2],['knee',2],['cat',3],['ship',3],['fish',3],['sun',3],['map',3],['boat',3],['cake',3],['light',3],['phone',3],['sheep',3],['chin',3],['moon',3],['stop',4],['frog',4],['milk',4],['box',4],['fast',4],['plan',4],['desk',4],['nest',4],['train',4],['clock',4],['black',4],['chips',4],['splash',5],['string',5],['plant',5],['crust',5],['stamp',5]];
+var BEATS=[['cat',1],['dog',1],['ship',1],['school',1],['tree',1],['basket',2],['window',2],['pencil',2],['rabbit',2],['monkey',2],['popcorn',2],['tiger',2],['sandwich',2],['elephant',3],['butterfly',3],['banana',3],['dinosaur',3],['tomato',3],['umbrella',3],['kangaroo',3],['computer',3],['hamburger',3],['watermelon',4],['alligator',4],['caterpillar',4],['helicopter',4],['television',4],['motorcycle',4]];
+var RHYME=[['cat','hat',['cup','cot']],['sun','run',['sit','sock']],['pig','wig',['pin','pet']],['cake','lake',['cat','cook']],['moon','spoon',['man','mop']],['bed','red',['bat','bin']],['frog','log',['fish','fan']],['bee','tree',['bat','boat']],['car','star',['can','cup']],['ring','king',['rat','run']],['bell','shell',['ball','bus']],['boat','coat',['bat','bed']],['light','night',['lamp','leg']],['hop','top',['hip','hat']],['rain','train',['rock','run']],['fish','dish',['fan','foot']],['bug','rug',['bag','bed']],['chair','bear',['cheese','chin']],['house','mouse',['horse','hat']],['snake','rake',['snail','snow']]];
+var SYL=[['bas','ket','basket',['bucket','blanket']],['win','dow','window',['winter','wiggle']],['pen','cil','pencil',['penny','pedal']],['rab','bit','rabbit',['robin','ribbon']],['mon','key','monkey',['money','Monday']],['pop','corn','popcorn',['pocket','poppy']],['ti','ger','tiger',['timer','tiny']],['cup','cake','cupcake',['cupboard','cuckoo']],['sun','set','sunset',['sunny','summit']],['rain','bow','rainbow',['raincoat','ribbon']],['gar','den','garden',['garlic','gather']],['pic','nic','picnic',['pickle','picture']],['hel','lo','hello',['yellow','helmet']],['tur','tle','turtle',['tunnel','turkey']]];
+// rime families whose rime is itself a spoken word
+var FAM={at:{m:'mat',s:'sat',h:'hat',b:'bat',k:'cat',f:'fat',r:'rat',p:'pat'},an:{m:'man',f:'fan',k:'can',p:'pan',r:'ran',v:'van',t:'tan'},in:{p:'pin',f:'fin',w:'win',t:'tin',b:'bin',ch:'chin',sh:'shin'},it:{s:'sit',h:'hit',b:'bit',f:'fit',k:'kit',p:'pit',l:'lit'},and:{h:'hand',s:'sand',b:'band',l:'land'},eat:{s:'seat',m:'meat',b:'beat',h:'heat',ch:'cheat'},old:{g:'gold',k:'cold',h:'hold',t:'told',f:'fold'},ink:{p:'pink',s:'sink',l:'link',r:'rink',th:'think'},ice:{m:'mice',r:'rice',n:'nice',d:'dice'},ox:{b:'box',f:'fox'}};
+var SWAPLAST=[['map','cat','mat'],['hot','cup','hop'],['bed','sit','bet'],['pin','hug','pig'],['cub','top','cup'],['ham','bat','hat'],['rug','pin','run'],['sit','cup','sip'],['dog','cat','dot'],['web','cat','wet'],['lip','cat','lit'],['fan','cat','fat'],['bus','cat','but'],['rod','cat','rot']];
+var SWAPMID=[['bag','pig','big'],['bed','cat','bad'],['hop','pig','hip'],['mud','cat','mad'],['tap','hot','top'],['fun','pan','fan'],['rock','cat','rack'],['bell','pig','bill'],['pet','hot','pot'],['sock','cat','sack'],['cut','hot','cot'],['bat','pig','bit'],['hot','cat','hat'],['pen','pig','pin'],['cup','cat','cap']];
+var DELF=[['stop','top'],['smile','mile'],['snail','nail'],['spark','park'],['train','rain'],['bring','ring'],['slip','lip'],['clap','lap'],['plate','late'],['flight','light'],['gold','old'],['meat','eat'],['pink','ink'],['fox','ox'],['farm','arm'],['scar','car'],['bat','at'],['sled','led']];
+var DELL=[['seat','sea'],['tent','ten'],['card','car'],['farm','far'],['paint','pain'],['plant','plan'],['wind','win'],['band','ban'],['fork','for'],['beard','beer'],['start','star'],['cart','car']];
+function onsetOf(w){var m=w.match(/^(sh|ch|th)/);if(m)return m[1];var c=w[0];return c==='c'?'k':c}
+
+/* ---------- seeded randomness (room codes share a seed) ---------- */
+var rnd=Math.random;
+function seeded(str){var h=1779033703^str.length;for(var i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
+function pick(a){return a[Math.floor(rnd()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function others(pool,not,n){return shuffle(pool.filter(function(x){return not.indexOf(x)<0})).slice(0,n)}
+
+/* ---------- round makers: each returns {kind, show (text), speak [], choices [{t,sub,hear}], answer, why} ---------- */
+function soundChoice(s){return {t:'/'+s+'/',sub:'as in '+KEY[s],hear:KEY[s]}}
+function vowelChoice(v){return {t:'/'+v+'/',sub:'as in '+VKEY[v],hear:VKEY[v]}}
+function wordChoice(w){return {t:w,hear:w}}
+var MAKERS={
+ rhyme:function(){var r=pick(RHYME);return {kind:'Rhyme',show:'Which word rhymes with <em>'+r[0]+'</em>?',speak:['Which word rhymes with '+r[0]+'?'],choices:shuffle([r[1]].concat(r[2])).map(wordChoice),answer:r[1],why:r[0]+' and '+r[1]+' match at the end. The others only share the first sound.',target:r[0]}},
+ beats:function(){var b=pick(BEATS);return {kind:'Beats',show:'How many beats in <em>'+b[0]+'</em>? Clap it.',speak:['How many beats in '+b[0]+'?',b[0]],choices:['1','2','3','4'].map(function(n){return {t:n,sub:n==='1'?'beat':'beats'}}),answer:String(b[1]),why:b[0]+' has '+b[1]+(b[1]>1?' beats.':' beat.'),target:b[0]}},
+ first:function(){var f=pick(FIRST);var opts=[f[1]].concat(others(Object.keys(KEY),[f[1]],3));return {kind:'First sound',show:'What is the first sound in <em>'+f[0]+'</em>?',speak:['What is the first sound in '+f[0]+'?'],choices:shuffle(opts).map(soundChoice),answer:'/'+f[1]+'/',why:f[0]+' starts with the sound you hear at the start of '+KEY[f[1]]+'.',target:f[0]}},
+ sylblend:function(){var s=pick(SYL);return {kind:'Put the beats together',show:'<em>'+s[0]+' … '+s[1]+'</em>. What word is that?',speak:[s[0],s[1],'What word is that?'],choices:shuffle([s[2]].concat(s[3])).map(wordChoice),answer:s[2],why:s[0]+' and '+s[1]+' make '+s[2]+'.',target:s[0]+' '+s[1]}},
+ last:function(){var f=pick(LAST);var opts=[f[1]].concat(others(Object.keys(KEY),[f[1]],3));return {kind:'Last sound',show:'What is the last sound in <em>'+f[0]+'</em>?',speak:['What is the last sound in '+f[0]+'?'],choices:shuffle(opts).map(soundChoice),answer:'/'+f[1]+'/',why:f[0]+' ends with the sound you hear at the start of '+KEY[f[1]]+'.',target:f[0]}},
+ middle:function(){var m=pick(MID);var opts=[m[1]].concat(others(Object.keys(VKEY),[m[1]],3));return {kind:'Middle sound',show:'What is the middle sound in <em>'+m[0]+'</em>?',speak:['What is the middle sound in '+m[0]+'?'],choices:shuffle(opts).map(vowelChoice),answer:'/'+m[1]+'/',why:'The middle of '+m[0]+' is the sound at the start of '+VKEY[m[1]]+'.',target:m[0]}},
+ count:function(){var c=pick(COUNT);return {kind:'Count every sound',show:'How many sounds in <em>'+c[0]+'</em>? Not letters: sounds.',speak:['How many sounds in '+c[0]+'?',c[0]],choices:['2','3','4','5'].map(function(n){return {t:n,sub:'sounds'}}),answer:String(c[1]),why:c[0]+' has '+c[1]+' sounds.',boxes:c[1],target:c[0]}},
+ onset:function(){var rimes=Object.keys(FAM);var rime=pick(rimes),fam=FAM[rime],ons=Object.keys(fam);var o=pick(ons);var key=KEY[o];var ans=fam[o];var wrong=others(ons.map(function(x){return fam[x]}),[ans],2);return {kind:'Blend a new word',show:'Put the first sound of <em>'+key+'</em> in front of <em>'+rime+'</em>.',speak:['Put the first sound of '+key+' in front of '+rime+'.'],choices:shuffle([ans].concat(wrong).concat([key])).map(wordChoice),answer:ans,why:'The first sound of '+key+', then '+rime+', makes '+ans+'.',target:rime}},
+ swapfirst:function(){var rimes=Object.keys(FAM);var rime=pick(rimes),fam=FAM[rime],ons=Object.keys(fam);var two=shuffle(ons).slice(0,2);var base=fam[two[0]],ans=fam[two[1]],key=KEY[two[1]];var wrong=others(ons.map(function(x){return fam[x]}),[ans,base],1);return {kind:'Swap the first sound',show:'Say <em>'+base+'</em>. Change the first sound to the first sound of <em>'+key+'</em>.',speak:['Say '+base+'. Now change the first sound to the first sound of '+key+'.'],choices:shuffle([ans,base,key].concat(wrong)).map(wordChoice),answer:ans,why:base+' becomes '+ans+'.',target:base}},
+ swaplast:function(){var s=pick(SWAPLAST);var wrong=others(SWAPLAST.map(function(x){return x[2]}),[s[2]],1);return {kind:'Swap the last sound',show:'Say <em>'+s[0]+'</em>. Change the last sound to the last sound of <em>'+s[1]+'</em>.',speak:['Say '+s[0]+'. Now change the last sound to the last sound of '+s[1]+'.'],choices:shuffle([s[2],s[0],s[1]].concat(wrong)).map(wordChoice),answer:s[2],why:s[0]+' becomes '+s[2]+'.',target:s[0]}},
+ swapmid:function(){var s=pick(SWAPMID);var wrong=others(SWAPMID.map(function(x){return x[2]}),[s[2]],1);return {kind:'Swap the middle sound',show:'Say <em>'+s[0]+'</em>. Change the middle sound to the middle sound of <em>'+s[1]+'</em>.',speak:['Say '+s[0]+'. Now change the middle sound to the middle sound of '+s[1]+'.'],choices:shuffle([s[2],s[0],s[1]].concat(wrong)).map(wordChoice),answer:s[2],why:s[0]+' becomes '+s[2]+'.',target:s[0]}},
+ delfirst:function(){var d=pick(DELF);var wrong=others(DELF.map(function(x){return x[1]}),[d[1]],2);return {kind:'Take a sound away',show:'Say <em>'+d[0]+'</em> without its first sound.',speak:['Say '+d[0]+' without its first sound.'],choices:shuffle([d[1],d[0]].concat(wrong)).map(wordChoice),answer:d[1],why:d[0]+' without its first sound is '+d[1]+'.',target:d[0]}},
+ dellast:function(){var d=pick(DELL);var wrong=others(DELL.map(function(x){return x[1]}),[d[1]],2);return {kind:'Take a sound away',show:'Say <em>'+d[0]+'</em> without its last sound.',speak:['Say '+d[0]+' without its last sound.'],choices:shuffle([d[1],d[0]].concat(wrong)).map(wordChoice),answer:d[1],why:d[0]+' without its last sound is '+d[1]+'.',target:d[0]}},
+ trap:function(){var t=pick(TRAPS);var opts=[t[1]].concat(others(Object.keys(KEY),[t[1]],3));var wrongLetter={phone:'p',photo:'p',knee:'k',know:'k',write:'w',wrap:'w',city:'k',cent:'k',giant:'g',gem:'g'}[t[0]];if(wrongLetter&&opts.indexOf(wrongLetter)<0)opts[3]=wrongLetter;return {kind:'Spelling trap',show:'What is the first <b>sound</b> in <em>'+t[0]+'</em>? Listen, do not spell.',speak:['What is the first sound in '+t[0]+'?'],choices:shuffle(opts).map(soundChoice),answer:'/'+t[1]+'/',why:t[2],target:t[0]}}
+};
+var ROADS=[{name:'Good',pts:1,kinds:['rhyme','beats','first','sylblend']},{name:'Better',pts:2,kinds:['last','middle','count','onset','first']},{name:'Best',pts:3,kinds:['swapfirst','swaplast','swapmid','delfirst','dellast','trap','count']}];
+var ROUNDS=6; // per player on Good and Better
+var LIVES=3;  // misses per player on Best
+
+/* ---------- state ---------- */
+var road=0,mode='one',code='',players=[],turn=0,cur=null,answered=false,roundNo=0;
+function setRoad(r){road=r;[].forEach.call(document.querySelectorAll('.road'),function(b){b.setAttribute('aria-pressed',String(+b.dataset.r===r))})}
+[].forEach.call(document.querySelectorAll('.road'),function(b){b.onclick=function(){setRoad(+b.dataset.r);if(mode==='room'&&code)showCode(makeCode())}});
+function setMode(m){mode=m;$('modeOne').setAttribute('aria-pressed',String(m==='one'));$('modeRoom').setAttribute('aria-pressed',String(m==='room'));$('onePane').classList.toggle('hide',m!=='one');$('roomPane').classList.toggle('hide',m!=='room')}
+$('modeOne').onclick=function(){setMode('one')};$('modeRoom').onclick=function(){setMode('room')};
+var ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+function makeCode(){var c='';for(var i=0;i<5;i++)c+=ABC[Math.floor(Math.random()*ABC.length)];var last=ABC.split('').filter(function(ch,i){return i%3===road});return c+last[Math.floor(Math.random()*last.length)]}
+function showCode(c){code=c;$('codeOut').textContent=c;$('codeOut').classList.remove('hide');$('codeIn').value=c}
+$('makeCode').onclick=function(){showCode(makeCode())};
+function roadFromCode(c){var i=ABC.indexOf(c[5]);return i<0?0:i%3}
+
+/* ---------- flow ---------- */
+function show(id){['setup','pass','play','end'].forEach(function(s){$(s).classList.toggle('hide',s!==id)});window.scrollTo(0,0)}
+$('start').onclick=function(){
+ if(mode==='room'){var c=($('codeIn').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6){$('codeIn').focus();$('codeIn').placeholder='Type the 6-letter code first';return}code=c;setRoad(roadFromCode(c));rnd=seeded('gsu-sound-splitters-'+c);players=[{name:($('roomName').value||'You').trim(),score:0,miss:0,done:0}]}
+ else{rnd=Math.random;var names=[].map.call(document.querySelectorAll('#onePane input'),function(i){return i.value.trim()}).filter(Boolean);if(!names.length)names=['Player 1'];players=names.slice(0,4).map(function(n){return {name:n,score:0,miss:0,done:0}})}
+ turn=0;roundNo=0;nextTurn(true)};
+function alive(p){return road===2?p.miss<LIVES:p.done<ROUNDS}
+function nextTurn(first){
+ var live=players.filter(alive);if(!live.length)return finish();
+ if(!first){for(var k=1;k<=players.length;k++){var t=(turn+k)%players.length;if(alive(players[t])){turn=t;break}}}else{turn=0}
+ if(players.length>1){$('passTo').innerHTML='Hand the phone to <b>'+esc(players[turn].name)+'</b>.';show('pass')}else{newRound()}}
+$('ready').onclick=newRound;
+function newRound(){
+ roundNo++;answered=false;var R=ROADS[road];cur=MAKERS[pick(R.kinds)]();
+ var seen={};cur.choices=cur.choices.filter(function(c){if(seen[c.t])return false;seen[c.t]=1;return true});
+ show('play');board();
+ $('kind').textContent=R.name+' road · '+cur.kind;
+ var p=players[turn];$('count').textContent=road===2?(p.name+' · misses '+p.miss+' of '+LIVES):(p.name+' · round '+(p.done+1)+' of '+ROUNDS);
+ var ear=$('earOnly').checked&&window.speechSynthesis;
+ $('q').innerHTML=ear?'Listen. Tap <b>Say it again</b> as often as you like.':cur.show;
+ $('boxes').classList.add('hide');$('fb').textContent='';$('next').classList.add('hide');
+ var ch=$('choices');ch.innerHTML='';
+ cur.choices.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='choice';b.innerHTML=esc(c.t)+(c.sub?'<small>'+esc(c.sub)+'</small>':'');b.onclick=function(){choose(b,c)};
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;flex-direction:column;gap:6px';wrap.appendChild(b);
+  if(c.hear&&window.speechSynthesis){var h=document.createElement('button');h.type='button';h.className='hear';h.textContent='Hear '+c.hear;h.onclick=function(){say(c.hear)};wrap.appendChild(h)}
+  ch.appendChild(wrap)});
+ setTimeout(function(){say(cur.speak)},250)}
+$('again').onclick=function(){if(cur)say(cur.speak)};
+function choose(btn,c){
+ if(answered)return;answered=true;var p=players[turn];p.done++;
+ var ok=c.t===cur.answer;
+ [].forEach.call(document.querySelectorAll('.choice'),function(b){var t=b.childNodes[0].nodeValue;if(t===cur.answer)b.classList.add('ok')});
+ if(ok){p.score+=ROADS[road].pts;try{if(window.GSU_SHELL)GSU_SHELL.add(ROADS[road].pts)}catch(e){}$('fb').innerHTML='<b style="color:#7CD67C">Yes.</b> '+esc(cur.why);say('Yes. '+cur.why)}
+ else{btn.classList.add('no');p.miss++;$('fb').innerHTML='<b style="color:#F0A0A0">Not this time.</b> '+esc(cur.why)+' The answer is <b>'+esc(cur.answer)+'</b>.';say('The answer is '+cur.answer.replace(/\//g,'')+'. '+cur.why)}
+ if(cur.boxes){var bx=$('boxes');bx.innerHTML=new Array(cur.boxes+1).join('<i></i>');bx.classList.remove('hide')}
+ board();$('next').classList.remove('hide');$('next').focus()}
+$('next').onclick=function(){nextTurn(false)};
+function board(){$('board').innerHTML=players.map(function(p,i){return '<div class="pl'+(i===turn?' now':'')+'">'+esc(p.name)+'<b>'+p.score+'</b>'+(road===2?'misses '+p.miss+'/'+LIVES:'')+'</div>'}).join('')}
+function finish(){
+ var best=players.slice().sort(function(a,b){return b.score-a.score});
+ var h='';
+ if(mode==='room')h+='<p class="small">Room <b style="color:#FFE7A8;letter-spacing:.12em">'+esc(code)+'</b> · '+ROADS[road].name+' road. Everyone in this room heard the same words. Compare your scores.</p><div class="big">'+players[0].score+'</div><p>'+(players[0].score===1?'point':'points')+' for '+esc(players[0].name)+'</p>';
+ else h+=best.map(function(p,i){return '<p style="font-size:'+(i?18:24)+'px;margin:6px 0">'+(i===0?'<b style="color:#FFE7A8">':'')+esc(p.name)+': '+p.score+(p.score===1?' point':' points')+(i===0?'</b>':'')+'</p>'}).join('');
+ if(road===2)h+='<p class="small" style="margin-top:10px"><img class="ouro" style="width:34px;height:34px;vertical-align:middle;margin-right:6px" src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ab43c6865f7a71bbb4c3c7e_gsu-infinity-snake-jeweled.webp" alt="">The Best road never ends. Play again and beat today’s score.</p>';
+ else if(road<2)h+='<p class="small" style="margin-top:10px">Ready for more? Try the '+ROADS[road+1].name+' road.</p>';
+ $('result').innerHTML=h;show('end');try{speechSynthesis.cancel()}catch(e){}}
+$('replay').onclick=function(){if(mode==='room'){rnd=seeded('gsu-sound-splitters-'+code)}players.forEach(function(p){p.score=0;p.miss=0;p.done=0});turn=0;nextTurn(true)};
+$('toSetup').onclick=function(){show('setup')};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var q=new URLSearchParams(location.search).get('room');if(q){setMode('room');$('codeIn').value=q.toUpperCase().slice(0,6)}
+})();
+</script>
+<script src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ae7101b5899eb75f1bac139_gsu-top10-1.0.0.js"></script>
+<script src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6b0c63f627a9a6244898b907_gsu-gameshell-1.1.0.js"></script>
+<script>try{GSU_SHELL.init({game:'sound-splitters',title:'Sound Splitters',unit:'sound points',ranks:[0,10,60,180,400],rules:[
+ 'The phone says a word out loud. Find the sound it asks for: a rhyme, the beats, the first, middle or last sound, or a new word made by swapping one sound.',
+ 'Pick your road. <b>Good</b> is rhymes, beats and first sounds. <b>Better</b> is last and middle sounds, counting every sound, and blending. <b>Best</b> is swapping and taking away sounds, with spelling traps, and it never ends: play until each player has three misses.',
+ '<b>One phone:</b> type up to four names and pass the phone when it tells you. <b>Own phones:</b> one player taps Make a room code and reads it out; everyone types it in, gets the same words in the same order, and compares scores at the end.',
+ 'Tap <b>Say it again</b> as often as you like. Tap <b>Hear</b> under any answer to hear it. Turn on <b>Ear only</b> to hide the words and play by listening, the way the book teaches.',
+ 'A sound is not a letter. <b>/f/ as in fish</b> means the sound at the start of fish, even when the word is spelled with p-h.',
+ 'Every right answer adds sound points to your career on this device: 1 on Good, 2 on Better, 3 on Best.']})}catch(e){}</script>
+</body>
+</html>
