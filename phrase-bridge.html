@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phrase Bridge | A reading fluency game for 1 to 4 players | Global Sovereign University</title>
+<meta name="description" content="Phrase Bridge: the phone reads a sentence two ways and you pick the one that sounds like meaning. Phrase breaks, stressed words, rising and falling tunes, miscues and fluency math, for one to four players on one phone or by room code. Free from Global Sovereign University.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/phrase-bridge.html">
+<!-- GSU Phrase Bridge v1.0.0 - Dec 1 2026 - Rule 17 teaching tool for the book Reading at the Speed of Thought: Fluency
+     (Reading Helix, Book 4). Built from the book's own content: Chapter 1 (accuracy, miscues, text levels, rate), Chapter 3
+     (phrasing, stress, intonation), Chapters 4 and 7 (words correct per minute, used carefully). Pass-and-play for 1 to 4 players
+     on one phone, or each on their own phone with a 6-character room code (shared seed; no server, nothing stored but this
+     device's career). Good/Better/Best roads; Best never ends. Fires gsu:tool-used 'phrase-bridge'. -->
+<style>
+:root{--gold:#C9A84C;--gold2:#FFE7A8;--ink:#F3EEE3;--dim:#CFC6B4}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:var(--ink);font:17px/1.5 Georgia,'Times New Roman',serif}
+a{color:var(--gold2)}
+main{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:30px;line-height:1.15;margin:8px 0 4px;color:#fff;text-align:center}
+.sub{text-align:center;color:var(--dim);margin:0 0 14px;font-size:16px}
+.card{border:2px solid var(--gold);border-radius:14px;padding:16px;margin:0 0 14px;background:#000}
+.lab{font:700 13px/1.3 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+button{font:700 17px/1.2 Arial,sans-serif;border-radius:10px;cursor:pointer;min-height:48px}
+.btn{background:var(--gold);color:#000;border:0;padding:12px 18px}
+.btn2{background:#000;color:var(--gold2);border:2px solid var(--gold);padding:10px 16px}
+.btn:focus-visible,.btn2:focus-visible,.choice:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.roads{display:grid;gap:10px}
+.road{display:flex;gap:12px;align-items:center;text-align:left;background:#000;color:var(--ink);border:2px solid #5a4a1c;padding:12px}
+.road[aria-pressed="true"]{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold) inset}
+.road b{color:var(--gold2);font-size:19px}.road span{font:400 15px/1.35 Georgia,serif;color:var(--dim)}
+.ouro{width:46px;height:46px;border-radius:50%;flex:none}
+input[type=text]{font:700 20px Arial,sans-serif;background:#000;color:#fff;border:2px solid var(--gold);border-radius:10px;padding:10px;width:100%;min-height:48px}
+.players input{margin:0 0 8px}
+.prompt{display:flex;gap:12px;align-items:flex-start}
+.geno{width:58px;height:58px;border-radius:50%;flex:none;border:2px solid var(--gold);background:#111;object-fit:cover}
+.q{font-size:22px;line-height:1.35;color:#fff}
+.q em{color:var(--gold2);font-style:normal;font-weight:700}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#000;color:#fff;border:2px solid var(--gold);padding:12px 8px;font:700 24px/1.15 Arial,sans-serif;min-height:78px}
+.choice small{font:400 14px/1.2 Arial,sans-serif;color:var(--dim)}
+.choice.ok{border-color:#7CD67C;box-shadow:0 0 0 3px #7CD67C inset}
+.choice.no{border-color:#E06666;box-shadow:0 0 0 3px #E06666 inset}
+.hear{font:700 14px Arial,sans-serif;background:#000;color:var(--gold2);border:1px solid var(--gold);border-radius:8px;padding:6px 10px;min-height:34px}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:0 0 12px}
+.pl{border:1px solid #5a4a1c;border-radius:10px;padding:8px;text-align:center;font:600 15px Arial,sans-serif}
+.pl.now{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold) inset}
+.pl b{display:block;font-size:24px;color:var(--gold2)}
+.sent{font-size:23px;line-height:1.45;color:#fff;margin-top:6px}
+.sent b{color:var(--gold2)}
+.choice.txt{font:700 18px/1.35 Georgia,serif;min-height:64px;text-align:left;align-items:flex-start}
+.choices.one{grid-template-columns:1fr}
+.echo{margin-top:12px;border:1px dashed var(--gold);border-radius:10px;padding:10px 12px;font-size:17px;color:var(--dim)}
+.echo b{color:var(--gold2)}
+.fb{margin-top:12px;font-size:18px;min-height:27px}
+.hide{display:none!important}
+.big{font:800 44px/1 Arial,sans-serif;color:var(--gold2);letter-spacing:.12em;text-align:center;margin:8px 0}
+.small{font-size:15px;color:var(--dim)}
+.toggle{display:flex;gap:8px;align-items:center;font:600 15px Arial,sans-serif;color:var(--dim)}
+.toggle input{width:22px;height:22px}
+footer{text-align:center;font-size:14px;color:var(--dim);margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Phrase Bridge</h1>
+  <p class="sub">The phone reads a sentence. You find the reading that sounds like meaning.<br>From the book <a href="https://read.globalsovereignuniversity.org/fluency.html"><i>Reading at the Speed of Thought: Fluency</i></a>.</p>
+
+  <!-- SETUP -->
+  <section id="setup">
+    <div class="card">
+      <div class="lab">1 · Choose your road</div>
+      <div class="roads" id="roads" style="margin-top:10px">
+        <button type="button" class="road" data-r="0" aria-pressed="true"><div><b>Good</b><br><span>Hear two readings and pick the one that sounds like meaning, find the phrase breaks, name the miscue. Chapters 1 and 3.</span></div></button>
+        <button type="button" class="road" data-r="1" aria-pressed="false"><div><b>Better</b><br><span>Stress the word that answers the question, hear the tune rise or fall, and judge whether a text is too hard. Chapters 1 and 3.</span></div></button>
+        <button type="button" class="road" data-r="2" aria-pressed="false"><img class="ouro" src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ab43c6865f7a71bbb4c3c7e_gsu-infinity-snake-jeweled.webp" alt="The GSU Ouroboros, the jeweled snake of endless learning"><div><b>Best, and it never ends</b><br><span>Stress that changes meaning, long sentences, empty speed and fluency math. Play until each player has three misses. Chapters 3, 4 and 7.</span></div></button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="lab">2 · Who is playing?</div>
+      <div class="row" style="margin:10px 0">
+        <button type="button" class="btn2" id="modeOne" aria-pressed="true">One phone, pass it around</button>
+        <button type="button" class="btn2" id="modeRoom" aria-pressed="false">Each on your own phone</button>
+      </div>
+      <div id="onePane" class="players">
+        <p class="small" style="margin:0 0 8px">Type one to four names. Hand the phone to each player when it says so.</p>
+        <input type="text" maxlength="14" placeholder="Player 1" aria-label="Player 1 name" value="">
+        <input type="text" maxlength="14" placeholder="Player 2 (optional)" aria-label="Player 2 name">
+        <input type="text" maxlength="14" placeholder="Player 3 (optional)" aria-label="Player 3 name">
+        <input type="text" maxlength="14" placeholder="Player 4 (optional)" aria-label="Player 4 name">
+      </div>
+      <div id="roomPane" class="hide">
+        <p class="small" style="margin:0 0 10px">One player makes a room code and reads it out. Everyone else types it in. Every phone gets the same sentences in the same order, so the race is fair. Compare scores at the end.</p>
+        <div class="row"><button type="button" class="btn2" id="makeCode">Make a room code</button></div>
+        <div id="codeOut" class="big hide" aria-live="polite"></div>
+        <p class="small" style="margin:12px 0 6px">Or join a room:</p>
+        <input type="text" id="codeIn" maxlength="6" placeholder="6-letter code" aria-label="Room code" autocomplete="off" style="text-transform:uppercase;letter-spacing:.15em">
+        <input type="text" id="roomName" maxlength="14" placeholder="Your name" aria-label="Your name" style="margin-top:8px">
+      </div>
+    </div>
+    <div class="card">
+      <label class="toggle"><input type="checkbox" id="echo" checked> Your turn: after each sentence, read it aloud the phrased way before passing the phone (the book's echo reading)</label>
+    </div>
+    <div class="row" style="justify-content:center"><button type="button" class="btn" id="start">Start the game</button></div>
+    <p class="small" id="noVoice"></p>
+  </section>
+
+  <!-- PASS -->
+  <section id="pass" class="hide">
+    <div class="card" style="text-align:center">
+      <div class="lab">Pass the phone</div>
+      <p class="q" id="passTo" style="margin:10px 0 16px"></p>
+      <button type="button" class="btn" id="ready">I am ready</button>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="play" class="hide">
+    <div class="score" id="board"></div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><span class="lab" id="kind"></span><span class="lab" id="count"></span></div>
+      <div class="prompt" style="margin-top:10px">
+        <img class="geno" src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6958183c01f7dfdad3fdb32b_Geno%20head.png" alt="GENO, the GSU tutor">
+        <div><div class="q" id="q"></div></div>
+      </div>
+      <div class="row" style="margin-top:12px"><button type="button" class="btn2" id="again">Say it again</button></div>
+      <div class="choices" id="choices"></div>
+      <div class="fb" id="fb" aria-live="polite"></div>
+      <div class="echo hide" id="echoBox"></div>
+      <div class="row" style="justify-content:flex-end"><button type="button" class="btn hide" id="next">Next</button></div>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section id="end" class="hide">
+    <div class="card" style="text-align:center">
+      <div class="lab">Game over</div>
+      <div id="result" style="margin:10px 0"></div>
+      <div class="row" style="justify-content:center"><button type="button" class="btn" id="replay">Play again</button><button type="button" class="btn2" id="toSetup">Change road or players</button></div>
+    </div>
+  </section>
+
+  <div class="card">
+    <div class="lab">How the book uses this game</div>
+    <p style="margin:8px 0 0">Every round is a skill from the book. <b>Accuracy</b> is the floor: the right words, not rain for grain (Chapter 1). <b>Phrasing, stress and tune</b> are prosody, the music that shows you understand (Chapter 3). <b>Words correct per minute</b> is a useful sign, never the goal (Chapters 4 and 7). The rule of the book applies here too: no racing, a missed word is information and not a grade, and smooth enough to understand beats fast enough to brag.</p>
+  </div>
+  <footer>Global Sovereign University · free, no login, no ads · <a href="https://www.globalsovereignuniversity.org/readification">Readification</a> · <a href="https://read.globalsovereignuniversity.org/fluency.html">The book</a></footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var GAME='phrase-bridge';
+var sent=false;function used(){if(sent)return;sent=true;try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:GAME}}))}catch(e){}try{if(window.parent!==window)window.parent.postMessage({gsuToolUsed:GAME},'*')}catch(e){}}
+['pointerdown','keydown'].forEach(function(t){document.addEventListener(t,used,{capture:true})});
+
+/* ---------- speech ---------- */
+var voice=null;
+function pickVoice(){var v=(window.speechSynthesis&&speechSynthesis.getVoices())||[];voice=v.filter(function(x){return /^en[-_]US/i.test(x.lang)})[0]||v.filter(function(x){return /^en/i.test(x.lang)})[0]||null}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}else{$('noVoice').textContent='This browser cannot speak, so each reading is shown on the screen instead. One player reads both versions aloud for the others.'}
+// parts: array of strings or {t,rate}
+function say(parts,rate){if(!window.speechSynthesis)return;speechSynthesis.cancel();(Array.isArray(parts)?parts:[parts]).forEach(function(p){var t=typeof p==='string'?p:p.t;var u=new SpeechSynthesisUtterance(t);u.rate=(typeof p==='object'&&p.rate)||rate||.9;u.pitch=1;if(voice)u.voice=voice;u.lang='en-US';speechSynthesis.speak(u)})}
+function strip(s){return s.replace(/[|]/g,'').replace(/\s+/g,' ').trim()}
+// three ways to read one sentence
+function phrased(ch){return ch.map(function(c){return {t:c,rate:.95}})}
+function wordByWord(ch){return strip(ch.join(' ')).split(' ').map(function(w){return {t:w.replace(/[.,?!]/g,''),rate:.8}})}
+function rushed(ch){return [{t:strip(ch.join(' ')),rate:1.85}]}
+
+/* ---------- the book's sentence bank ---------- */
+// each sentence is its meaningful phrases (Chapter 3: phrasing)
+var SHORT=[['The farmer','measured the grain','before storing it.'],['My sister','found a wallet','on the bus.'],['After lunch,','we walked','to the park.'],['The old dog','slept','by the warm stove.'],['Please put','the milk','in the fridge.'],['The store','closes early','on Sunday.'],['Our team','won the game','in the last minute.'],['The nurse','checked my arm','and smiled.'],['A cold wind','blew','across the field.'],['He fixed the sink','with a new pipe.'],['The baby','laughed','at the funny face.'],['We packed a lunch','for the long drive.'],['The bus','was late','again this morning.'],['She read the letter','twice','before she called.'],['Rain fell','all night','on the tin roof.'],['My uncle','plants tomatoes','every spring.']];
+var LONG=[['When the bell rang,','the children','ran to the door.'],['The man who fixed our roof','lives','on the next street.'],['If you miss the train,','call me','from the station.'],['Before you sign the lease,','read every line','out loud.'],['The letter from the bank','said','the payment was late.'],['Because the road was icy,','the bus','moved slowly.'],['The woman at the front desk','gave me','a blue form.'],['Most of the apples','in the box','were bruised.'],['After the storm passed,','we counted','the broken branches.'],['The report that you sent','arrived','this morning.'],['When reading gets easier,','the mind','has room to think.'],['The dog that barked all night','belongs','to our neighbor.']];
+// stress: sentence, question, the word that answers it
+var STRESS=[['The farmer measured the grain.','Who measured the grain?','farmer'],['The farmer measured the grain.','What did the farmer measure?','grain'],['The farmer measured the grain.','Did the farmer sell the grain?','measured'],['Maria drove to work today.','Who drove to work today?','Maria'],['Maria drove to work today.','Did Maria walk to work today?','drove'],['Maria drove to work today.','Where did Maria drive today?','work'],['Maria drove to work today.','Did Maria drive to work yesterday?','today'],['The red truck is mine.','Which truck is yours?','red'],['The red truck is mine.','Whose is the red truck?','mine'],['We meet on Tuesday at noon.','What day do we meet?','Tuesday'],['We meet on Tuesday at noon.','What time do we meet on Tuesday?','noon'],['Sam bought three apples.','How many apples did Sam buy?','three'],['Sam bought three apples.','What did Sam buy three of?','apples'],['Sam bought three apples.','Who bought three apples?','Sam'],['Dad painted the fence green.','What color is the fence?','green'],['Dad painted the fence green.','What did Dad paint?','fence']];
+// stress that changes meaning (Best)
+var MEANING=[{s:['I','didn’t','say','she','took','the','money.'],m:{0:'Somebody else said it, not me.',2:'I hinted at it, but I never said it.',3:'Somebody else took it, not her.',4:'She borrowed it, maybe, but did not take it.',6:'She took something, just not the money.'}},
+{s:['You','were','late','on','Monday.'],m:{0:'You, not someone else, were the late one.',2:'You were not on time.',4:'Monday, not some other day.'}},
+{s:['We','need','two','new','tires.'],m:{0:'We are the ones who need them.',1:'This is not optional.',2:'Two, not one and not four.',3:'Not used ones.',4:'Tires, not something else for the car.'}}];
+// intonation (Chapter 3): yes-or-no questions rise; statements and commands fall
+var TUNE=[['Is the store open?','r'],['Did you lock the door?','r'],['Can you hear me?','r'],['Are we there yet?','r'],['Is this seat taken?','r'],['Do you need a ride?','r'],['The store is open.','f'],['I locked the door.','f'],['We are almost there.','f'],['Turn off the light.','f'],['That was a long day.','f'],['Put your coat on.','f']];
+// miscues (Chapter 1): page, what the reader said, kind
+var MISCUE=[['The farmer measured the grain.','The farmer measured the rain.','Substitution','One word was read as another: rain for grain. The sentence still sounds fine, but the meaning changed.'],['She stored the grain.','She stared the grain.','Substitution','stored became stared. A guess from the shape of the word.'],['He measured the grain.','He measure the grain.','Omission','Part of a word was skipped: measured became measure.'],['We walked to the old barn.','We walked to the barn.','Omission','A whole word, old, was skipped.'],['The dog ran home.','The big dog ran home.','Insertion','A word that is not on the page, big, was added.'],['Close the gate.','Close the front gate.','Insertion','front was added to make the sentence sound right.'],['I saw it was late.','I was it saw late.','Reversal','The order of the words was switched.'],['The farmer measured the grain.','The farmer measured the … rain … grain.','Self-correction','The reader caught the mistake and fixed it. That is a good sign: the mind is checking meaning.'],['The lamp was on the desk.','The lamp was on the … dish … desk.','Self-correction','A mistake, noticed and fixed. Self-correction is not a failure.'],['She bought fresh bread.','She brought fresh bread.','Substitution','bought became brought: one sound added, a different word and a different meaning.']];
+var KINDS=['Substitution','Omission','Insertion','Reversal','Self-correction'];
+
+/* ---------- seeded randomness (room codes share a seed) ---------- */
+var rnd=Math.random;
+function seeded(str){var h=1779033703^str.length;for(var i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
+function pick(a){return a[Math.floor(rnd()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function ri(a,b){return a+Math.floor(rnd()*(b-a+1))}
+
+/* ---------- phrase breaks ---------- */
+function words(ch){return strip(ch.join(' ')).split(' ')}
+function bounds(ch){var b=[],n=0;ch.forEach(function(c,i){n+=c.split(' ').length;if(i<ch.length-1)b.push(n)});return b}
+function withBreaks(ws,b){var out='';ws.forEach(function(w,i){out+=(i?(b.indexOf(i)>=0?' / ':' '):'')+w});return out}
+function shifted(ws,b,d){var nb=b.map(function(x){return x+d});var ok=nb.every(function(x,i){return x>0&&x<ws.length&&(i===0||x>nb[i-1])});return ok?nb:null}
+
+/* ---------- round makers: {kind, show, speak, choices[{t,hear}], answer, why, echo} ---------- */
+function twoReadings(bank,other){var ch=pick(bank);var good=rnd()<.5?0:1;var bad=other(ch);var A=good===0?phrased(ch):bad,B=good===0?bad:phrased(ch);var s=strip(ch.join(' '));
+ return {kind:'Which reading sounds like meaning?',show:'<div>Listen to both readings of this sentence. Which one sounds like a reader who understands it?</div><div class="sent">'+esc(s)+'</div>',speak:[{t:'Reading one.',rate:1}].concat(A).concat([{t:'Reading two.',rate:1}]).concat(B),
+  choices:[{t:'Reading 1',hearFn:function(){say(A)}},{t:'Reading 2',hearFn:function(){say(B)}}],answer:'Reading '+(good+1),
+  why:(other===rushed?'The other reading raced. Fast is not fluent when the phrases blur together.':'The other reading went word by word, so the sentence never became one thought.')+' The phrased reading groups it as: '+ch.join(' / '),echo:ch}}
+var MAKERS={
+ tworead:function(){return twoReadings(SHORT,wordByWord)},
+ tworeadLong:function(){return twoReadings(LONG,rnd()<.5?wordByWord:rushed)},
+ empty:function(){return twoReadings(LONG,rushed)},
+ phrase:function(bank){bank=bank||SHORT;var ch=pick(bank);var ws=words(ch),b=bounds(ch);var opts=[withBreaks(ws,b)];[1,-1].forEach(function(d){var nb=shifted(ws,b,d);if(nb)opts.push(withBreaks(ws,nb))});if(opts.length<3){opts.push(withBreaks(ws,ws.map(function(_,i){return i}).slice(1)))}
+  return {kind:'Where do the phrase breaks go?',show:'Which way of breaking this sentence into phrases keeps the meaning together?',speak:['Where do the phrase breaks go?'],choices:shuffle(opts).map(function(o){return {t:o,txt:1}}),answer:opts[0],why:'Each phrase is one idea: '+ch.join(' / '),echo:ch,one:1}},
+ phraseLong:function(){return MAKERS.phrase(LONG)},
+ miscue:function(){var m=pick(MISCUE);var opts=[m[2]].concat(shuffle(KINDS.filter(function(k){return k!==m[2]})).slice(0,3));
+  return {kind:'Name the miscue',show:'<div>The page says:</div><div class="sent">'+esc(m[0])+'</div><div style="margin-top:8px">The reader said:</div><div class="sent">'+esc(m[1])+'</div>',speak:[{t:'The page says: '+m[0]},{t:'The reader said: '+m[1].replace(/…/g,',')}],choices:shuffle(opts).map(function(o){return {t:o}}),answer:m[2],why:m[3]}},
+ stress:function(){var s=pick(STRESS);var ws=s[0].replace(/[.]/g,'').split(' ').filter(function(w){return !/^(the|to|on|at|is|a)$/i.test(w)});var opts=[s[2]].concat(shuffle(ws.filter(function(w){return w!==s[2]})).slice(0,3));
+  return {kind:'Stress the answer',show:'<div>Someone asks: <em>'+esc(s[1])+'</em></div><div style="margin-top:6px">You answer with this sentence. Which word do you say a little louder and longer?</div><div class="sent">'+esc(s[0])+'</div>',speak:[s[1],s[0]],choices:shuffle(opts).map(function(o){return {t:o}}),answer:s[2],why:'The stressed word is the one that answers the question: '+s[0].replace(s[2],s[2].toUpperCase())}},
+ tune:function(){var t=pick(TUNE);var ans=t[1]==='r'?'Rises at the end':'Falls at the end';
+  return {kind:'Hear the tune',show:'<div>Read this aloud. Does your voice go up or down at the end?</div><div class="sent">'+esc(t[0])+'</div>',speak:[t[0]],choices:[{t:'Rises at the end'},{t:'Falls at the end'}],answer:ans,why:t[1]==='r'?'A question you can answer with yes or no usually rises at the end.':'A statement or a command usually falls at the end. The voice lands, and the thought is finished.',echo:[t[0]]}},
+ level:function(){var miss=pick([0,1,2,4,5,6,7,8,12,14,18]);var acc=100-miss;var ans=acc>=98?'Independent':acc>=90?'Instructional':'Frustration';
+  return {kind:'Is this text the right level?',show:'A reader misses <em>'+miss+'</em> '+(miss===1?'word':'words')+' in a 100-word passage. That is '+acc+' percent accuracy. What level is this text for that reader?',speak:['A reader misses '+miss+' words in a hundred-word passage. What level is this text?'],choices:[{t:'Independent',sub:'98 to 100%'},{t:'Instructional',sub:'90 to 97%'},{t:'Frustration',sub:'below 90%'}],answer:ans,
+  why:ans==='Independent'?'Easy enough to practice fluency alone.':ans==='Instructional'?'Right for practice with a partner, a model or GENO beside the reader.':'Too hard for fluency practice. Choose an easier passage; struggling here only teaches guessing.'}},
+ wcpm:function(){var total=ri(70,160),err=ri(1,9);var ans=total-err;var opts=[ans,total,ans-ri(2,6),ans+err+ri(2,6)].map(String);
+  return {kind:'Fluency math',show:'In one minute, a reader reads <em>'+total+'</em> words aloud and misses <em>'+err+'</em>. How many words correct per minute?',speak:['A reader reads '+total+' words in one minute and misses '+err+'. How many words correct per minute?'],choices:shuffle(opts).map(function(o){return {t:o,sub:'per minute'}}),answer:String(ans),why:total+' read minus '+err+' missed is '+ans+'. Remember Chapter 7: a useful sign, never the goal.'}},
+ accuracy:function(){var pairs=[[50,1,98],[50,2,96],[50,5,90],[100,3,97],[100,7,93],[200,4,98],[200,10,95],[150,6,96],[150,15,90],[100,12,88]];var p=pick(pairs);var ans=p[2];var opts=[ans,ans+2>100?ans-4:ans+2,ans-3,100-p[1]===ans?ans-1:100-p[1]].map(function(x){return x+'%'});var seen={};opts=opts.filter(function(o){if(seen[o])return false;seen[o]=1;return true});while(opts.length<4)opts.push((ans-opts.length*2)+'%');
+  return {kind:'Fluency math',show:'A passage has <em>'+p[0]+'</em> words. The reader misses <em>'+p[1]+'</em>. What is the accuracy?',speak:['A passage has '+p[0]+' words. The reader misses '+p[1]+'. What is the accuracy?'],choices:shuffle(opts).map(function(o){return {t:o}}),answer:ans+'%',why:(p[0]-p[1])+' right out of '+p[0]+' is '+ans+' percent. '+(ans>=98?'Independent level.':ans>=90?'Instructional level.':'Frustration level: too hard for practice.')}},
+ meaning:function(){var M=pick(MEANING);var keys=Object.keys(M.m);var k=pick(keys);var opts=[M.m[k]].concat(shuffle(keys.filter(function(x){return x!==k}).map(function(x){return M.m[x]})).slice(0,3));
+  var shown=M.s.map(function(w,i){return String(i)===k?'<b>'+esc(w.toUpperCase())+'</b>':esc(w)}).join(' ');
+  return {kind:'Stress changes the meaning',show:'<div>Read it with the stress on the capital word. What does the sentence mean now?</div><div class="sent">'+shown+'</div>',speak:[M.s.join(' ')],choices:shuffle(opts).map(function(o){return {t:o,txt:1}}),answer:M.m[k],why:'Same words, different stress, different meaning. That is why prosody is visible comprehension.',one:1}}
+};
+var ROADS=[{name:'Good',pts:1,kinds:['tworead','tworead','phrase','miscue']},{name:'Better',pts:2,kinds:['stress','tune','level','phraseLong','tworeadLong']},{name:'Best',pts:3,kinds:['meaning','phraseLong','empty','wcpm','accuracy','stress','miscue']}];
+var ROUNDS=6; // per player on Good and Better
+var LIVES=3;  // misses per player on Best
+
+/* ---------- state ---------- */
+var road=0,mode='one',code='',players=[],turn=0,cur=null,answered=false,roundNo=0;
+function setRoad(r){road=r;[].forEach.call(document.querySelectorAll('.road'),function(b){b.setAttribute('aria-pressed',String(+b.dataset.r===r))})}
+[].forEach.call(document.querySelectorAll('.road'),function(b){b.onclick=function(){setRoad(+b.dataset.r);if(mode==='room'&&code)showCode(makeCode())}});
+function setMode(m){mode=m;$('modeOne').setAttribute('aria-pressed',String(m==='one'));$('modeRoom').setAttribute('aria-pressed',String(m==='room'));$('onePane').classList.toggle('hide',m!=='one');$('roomPane').classList.toggle('hide',m!=='room')}
+$('modeOne').onclick=function(){setMode('one')};$('modeRoom').onclick=function(){setMode('room')};
+var ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+function makeCode(){var c='';for(var i=0;i<5;i++)c+=ABC[Math.floor(Math.random()*ABC.length)];var last=ABC.split('').filter(function(ch,i){return i%3===road});return c+last[Math.floor(Math.random()*last.length)]}
+function showCode(c){code=c;$('codeOut').textContent=c;$('codeOut').classList.remove('hide');$('codeIn').value=c}
+$('makeCode').onclick=function(){showCode(makeCode())};
+function roadFromCode(c){var i=ABC.indexOf(c[5]);return i<0?0:i%3}
+
+/* ---------- flow ---------- */
+function show(id){['setup','pass','play','end'].forEach(function(s){$(s).classList.toggle('hide',s!==id)});window.scrollTo(0,0)}
+$('start').onclick=function(){
+ if(mode==='room'){var c=($('codeIn').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6){$('codeIn').focus();$('codeIn').placeholder='Type the 6-letter code first';return}code=c;setRoad(roadFromCode(c));rnd=seeded('gsu-phrase-bridge-'+c);players=[{name:($('roomName').value||'You').trim(),score:0,miss:0,done:0}]}
+ else{rnd=Math.random;var names=[].map.call(document.querySelectorAll('#onePane input'),function(i){return i.value.trim()}).filter(Boolean);if(!names.length)names=['Player 1'];players=names.slice(0,4).map(function(n){return {name:n,score:0,miss:0,done:0}})}
+ turn=0;roundNo=0;nextTurn(true)};
+function alive(p){return road===2?p.miss<LIVES:p.done<ROUNDS}
+function nextTurn(first){
+ var live=players.filter(alive);if(!live.length)return finish();
+ if(!first){for(var k=1;k<=players.length;k++){var t=(turn+k)%players.length;if(alive(players[t])){turn=t;break}}}else{turn=0}
+ if(players.length>1){$('passTo').innerHTML='Hand the phone to <b>'+esc(players[turn].name)+'</b>.';show('pass')}else{newRound()}}
+$('ready').onclick=newRound;
+function newRound(){
+ roundNo++;answered=false;var R=ROADS[road];cur=MAKERS[pick(R.kinds)]();
+ show('play');board();
+ $('kind').textContent=R.name+' road · '+cur.kind;
+ var p=players[turn];$('count').textContent=road===2?(p.name+' · misses '+p.miss+' of '+LIVES):(p.name+' · round '+(p.done+1)+' of '+ROUNDS);
+ $('q').innerHTML=cur.show;
+ $('fb').textContent='';$('next').classList.add('hide');$('echoBox').classList.add('hide');
+ var ch=$('choices');ch.innerHTML='';ch.classList.toggle('one',!!cur.one);
+ cur.choices.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='choice'+(c.txt?' txt':'');b.dataset.v=c.t;b.innerHTML=esc(c.t)+(c.sub?'<small>'+esc(c.sub)+'</small>':'');b.onclick=function(){choose(b,c)};
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;flex-direction:column;gap:6px';wrap.appendChild(b);
+  if(c.hearFn&&window.speechSynthesis){var h=document.createElement('button');h.type='button';h.className='hear';h.textContent='Hear '+c.t.toLowerCase();h.onclick=c.hearFn;wrap.appendChild(h)}
+  ch.appendChild(wrap)});
+ if(!window.speechSynthesis&&cur.choices[0].hearFn){$('q').innerHTML+='<p class="small">No voice on this browser: one player reads Reading 1 word by word, flat or racing, and Reading 2 in phrases, in a random order.</p>'}
+ setTimeout(function(){say(cur.speak)},250)}
+$('again').onclick=function(){if(cur)say(cur.speak)};
+function choose(btn,c){
+ if(answered)return;answered=true;var p=players[turn];p.done++;
+ var ok=c.t===cur.answer;
+ [].forEach.call(document.querySelectorAll('.choice'),function(b){if(b.dataset.v===cur.answer)b.classList.add('ok')});
+ if(ok){p.score+=ROADS[road].pts;try{if(window.GSU_SHELL)GSU_SHELL.add(ROADS[road].pts)}catch(e){}$('fb').innerHTML='<b style="color:#7CD67C">Yes.</b> '+esc(cur.why);say('Yes.')}
+ else{btn.classList.add('no');p.miss++;$('fb').innerHTML='<b style="color:#F0A0A0">Not this time.</b> The answer is <b>'+esc(cur.answer)+'</b>. '+esc(cur.why);say('Not this time.')}
+ if(cur.echo&&$('echo').checked){var e=$('echoBox');e.innerHTML='<b>Your turn.</b> Read it aloud in phrases, the way you would say it to a friend: <span style="color:#fff">'+esc(cur.echo.join(' / '))+'</span> <button type="button" class="hear" id="hearPh">Hear it phrased</button>';e.classList.remove('hide');$('hearPh').onclick=function(){say(phrased(cur.echo))}}
+ board();$('next').classList.remove('hide');$('next').focus()}
+$('next').onclick=function(){nextTurn(false)};
+function board(){$('board').innerHTML=players.map(function(p,i){return '<div class="pl'+(i===turn?' now':'')+'">'+esc(p.name)+'<b>'+p.score+'</b>'+(road===2?'misses '+p.miss+'/'+LIVES:'')+'</div>'}).join('')}
+function finish(){
+ var best=players.slice().sort(function(a,b){return b.score-a.score});
+ var h='';
+ if(mode==='room')h+='<p class="small">Room <b style="color:#FFE7A8;letter-spacing:.12em">'+esc(code)+'</b> · '+ROADS[road].name+' road. Everyone in this room heard the same sentences. Compare your scores.</p><div class="big">'+players[0].score+'</div><p>'+(players[0].score===1?'point':'points')+' for '+esc(players[0].name)+'</p>';
+ else h+=best.map(function(p,i){return '<p style="font-size:'+(i?18:24)+'px;margin:6px 0">'+(i===0?'<b style="color:#FFE7A8">':'')+esc(p.name)+': '+p.score+(p.score===1?' point':' points')+(i===0?'</b>':'')+'</p>'}).join('');
+ if(road===2)h+='<p class="small" style="margin-top:10px"><img class="ouro" style="width:34px;height:34px;vertical-align:middle;margin-right:6px" src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ab43c6865f7a71bbb4c3c7e_gsu-infinity-snake-jeweled.webp" alt="">The Best road never ends. Play again and beat today’s score.</p>';
+ else if(road<2)h+='<p class="small" style="margin-top:10px">Ready for more? Try the '+ROADS[road+1].name+' road.</p>';
+ $('result').innerHTML=h;show('end');try{speechSynthesis.cancel()}catch(e){}}
+$('replay').onclick=function(){if(mode==='room'){rnd=seeded('gsu-phrase-bridge-'+code)}players.forEach(function(p){p.score=0;p.miss=0;p.done=0});turn=0;nextTurn(true)};
+$('toSetup').onclick=function(){show('setup')};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var q=new URLSearchParams(location.search).get('room');if(q){setMode('room');$('codeIn').value=q.toUpperCase().slice(0,6)}
+window.__PB={MAKERS:MAKERS,ROADS:ROADS,setRnd:function(f){rnd=f}};
+})();
+</script>
+<script src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ae7101b5899eb75f1bac139_gsu-top10-1.0.0.js"></script>
+<script src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6b0c63f627a9a6244898b907_gsu-gameshell-1.1.0.js"></script>
+<script>try{GSU_SHELL.init({game:'phrase-bridge',title:'Phrase Bridge',unit:'bridge points',ranks:[0,10,60,180,400],rules:[
+ 'The phone reads a sentence out loud, sometimes two ways. Pick the reading that sounds like someone who understands it, find where the phrase breaks go, the word to stress, and the kind of miscue a reader made.',
+ 'Pick your road. <b>Good</b> is two readings, phrase breaks and miscues. <b>Better</b> is stress, rising and falling tunes, and whether a text is too hard. <b>Best</b> is stress that changes meaning, long sentences, empty speed and fluency math, and it never ends: play until each player has three misses.',
+ '<b>One phone:</b> type up to four names and pass the phone when it tells you. <b>Own phones:</b> one player taps Make a room code and reads it out; everyone types it in, gets the same sentences in the same order, and compares scores at the end.',
+ 'Tap <b>Say it again</b> as often as you like, and <b>Hear reading 1</b> or <b>Hear reading 2</b> to compare. Leave <b>Your turn</b> on and read each sentence aloud in phrases before you pass the phone.',
+ 'Fast is not fluent. A reading that races and blurs the phrases is empty speed, not good reading.',
+ 'Every right answer adds bridge points to your career on this device: 1 on Good, 2 on Better, 3 on Best.']})}catch(e){}</script>
+</body>
+</html>
