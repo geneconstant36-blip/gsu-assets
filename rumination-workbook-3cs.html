@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 3 C's Table: Catch, Check, Change | Rumination Workbook | Global Sovereign University</title>
+<meta name="description" content="A free game from the Rumination Workbook for one to four players. Catch the loop, check the facts, change to the kindest accurate thought. Good, Better and Best levels, and an endless challenge.">
+<meta property="og:title" content="The 3 C's Table: Catch, Check, Change | Global Sovereign University">
+<meta property="og:description" content="Catch the loop, check the facts, change the thought. A free game for one to four players from the Rumination Workbook.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://read.globalsovereignuniversity.org/rumination-workbook-3cs.html">
+<link rel="icon" href="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/695f9e8f44a945b33f5bfa10_gsu%20logo%20square%2032x32.png">
+<!-- The 3 C's Table v1.0, Nov 30 2026. The game for the Rumination Workbook (Revision 2, ISBN 979-8-1682-9462-1),
+     built on Chapter 3 (the seven loop types) and Chapter 4 (Catch, Check, Change). One to four players on one device.
+     Self-contained: no fonts, no analytics, nothing sent anywhere. Best streaks are kept only in this browser. -->
+<style>
+:root{--bk:#000;--panel:#0b0b0b;--line:#2a2418;--gold:#d4af37;--gold2:#f2d27a;--red:#d62b3a;--txt:#f3ede2;--mut:#b8ad98;--r:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bk)}
+body{background:var(--bk);color:var(--txt);font:17px/1.6 Georgia,'Times New Roman',serif;padding-bottom:60px}
+a{color:var(--gold2)}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header.hero{padding:40px 0 18px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.kick{font:700 12px/1.3 Arial,Helvetica,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:8px 0 10px;color:#fff}
+h1 em{color:var(--gold);font-style:normal}
+.lede{color:var(--mut);max-width:760px}
+h2{font-size:25px;color:#fff;margin:30px 0 6px}
+h2 small{display:block;font:700 12px Arial,sans-serif;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
+.sub{color:var(--mut);margin-bottom:14px;max-width:780px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:16px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.three{grid-template-columns:1fr}}
+.c3 b{display:block;font:700 13px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.c3 .big{font-size:40px;color:var(--gold);line-height:1;font-weight:700}
+button{font:600 15px Arial,Helvetica,sans-serif;cursor:pointer;border-radius:999px;border:1px solid var(--line);background:#111;color:var(--txt);padding:9px 16px;min-height:44px}
+button:hover{border-color:var(--gold)}
+button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+button.on{background:var(--gold);color:#000;border-color:var(--gold)}
+button.go{background:var(--gold);color:#000;border-color:var(--gold);font-size:17px;padding:12px 26px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.lab{font:700 12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-right:6px}
+input[type=text]{font:16px Arial,sans-serif;background:#111;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:150px}
+.tier{border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;background:#0d0d0d}
+.tier.on{border-color:var(--gold);background:#1a1505}
+.tier b{color:#fff;font-size:18px}
+.tier span{display:block;color:var(--mut);font-size:15px}
+.board{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pl{flex:1 1 140px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#0d0d0d;font:14px Arial,sans-serif}
+.pl.now{border-color:var(--gold);background:#1a1505}
+.pl b{display:block;font-size:16px;color:#fff}
+.steps{display:flex;gap:6px;margin:4px 60px 12px 0}
+.steps span{flex:1;text-align:center;font:700 12px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:6px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.steps span.cur{border-color:var(--gold);color:var(--gold)}
+.steps span.done{background:var(--gold);color:#000;border-color:var(--gold)}
+.steps span.off{opacity:.3}
+.event{font:700 13px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.thought{font-size:24px;line-height:1.35;color:#fff;margin:6px 0 14px;border-left:4px solid var(--gold);padding:4px 0 4px 14px}
+.q{font:700 15px Arial,sans-serif;color:var(--gold2);margin-bottom:8px}
+.opts{display:grid;gap:8px}
+.opts button{border-radius:10px;text-align:left;font:16px/1.4 Georgia,serif;padding:11px 14px}
+.opts button.right{background:#1d2a0f;border-color:#8bc34a}
+.opts button.wrong{background:#2a0b0e;border-color:var(--red)}
+.fb{margin-top:12px;padding:10px 12px;border-radius:8px;background:#0f0d07;border-left:3px solid var(--gold);display:none}
+.fb.bad{border-color:var(--red);background:#140709}
+.clock{font:700 15px Arial,sans-serif;color:var(--gold);float:right}
+.clock.low{color:var(--red)}
+.ouro{display:flex;gap:12px;align-items:center}
+.ouro img{width:64px;height:64px;object-fit:contain}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.types div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#0d0d0d;font-size:15px}
+.types b{display:block;color:var(--gold);font:700 14px Arial,sans-serif}
+.note{color:var(--mut);font-size:15px;border-top:1px solid var(--line);margin-top:30px;padding-top:14px}
+.hide{display:none}
+.badge{display:inline-block;background:var(--gold);color:#000;font:700 13px Arial,sans-serif;border-radius:999px;padding:4px 12px;margin:4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kick">Rumination Workbook · Free game · One to four players</div>
+  <h1>The 3 C's Table: <em>Catch, Check, Change</em></h1>
+  <p class="lede">Rumination feels like thinking, but it loops. In Chapter 4 of the <i>Rumination Workbook</i> you learn three moves that break the loop: <b>Catch</b> it by name, <b>Check</b> the facts, and <b>Change</b> to the kindest accurate thought. Play alone, or pass the phone around the table.</p>
+</header>
+
+<div class="three">
+  <div class="card c3"><span class="big">1</span><b>Catch</b>Name the loop. Is it a what-if chain, a regret replay, a should statement? Naming it makes it interruptible.</div>
+  <div class="card c3"><span class="big">2</span><b>Check</b>Separate what happened from what your mind added. Facts are workable. Assumptions are guesses.</div>
+  <div class="card c3"><span class="big">3</span><b>Change</b>Choose the kindest accurate thought: not harsher than the facts, and not falsely cheerful either.</div>
+</div>
+
+<section id="setup">
+<h2><small>Set the table</small>Who is playing?</h2>
+<div class="card">
+  <div class="row"><span class="lab">Players</span>
+    <button class="np on" data-n="1">1</button><button class="np" data-n="2">2</button><button class="np" data-n="3">3</button><button class="np" data-n="4">4</button></div>
+  <div class="row" id="names"></div>
+  <div class="row" style="margin-top:14px"><span class="lab">Choose your road</span></div>
+  <div class="three" id="tiers">
+    <div class="tier on" data-t="good"><b>Good</b><span>Catch only. Three loop types to choose from. Reach 5 in a row to earn the Good badge.</span></div>
+    <div class="tier" data-t="better"><b>Better</b><span>Catch and Check. Five loop types, then pick the fact. Reach 8 in a row to earn the Better badge.</span></div>
+    <div class="tier" data-t="best"><b>Best</b><span>All three C's, all seven loop types, 25 seconds a card. Endless: how long can your streak run?</span></div>
+  </div>
+  <div class="row" style="margin-top:16px"><button class="go" id="start">Deal the first card</button>
+    <span class="ouro" style="margin-left:auto"><img src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ab43c6865f7a71bbb4c3c7e_gsu-infinity-snake-jeweled.webp" alt="The GSU Ouroboros, the jeweled snake of endless learning"><span class="sub" style="margin:0" id="bestline"></span></span></div>
+</div>
+</section>
+
+<section id="game" class="hide">
+<h2><small>The endless table</small><span id="turnname">Your turn</span></h2>
+<div class="board" id="board"></div>
+<div class="card">
+  <span class="clock hide" id="clock"></span>
+  <div class="steps"><span id="s1">Catch</span><span id="s2">Check</span><span id="s3">Change</span></div>
+  <div class="event" id="event"></div>
+  <div class="thought" id="thought"></div>
+  <div class="q" id="q"></div>
+  <div class="opts" id="opts"></div>
+  <div class="fb" id="fb"></div>
+  <div class="row" style="margin-top:12px"><button class="go hide" id="next">Next card</button><button id="stop">Leave the table</button></div>
+</div>
+</section>
+
+<h2><small>The seven loops</small>From Chapter 3: name it to tame it</h2>
+<div class="types">
+  <div><b>What-if chain</b>Running ahead to the worst future. "What if they're mad? What if I get fired?"</div>
+  <div><b>Regret replay</b>Running the past again and again. "Why did I say that? I ruined it."</div>
+  <div><b>Should statement</b>The inner rulebook attack. "I should be further along. I shouldn't feel this way."</div>
+  <div><b>Reassurance loop</b>Checking and re-checking. "If I confirm one more time, I'll finally relax."</div>
+  <div><b>Social review</b>The post-mortem on a conversation. "Did I overshare? They went quiet."</div>
+  <div><b>Identity spiral</b>Trying to solve yourself. "What is wrong with me? Why am I like this?"</div>
+  <div><b>Mental courtroom</b>Prosecuting yourself or someone else, with the critic as judge and jury.</div>
+</div>
+
+<div class="note"><b>Education, not therapy.</b> This game teaches the ideas in the <i>Rumination Workbook</i> by Dr. Gene A Constant. It is not a diagnosis, a treatment or a substitute for care from a qualified professional. If your thoughts turn toward harming yourself, in the United States or Canada call or text <b>988</b>. Nothing you do here is recorded or sent anywhere; best streaks are kept only in this browser. A free learning page from <a href="https://www.globalsovereignuniversity.org">Global Sovereign University</a>, a tuition-free nonprofit.</div>
+</div>
+
+<script>
+(function(){
+var TYPES=['What-if chain','Regret replay','Should statement','Reassurance loop','Social review','Identity spiral','Mental courtroom'];
+// each card: e=event, t=thought, k=loop type index, f=the fact, a=two assumptions, c=[kindest accurate, too harsh, falsely cheerful]
+var CARDS=[
+{e:'Your boss writes: "Let\'s talk later."',t:'"I\'m in trouble. I\'m about to be criticized, maybe let go."',k:0,f:'The message says she wants to talk later.',a:['She is angry with you.','The talk will be about your mistakes.'],c:['"I don\'t know what it\'s about yet. I can ask for a time and prepare one question."','"I always mess up at work. This is the end."','"It\'s definitely a promotion. Nothing to think about."']},
+{e:'You interrupted someone in a meeting.',t:'"Why did I do that? Everyone saw it. I keep replaying the moment."',k:1,f:'You interrupted one person once in the meeting.',a:['Everyone in the room judged you for it.','Your colleague is still upset about it.'],c:['"I interrupted once. I can let her finish next time, or say sorry if it matters."','"I\'m rude and unprofessional. I don\'t belong here."','"Nobody even noticed. It never happened."']},
+{e:'A friend has not replied for three hours.',t:'"They\'re mad at me. I need to check my phone again."',k:3,f:'Your friend has not replied yet.',a:['Your friend is mad at you.','Your friend saw the message and ignored it.'],c:['"No reply yet. People get busy. I\'ll put the phone away until 6 p.m."','"Nobody ever wants to talk to me."','"They\'ll answer in one minute, I\'m sure of it."']},
+{e:'You see a photo of a classmate\'s new house.',t:'"I should be further along by now. I\'m so far behind."',k:2,f:'Your classmate bought a house.',a:['You are behind in life.','Your classmate has no problems.'],c:['"One photo shows one good moment. My own steps are worth counting."','"I\'ve wasted my whole life."','"Houses don\'t matter at all to anyone."']},
+{e:'You told a long story at dinner.',t:'"Did I overshare? They went quiet after. That means they judged me."',k:4,f:'The table went quiet after your story.',a:['They judged you for the story.','They think you talk too much.'],c:['"Quiet can mean many things. If I\'m curious, I can ask one friend later."','"I always embarrass myself. I should stay home."','"They loved it. It was the best story ever told."']},
+{e:'You made a typo in a report.',t:'"What is wrong with me? Why can\'t I get anything right?"',k:5,f:'There was one typo in the report.',a:['You never get anything right.','Your manager now thinks less of you.'],c:['"One typo in a long report. I can fix it in two minutes."','"I\'m careless and always will be."','"Typos are fine. I never need to proofread."']},
+{e:'Your sister forgot your birthday.',t:'"She\'s guilty. She never thinks about anyone but herself. Case closed."',k:6,f:'Your sister did not call on your birthday.',a:['She does not care about you.','She forgot on purpose.'],c:['"She missed it this year. I feel hurt, and I can tell her so calmly."','"She has never cared about me. I\'m done with her."','"It doesn\'t bother me at all."']},
+{e:'Tomorrow you have a job interview.',t:'"What if I freeze? What if they laugh? What if I never get hired?"',k:0,f:'The interview is tomorrow.',a:['You will freeze.','They will laugh at you.'],c:['"I\'m nervous, and that\'s normal. I can practice three answers tonight."','"I\'ll fail like always. Why even go?"','"I\'ll get the job for sure. No need to prepare."']},
+{e:'You locked the front door this morning.',t:'"Did I really lock it? I should go back and check again."',k:3,f:'You remember turning the key this morning.',a:['The door is unlocked now.','Something bad will happen if you don\'t go back.'],c:['"I locked it and I remember it. The urge to check is the loop, not new facts."','"I can\'t trust myself with anything."','"Doors never matter; I\'ll stop locking them."']},
+{e:'A coworker got praised in front of the team.',t:'"I should have been the one. I should work twice as hard."',k:2,f:'Your coworker was praised in the meeting.',a:['Your work is not good enough.','Your boss does not notice you.'],c:['"She did good work. Her praise doesn\'t take away mine."','"I\'ll never be as good as anyone here."','"Praise is meaningless anyway."']},
+{e:'You said no to helping a neighbor.',t:'"I keep hearing how I said it. I should have said yes. I ruined it."',k:1,f:'You told your neighbor you could not help this time.',a:['Your neighbor is angry with you.','The friendship is ruined.'],c:['"I said no this once. I can offer help another day if I want to."','"I\'m a selfish person."','"Saying no never matters to anyone."']},
+{e:'Your text was read, with no reply.',t:'"Read and no answer. They\'re ignoring me. I said something wrong."',k:4,f:'The message shows as read.',a:['They are ignoring you.','You said something wrong.'],c:['"Read only means seen. They may answer later; I\'ll get on with my evening."','"Nobody respects me."','"They will text back within a minute."']},
+{e:'It is 10:45 p.m. and you are in bed.',t:'"I keep going over Tuesday\'s meeting, line by line, again and again."',k:1,f:'It is late and you are replaying a meeting.',a:['The meeting went badly.','You must solve it tonight.'],c:['"Nothing about the meeting changes tonight. I\'ll write one line and set it down until tomorrow."','"I\'m hopeless. I\'ll never sleep again."','"Meetings don\'t matter, so nothing I do matters."']},
+{e:'You feel tight in the chest for no clear reason.',t:'"Something bad is coming. What if this means something terrible?"',k:0,f:'You notice tightness in your chest.',a:['Something bad is coming.','The feeling means danger.'],c:['"My body is tense. I can breathe slowly and name five things I see."','"I\'m falling apart."','"Feelings are never real."']},
+{e:'You are thinking about your career.',t:'"Why am I like this? What if I chose wrong and it\'s too late?"',k:5,f:'You are unsure about your career right now.',a:['You chose wrong.','It is too late to change.'],c:['"I can\'t answer that tonight. I can take one small step: list two people to ask."','"My life is a failure."','"Everything is perfect; I never have to think about it."']},
+{e:'A friend canceled your lunch plans.',t:'"She always cancels. She\'s selfish, and I\'m going to tell her so."',k:6,f:'Your friend canceled this lunch.',a:['She always cancels.','She canceled because she is selfish.'],c:['"She canceled once. I can ask if something is going on and plan another day."','"Nobody keeps promises to me."','"It doesn\'t matter. I don\'t need friends."']},
+{e:'You asked your partner three times if they are upset.',t:'"Just one more time. If they say no again, I\'ll finally relax."',k:3,f:'Your partner has said "no" three times.',a:['Your partner is hiding something.','One more ask will bring relief.'],c:['"I\'ve asked and been answered. More asking feeds the loop. I\'ll trust the answer."','"I\'m too needy for anyone to love."','"Asking a hundred times is fine."']},
+{e:'You felt anxious at the grocery store.',t:'"I shouldn\'t feel this way. Normal people don\'t get anxious over groceries."',k:2,f:'You felt anxious at the store.',a:['Other people never feel anxious.','Feeling anxious means you are weak.'],c:['"I felt anxious, and many people do. I can notice it and keep shopping."','"I can\'t even buy food like an adult."','"I will never feel anxious again."']},
+{e:'Your teen came home quiet and went to her room.',t:'"What if something terrible happened at school? What if she\'s in danger?"',k:0,f:'Your daughter came home quiet.',a:['Something terrible happened at school.','She is in danger.'],c:['"She is quiet. I can knock later and ask how her day was."','"I\'m a terrible parent."','"Teens never have problems."']},
+{e:'Your joke at work fell flat.',t:'"Nobody laughed. They think I\'m awkward. I keep hearing the silence."',k:4,f:'Nobody laughed at the joke.',a:['They think you are awkward.','They are still thinking about it.'],c:['"The joke missed. That happens to everyone. The day moved on."','"I\'m the weird one in every room."','"They loved it; they just laughed silently."']},
+{e:'You were short with a cashier.',t:'"I\'m a bad person. Good people don\'t act like that."',k:6,f:'You spoke sharply to the cashier once.',a:['You are a bad person.','The cashier is still upset.'],c:['"I was short once. I can be kinder next time or apologize if I go back."','"I hurt everyone I meet."','"Cashiers don\'t have feelings."']},
+{e:'You did not finish your to-do list.',t:'"What does this say about me? I\'m lazy. I\'ll never change."',k:5,f:'Three items are left on your list.',a:['You are lazy.','You will never change.'],c:['"Three items are left. I can choose one for tomorrow morning."','"I never finish anything."','"Lists don\'t matter at all."']},
+{e:'Your doctor\'s office left a message to call back.',t:'"What if it\'s bad news? What if I\'m sick?"',k:0,f:'The office asked you to call back.',a:['It is bad news.','You are sick.'],c:['"I don\'t know what it\'s about. I\'ll call when they open and ask."','"I\'m doomed."','"It\'s nothing. I won\'t call back."']},
+{e:'You missed a deadline last month.',t:'"I keep reliving it. If only I had started earlier. I ruined my reputation."',k:1,f:'You missed one deadline last month.',a:['Your reputation is ruined.','Everyone remembers it.'],c:['"I missed one deadline. I\'ve met many since. I\'ll plan the next one early."','"I can never be trusted."','"Deadlines don\'t matter to anyone."']},
+{e:'You reread your sent email.',t:'"Did it sound rude? I\'ll read it once more, then once more."',k:3,f:'You sent the email an hour ago.',a:['The email sounded rude.','Rereading will settle the question.'],c:['"It\'s sent. Rereading won\'t change it. If someone asks, I can clarify."','"I can\'t even write an email."','"Everything I write is perfect."']},
+{e:'Your brother gave you advice you did not ask for.',t:'"He thinks I\'m stupid. He\'s always judged me. Guilty as charged."',k:6,f:'Your brother gave you advice.',a:['He thinks you are stupid.','He has always judged you.'],c:['"He gave advice, maybe to help. I can thank him and decide for myself."','"My whole family looks down on me."','"I agree with everything he says."']},
+{e:'You are 50 and changing jobs.',t:'"I should have done this years ago. Everyone my age has it figured out."',k:2,f:'You are changing jobs at 50.',a:['Everyone your age has it figured out.','It is too late for you.'],c:['"Many people change work at 50. I am doing it now, and now counts."','"I\'ve wasted my life."','"Age never matters for anything."']},
+{e:'Your friend looked at her phone while you talked.',t:'"I\'m boring. Nobody wants to listen to me."',k:4,f:'Your friend checked her phone once.',a:['You are boring.','She did not want to listen.'],c:['"She glanced at her phone. I can ask if now is a good time to talk."','"No one ever listens to me."','"She was fully focused the whole time."']},
+{e:'You feel low on a gray Sunday.',t:'"Why am I always like this? Something must be deeply wrong with me."',k:5,f:'You feel low today.',a:['You are always like this.','Something is deeply wrong with you.'],c:['"I feel low today. Feelings pass. I can take a short walk."','"I\'m broken."','"I feel great; nothing is ever wrong."']},
+{e:'You forgot a friend\'s name at a party.',t:'"I\'m going over it all night. Why did that happen? I looked so foolish."',k:1,f:'You forgot one name at the party.',a:['You looked foolish.','Your friend was hurt.'],c:['"Forgetting a name happens to everyone. I can ask again next time."','"My memory is failing. I\'m hopeless."','"Names don\'t matter to anyone."']}
+];
+var LEVEL={good:{types:3,check:false,change:false,goal:5,clock:0},better:{types:5,check:true,change:false,goal:8,clock:0},best:{types:7,check:true,change:true,goal:0,clock:25}};
+var nPlayers=1,tier='good',players=[],turn=0,deck=[],card=null,step=0,timer=null,left=0;
+function $(id){return document.getElementById(id)}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function bestKey(){return 'gsu-rwb3c-best-'+tier}
+function showBest(){var b=parseInt(store(bestKey())||'0',10);$('bestline').textContent=b?('Best streak on '+tier[0].toUpperCase()+tier.slice(1)+' in this browser: '+b):'Endless practice: every card you master makes the next loop easier to catch.'}
+function names(){var h='';for(var i=0;i<nPlayers;i++)h+='<input type="text" maxlength="14" id="nm'+i+'" value="'+(nPlayers==1?'You':'Player '+(i+1))+'" aria-label="Name of player '+(i+1)+'">';$('names').innerHTML=h}
+document.querySelectorAll('.np').forEach(function(b){b.onclick=function(){document.querySelectorAll('.np').forEach(function(x){x.classList.remove('on')});b.classList.add('on');nPlayers=+b.dataset.n;names()}});
+document.querySelectorAll('.tier').forEach(function(d){d.onclick=function(){document.querySelectorAll('.tier').forEach(function(x){x.classList.remove('on')});d.classList.add('on');tier=d.dataset.t;showBest()}});
+$('start').onclick=function(){players=[];for(var i=0;i<nPlayers;i++){var v=($('nm'+i).value||'').trim()||('Player '+(i+1));players.push({n:v,pts:0,run:0,best:0,badge:false})}
+ turn=0;deck=[];$('setup').classList.add('hide');$('game').classList.remove('hide');deal()};
+$('stop').onclick=function(){clearInterval(timer);$('game').classList.add('hide');$('setup').classList.remove('hide');showBest()};
+$('next').onclick=function(){if(nPlayers>1)turn=(turn+1)%nPlayers;deal()};
+function board(){var h='';players.forEach(function(p,i){h+='<div class="pl'+(i==turn?' now':'')+'"><b>'+esc(p.n)+'</b>'+p.pts+' points · streak '+p.run+(p.badge?' <span class="badge">'+tier.toUpperCase()+'</span>':'')+'</div>'});$('board').innerHTML=h;$('turnname').textContent=nPlayers>1?esc2(players[turn].n)+', your card':'Your card'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function esc2(s){return String(s)}
+function deal(){if(!deck.length)deck=shuffle(CARDS.slice());card=deck.pop();step=1;board();
+ $('event').textContent=card.e;$('thought').textContent=card.t;$('next').classList.add('hide');$('fb').style.display='none';
+ var L=LEVEL[tier];$('s2').className=L.check?'':'off';$('s3').className=L.change?'':'off';$('s1').className='cur';
+ askCatch();startClock()}
+function startClock(){clearInterval(timer);var L=LEVEL[tier];if(!L.clock){$('clock').classList.add('hide');return}
+ left=L.clock;$('clock').classList.remove('hide');tick();timer=setInterval(function(){left--;tick();if(left<=0){clearInterval(timer);fail('Time is up. The loop runs fast; practice makes catching faster.')}},1000)}
+function tick(){$('clock').textContent=left+' s';$('clock').className='clock'+(left<=7?' low':'')}
+function optionsFor(){var L=LEVEL[tier];var pool=[card.k];var others=shuffle([0,1,2,3,4,5,6].filter(function(x){return x!=card.k}));pool=pool.concat(others.slice(0,L.types-1));return shuffle(pool)}
+function askCatch(){$('q').textContent='Catch: which loop is this?';var h='';optionsFor().forEach(function(k){h+='<button data-v="'+k+'">'+TYPES[k]+'</button>'});$('opts').innerHTML=h;
+ bind(function(v,btn){if(+v===card.k){btn.classList.add('right');pass(1)}else{btn.classList.add('wrong');mark(card.k);fail('This one is a '+TYPES[card.k].toLowerCase()+'. Look for the shape of the loop, not the topic.')}})}
+function askCheck(){$('q').textContent='Check: which one is a FACT, not an assumption?';var o=shuffle([card.f].concat(card.a));var h='';o.forEach(function(x,i){h+='<button data-v="'+(x===card.f?1:0)+'">'+esc(x)+'</button>'});$('opts').innerHTML=h;
+ bind(function(v,btn){if(v==='1'){btn.classList.add('right');pass(2)}else{btn.classList.add('wrong');markFact();fail('That one is a guess your mind added. The fact is: '+card.f)}})}
+function askChange(){$('q').textContent='Change: which is the kindest ACCURATE thought?';var o=shuffle([0,1,2]);var h='';o.forEach(function(i){h+='<button data-v="'+i+'">'+esc(card.c[i])+'</button>'});$('opts').innerHTML=h;
+ bind(function(v,btn){if(v==='0'){btn.classList.add('right');pass(3)}else{btn.classList.add('wrong');markC();fail(v==='1'?'That thought is harsher than the facts. Accurate means fair, not cruel.':'That thought is cheerful but not true. Accurate means honest, not pretend.')}})}
+function bind(fn){document.querySelectorAll('#opts button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#opts button').forEach(function(x){x.disabled=true});fn(b.dataset.v,b)}})}
+function mark(k){document.querySelectorAll('#opts button').forEach(function(b){if(+b.dataset.v===k)b.classList.add('right')})}
+function markFact(){document.querySelectorAll('#opts button').forEach(function(b){if(b.dataset.v==='1')b.classList.add('right')})}
+function markC(){document.querySelectorAll('#opts button').forEach(function(b){if(b.dataset.v==='0')b.classList.add('right')})}
+function pass(s){var L=LEVEL[tier];var p=players[turn];p.pts++;$('s'+s).className='done';
+ var more=(s==1&&L.check)||(s==2&&L.change);
+ if(more){setTimeout(function(){$('s'+(s+1)).className='cur';s==1?askCheck():askChange()},450);board();return}
+ clearInterval(timer);p.run++;if(p.run>p.best)p.best=p.run;
+ var msg='Well caught. '+(s==3?'Caught, checked and changed.':s==2?'Caught and checked.':'You named the loop.');
+ if(L.goal&&p.run>=L.goal&&!p.badge){p.badge=true;msg+=' '+p.n+' earned the '+tier.toUpperCase()+' badge! Keep going, the table never closes.'}
+ var b=parseInt(store(bestKey())||'0',10);if(p.run>b){store(bestKey(),String(p.run));msg+=' New best streak in this browser: '+p.run+'.'}
+ done(msg,false)}
+function fail(msg){clearInterval(timer);var p=players[turn];p.run=0;done(msg+' Streak back to zero; the next card is a fresh start.',true)}
+function done(msg,bad){board();var f=$('fb');f.textContent=msg;f.className='fb'+(bad?' bad':'');f.style.display='block';$('next').classList.remove('hide');$('next').textContent=nPlayers>1?'Pass to '+players[(turn+1)%nPlayers].n:'Next card';$('next').focus()}
+names();showBest();
+})();
+</script>
+</body>
+</html>
