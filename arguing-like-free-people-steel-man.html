@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Steel Man Table: Name It, Re-invite, Steel-Man | Arguing Like Free People | Global Sovereign University</title>
+<meta name="description" content="A free game from Arguing Like Free People for one to four players. Name the dirty move, ask the question that brings the room back, and state the other side's best case. Good, Better and Best levels, and an endless challenge.">
+<meta property="og:title" content="The Steel Man Table | Global Sovereign University">
+<meta property="og:description" content="Name the move, re-invite the better argument, steel-man the other side. A free game for one to four players from Arguing Like Free People.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://read.globalsovereignuniversity.org/arguing-like-free-people-steel-man.html">
+<link rel="icon" href="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/695f9e8f44a945b33f5bfa10_gsu%20logo%20square%2032x32.png">
+<!-- The Steel Man Table v1.0, Dec 1 2026. The game for Arguing Like Free People by Dr. Gene A Constant,
+     built on Chapter 2 (the Steel Man Law), Chapter 6 (the Fallacy Field Guide: nine named moves) and Chapter 7
+     (the gracious question). One to four players on one device. Self-contained: no fonts, no analytics,
+     nothing sent anywhere. Best streaks are kept only in this browser. -->
+<style>
+:root{--bk:#000;--panel:#0b0b0b;--line:#2a2418;--gold:#d4af37;--gold2:#f2d27a;--red:#d62b3a;--txt:#f3ede2;--mut:#b8ad98;--r:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bk)}
+body{background:var(--bk);color:var(--txt);font:17px/1.6 Georgia,'Times New Roman',serif;padding-bottom:60px}
+a{color:var(--gold2)}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header.hero{padding:40px 0 18px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.kick{font:700 12px/1.3 Arial,Helvetica,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:8px 0 10px;color:#fff}
+h1 em{color:var(--gold);font-style:normal}
+.lede{color:var(--mut);max-width:760px}
+h2{font-size:25px;color:#fff;margin:30px 0 6px}
+h2 small{display:block;font:700 12px Arial,sans-serif;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
+.sub{color:var(--mut);margin-bottom:14px;max-width:780px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:16px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.three{grid-template-columns:1fr}}
+.c3 b{display:block;font:700 13px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.c3 .big{font-size:40px;color:var(--gold);line-height:1;font-weight:700}
+button{font:600 15px Arial,Helvetica,sans-serif;cursor:pointer;border-radius:999px;border:1px solid var(--line);background:#111;color:var(--txt);padding:9px 16px;min-height:44px}
+button:hover{border-color:var(--gold)}
+button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+button.on{background:var(--gold);color:#000;border-color:var(--gold)}
+button.go{background:var(--gold);color:#000;border-color:var(--gold);font-size:17px;padding:12px 26px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.lab{font:700 12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-right:6px}
+input[type=text]{font:16px Arial,sans-serif;background:#111;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:150px}
+.tier{border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;background:#0d0d0d}
+.tier.on{border-color:var(--gold);background:#1a1505}
+.tier b{color:#fff;font-size:18px}
+.tier span{display:block;color:var(--mut);font-size:15px}
+.board{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pl{flex:1 1 140px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#0d0d0d;font:14px Arial,sans-serif}
+.pl.now{border-color:var(--gold);background:#1a1505}
+.pl b{display:block;font-size:16px;color:#fff}
+.steps{display:flex;gap:6px;margin:4px 60px 12px 0}
+.steps span{flex:1;text-align:center;font:700 12px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:6px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.steps span.cur{border-color:var(--gold);color:var(--gold)}
+.steps span.done{background:var(--gold);color:#000;border-color:var(--gold)}
+.steps span.off{opacity:.3}
+.event{font:700 13px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.thought{font-size:24px;line-height:1.35;color:#fff;margin:6px 0 14px;border-left:4px solid var(--gold);padding:4px 0 4px 14px}
+.q{font:700 15px Arial,sans-serif;color:var(--gold2);margin-bottom:8px}
+.opts{display:grid;gap:8px}
+.opts button{border-radius:10px;text-align:left;font:16px/1.4 Georgia,serif;padding:11px 14px}
+.opts button.right{background:#1d2a0f;border-color:#8bc34a}
+.opts button.wrong{background:#2a0b0e;border-color:var(--red)}
+.fb{margin-top:12px;padding:10px 12px;border-radius:8px;background:#0f0d07;border-left:3px solid var(--gold);display:none}
+.fb.bad{border-color:var(--red);background:#140709}
+.clock{font:700 15px Arial,sans-serif;color:var(--gold);float:right}
+.clock.low{color:var(--red)}
+.ouro{display:flex;gap:12px;align-items:center}
+.ouro img{width:64px;height:64px;object-fit:contain}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.types div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#0d0d0d;font-size:15px}
+.types b{display:block;color:var(--gold);font:700 14px Arial,sans-serif}
+.note{color:var(--mut);font-size:15px;border-top:1px solid var(--line);margin-top:30px;padding-top:14px}
+.hide{display:none}
+.badge{display:inline-block;background:var(--gold);color:#000;font:700 13px Arial,sans-serif;border-radius:999px;padding:4px 12px;margin:4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kick">Arguing Like Free People · Free game · One to four players</div>
+  <h1>The Steel Man Table: <em>Name It, Re-invite, Steel-Man</em></h1>
+  <p class="lede">A public meeting goes wrong in a familiar way: someone asks an honest question, and someone else bends it. In <i>Arguing Like Free People</i> you learn three moves that bring the room back: <b>Name</b> the dirty move, <b>Re-invite</b> the better argument with a question, and <b>Steel-man</b> the person who bent it, stating their best case in a form they would call fair. Play alone or pass the device around the table.</p>
+</header>
+
+<div class="three">
+  <div class="card c3"><span class="big">1</span><b>Name it</b>Straw man, false dilemma, slippery slope? From Chapter 6: when you can name a move, you can disarm it without escalating.</div>
+  <div class="card c3"><span class="big">2</span><b>Re-invite</b>Don&rsquo;t punish the move and don&rsquo;t surrender to it. Ask the question that puts the real claim back on the table.</div>
+  <div class="card c3"><span class="big">3</span><b>Steel-man</b>From Chapter 2: their claim, their reason, their value. The best version of their view, not the easiest one to beat.</div>
+</div>
+
+<section id="setup">
+<h2><small>Set the table</small>Who is playing?</h2>
+<div class="card">
+  <div class="row"><span class="lab">Players</span>
+    <button class="np on" data-n="1">1</button><button class="np" data-n="2">2</button><button class="np" data-n="3">3</button><button class="np" data-n="4">4</button></div>
+  <div class="row" id="names"></div>
+  <div class="row" style="margin-top:14px"><span class="lab">Choose your road</span></div>
+  <div class="three" id="tiers">
+    <div class="tier on" data-t="good"><b>Good</b><span>Name the move only, from three choices. Reach 5 in a row to earn the Good badge.</span></div>
+    <div class="tier" data-t="better"><b>Better</b><span>Name the move from five choices, then pick the reply that re-invites. Reach 8 in a row for the Better badge.</span></div>
+    <div class="tier" data-t="best"><b>Best</b><span>All three moves, all nine named tricks, 25 seconds a card. Endless: how long can your streak run?</span></div>
+  </div>
+  <div class="row" style="margin-top:16px"><button class="go" id="start">Deal the first card</button>
+    <span class="ouro" style="margin-left:auto"><img src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ab43c6865f7a71bbb4c3c7e_gsu-infinity-snake-jeweled.webp" alt="The GSU Ouroboros, the jeweled snake of endless learning"><span class="sub" style="margin:0" id="bestline"></span></span></div>
+</div>
+</section>
+
+<section id="game" class="hide">
+<h2><small>The endless table</small><span id="turnname">Your turn</span></h2>
+<div class="board" id="board"></div>
+<div class="card">
+  <span class="clock hide" id="clock"></span>
+  <div class="steps"><span id="s1">Name it</span><span id="s2">Re-invite</span><span id="s3">Steel-man</span></div>
+  <div class="event" id="event"></div>
+  <p class="sub" id="ask" style="margin:6px 0 0"></p>
+  <div class="thought" id="thought"></div>
+  <div class="q" id="q"></div>
+  <div class="opts" id="opts"></div>
+  <div class="fb" id="fb"></div>
+  <div class="row" style="margin-top:12px"><button class="go hide" id="next">Next card</button><button id="stop">Leave the table</button></div>
+</div>
+</section>
+
+<h2><small>The Fallacy Field Guide</small>From Chapter 6: nine moves every citizen should be able to name</h2>
+<div class="types" id="guide"></div>
+
+<div class="note"><b>Practice, not politics.</b> Every card is a made-up moment at a made-up meeting about an everyday local question. This game teaches the ideas in <i>Arguing Like Free People: Debate, Discourse, and the Lost Art of Honest Disagreement</i> by Dr. Gene A Constant. Find the book, and the first chapter of every GSU book free to read, at <a href="https://www.globalsovereignuniversity.org/books">globalsovereignuniversity.org/books</a>. Global Sovereign University is a tuition-free 501(c)(3) nonprofit, funded by the sale of its books.</div>
+</div>
+
+<script>
+(function(){
+var MOVES=["Straw man","False dilemma","Ad hominem","Guilt by association","Appeal to authority","Cherry-pick","Slippery slope","Moving the goalposts","Whataboutism"];
+var WHY=["It answers a weaker claim the speaker never made.","It pretends there are only two choices.","It attacks the person or their motive instead of the claim.","It ties the claim to a disliked group instead of testing it.","It uses a big name to end the talk, with no source anyone can check.","It treats one handpicked example as proof of the whole.","It leaps to an extreme end with no step-by-step mechanism.","The evidence arrived, so the standard quietly changed.","It pivots to a different wrong so the one on the table goes untouched."];
+var CARDS=[{"s":"School board meeting","a":"A parent asks: \"Can we see the unit outline before it is taught?\"","l":"\"So you want to ban books.\"","k":0,"r":["\"I don't hear a ban. I hear a request to see the outline. Can the district share it?\"","\"And you want kids reading anything at all, with no limits, ever. That's your plan.\"","\"Fine, forget I asked. I didn't mean to start a whole argument over an outline.\""],"m":["He worries that review requests can turn into removals, and he values open access to books.","He thinks parents are too foolish to read an outline, and he values his own say over theirs.","He is protecting his own job at the school, and he values looking good to the district."]},
+{"s":"Town council","a":"A resident proposes a pilot bike lane on Elm Street for six months.","l":"\"Either we keep the parking or we lose every shop on Elm. Pick one.\"","k":1,"r":["\"Are those the only two options? What about a lane on one side and parking on the other?\"","\"You obviously care more about your parking spot than about kids riding to school.\"","\"You're right. If it hurts the shops, we should drop the bike lane idea completely.\""],"m":["She fears lost parking will hurt shop owners, and she values the downtown businesses.","She wants every street in town paved for cars, and she values nothing but her own convenience.","She owns a shop on Elm and only cares about her own sales, whatever happens to anyone else."]},
+{"s":"Library board","a":"A volunteer reports that evening visits rose 30 percent after hours were extended.","l":"\"Of course she says that. She just wants more paid shifts.\"","k":2,"r":["\"Let's set motives aside. Is the 30 percent figure in the sign-in records?\"","\"At least she shows up and volunteers, which is more than anyone can say about you.\"","\"Maybe you're right that we shouldn't trust her numbers at all, then.\""],"m":["He wants the claim checked by someone who doesn't gain from it, and he values careful spending.","He thinks every volunteer is a liar, and he values catching people out in public, and nothing anyone says will move him.","He wants the library to fail so the board will cut its budget next year, and he decided before he walked in."]},
+{"s":"PTA meeting","a":"A teacher suggests a later school start time to help students sleep.","l":"\"That's what those big-city activists are pushing. Not here.\"","k":3,"r":["\"Who else supports it doesn't settle it. What would a later start do to our buses and sports?\"","\"Better a city idea than your small-town habit of saying no to everything new, every time.\"","\"Okay, if it's really an activist idea from the city, let's just drop it tonight. Let's just move on to the next item on the agenda.\""],"m":["He worries a policy built for big cities may not fit our schedules, and he values local control.","He hates anyone who lives in a city, and he values keeping outsiders' ideas out of town.","He wants students tired and grumpy, and he values keeping the schedule he is used to."]},
+{"s":"Neighborhood meeting","a":"A neighbor asks whether the new stoplight will slow traffic past the school.","l":"\"Experts say stoplights don't work. Next question.\"","k":4,"r":["\"Which experts, and where can we read it? I'd like to check before we close this.\"","\"You wouldn't know an expert if one walked up and introduced himself to you. We've all watched you do it before.\"","\"Well, if the experts already say so, then I guess there's nothing to discuss. I don't want this to turn into a fight in front of everyone.\""],"m":["He believes studies show stoplights don't reduce speed, and he values decisions based on evidence.","He thinks no neighbor should ever ask questions, and he values a short meeting above all.","He is too lazy to look it up himself, and he wants everyone else to stop asking, and he would say anything to get his way."]},
+{"s":"Union hall","a":"A member proposes a four-day, ten-hour schedule for the shop.","l":"\"My cousin tried four tens and quit in a month. It doesn't work.\"","k":5,"r":["\"That's one person's story. Do we have numbers from shops that tried it for a year?\"","\"Your cousin quits every job he gets, so that tells us nothing about the schedule.\"","\"Then I guess the idea is dead. Nobody wants to end up like your cousin did. I don't want this to turn into a fight in front of everyone.\""],"m":["He saw long shifts wear someone out, and he values members' health over a new idea.","He thinks nobody alive can work ten hours, and he values short days above everything.","He just likes to complain at meetings, and he would oppose any change at all."]},
+{"s":"City council","a":"A business owner asks for one food truck permit on Saturdays in the square.","l":"\"Allow one truck and next year there will be fifty, and every restaurant will close.\"","k":6,"r":["\"What step takes us from one Saturday permit to fifty trucks? Could we cap the number?\"","\"You just hate competition because your favorite restaurant can't keep up with it.\"","\"You're right, it's far too risky. We should turn down the permit tonight. Nobody needs another argument tonight, least of all me.\""],"m":["She worries a small change could grow without limits, and she values the restaurants already here.","She thinks food trucks are dangerous, and she values keeping new people out of the square.","She is secretly paid by the restaurants, and she will say anything to protect them."]},
+{"s":"School board meeting","a":"A parent asked for proof the families were notified. The district showed the May 12 memo.","l":"\"Well, not that memo. Show us the emails. And even then, it still feels hidden.\"","k":7,"r":["\"What would count as clear notice? Let's agree on the standard before more documents come.\"","\"Nothing will ever satisfy you. You'd complain if they mailed it to your house twice. It's obvious to anyone listening.\"","\"We'll keep digging up documents until you finally feel happy with what we find. I don't want this to turn into a fight in front of everyone.\""],"m":["She doubts the memo ever reached families, and she values being told before things change.","She wants the district to fail no matter what, and she values winning over the truth.","She is just looking for a fight tonight, and she enjoys making the board squirm."]},
+{"s":"Town hall","a":"A resident asks why the pool fee doubled this year.","l":"\"What about the new city hall roof? Nobody asked about that waste.\"","k":8,"r":["\"The roof is worth its own question. Tonight, can we finish the pool fee first?\"","\"Stop changing the subject. You do this at every meeting and everybody knows it. That's the whole story, and you know it.\"","\"Good point, actually. Let's talk about the roof instead of the pool tonight. Let's just move on to the next item on the agenda.\""],"m":["He believes the city spends carelessly in many places, and he values careful use of taxes.","He thinks no one should ever ask about fees, and he values a quiet meeting most, which is all there is to it.","He is hiding something about the pool budget and wants to steer us away from it, and he would say anything to get his way."]},
+{"s":"Family dinner","a":"A teenager says phones should be allowed at lunch break.","l":"\"So you want kids glued to screens all day and never talking.\"","k":0,"r":["\"I heard lunch break only. Is that right? Then let's talk about lunch.\"","\"And you want us living in the 1950s with a rotary phone on the wall.\"","\"Never mind. I shouldn't have brought it up at dinner.\""],"m":["He worries phones crowd out real conversation, and he values time spent together.","He thinks every teenager is an addict, and he values rules for their own sake, and the facts do not matter to him.","He just wants control over his kids, whatever the reason for the request, and he would say anything to get his way."]},
+{"s":"HOA meeting","a":"A homeowner asks to paint her door blue instead of the approved brown.","l":"\"If we allow blue, then we have to allow anything. Purple houses. Neon fences.\"","k":6,"r":["\"What would make blue different from neon? Could we approve a short list of colors?\"","\"You just hate color. Your own house looks like a cardboard box anyway. That's the whole story, and you know it.\"","\"Fine, you're right. Everyone stays brown and we won't discuss it again. I don't want this to turn into a fight in front of everyone.\""],"m":["He fears one exception will erase the rules, and he values a neighborhood that looks cared for.","He wants every house identical forever, and he values sameness over his neighbors' wishes, and the facts do not matter to him.","He is jealous of her house and wants to block anything that makes it stand out, and the facts do not matter to him."]},
+{"s":"County meeting","a":"A farmer asks the county to explain the new water fee.","l":"\"Either we charge farmers or the town runs dry. Choose.\"","k":1,"r":["\"Is there a third option, like a fee scaled to use, or a shared fund?\"","\"You want every farmer in this county ruined by next spring.\"","\"Okay, then charge us. I didn't realize it was that simple.\""],"m":["She fears the water supply will fail, and she values a fair share of the cost.","She thinks farmers waste everything, and she values making them pay, and she would say anything to get her way.","She lives in town, so she doesn't care what happens to the farms, and she decided before she walked in."]},
+{"s":"Church council","a":"A member proposes moving the food pantry to Tuesdays.","l":"\"That idea came from the same people who wanted to sell the hall.\"","k":3,"r":["\"Let's judge Tuesdays on its own. What would it change for volunteers and families?\"","\"And your people were the ones who wanted to close the pantry, so look who's talking.\"","\"Then let's not do it. If they were behind it, I don't trust it either. Nobody needs another argument tonight, least of all me.\""],"m":["He doesn't trust a past group's plans, and he values keeping the pantry safe and steady.","He hates everyone on that old committee, and he values settling scores over helping.","He wants the pantry to close quietly, and he is using the old fight as cover, and the facts do not matter to him."]},
+{"s":"School board meeting","a":"A teacher says the new reading program raised test scores.","l":"\"One school went up, sure. My kid's school went down. So it failed.\"","k":5,"r":["\"Can we see the results for all the schools together, not one or two?\"","\"Your kid's school goes down every year no matter what they try. We've all watched you do it before.\"","\"You're right. If it went down there, the program failed. I don't want this to turn into a fight in front of everyone.\""],"m":["She saw a bad result close to home, and she values programs that work for every school.","She wants every program to fail, and she values complaining over results.","She is just angry at that teacher and wants to embarrass her tonight."]},
+{"s":"Online neighborhood group","a":"A neighbor posts that the park closes at dusk to cut vandalism.","l":"\"Sure, and the police chief said so, so stop asking.\"","k":4,"r":["\"Where did the chief say it? A link to the statement would help us all.\"","\"The chief is a joke, and so is anyone who quotes him in this group.\"","\"Okay, if the chief said it, I guess that settles it for everyone.\""],"m":["He trusts the chief's experience, and he values a safe park for families.","He wants to silence the whole neighborhood, and he values being obeyed.","He works for the police himself and is defending his boss, nothing more."]},
+{"s":"Town hall","a":"A mother asks why the crosswalk by the school has no guard.","l":"\"What about the parents who speed in the drop-off line? Fix that first.\"","k":8,"r":["\"Both matter. Can we answer the guard question tonight and list drop-off speed next month?\"","\"You're probably one of the speeders yourself, so you'd know all about that.\"","\"That's true. Forget the guard. The speeding parents are the real problem here.\""],"m":["He sees speeding parents as a bigger danger, and he values children's safety above all.","He thinks crossing guards are useless, and he values saving money over children.","He is deflecting blame because he is one of the parents who speeds every day."]},
+{"s":"Library board","a":"A patron asks the library to add more large-print books.","l":"\"Next they'll want us to read every book out loud to them.\"","k":0,"r":["\"The request was large print. How many large-print titles do we have now?\"","\"And you'd like the whole library closed so you can save a few dollars.\"","\"Fine. We'll skip new books this year and avoid the whole question. I'm sorry I raised it in the first place.\""],"m":["He worries about budget creep, and he values spending on what most patrons use.","He thinks older readers don't matter, and he values only his own section, and he would say anything to get his way.","He is mocking her on purpose because she complained about him last year, and the facts do not matter to him."]},
+{"s":"School board meeting","a":"A student asks the board to fund the chess club.","l":"\"Kids who play chess all day never get real jobs.\"","k":5,"r":["\"Is that true of most players? Do we have anything beyond one example?\"","\"Says the man who couldn't beat a third grader at checkers. Don't pretend otherwise.\"","\"Okay, if chess doesn't lead to jobs, there's no point funding it.\""],"m":["He wants activities tied to job skills, and he values spending that prepares students for work.","He hates smart kids, and he values sports over anything that uses the brain, and the facts do not matter to him.","He wants the chess money moved to football and will say anything to get it, and the facts do not matter to him."]},
+{"s":"County meeting","a":"A resident asks for streetlights on the county road.","l":"\"Of course he wants lights. He just built a house out there.\"","k":2,"r":["\"Let's look at the request, not who made it. How many accidents happened on that road?\"","\"And you live in town, so what would you know about driving that road at night?\"","\"Then we probably can't trust his request. He has a reason to want it.\""],"m":["She thinks the cost would serve a few new houses, and she values spending for the most people.","She thinks rural people don't matter at all, and she values keeping money in town.","She is jealous of his new house and wants to block anything that helps him."]},
+{"s":"Family dinner","a":"A daughter says homework should be optional.","l":"\"Either homework or no learning at all. Which is it?\"","k":1,"r":["\"Are those the only two? What about short practice that you can retake?\"","\"You just want to play video games all night and call it learning. Everyone in this room can see it.\"","\"Okay, I give up. Homework stays forever, then. You win again. Nobody needs another argument tonight, least of all me.\""],"m":["Her father fears learning will slip without practice, and he values steady effort.","He wants her to be miserable, and he values rules more than his own daughter, and he decided before he walked in.","He doesn't care what she thinks and is using the question to end the talk, and he decided before he walked in."]},
+{"s":"Town council","a":"A resident asks for a dog park in the old ball field.","l":"\"First it's a dog park, then dogs off leash everywhere, then someone gets bitten.\"","k":6,"r":["\"What step leads from a fenced park to dogs loose downtown? Could the leash law stay the same?\"","\"You're afraid of dogs, that's all this is, and everybody here can see it plainly. It's obvious to anyone listening.\"","\"You're right, it's too dangerous. Let's keep the old field empty instead. It isn't worth losing friends over a question like this.\""],"m":["She worries about safety, and she values parks where children can play without fear.","She hates dogs and their owners, and she values keeping them out of every public place.","She wants the old ball field kept for her own team and is using fear to protect it."]},
+{"s":"Union hall","a":"A member showed the safety report proving the guard rail was installed.","l":"\"A report isn't proof. Show us photos. And photos can be faked.\"","k":7,"r":["\"Let's agree now on what would settle it, maybe a walk-through with two of us.\"","\"You'd deny the sun came up if a foreman said it did. There's no pleasing you.\"","\"Okay, maybe the rail really isn't there. We can't prove anything, I suppose.\""],"m":["He doesn't trust paperwork after past problems, and he values seeing safety with his own eyes.","He thinks everyone in the building lies, and he values doubt for its own sake.","He wants to delay the contract vote and is inventing reasons to stall it."]},
+{"s":"PTA meeting","a":"A dad asks why the field trip costs $40.","l":"\"That's rich, coming from the guy who skipped the bake sale.\"","k":2,"r":["\"The question is a fair one either way. What does the $40 cover?\"","\"At least I didn't burn every batch of cookies like you did last spring.\"","\"Sorry. I'll be quiet. I shouldn't ask if I didn't help.\""],"m":["She feels some parents question costs but don't help, and she values shared work.","She thinks dads should stay home from meetings, and she values her own control.","She wants to embarrass him in front of everyone because she dislikes him."]},
+{"s":"Online neighborhood group","a":"A neighbor asks if the new recycling schedule saves money.","l":"\"That's the same thing the Westside crowd always says.\"","k":3,"r":["\"Who says it doesn't make it true or false. What do the city's cost numbers show?\"","\"Better a Westside idea than the nonsense your Eastside friends post every day.\"","\"Fair enough. If that crowd is pushing it, let's drop it. Let's just move on to the next item on the agenda.\""],"m":["He suspects a plan that helps one side of town, and he values fairness across neighborhoods.","He hates the Westside and everyone in it, and he values winning the neighborhood feud, which is all there is to it.","He just wants to stir up a fight online because the arguments entertain him, and he would say anything to get his way."]},
+{"s":"School board meeting","a":"A parent asks whether the new cell phone ban improved grades.","l":"\"Dr. Smith on TV said bans always work. Case closed.\"","k":4,"r":["\"Can we look at our own grades before and after? That's the part we can check.\"","\"Dr. Smith is a fraud, and anyone who watches his show is a fool. Everyone in this room can see it.\"","\"Well, if a doctor said it on TV, I suppose the question is answered. Let's just move on to the next item on the agenda.\""],"m":["She trusts what she has heard from experts, and she values students' focus in class.","She thinks phones are evil, and she values banning anything she doesn't understand.","She just wants the meeting over and is using a famous name to end it fast, and the facts do not matter to her."]},
+{"s":"Town hall","a":"A senior asks why the bus no longer stops at the clinic.","l":"\"What about the money the clinic wasted last year?\"","k":8,"r":["\"The clinic's spending is a separate question. Can we bring the bus stop back to the top?\"","\"You're the one who wastes money. Look at what you spent on your own campaign.\"","\"Good question. Let's audit the clinic first and come back to the bus later.\""],"m":["He doubts the clinic deserves extra support, and he values careful use of public money.","He doesn't care about seniors at all, and he values saving bus fuel over people, and the facts do not matter to him.","He is changing the subject on purpose because he voted to cut the stop, and he decided before he walked in."]},
+{"s":"HOA meeting","a":"A homeowner suggests a community garden on the empty lot.","l":"\"So you want weeds and rats everywhere, right?\"","k":0,"r":["\"The idea was a tended garden with rules. Should we write the rules first?\"","\"And you want a dead, empty lot full of trash forever, right? Don't pretend otherwise.\"","\"Never mind, forget the garden. It isn't worth the trouble. I don't want this to turn into a fight in front of everyone.\""],"m":["He fears an untended garden will become a mess, and he values a clean neighborhood.","He hates gardens and green things, and he values gravel over everything else, and he decided before he walked in.","He wants the lot for himself to build on and is scaring people off, and he would say anything to get his way."]},
+{"s":"City council","a":"A resident shows the parking study the council asked for.","l":"\"That study is old. Get a new one. And use a different company this time.\"","k":7,"r":["\"Before we pay for another study, what result would change your vote?\"","\"You'll never accept any study, because you decided before you came.\"","\"Okay. We'll throw this one out and start over with someone new.\""],"m":["She doubts an old study fits today, and she values decisions that rest on current facts.","She hates studies and experts, and she values her gut over any report.","She wants to stall the vote forever and is using studies as an excuse."]},
+{"s":"Family dinner","a":"A son says school should start later.","l":"\"Everyone would just stay up later. So it would never help.\"","k":5,"r":["\"Everyone? Some might. Could we look at what schools found when they tried it?\"","\"You're the one who stays up too late, so you'd know all about it. Say it plainly for once.\"","\"Fine, never mind. I guess there's no point asking about it. I'm sorry I raised it in the first place.\""],"m":["His sister thinks later starts won't add sleep, and she values solutions that work.","She thinks every teenager is lazy, and she values early mornings for their own sake, and she would say anything to get her way.","She just wants to win the argument and doesn't care what is true, which is all there is to it."]},
+{"s":"County meeting","a":"A resident asks for a four-way stop at the bridge.","l":"\"Either we spend money on roads or on schools. You can't have both.\"","k":1,"r":["\"Is it really one or the other? What would a stop sign cost next to the school budget?\"","\"You never cared about schools, so don't pretend you care about them now.\"","\"Schools, then. Forget the stop sign. I didn't mean to take money from kids.\""],"m":["He fears the budget is stretched thin, and he values putting money where it matters most.","He hates drivers and roads, and he values blocking every project anyone brings up.","He wants to block the stop sign because it would slow his own drive to work."]}];
+
+var LEVEL={good:{moves:3,reply:false,steel:false,goal:5,clock:0},better:{moves:5,reply:true,steel:false,goal:8,clock:0},best:{moves:9,reply:true,steel:true,goal:0,clock:25}};
+var nPlayers=1,tier='good',players=[],turn=0,deck=[],card=null,timer=null,left=0;
+function $(id){return document.getElementById(id)}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function bestKey(){return 'gsu-alfp-steel-best-'+tier}
+function showBest(){var b=parseInt(store(bestKey())||'0',10);$('bestline').textContent=b?('Best streak on '+tier[0].toUpperCase()+tier.slice(1)+' in this browser: '+b):'Endless practice: every card you master makes the next dirty move easier to spot.'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function names(){var h='';for(var i=0;i<nPlayers;i++)h+='<input type="text" maxlength="14" id="nm'+i+'" value="'+(nPlayers==1?'You':'Player '+(i+1))+'" aria-label="Name of player '+(i+1)+'">';$('names').innerHTML=h}
+var g='';MOVES.forEach(function(m,i){g+='<div><b>'+m+'</b>'+WHY[i]+'</div>'});$('guide').innerHTML=g;
+document.querySelectorAll('.np').forEach(function(b){b.onclick=function(){document.querySelectorAll('.np').forEach(function(x){x.classList.remove('on')});b.classList.add('on');nPlayers=+b.dataset.n;names()}});
+document.querySelectorAll('.tier').forEach(function(d){d.onclick=function(){document.querySelectorAll('.tier').forEach(function(x){x.classList.remove('on')});d.classList.add('on');tier=d.dataset.t;showBest()}});
+$('start').onclick=function(){players=[];for(var i=0;i<nPlayers;i++){var v=($('nm'+i).value||'').trim()||('Player '+(i+1));players.push({n:v,pts:0,run:0,best:0,badge:false})}
+ turn=0;deck=[];$('setup').classList.add('hide');$('game').classList.remove('hide');deal()};
+$('stop').onclick=function(){clearInterval(timer);$('game').classList.add('hide');$('setup').classList.remove('hide');showBest()};
+$('next').onclick=function(){if(nPlayers>1)turn=(turn+1)%nPlayers;deal()};
+function board(){var h='';players.forEach(function(p,i){h+='<div class="pl'+(i==turn?' now':'')+'"><b>'+esc(p.n)+'</b>'+p.pts+' points · streak '+p.run+(p.badge?' <span class="badge">'+tier.toUpperCase()+'</span>':'')+'</div>'});$('board').innerHTML=h;$('turnname').textContent=nPlayers>1?(players[turn].n+', your turn'):'Your turn'}
+function deal(){if(!deck.length)deck=shuffle(CARDS.slice());card=deck.pop();board();
+ $('event').textContent=card.s;$('ask').textContent=card.a;$('thought').textContent='Then someone says: '+card.l;$('next').classList.add('hide');$('fb').style.display='none';
+ var L=LEVEL[tier];$('s2').className=L.reply?'':'off';$('s3').className=L.steel?'':'off';$('s1').className='cur';
+ askName();startClock()}
+function startClock(){clearInterval(timer);var L=LEVEL[tier];if(!L.clock){$('clock').classList.add('hide');return}
+ left=L.clock;$('clock').classList.remove('hide');tick();timer=setInterval(function(){left--;tick();if(left<=0){clearInterval(timer);lock();fail('Time is up. Dirty moves arrive fast; practice makes naming them faster.')}},1000)}
+function tick(){$('clock').textContent=left+' s';$('clock').className='clock'+(left<=7?' low':'')}
+function lock(){document.querySelectorAll('#opts button').forEach(function(x){x.disabled=true})}
+function optionsFor(){var L=LEVEL[tier];var others=shuffle([0,1,2,3,4,5,6,7,8].filter(function(x){return x!=card.k}));return shuffle([card.k].concat(others.slice(0,L.moves-1)))}
+function bind(fn){document.querySelectorAll('#opts button').forEach(function(b){b.onclick=function(){lock();fn(b.dataset.v,b)}})}
+function markV(v){document.querySelectorAll('#opts button').forEach(function(b){if(b.dataset.v===String(v))b.classList.add('right')})}
+function askName(){$('q').textContent='Name it: which move bent the question?';var h='';optionsFor().forEach(function(k){h+='<button data-v="'+k+'">'+MOVES[k]+'</button>'});$('opts').innerHTML=h;
+ bind(function(v,btn){if(+v===card.k){btn.classList.add('right');pass(1)}else{btn.classList.add('wrong');markV(card.k);fail('This one is a '+MOVES[card.k].toLowerCase()+'. '+WHY[card.k])}})}
+function askReply(){$('q').textContent='Re-invite: which reply brings the real question back?';var o=shuffle([0,1,2]);var h='';o.forEach(function(i){h+='<button data-v="'+i+'">'+esc(card.r[i])+'</button>'});$('opts').innerHTML=h;
+ bind(function(v,btn){if(v==='0'){btn.classList.add('right');pass(2)}else{btn.classList.add('wrong');markV(0);fail(v==='1'?'That reply hits back. Now there are two dirty moves on the table, and the question is lost.':'That reply surrenders. The honest question disappears, and the trick is rewarded.')}})}
+function askSteel(){$('q').textContent='Steel-man: which is the fairest version of the person who said it?';var o=shuffle([0,1,2]);var h='';o.forEach(function(i){h+='<button data-v="'+i+'">'+esc(card.m[i])+'</button>'});$('opts').innerHTML=h;
+ bind(function(v,btn){if(v==='0'){btn.classList.add('right');pass(3)}else{btn.classList.add('wrong');markV(0);fail(v==='1'?'That is a straw man of your own: a cartoon of the speaker. A steel man names a real fear and a real value.':'That guesses a hidden motive. Motive accusations are not free; a steel man grants the most reasonable motive consistent with the words.')}})}
+function pass(s){var L=LEVEL[tier];var p=players[turn];p.pts++;$('s'+s).className='done';
+ var more=(s==1&&L.reply)||(s==2&&L.steel);
+ if(more){setTimeout(function(){$('s'+(s+1)).className='cur';s==1?askReply():askSteel()},450);board();return}
+ clearInterval(timer);p.run++;if(p.run>p.best)p.best=p.run;
+ var msg=(s==3?'Named, re-invited and steel-manned. The room is back.':s==2?'Named and re-invited. The question is back on the table.':'Well named. '+WHY[card.k]);
+ if(L.goal&&p.run>=L.goal&&!p.badge){p.badge=true;msg+=' '+p.n+' earned the '+tier.toUpperCase()+' badge! Keep going, the table never closes.'}
+ var b=parseInt(store(bestKey())||'0',10);if(p.run>b){store(bestKey(),String(p.run));msg+=' New best streak in this browser: '+p.run+'.'}
+ done(msg,false)}
+function fail(msg){clearInterval(timer);var p=players[turn];p.run=0;done(msg+' Streak back to zero; the next card is a fresh start.',true)}
+function done(msg,bad){board();var f=$('fb');f.textContent=msg;f.className='fb'+(bad?' bad':'');f.style.display='block';$('next').classList.remove('hide');$('next').textContent=nPlayers>1?'Pass to '+players[(turn+1)%nPlayers].n:'Next card';$('next').focus()}
+names();showBest();
+})();
+</script>
+</body>
+</html>
