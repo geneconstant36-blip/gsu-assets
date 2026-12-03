@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Name the Equation! | A moral arithmetic game for 1 to 4 players | Global Sovereign University</title>
+<meta name="description" content="Name the Equation!: find the goal, the proxy, the threshold, the tradeoff and the uncounted cost in the decisions that shape your life, ask the right question, decide where the math stops, and work expected-value and decimal-point math. From the book Moral Arithmetic. One to four players on one phone or by room code. Free from Global Sovereign University.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/name-the-equation.html">
+<!-- GSU Name the Equation! v1.0.0 - Dec 3 2026 - Rule 17 teaching tool for the book Moral Arithmetic (Dr. Gene A Constant). Built from the book: the five parts of an equation (Ch 1, 16), words and thinkers (Ch 2-15), the right question (Ch 1, 13, 15, 16), calculate or stop (Ch 17-19), and expected-value, decimal-point, imperceptible-harm and false-positive math (Ch 9, 10, 12, 13). Pass-and-play or room code (shared seed; no server). Good/Better/Best roads; Best never ends. Fires gsu:tool-used name-the-equation. -->
+<style>
+:root{--gold:#C9A84C;--gold2:#FFE7A8;--ink:#F3EEE3;--dim:#CFC6B4}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:var(--ink);font:17px/1.5 Georgia,'Times New Roman',serif}
+a{color:var(--gold2)}
+main{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:30px;line-height:1.15;margin:8px 0 4px;color:#fff;text-align:center}
+.sub{text-align:center;color:var(--dim);margin:0 0 14px;font-size:16px}
+.card{border:2px solid var(--gold);border-radius:14px;padding:16px;margin:0 0 14px;background:#000}
+.lab{font:700 13px/1.3 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+button{font:700 17px/1.2 Arial,sans-serif;border-radius:10px;cursor:pointer;min-height:48px}
+.btn{background:var(--gold);color:#000;border:0;padding:12px 18px}
+.btn2{background:#000;color:var(--gold2);border:2px solid var(--gold);padding:10px 16px}
+.btn:focus-visible,.btn2:focus-visible,.choice:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.roads{display:grid;gap:10px}
+.road{display:flex;gap:12px;align-items:center;text-align:left;background:#000;color:var(--ink);border:2px solid #5a4a1c;padding:12px}
+.road[aria-pressed="true"]{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold) inset}
+.road b{color:var(--gold2);font-size:19px}.road span{font:400 15px/1.35 Georgia,serif;color:var(--dim)}
+.ouro{width:46px;height:46px;border-radius:50%;flex:none}
+input[type=text]{font:700 20px Arial,sans-serif;background:#000;color:#fff;border:2px solid var(--gold);border-radius:10px;padding:10px;width:100%;min-height:48px}
+.players input{margin:0 0 8px}
+.prompt{display:flex;gap:12px;align-items:flex-start}
+.geno{width:58px;height:58px;border-radius:50%;flex:none;border:2px solid var(--gold);background:#111;object-fit:cover}
+.q{font-size:22px;line-height:1.35;color:#fff}
+.q em{color:var(--gold2);font-style:normal;font-weight:700}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#000;color:#fff;border:2px solid var(--gold);padding:12px 8px;font:700 24px/1.15 Arial,sans-serif;min-height:78px}
+.choice small{font:400 14px/1.2 Arial,sans-serif;color:var(--dim)}
+.choice.ok{border-color:#7CD67C;box-shadow:0 0 0 3px #7CD67C inset}
+.choice.no{border-color:#E06666;box-shadow:0 0 0 3px #E06666 inset}
+.hear{font:700 14px Arial,sans-serif;background:#000;color:var(--gold2);border:1px solid var(--gold);border-radius:8px;padding:6px 10px;min-height:34px}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:0 0 12px}
+.pl{border:1px solid #5a4a1c;border-radius:10px;padding:8px;text-align:center;font:600 15px Arial,sans-serif}
+.pl.now{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold) inset}
+.pl b{display:block;font-size:24px;color:var(--gold2)}
+.sent{font-size:23px;line-height:1.45;color:#fff;margin-top:6px}
+.sent b{color:var(--gold2)}
+.choice.txt{font:700 18px/1.35 Georgia,serif;min-height:64px;text-align:left;align-items:flex-start}
+.choices.one{grid-template-columns:1fr}
+.echo{margin-top:12px;border:1px dashed var(--gold);border-radius:10px;padding:10px 12px;font-size:17px;color:var(--dim)}
+.echo b{color:var(--gold2)}
+.fb{margin-top:12px;font-size:18px;min-height:27px}
+.hide{display:none!important}
+.big{font:800 44px/1 Arial,sans-serif;color:var(--gold2);letter-spacing:.12em;text-align:center;margin:8px 0}
+.small{font-size:15px;color:var(--dim)}
+.toggle{display:flex;gap:8px;align-items:center;font:600 15px Arial,sans-serif;color:var(--dim)}
+.toggle input{width:22px;height:22px}
+footer{text-align:center;font-size:14px;color:var(--dim);margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Name the Equation!</h1>
+  <p class="sub">Every system that judges you runs on hidden math. GENO shows you the decision; you name the equation.<br>From the book <a href="https://read.globalsovereignuniversity.org/moral-arithmetic.html"><i>Moral Arithmetic</i></a>.</p>
+
+  <!-- SETUP -->
+  <section id="setup">
+    <div class="card">
+      <div class="lab">1 · Choose your road</div>
+      <div class="roads" id="roads" style="margin-top:10px">
+        <button type="button" class="road" data-r="0" aria-pressed="true"><div><b>Good</b><br><span>Name the goal, the proxy, the threshold, the tradeoff and the uncounted cost, learn the words of the book, and decide where the math stops.</span></div></button>
+        <button type="button" class="road" data-r="1" aria-pressed="false"><div><b>Better</b><br><span>Ask the right first question when a system decides about you, name the thinker behind each idea, and keep finding the hidden equation.</span></div></button>
+        <button type="button" class="road" data-r="2" aria-pressed="false"><img class="ouro" src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ab43c6865f7a71bbb4c3c7e_gsu-infinity-snake-jeweled.webp" alt="The GSU Ouroboros, the jeweled snake of endless learning"><div><b>Best, and it never ends</b><br><span>Expected value, decimal-point, tiny-harm and false-positive math, plus everything on the Better road. This road never ends: play until each player has three misses.</span></div></button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="lab">2 · Who is playing?</div>
+      <div class="row" style="margin:10px 0">
+        <button type="button" class="btn2" id="modeOne" aria-pressed="true">One phone, pass it around</button>
+        <button type="button" class="btn2" id="modeRoom" aria-pressed="false">Each on your own phone</button>
+      </div>
+      <div id="onePane" class="players">
+        <p class="small" style="margin:0 0 8px">Type one to four names. Hand the phone to each player when it says so.</p>
+        <input type="text" maxlength="14" placeholder="Player 1" aria-label="Player 1 name" value="">
+        <input type="text" maxlength="14" placeholder="Player 2 (optional)" aria-label="Player 2 name">
+        <input type="text" maxlength="14" placeholder="Player 3 (optional)" aria-label="Player 3 name">
+        <input type="text" maxlength="14" placeholder="Player 4 (optional)" aria-label="Player 4 name">
+      </div>
+      <div id="roomPane" class="hide">
+        <p class="small" style="margin:0 0 10px">One player makes a room code and reads it out. Everyone else types it in. Every phone gets the same questions in the same order, so the race is fair. Compare scores at the end.</p>
+        <div class="row"><button type="button" class="btn2" id="makeCode">Make a room code</button></div>
+        <div id="codeOut" class="big hide" aria-live="polite"></div>
+        <p class="small" style="margin:12px 0 6px">Or join a room:</p>
+        <input type="text" id="codeIn" maxlength="6" placeholder="6-letter code" aria-label="Room code" autocomplete="off" style="text-transform:uppercase;letter-spacing:.15em">
+        <input type="text" id="roomName" maxlength="14" placeholder="Your name" aria-label="Your name" style="margin-top:8px">
+      </div>
+    </div>
+    <div class="card">
+      <label class="toggle"><input type="checkbox" id="voiceOn" checked> GENO reads each question aloud</label>
+    </div>
+    <div class="row" style="justify-content:center"><button type="button" class="btn" id="start">Start the game</button></div>
+    <p class="small" id="noVoice"></p>
+  </section>
+
+  <!-- PASS -->
+  <section id="pass" class="hide">
+    <div class="card" style="text-align:center">
+      <div class="lab">Pass the phone</div>
+      <p class="q" id="passTo" style="margin:10px 0 16px"></p>
+      <button type="button" class="btn" id="ready">I am ready</button>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="play" class="hide">
+    <div class="score" id="board"></div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><span class="lab" id="kind"></span><span class="lab" id="count"></span></div>
+      <div class="prompt" style="margin-top:10px">
+        <img class="geno" src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6958183c01f7dfdad3fdb32b_Geno%20head.png" alt="GENO, the GSU tutor">
+        <div><div class="q" id="q"></div></div>
+      </div>
+      <div class="row" style="margin-top:12px"><button type="button" class="btn2" id="again">Read it again</button></div>
+      <div class="choices" id="choices"></div>
+      <div class="fb" id="fb" aria-live="polite"></div>
+            <div class="row" style="justify-content:flex-end"><button type="button" class="btn hide" id="next">Next</button></div>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section id="end" class="hide">
+    <div class="card" style="text-align:center">
+      <div class="lab">Game over</div>
+      <div id="result" style="margin:10px 0"></div>
+      <div class="row" style="justify-content:center"><button type="button" class="btn" id="replay">Play again</button><button type="button" class="btn2" id="toSetup">Change road or players</button></div>
+    </div>
+  </section>
+
+  <div class="card">
+    <div class="lab">How the book uses this game</div>
+    <p style="margin:8px 0 0">Every question is an idea from the book. <b>The five parts</b> of any decision system are the goal, the proxy, the threshold, the tradeoff and the uncounted cost (Chapters 1 and 16). <b>The right question</b> makes power explain itself (Chapters 1, 13 and 15). <b>Calculate or stop</b> asks whether the math belongs there at all (Chapters 17 to 19). <b>The math</b> shows what an average, a tiny percentage, a small harm and a false alarm mean for real people (Chapters 9, 10, 12 and 13).</p>
+  </div>
+  <footer>Global Sovereign University · free, no login, no ads · <a href="https://read.globalsovereignuniversity.org/moral-arithmetic.html">The book</a> · <a href="https://globalsovereignuniversity.org/geno">Ask GENO</a></footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var GAME='name-the-equation';
+var sent=false;function used(){if(sent)return;sent=true;try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:GAME}}))}catch(e){}try{if(window.parent!==window)window.parent.postMessage({gsuToolUsed:GAME},'*')}catch(e){}}
+['pointerdown','keydown'].forEach(function(t){document.addEventListener(t,used,{capture:true})});
+
+/* ---------- speech: GENO reads each question ---------- */
+var voice=null;
+function pickVoice(){var v=(window.speechSynthesis&&speechSynthesis.getVoices())||[];voice=v.filter(function(x){return /^en[-_]US/i.test(x.lang)})[0]||v.filter(function(x){return /^en/i.test(x.lang)})[0]||null}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t){if(!window.speechSynthesis||!$('voiceOn').checked)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.rate=.95;if(voice)u.voice=voice;u.lang='en-US';speechSynthesis.speak(u)}
+
+/* ---------- seeded randomness (room codes share a seed) ---------- */
+var rnd=Math.random;
+function seeded(str){var h=1779033703^str.length;for(var i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
+function pick(a){return a[Math.floor(rnd()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function ri(a,b){return a+Math.floor(rnd()*(b-a+1))}
+function mc(kind,show,answer,wrong,why,one){wrong=wrong.filter(function(w,i){return w!==answer&&wrong.indexOf(w)===i});var ch=shuffle([answer].concat(shuffle(wrong).slice(0,3))).map(function(t){return {t:t,txt:true}});return {kind:kind,show:show,speak:show,answer:answer,choices:ch,why:why,one:one!==false}}
+/* ---------- Name the Equation! question bank, built from Moral Arithmetic ---------- */
+var PARTS=[
+ ['A hospital program says it will "reduce readmissions by 20 percent."','The goal',['The proxy','The threshold','The uncounted cost'],'Chapter 16: the goal is what the system is built to optimize. Always ask, optimize for what?'],
+ ['A hiring screen uses "years without a job gap" to stand for reliability.','The proxy',['The goal','The tradeoff','The threshold'],'Chapter 16: a proxy is a number that stands in for something harder to measure. Employment gaps may be used as a proxy for reliability, and the gap may mean illness or caregiving.'],
+ ['A loan is approved only if the applicant\'s score is 620 or higher.','The threshold',['The goal','The proxy','The uncounted cost'],'Chapter 1: a threshold turns a score into a yes or a no. Ask what happens to the person just outside it.'],
+ ['A city fixes the busy downtown road first, so the rural bridge waits two more years.','The tradeoff',['The proxy','The threshold','The goal'],'Chapter 16: every budget is a tradeoff. Someone else waits so this need is met first.'],
+ ['A delivery app shortens drivers\' routes and saves fuel, but drivers skip breaks to keep up.','The uncounted cost',['The goal','The proxy','The threshold'],'Chapter 16: the uncounted cost is the harm that never appears in the equation.'],
+ ['A model uses past health spending to stand for how sick a patient is.','The proxy',['The goal','The tradeoff','The threshold'],'Chapter 11: spending is a misleading proxy for need when some patients had less access to care in the first place.'],
+ ['An insurer pays for a treatment only after two cheaper ones have failed.','The threshold',['The proxy','The uncounted cost','The goal'],'Chapter 1: a rule about what must happen first is a threshold, and it is never merely technical.'],
+ ['A school ranks students only by test scores, and the art program is cut.','The uncounted cost',['The proxy','The goal','The threshold'],'Chapter 1: every rule changes the meaning of merit. What the test does not count can disappear.'],
+ ['A platform is built to "maximize time on the app."','The goal',['The threshold','The tradeoff','The proxy'],'Chapter 16: optimization always contains a silent phrase. Optimize for what, and for whom?'],
+ ['A clinic can afford one nurse: either longer evening hours or a home-visit program.','The tradeoff',['The goal','The proxy','The uncounted cost'],'Chapter 8: public choices divide finite money, attention and time among genuine needs.'],
+ ['Police arrests are counted as the measure of where crime happens.','The proxy',['The goal','The threshold','The tradeoff'],'Chapter 11: arrests may be used as a proxy for crime, but arrests also reflect where police were sent to look.'],
+ ['A fraud system freezes any account that moves money in an unusual pattern.','The threshold',['The proxy','The tradeoff','The goal'],'Chapter 13: a false positive in a fraud system may freeze a family\'s bank account.']
+];
+var TERMS=[
+ ['The felicific calculus was Jeremy Bentham\'s attempt to:','Measure and add up pleasures and pains to judge an action',['Calculate taxes fairly','Predict the weather','Measure the speed of light'],'Chapter 3: Bentham hoped pleasures and pains could be examined, compared and summed.'],
+ ['Shaftesbury and Hutcheson believed people have a "moral sense," which means:','A capacity to approve kindness and disapprove cruelty',['A sixth sense for danger','Perfect knowledge of right and wrong','A legal rulebook'],'Chapter 2: the moral sense can be educated, and it can also be dulled or manipulated.'],
+ ['John Stuart Mill\'s main refinement of Bentham was that:','Some pleasures are higher in quality, not just greater in quantity',['Pleasure does not matter','Only money can be counted','Laws should never change'],'Chapter 4: Mill asked whether the account had mistaken quantity for worth.'],
+ ['Triage means:','Sorting patients by urgency when there is not enough care for everyone at once',['Treating whoever arrives first','Treating only the richest patients','Waiting until help arrives'],'Chapter 6: triage admits there is not enough and tries to keep unequal power from deciding who bears it.'],
+ ['Expected value is:','Probability multiplied by value',['The price someone hopes to get','The average of two guesses','The value after taxes'],'Chapter 9: a 10 percent chance of a 100-unit benefit has an expected value of 10.'],
+ ['A QALY is:','A measure that combines length of life and quality of life',['A kind of insurance policy','A test score','A medical license'],'Chapter 14: a QALY compares treatments. It is not a measure of a person\'s dignity.'],
+ ['The value of a statistical life is:','The amount a society will spend to reduce small risks across many people',['The price of one named person','A life insurance payout','The cost of a funeral'],'Chapter 14: a value of a statistical life is not a value of a life.'],
+ ['A false positive is when a system:','Flags someone who should not have been flagged',['Misses someone it should have flagged','Works perfectly','Gives everyone the same score'],'Chapter 13: in fraud, health or justice systems, a false positive is not a harmless mistake.'],
+ ['Demographic parity asks whether:','Different groups are selected at about the same rate',['Everyone gets the same score','The system is fast','The data are secret'],'Chapter 15: if 40 percent of men are recommended, are about 40 percent of women?'],
+ ['Equal opportunity, as a fairness test, asks whether:','Equally qualified people are recognized at similar rates across groups',['Everyone is hired','Everyone pays the same price','The fastest applicant wins'],'Chapter 15: equal opportunity emphasizes not overlooking qualified people.'],
+ ['The "decimal-point problem" is:','Forgetting that a tiny percentage of a huge population is many real people',['A typo in a spreadsheet','Rounding money to the nearest cent','A broken calculator'],'Chapter 10: one in ten thousand sounds small until it is thirty thousand people.'],
+ ['An imperceptible harm is:','A harm too small to notice from one act that becomes large when repeated by many',['A harm that never happens','A harm only doctors can see','A harm caused on purpose'],'Chapter 12: notice the small harm and ask what pattern it joins.'],
+ ['The algorithmic mirror is the idea that:','A system trained on past records reflects the world\'s old distortions back as advice',['Computers are always fair','Screens make people vain','Mirrors can be programmed'],'Chapter 11: it can take unequal policing and return a map of "high-risk" neighborhoods.'],
+ ['A sovereign mind, in this book, is a mind that:','Uses information but cannot be finally possessed by the systems that supply it',['Refuses all experts','Never listens to anyone','Distrusts every number'],'Chapter 20: sovereign does not mean isolated or infallible.']
+];
+var STOPS=[
+ ['Choosing between two mortgage offers.','Calculate',['Stop: the math does not belong here'],'Chapter 18: rates, payments and time are numbers that can be counted.'],
+ ['Picking the safest route home in a snowstorm.','Calculate',['Stop: the math does not belong here'],'Chapter 18: more safety is generally better than less.'],
+ ['Deciding whether a friendship is "worth it" by adding up the favors each of you did.','Stop: the math does not belong here',['Calculate'],'Chapter 18: relationships are different. A ledger of favors can poison the thing it measures.'],
+ ['A hospital setting how many beds a new ward needs.','Calculate',['Stop: the math does not belong here'],'Chapter 7: planning capacity is counting done in advance.'],
+ ['Deciding whether to sit with a dying parent tonight, by cost and benefit.','Stop: the math does not belong here',['Calculate'],'Chapter 19: some decisions belong to love and conscience, not to a sum.'],
+ ['Comparing two medicines\' side effects and success rates with your doctor.','Calculate',['Stop: the math does not belong here'],'Chapter 9: honest numbers help a person choose the treatment most likely to work.'],
+ ['Ranking your children by how much each costs to raise.','Stop: the math does not belong here',['Calculate'],'Chapter 18: a person\'s worth is not a line in a budget.'],
+ ['Budgeting a family\'s money between rent, food and savings.','Calculate',['Stop: the math does not belong here'],'Chapter 17: when you are the one doing the math, do it honestly and in the open.'],
+ ['Deciding whether a person deserves dignity based on their credit score.','Stop: the math does not belong here',['Calculate'],'Chapter 19: a score can predict a payment. It cannot decide what a human being is worth.'],
+ ['An engineer adding a safety margin to a bridge design.','Calculate',['Stop: the math does not belong here'],'Chapter 7: risk management is the math of acceptable harm, done before anyone crosses.']
+];
+var ASKS=[
+ ['A letter says your claim "does not meet the criteria."','What were the criteria, and how can I appeal?',['Accept it, because the system has decided','Post an angry review','Assume a computer cannot be wrong'],'Chapter 1: a system is made of human choices arranged in a form that can be repeated. Ask to see them.'],
+ ['A company says its new hiring tool is "optimized."','Optimized for what, and who checked it for errors?',['Then it must be fair','Then I should not apply','Optimized means perfect'],'Chapter 16: hear "efficient" and ask, "Efficient at doing what?"'],
+ ['You are told your insurance rate is higher "based on your risk profile."','What data were used, and can I see and correct them?',['Nothing can be done about a profile','Pay it and never ask','Change your name'],'Chapter 13: a forecast is not a fate. Records can be wrong.'],
+ ['A city says a policy saves money "on average."','Who pays the cost, and who receives the benefit?',['Averages are always fair','Then everyone benefits equally','Only the total matters'],'Chapter 1: ask who receives the benefit and who absorbs the cost.'],
+ ['A school program uses a "risk score" to decide which students get tutoring.','What does the score predict, and what happens to students just below the cutoff?',['Scores never miss anyone','Only the top score matters','The score is the student'],'Chapter 1: when you meet a score, ask what it predicts; when you meet a threshold, ask about the person just outside it.'],
+ ['An app says "the algorithm decided" your account is suspended.','Who designed it, who can inspect it, and how do I reach a person?',['Algorithms cannot be questioned','Make a new account and forget it','It must be my fault'],'Chapter 15: the citizen needs only to insist that power explain itself.']
+];
+var WHO=[
+ ['He proposed that a moral sense, trained by reflection and affection, lets people feel the beauty of virtue.','Shaftesbury',['Jeremy Bentham','John Stuart Mill','An operations researcher'],'Chapter 2.'],
+ ['He wanted laws ordinary people could understand, judged by their consequences for happiness and pain.','Jeremy Bentham',['Shaftesbury','John Stuart Mill','A triage nurse'],'Chapter 3.'],
+ ['He argued that some pleasures are higher than others and that liberty must be protected from the majority.','John Stuart Mill',['Jeremy Bentham','Shaftesbury','A risk engineer'],'Chapter 4.'],
+ ['During wartime, these scientists used math to plan convoys and search patterns, and their methods later spread to business.','Operations researchers',['Felicific calculators','Moral sense philosophers','Triage medics'],'Chapter 5: from spreadsheet to algorithm.'],
+ ['At a disaster scene, they sort the injured by urgency because there is not enough care for everyone at once.','Triage teams',['Operations researchers','Insurance actuaries','Moral sense philosophers'],'Chapter 6.']
+];
+function mkPart(){var m=pick(PARTS);return mc('Name the part','<em>'+m[0]+'</em><br>Which part of the equation is this?',m[1],m[2],m[3])}
+function mkTerm(){var t=pick(TERMS);return mc('Words from the book',t[0],t[1],t[2],t[3])}
+function mkStop(){var s=pick(STOPS);return mc('Calculate or stop?','<em>'+s[0]+'</em><br>Does the math belong here?',s[1],s[2],s[3])}
+function mkAsk(){var a=pick(ASKS);return mc('Ask the right question','<em>'+a[0]+'</em><br>What is the best first question?',a[1],a[2],a[3])}
+function mkWho(){var w=pick(WHO);return mc('Who said it?','<em>'+w[0]+'</em><br>Who is this?',w[1],w[2],w[3])}
+function fmt(n){return n.toLocaleString('en-US')}
+function mkEV(){var p=pick([5,10,20,25,40,50]),v=pick([100,200,500,1000,2000]);var e=p*v/100;var w=[v,e*2,Math.round(e/2),v-e,p].filter(function(x){return x!==e&&x>0}).map(function(x){return '$'+fmt(x)});
+ return mc('Expected value','A choice has a <b>'+p+' percent</b> chance of a benefit worth <b>$'+fmt(v)+'</b>. What is its expected value?','$'+fmt(e),w,p+'% × $'+fmt(v)+' = $'+fmt(e)+'. Chapter 9: expected value is probability times value, and every average arrives in particular lives.')}
+function mkRate(){var pop=pick([1000000,5000000,10000000,50000000,300000000]),per=pick([1000,10000,100000]),r=pick([1,2,3,5]);var n=pop/per*r;var w=[r,n*10,n/10,per,Math.round(n/2)].filter(function(x){return x!==n&&x>=1}).map(function(x){return fmt(x)+' people'});
+ return mc('The decimal-point problem','A harm strikes <b>'+r+' in '+fmt(per)+'</b> people. In a population of <b>'+fmt(pop)+'</b>, how many people is that?',fmt(n)+' people',w,fmt(pop)+' ÷ '+fmt(per)+' × '+r+' = '+fmt(n)+'. Chapter 10: a small percentage of a huge population is many real people.')}
+function mkTiny(){var a=pick([1,2,5,10]),u=pick([10000,100000,1000000]),d=pick([30,100,365]);var t=a*u*d;var w=[a*u,a*d,t*10,Math.round(t/10)].filter(function(x){return x!==t&&x>0}).map(function(x){return fmt(x)});
+ return mc('Imperceptible harms','One person wastes <b>'+a+' minute'+(a>1?'s':'')+'</b> filling in a needless form field. <b>'+fmt(u)+'</b> people fill it in every day for <b>'+d+'</b> days. How many minutes are lost?',fmt(t),w,a+' × '+fmt(u)+' × '+d+' = '+fmt(t)+' minutes. Chapter 12: one tiny act repeated by many becomes a large harm.')}
+function mkFalse(){var n=pick([1000,5000,10000,50000]),fp=pick([1,2,5,10]);var k=n*fp/100;var w=[fp,k*10,Math.round(k/2),n-k].filter(function(x){return x!==k&&x>0}).map(function(x){return fmt(x)+' families'});
+ return mc('Who bears the errors?','A fraud system checks <b>'+fmt(n)+'</b> innocent families. It wrongly flags <b>'+fp+' percent</b> of them. How many innocent families are flagged?',fmt(k)+' families',w,fp+'% of '+fmt(n)+' = '+fmt(k)+'. Chapter 13: every false positive is a real family whose account may be frozen.')}
+var MAKERS={part:mkPart,term:mkTerm,stop:mkStop,ask:mkAsk,who:mkWho,ev:mkEV,rate:mkRate,tiny:mkTiny,fp:mkFalse};
+var ROADS=[{name:'Good',pts:1,kinds:['part','term','stop','term','part']},
+           {name:'Better',pts:2,kinds:['part','ask','who','stop','term']},
+           {name:'Best',pts:3,kinds:['ev','rate','tiny','fp','part','ask','who']}];
+var ROUNDS=6,LIVES=3;
+
+/* ---------- state ---------- */
+var road=0,mode='one',code='',players=[],turn=0,cur=null,answered=false;
+function setRoad(r){road=r;[].forEach.call(document.querySelectorAll('.road'),function(b){b.setAttribute('aria-pressed',String(+b.dataset.r===r))})}
+[].forEach.call(document.querySelectorAll('.road'),function(b){b.onclick=function(){setRoad(+b.dataset.r);if(mode==='room'&&code)showCode(makeCode())}});
+function setMode(m){mode=m;$('modeOne').setAttribute('aria-pressed',String(m==='one'));$('modeRoom').setAttribute('aria-pressed',String(m==='room'));$('onePane').classList.toggle('hide',m!=='one');$('roomPane').classList.toggle('hide',m!=='room')}
+$('modeOne').onclick=function(){setMode('one')};$('modeRoom').onclick=function(){setMode('room')};
+var ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+function makeCode(){var c='';for(var i=0;i<5;i++)c+=ABC[Math.floor(Math.random()*ABC.length)];var last=ABC.split('').filter(function(ch,i){return i%3===road});return c+last[Math.floor(Math.random()*last.length)]}
+function showCode(c){code=c;$('codeOut').textContent=c;$('codeOut').classList.remove('hide');$('codeIn').value=c}
+$('makeCode').onclick=function(){showCode(makeCode())};
+function roadFromCode(c){var i=ABC.indexOf(c[5]);return i<0?0:i%3}
+function show(id){['setup','pass','play','end'].forEach(function(s){$(s).classList.toggle('hide',s!==id)});window.scrollTo(0,0)}
+$('start').onclick=function(){
+ if(mode==='room'){var c=($('codeIn').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6){$('codeIn').focus();$('codeIn').placeholder='Type the 6-letter code first';return}code=c;setRoad(roadFromCode(c));rnd=seeded('gsu-name-the-equation-'+c);players=[{name:($('roomName').value||'You').trim(),score:0,miss:0,done:0}]}
+ else{rnd=Math.random;var names=[].map.call(document.querySelectorAll('#onePane input'),function(i){return i.value.trim()}).filter(Boolean);if(!names.length)names=['Player 1'];players=names.slice(0,4).map(function(n){return {name:n,score:0,miss:0,done:0}})}
+ turn=0;nextTurn(true)};
+function alive(p){return road===2?p.miss<LIVES:p.done<ROUNDS}
+function nextTurn(first){
+ if(!players.filter(alive).length)return finish();
+ if(!first){for(var k=1;k<=players.length;k++){var t=(turn+k)%players.length;if(alive(players[t])){turn=t;break}}}else{turn=0}
+ if(players.length>1){$('passTo').innerHTML='Hand the phone to <b>'+esc(players[turn].name)+'</b>.';show('pass')}else{newRound()}}
+$('ready').onclick=newRound;
+function newRound(){
+ answered=false;var R=ROADS[road];cur=MAKERS[pick(R.kinds)]();
+ show('play');board();
+ $('kind').textContent=R.name+' road · '+cur.kind;
+ var p=players[turn];$('count').textContent=road===2?(p.name+' · misses '+p.miss+' of '+LIVES):(p.name+' · round '+(p.done+1)+' of '+ROUNDS);
+ $('q').innerHTML=cur.show;$('fb').textContent='';$('next').classList.add('hide');
+ var ch=$('choices');ch.innerHTML='';ch.classList.toggle('one',!!cur.one);
+ cur.choices.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='choice'+(c.txt?' txt':'');b.dataset.v=c.t;b.textContent=c.t;b.onclick=function(){choose(b,c)};ch.appendChild(b)});
+ setTimeout(function(){say(cur.speak)},250)}
+$('again').onclick=function(){if(cur)say(cur.speak)};
+function choose(btn,c){
+ if(answered)return;answered=true;var p=players[turn];p.done++;
+ var ok=c.t===cur.answer;
+ [].forEach.call(document.querySelectorAll('.choice'),function(b){if(b.dataset.v===cur.answer)b.classList.add('ok')});
+ if(ok){p.score+=ROADS[road].pts;try{if(window.GSU_SHELL)GSU_SHELL.add(ROADS[road].pts)}catch(e){}$('fb').innerHTML='<b style="color:#7CD67C">Clock slowed.</b> '+esc(cur.why);say('Clock slowed.')}
+ else{btn.classList.add('no');p.miss++;$('fb').innerHTML='<b style="color:#F0A0A0">Not this time.</b> The answer is <b>'+esc(cur.answer)+'</b>. '+esc(cur.why);say('Not this time.')}
+ board();$('next').classList.remove('hide');$('next').focus()}
+$('next').onclick=function(){nextTurn(false)};
+function board(){$('board').innerHTML=players.map(function(p,i){return '<div class="pl'+(i===turn?' now':'')+'">'+esc(p.name)+'<b>'+p.score+'</b>'+(road===2?'misses '+p.miss+'/'+LIVES:'')+'</div>'}).join('')}
+function finish(){
+ var best=players.slice().sort(function(a,b){return b.score-a.score});var h='';
+ if(mode==='room')h+='<p class="small">Room <b style="color:#FFE7A8;letter-spacing:.12em">'+esc(code)+'</b> · '+ROADS[road].name+' road. Everyone in this room got the same questions in the same order. Compare your scores.</p><div class="big">'+players[0].score+'</div><p>'+(players[0].score===1?'point':'points')+' for '+esc(players[0].name)+'</p>';
+ else h+=best.map(function(p,i){return '<p style="font-size:'+(i?18:24)+'px;margin:6px 0">'+(i===0?'<b style="color:#FFE7A8">':'')+esc(p.name)+': '+p.score+(p.score===1?' point':' points')+(i===0?'</b>':'')+'</p>'}).join('');
+ if(road===2)h+='<p class="small" style="margin-top:10px"><img class="ouro" style="width:34px;height:34px;vertical-align:middle;margin-right:6px" src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ab43c6865f7a71bbb4c3c7e_gsu-infinity-snake-jeweled.webp" alt="">The Best road never ends. Play again and beat today’s score.</p>';
+ else h+='<p class="small" style="margin-top:10px">Ready for more? Try the '+ROADS[road+1].name+' road.</p>';
+ $('result').innerHTML=h;show('end');try{speechSynthesis.cancel()}catch(e){}}
+$('replay').onclick=function(){if(mode==='room'){rnd=seeded('gsu-name-the-equation-'+code)}players.forEach(function(p){p.score=0;p.miss=0;p.done=0});turn=0;nextTurn(true)};
+$('toSetup').onclick=function(){show('setup')};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var qq=new URLSearchParams(location.search).get('room');if(qq){setMode('room');$('codeIn').value=qq.toUpperCase().slice(0,6)}
+window.__PI={MAKERS:MAKERS,ROADS:ROADS,setRnd:function(f){rnd=f}};
+})();
+</script>
+<script src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ae7101b5899eb75f1bac139_gsu-top10-1.0.0.js"></script>
+<script src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6b0c63f627a9a6244898b907_gsu-gameshell-1.1.0.js"></script>
+<script>try{GSU_SHELL.init({game:'name-the-equation',title:'Name the Equation!',unit:'equation points',ranks:[0,10,60,180,400],rules:[
+ 'GENO describes a decision from everyday life, or asks about an idea from the book. Pick the best answer. After each one you see why, so every round teaches.',
+ 'Pick your road. <b>Good</b> is the five parts of an equation, the words of the book, and calculate or stop. <b>Better</b> adds the right first question and the thinker behind each idea. <b>Best</b> adds expected-value, decimal-point, tiny-harm and false-positive math, and it never ends: play until each player has three misses.',
+ '<b>One phone:</b> type up to four names and pass the phone when it tells you. <b>Own phones:</b> one player taps Make a room code and reads it out; everyone types it in, gets the same questions in the same order, and compares scores at the end.',
+ 'Tap <b>Read it again</b> to hear the question again, or turn GENO\'s voice off in the setup.',
+ 'Every right answer adds equation points to your career on this device: 1 on Good, 2 on Better, 3 on Best.']})}catch(e){}</script>
+</body>
+</html>
