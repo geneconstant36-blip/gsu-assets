@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence First | A plumbing game for 1 to 4 players | Global Sovereign University</title>
+<meta name="description" content="Evidence First: work the fall, the pressure and the bid, then make the right call on real service problems. One to four players on one phone or by room code. Free from Global Sovereign University, built on the book Principles of Professional Plumbing.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/evidence-first.html">
+<!-- GSU Evidence First v1.0.0 - Dec 3 2026 - Rule 17 teaching tool for the book Principles of Professional Plumbing (Dr. Gene A Constant), Revision 2.
+     Built from the book: Chapter 1 (fall = run x slope, 0.433 PSI per foot, percent slope, volume and flow), Chapters 2 to 6 and 8 to 10 (facts),
+     Chapter 7 (the service call: begin with evidence), Chapter 5 (temperature rise), Chapter 9 (labor, overhead, markup). Pass-and-play for 1 to 4
+     players on one phone, or each on their own phone with a 6-character room code (shared seed; no server). Good/Better/Best roads; Best never
+     ends. Fires gsu:tool-used 'evidence-first'. -->
+<style>
+:root{--gold:#C9A84C;--gold2:#FFE7A8;--ink:#F3EEE3;--dim:#CFC6B4}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:var(--ink);font:17px/1.5 Georgia,'Times New Roman',serif}
+a{color:var(--gold2)}
+main{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:30px;line-height:1.15;margin:8px 0 4px;color:#fff;text-align:center}
+.sub{text-align:center;color:var(--dim);margin:0 0 14px;font-size:16px}
+.card{border:2px solid var(--gold);border-radius:14px;padding:16px;margin:0 0 14px;background:#000}
+.lab{font:700 13px/1.3 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+button{font:700 17px/1.2 Arial,sans-serif;border-radius:10px;cursor:pointer;min-height:48px}
+.btn{background:var(--gold);color:#000;border:0;padding:12px 18px}
+.btn2{background:#000;color:var(--gold2);border:2px solid var(--gold);padding:10px 16px}
+.btn:focus-visible,.btn2:focus-visible,.choice:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.roads{display:grid;gap:10px}
+.road{display:flex;gap:12px;align-items:center;text-align:left;background:#000;color:var(--ink);border:2px solid #5a4a1c;padding:12px}
+.road[aria-pressed="true"]{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold) inset}
+.road b{color:var(--gold2);font-size:19px}.road span{font:400 15px/1.35 Georgia,serif;color:var(--dim)}
+.ouro{width:46px;height:46px;border-radius:50%;flex:none}
+input[type=text]{font:700 20px Arial,sans-serif;background:#000;color:#fff;border:2px solid var(--gold);border-radius:10px;padding:10px;width:100%;min-height:48px}
+.players input{margin:0 0 8px}
+.prompt{display:flex;gap:12px;align-items:flex-start}
+
+.geno{width:58px;height:58px;border-radius:8px;flex:none;border:2px solid var(--gold);background:#111;object-fit:cover}
+.q{font-size:22px;line-height:1.35;color:#fff}
+.q em{color:var(--gold2);font-style:normal;font-weight:700}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#000;color:#fff;border:2px solid var(--gold);padding:12px 8px;font:700 24px/1.15 Arial,sans-serif;min-height:78px}
+.choice small{font:400 14px/1.2 Arial,sans-serif;color:var(--dim)}
+.choice.ok{border-color:#7CD67C;box-shadow:0 0 0 3px #7CD67C inset}
+.choice.no{border-color:#E06666;box-shadow:0 0 0 3px #E06666 inset}
+.hear{font:700 14px Arial,sans-serif;background:#000;color:var(--gold2);border:1px solid var(--gold);border-radius:8px;padding:6px 10px;min-height:34px}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:0 0 12px}
+.pl{border:1px solid #5a4a1c;border-radius:10px;padding:8px;text-align:center;font:600 15px Arial,sans-serif}
+.pl.now{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold) inset}
+.pl b{display:block;font-size:24px;color:var(--gold2)}
+.sent{font-size:23px;line-height:1.45;color:#fff;margin-top:6px}
+.sent b{color:var(--gold2)}
+.choice.txt{font:700 18px/1.35 Georgia,serif;min-height:64px;text-align:left;align-items:flex-start}
+.choices.one{grid-template-columns:1fr}
+.echo{margin-top:12px;border:1px dashed var(--gold);border-radius:10px;padding:10px 12px;font-size:17px;color:var(--dim)}
+.echo b{color:var(--gold2)}
+.fb{margin-top:12px;font-size:18px;min-height:27px}
+.hide{display:none!important}
+.big{font:800 44px/1 Arial,sans-serif;color:var(--gold2);letter-spacing:.12em;text-align:center;margin:8px 0}
+.small{font-size:15px;color:var(--dim)}
+.toggle{display:flex;gap:8px;align-items:center;font:600 15px Arial,sans-serif;color:var(--dim)}
+.toggle input{width:22px;height:22px}
+footer{text-align:center;font-size:14px;color:var(--dim);margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Evidence First</h1>
+  <p class="sub">Work it out. Make the call. Prove it.<br>From the book <i>Principles of Professional Plumbing</i> by Dr. Gene A Constant.</p>
+
+  <!-- SETUP -->
+  <section id="setup">
+    <div class="card">
+      <div class="lab">1 · Choose your road</div>
+      <div class="roads" id="roads" style="margin-top:10px">
+        <button type="button" class="road" data-r="0" aria-pressed="true"><div><b>Good</b><br><span>Fall over a run, pressure lost to the climb, slope in percent, gallons and the facts every plumber needs. Chapters 1 to 4.</span></div></button>
+        <button type="button" class="road" data-r="1" aria-pressed="false"><div><b>Better</b><br><span>The service call: a symptom comes in and you make the best call, the way Chapter 7 teaches. Begin with evidence.</span></div></button>
+        <button type="button" class="road" data-r="2" aria-pressed="false"><img class="ouro" src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ab43c6865f7a71bbb4c3c7e_gsu-infinity-snake-jeweled.webp" alt="The GSU Ouroboros, the jeweled snake of endless learning"><div><b>Best, and it never ends</b><br><span>Price the true hour, recover overhead, mark up a bid and size the temperature rise, mixed with service calls. Play until each player has three misses.</span></div></button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="lab">2 · Who is playing?</div>
+      <div class="row" style="margin:10px 0">
+        <button type="button" class="btn2" id="modeOne" aria-pressed="true">One phone, pass it around</button>
+        <button type="button" class="btn2" id="modeRoom" aria-pressed="false">Each on your own phone</button>
+      </div>
+      <div id="onePane" class="players">
+        <p class="small" style="margin:0 0 8px">Type one to four names. Hand the phone to each player when it says so.</p>
+        <input type="text" maxlength="14" placeholder="Player 1" aria-label="Player 1 name" value="">
+        <input type="text" maxlength="14" placeholder="Player 2 (optional)" aria-label="Player 2 name">
+        <input type="text" maxlength="14" placeholder="Player 3 (optional)" aria-label="Player 3 name">
+        <input type="text" maxlength="14" placeholder="Player 4 (optional)" aria-label="Player 4 name">
+      </div>
+      <div id="roomPane" class="hide">
+        <p class="small" style="margin:0 0 10px">One player makes a room code and reads it out. Everyone else types it in. Every phone gets the same questions in the same order, so the race is fair. Compare scores at the end.</p>
+        <div class="row"><button type="button" class="btn2" id="makeCode">Make a room code</button></div>
+        <div id="codeOut" class="big hide" aria-live="polite"></div>
+        <p class="small" style="margin:12px 0 6px">Or join a room:</p>
+        <input type="text" id="codeIn" maxlength="6" placeholder="6-letter code" aria-label="Room code" autocomplete="off" style="text-transform:uppercase;letter-spacing:.15em">
+        <input type="text" id="roomName" maxlength="14" placeholder="Your name" aria-label="Your name" style="margin-top:8px">
+      </div>
+    </div>
+    <div class="card">
+      <label class="toggle"><input type="checkbox" id="voiceOn" checked> GENO reads each question aloud</label>
+    </div>
+    <div class="row" style="justify-content:center"><button type="button" class="btn" id="start">Start the game</button></div>
+    <p class="small" id="noVoice"></p>
+  </section>
+
+  <!-- PASS -->
+  <section id="pass" class="hide">
+    <div class="card" style="text-align:center">
+      <div class="lab">Pass the phone</div>
+      <p class="q" id="passTo" style="margin:10px 0 16px"></p>
+      <button type="button" class="btn" id="ready">I am ready</button>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="play" class="hide">
+    <div class="score" id="board"></div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><span class="lab" id="kind"></span><span class="lab" id="count"></span></div>
+      <div class="prompt" style="margin-top:10px">
+        <img class="geno" src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6958183c01f7dfdad3fdb32b_Geno%20head.png" alt="GENO, the GSU tutor">
+        <div><div class="q" id="q"></div></div>
+      </div>
+      <div class="row" style="margin-top:12px"><button type="button" class="btn2" id="again">Read it again</button></div>
+      <div class="choices" id="choices"></div>
+      <div class="fb" id="fb" aria-live="polite"></div>
+            <div class="row" style="justify-content:flex-end"><button type="button" class="btn hide" id="next">Next</button></div>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section id="end" class="hide">
+    <div class="card" style="text-align:center">
+      <div class="lab">Game over</div>
+      <div id="result" style="margin:10px 0"></div>
+      <div class="row" style="justify-content:center"><button type="button" class="btn" id="replay">Play again</button><button type="button" class="btn2" id="toSetup">Change road or players</button></div>
+    </div>
+  </section>
+
+  <div class="card">
+    <div class="lab">How the book uses this game</div>
+    <p style="margin:8px 0 0">Every question is a skill from the book. <b>Fall, pressure, slope and volume</b> are the arithmetic of Chapter 1. <b>Drawings, supply, traps and vents, water heating and fixtures</b> come from Chapters 2 to 6. <b>The service call</b> is the forensic method of Chapter 7: measure before you replace anything. <b>Labor, overhead and markup</b> are the estimate of Chapter 9. This game teaches principles; the code your jurisdiction has adopted always governs the work.</p>
+  </div>
+  <footer>Global Sovereign University · free, no login, no ads · <a href="https://www.globalsovereignuniversity.org/tradification">Tradification</a> · <a href="https://www.globalsovereignuniversity.org/books/principles-of-professional-plumbing">The book</a> · <a href="https://www.globalsovereignuniversity.org/free-tutor">Ask GENO</a></footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var GAME='evidence-first';
+var sent=false;function used(){if(sent)return;sent=true;try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:GAME}}))}catch(e){}try{if(window.parent!==window)window.parent.postMessage({gsuToolUsed:GAME},'*')}catch(e){}}
+['pointerdown','keydown'].forEach(function(t){document.addEventListener(t,used,{capture:true})});
+
+/* ---------- speech: GENO reads each question ---------- */
+var voice=null;
+function pickVoice(){var v=(window.speechSynthesis&&speechSynthesis.getVoices())||[];voice=v.filter(function(x){return /^en[-_]US/i.test(x.lang)})[0]||v.filter(function(x){return /^en/i.test(x.lang)})[0]||null}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t){if(!window.speechSynthesis||!$('voiceOn').checked)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.rate=.95;if(voice)u.voice=voice;u.lang='en-US';speechSynthesis.speak(u)}
+
+/* ---------- seeded randomness (room codes share a seed) ---------- */
+var rnd=Math.random;
+function seeded(str){var h=1779033703^str.length;for(var i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
+function pick(a){return a[Math.floor(rnd()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function ri(a,b){return a+Math.floor(rnd()*(b-a+1))}
+function mc(kind,show,answer,wrong,why,one){wrong=wrong.filter(function(w,i){return w!==answer&&wrong.indexOf(w)===i});var ch=shuffle([answer].concat(shuffle(wrong).slice(0,3))).map(function(t){return {t:t,txt:true}});return {kind:kind,show:show,speak:show,answer:answer,choices:ch,why:why,one:one!==false}}
+
+/* ---------- helpers for plumbing numbers ---------- */
+function frac(x){var w=Math.floor(x+1e-9),r=x-w,e=Math.round(r*8);if(e===8){w++;e=0}var f=['','1/8','1/4','3/8','1/2','5/8','3/4','7/8'][e];return (w?w+(f?' ':''):'')+(f||(w?'':'0'))}
+function inch(x){return frac(x)+(x<=1+1e-9?' inch':' inches')}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function one(n){return (Math.round(n*10)/10).toFixed(1)}
+
+/* ---------- fall = run x slope (Chapter 1) ---------- */
+function mkFall(){var s=pick([[0.25,'1/4'],[0.125,'1/8']]);var run=s[0]===0.25?ri(4,40):ri(8,64);if(s[0]===0.125&&run%2)run++;var f=run*s[0];
+ var other=s[0]===0.25?run*0.125:run*0.25;
+ return mc('Fall','A drain runs <b>'+run+' feet</b> at <b>'+s[1]+' inch per foot</b>. How much <b>total fall</b> does it need?',inch(f),[inch(other),inch(f*2),inch(Math.max(0.125,f/2)),inch(f+1),inch(f+0.5),inch(run/12)],'Fall = run × slope: '+run+' × '+s[1]+' = '+inch(f)+'. Chapter 1.')}
+/* ---------- the climb (Chapter 1 and 3) ---------- */
+function mkClimb(){var h=ri(2,12)*5;var lost=h*0.433;var t=rnd()<.5;
+ if(t)return mc('Pressure and height','A fixture sits <b>'+h+' feet</b> above the gauge. About how much pressure is <b>lost to the climb</b>?',one(lost)+' PSI',[one(h*2.31)+' PSI',one(h/0.433)+' PSI',one(lost*2)+' PSI',one(h/2.31*0.433)+' PSI'],'Water loses about 0.433 PSI per foot it rises: '+h+' × 0.433 ≈ '+one(lost)+' PSI, before any friction. Chapters 1 and 3.');
+ var p=ri(3,9)*5;var ft=p*2.31;return mc('Pressure and height','How tall a column of water does <b>'+p+' PSI</b> hold up?',one(ft)+' feet',[one(p*0.433)+' feet',one(p/2.31)+' feet',one(ft*2)+' feet',p+' feet'],'1 PSI supports about 2.31 feet of water: '+p+' × 2.31 ≈ '+one(ft)+' feet. Chapter 1.')}
+/* ---------- percent slope (Chapter 1) ---------- */
+function mkPct(){var t=pick([['1/4 inch per foot','about 2.08 percent',['about 0.25 percent','about 4.17 percent','about 1.04 percent','about 25 percent']],['1/8 inch per foot','about 1.04 percent',['about 0.125 percent','about 2.08 percent','about 12.5 percent','about 0.5 percent']]]);
+ return mc('Slope as percent','A civil drawing wants slope in percent. What is <b>'+t[0]+'</b> as a percent?',t[1],t[2],'Inches per foot ÷ 12 × 100. '+t[0]+' ÷ 12 × 100 = '+t[1].replace('about ','')+'. Chapter 1.')}
+/* ---------- volume and flow (Chapter 1) ---------- */
+function mkVol(){if(rnd()<.5){var g=pick([1.5,1.8,2.0,2.5]),m=ri(4,15);return mc('Flow and time','A showerhead flows <b>'+g+' GPM</b> for <b>'+m+' minutes</b>. How many gallons is that?',one(g*m)+' gallons',[one(g+m)+' gallons',one(m/g)+' gallons',one(g*m*2)+' gallons',one(g*m/2)+' gallons'],'GPM × minutes = gallons: '+g+' × '+m+' = '+one(g*m)+'. Chapter 1.')}
+ var L=pick([12,18,24,30,36]),W=pick([12,18,24]),D=pick([10,12,18]);var cu=L*W*D;var gal=cu/231;return mc('Tank volume','A test tank is <b>'+L+' × '+W+' × '+D+' inches</b>. About how many gallons does it hold? (1 gallon = 231 cubic inches)',one(gal)+' gallons',[one(cu/7.48)+' gallons',one(cu/1728)+' gallons',one(gal*2)+' gallons',one(cu/144)+' gallons'],L+' × '+W+' × '+D+' = '+cu.toLocaleString('en-US')+' cubic inches ÷ 231 ≈ '+one(gal)+' gallons. Chapter 1.')}
+/* ---------- the book's facts (Chapters 2 to 6, 8, 10) ---------- */
+var FACTS=[
+ ['Drawings','What does a <b>plan view</b> fail to show about a pipe?','Its elevation',['Its location','Its size','Its material'],'A plan view looks down on the building. It shows where a pipe goes, not how high it runs. Chapter 2.'],
+ ['Drawings','What is the <b>first rule</b> of blueprint reading?','Find the legend before you trust a symbol',['Start with the largest pipe','Measure the drawing with a ruler','Begin at the street connection'],'No symbol is universal. A circle can be a cleanout on one job and a floor drain on another. Chapter 2.'],
+ ['Drawings','Which drawing shows a piping system in <b>three dimensions</b> on a flat page?','An isometric',['A plan view','A fixture schedule','An elevation of a wall'],'The isometric shows direction and elevation together, so you can prove the system will fit, flow and vent. Chapter 2.'],
+ ['Supply','Fixture units size a water system for what kind of demand?','Probable demand, not every fixture at once',['Every fixture running at full flow at once','Only the largest fixture','Average daily gallons'],'Fixtures are used intermittently, so fixture units represent probable demand. Chapter 3.'],
+ ['Supply','<b>Static pressure</b> is measured when…','No water is flowing',['Every fixture is open','The heater is firing','The meter is closed'],'Static pressure is with nothing flowing. Residual pressure is what is left while water flows. Chapter 3.'],
+ ['Supply','A quick-closing valve stops flowing water and the pipes bang. What is it?','Water hammer',['Thermal expansion','Cavitation in the meter','A dry trap'],'Stopping moving water suddenly sends a shock through the pipe. Approved arrestors at the right places control it. Chapter 3.'],
+ ['DWV','What does a <b>trap seal</b> do?','Blocks sewer gas from entering the room',['Slows the water down','Catches jewelry','Adds pressure to the drain'],'A few inches of water separate the occupied space from the drainage system. Chapter 4.'],
+ ['DWV','Many codes require a trap seal depth of…','2 to 4 inches',['1/2 to 1 inch','6 to 8 inches','At least 12 inches'],'Too shallow and the seal is lost easily; too deep and the trap holds solids. Chapter 4.'],
+ ['DWV','What do <b>vents</b> protect?','Trap seals, by balancing air pressure',['The water heater','The water meter','The supply pressure'],'Vents let air in and out so flowing water cannot siphon or push the trap seals. Chapter 4.'],
+ ['DWV','Horizontal drain pipe 2 1/2 inches and smaller is commonly sloped at least…','1/4 inch per foot',['1/16 inch per foot','1 inch per foot','2 inches per foot'],'Many codes call for 1/4 inch per foot on small drains; larger pipe may be allowed at 1/8. Always confirm the adopted code. Chapters 1 and 4.'],
+ ['Heating','Incoming water is 50°F and you want 120°F. What <b>temperature rise</b> must the heater make?','70°F',['120°F','170°F','50°F'],'Rise = target minus incoming: 120 − 50 = 70°F. Flow ratings depend on the rise. Chapter 5.'],
+ ['Heating','A heater is advertised at 8 GPM. What has to be true for it to deliver 8 GPM?','A lower temperature rise than you may need',['Any incoming temperature','A bigger drain','A higher shower head'],'Flow and temperature rise trade against each other. Check the rating at your real rise. Chapter 5.'],
+ ['Fixtures','Medical gas copper is joined by…','Brazing with an inert gas purge',['Soft soldering','Push-fit fittings','Threaded joints with tape'],'An inert purge, commonly nitrogen, limits oxidation inside the tube while it is brazed. Chapter 6.'],
+ ['Fixtures','A <b>flushometer</b> needs…','A large, brief burst of water',['A tank above the bowl','Very low flow','A hot-water supply'],'It flushes directly from the supply, so the piping must deliver a big short demand. Chapters 3 and 6.'],
+ ['Code','Which code governs the job?','The code adopted by the authority having jurisdiction',['The one you learned first','The strictest code anywhere','Whatever the last plumber used'],'Codes change by edition and jurisdiction. The adopted code, approved plans and local amendments set the standard. Chapter 8.'],
+ ['Career','Who carries the most responsibility for public health on a permit in many places?','The master plumber or license holder',['The newest apprentice','The supplier','The homeowner’s neighbor'],'The path runs from supervised skill to independent responsibility for health and safety. Chapter 10.']];
+function mkFact(){var f=pick(FACTS);return mc(f[0],f[1],f[2],f[3],f[4])}
+/* ---------- the service call (Chapter 7 forensic method) ---------- */
+var CALLS=[
+ ['A basement floor drain smells every winter. The room is almost never used.','Its trap seal has evaporated',['The sewer main is collapsing','The water heater is leaking','The vent is too large'],'Rarely used drains lose their seal to evaporation, faster in dry winter air. Keep the trap full. Chapters 4 and 7.'],
+ ['Third-floor sinks are weak in the afternoon. Pressure at the meter is fine.','Gauge at the source and at the fixture, then trace the difference',['Replace every faucet cartridge','Install a larger water heater','Raise the drain slope'],'Begin with evidence. The gap between two readings points to elevation, friction, a valve or a clogged strainer. Chapters 3 and 7.'],
+ ['A sink gurgles and its trap loses water when the toilet next to it flushes.','The fixture is not properly vented',['The water pressure is too high','The trap is too deep','The faucet aerator is clogged'],'Flow in the drain pulls on an unprotected trap. Venting balances the pressure. Chapters 4 and 7.'],
+ ['After a check valve was added at the meter, the water heater’s relief valve drips.','Thermal expansion has nowhere to go',['The relief valve is too big','The gas pressure is low','The drain is undersized'],'A closed system cannot absorb heated water’s growth. An expansion tank gives it room. Chapters 3 and 5.'],
+ ['A tankless heater goes cold when someone runs the hot tap at a trickle.','The flow is below the heater’s activation flow',['The gas meter is too big','The vent is too long by one foot','The cold line is too short'],'A tankless unit fires only when it senses enough flow. Chapter 5.'],
+ ['The cold tap in one room runs warm. Every other cold tap is fine.','A failed mixing cartridge is letting hot cross into cold',['The water main is warm','The water heater is set too low','The trap is dry'],'Crossover at a single fixture can push hot water into the cold line. Isolate fixtures one at a time. Chapter 7.'],
+ ['A flush valve shows 60 PSI with nothing running, but flushes weakly.','Pressure collapses when the valve opens',['The gauge is broken, so ignore it','The bowl is too small','The vent is blocked'],'Static pressure is not the whole story. Measure residual pressure while the flushometer runs. Chapters 3 and 6.'],
+ ['A new medical gas outlet is installed. What comes before patients use it?','Independent testing that proves the right gas at the outlet',['The installer’s word that it is right','A visual check of the label','Turning it on to see if it hisses'],'Labels can be wrong. Prescribed testing and independent verification protect the patient. Chapter 6.'],
+ ['An odor appears in a bathroom only when the exhaust fan runs with the door shut.','The fan is pulling air through an open or dry drain',['The fan motor is burning','The paint is fresh','The supply line is leaking'],'Negative pressure can draw air from the drainage system through any unsealed opening. Chapters 4 and 7.'],
+ ['A hose is left in a mop sink full of dirty water. What is the risk?','Backflow into the drinking water',['The sink overflows the floor','The hose wears out faster','Water pressure rises'],'A submerged hose is a cross-connection. A pressure drop can pull dirty water back into the supply. Chapters 6 and 7.']];
+function mkCall(){var c=pick(CALLS);return mc('Service call','<i>The call:</i> '+c[0]+' What is the <b>best call</b>?',c[1],c[2],c[3])}
+/* ---------- the estimate (Chapter 9, generated) ---------- */
+function mkOver(){var oh=ri(15,60)*10000,hrs=ri(4,16)*1000;var per=oh/hrs;return mc('Overhead','Overhead is <b>'+money(oh)+'</b> a year and the crew bills <b>'+hrs.toLocaleString('en-US')+' hours</b>. How much overhead must <b>each hour</b> carry?',money(per),[money(per*10),money(per/2),money(oh/52),money(per+10)],money(oh)+' ÷ '+hrs.toLocaleString('en-US')+' hours = '+money(per)+' per billable hour, before profit. Chapter 9.')}
+function mkMark(){var c=ri(4,40)*500,m=pick([10,15,20,25,30]);var s=c*(1+m/100);return mc('Markup','A job costs <b>'+money(c)+'</b>. With a <b>'+m+'% markup</b>, what is the selling price?',money(s),[money(c*m/100),money(c+m),money(c/(1-m/100)),money(s+c*0.1)],money(c)+' × '+(1+m/100).toFixed(2)+' = '+money(s)+'. Markup is figured on cost. Chapter 9.')}
+function mkLab(){var h=ri(4,40),r=ri(30,60);return mc('Labor','A task is estimated at <b>'+h+' productive hours</b> at <b>'+money(r)+' an hour</b>. What is the direct labor cost?',money(h*r),[money(h+r),money(h*r*2),money(h*r/2),money(h*(r+10))],h+' × '+money(r)+' = '+money(h*r)+'. Then add supervision, overhead and profit. Chapter 9.')}
+function mkRise(){var i=pick([40,45,50,55,60]),o=pick([110,115,120,125]);return mc('Temperature rise','Incoming water is <b>'+i+'°F</b>. The target is <b>'+o+'°F</b>. What rise must the heater make?',(o-i)+'°F',[(o+i)+'°F',o+'°F',(o-i+10)+'°F',i+'°F'],o+' − '+i+' = '+(o-i)+'°F. Size tankless equipment at the real rise and flow. Chapter 5.')}
+
+var MAKERS={fall:mkFall,climb:mkClimb,pct:mkPct,vol:mkVol,fact:mkFact,call:mkCall,over:mkOver,mark:mkMark,lab:mkLab,rise:mkRise};
+var ROADS=[{name:'Good',pts:1,kinds:['fall','fall','climb','pct','vol','fact','fact']},
+           {name:'Better',pts:2,kinds:['call','call','call','fact','climb','rise','fall']},
+           {name:'Best',pts:3,kinds:['over','mark','lab','rise','call','call','fall','climb','vol']}];
+var ROUNDS=6,LIVES=3;
+
+/* ---------- state ---------- */
+var road=0,mode='one',code='',players=[],turn=0,cur=null,answered=false;
+function setRoad(r){road=r;[].forEach.call(document.querySelectorAll('.road'),function(b){b.setAttribute('aria-pressed',String(+b.dataset.r===r))})}
+[].forEach.call(document.querySelectorAll('.road'),function(b){b.onclick=function(){setRoad(+b.dataset.r);if(mode==='room'&&code)showCode(makeCode())}});
+function setMode(m){mode=m;$('modeOne').setAttribute('aria-pressed',String(m==='one'));$('modeRoom').setAttribute('aria-pressed',String(m==='room'));$('onePane').classList.toggle('hide',m!=='one');$('roomPane').classList.toggle('hide',m!=='room')}
+$('modeOne').onclick=function(){setMode('one')};$('modeRoom').onclick=function(){setMode('room')};
+var ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+function makeCode(){var c='';for(var i=0;i<5;i++)c+=ABC[Math.floor(Math.random()*ABC.length)];var last=ABC.split('').filter(function(ch,i){return i%3===road});return c+last[Math.floor(Math.random()*last.length)]}
+function showCode(c){code=c;$('codeOut').textContent=c;$('codeOut').classList.remove('hide');$('codeIn').value=c}
+$('makeCode').onclick=function(){showCode(makeCode())};
+function roadFromCode(c){var i=ABC.indexOf(c[5]);return i<0?0:i%3}
+function show(id){['setup','pass','play','end'].forEach(function(s){$(s).classList.toggle('hide',s!==id)});window.scrollTo(0,0)}
+$('start').onclick=function(){
+ if(mode==='room'){var c=($('codeIn').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6){$('codeIn').focus();$('codeIn').placeholder='Type the 6-letter code first';return}code=c;setRoad(roadFromCode(c));rnd=seeded('gsu-evidence-first-'+c);players=[{name:($('roomName').value||'You').trim(),score:0,miss:0,done:0}]}
+ else{rnd=Math.random;var names=[].map.call(document.querySelectorAll('#onePane input'),function(i){return i.value.trim()}).filter(Boolean);if(!names.length)names=['Player 1'];players=names.slice(0,4).map(function(n){return {name:n,score:0,miss:0,done:0}})}
+ turn=0;nextTurn(true)};
+function alive(p){return road===2?p.miss<LIVES:p.done<ROUNDS}
+function nextTurn(first){
+ if(!players.filter(alive).length)return finish();
+ if(!first){for(var k=1;k<=players.length;k++){var t=(turn+k)%players.length;if(alive(players[t])){turn=t;break}}}else{turn=0}
+ if(players.length>1){$('passTo').innerHTML='Hand the phone to <b>'+esc(players[turn].name)+'</b>.';show('pass')}else{newRound()}}
+$('ready').onclick=newRound;
+function newRound(){
+ answered=false;var R=ROADS[road];cur=MAKERS[pick(R.kinds)]();
+ show('play');board();
+ $('kind').textContent=R.name+' road · '+cur.kind;
+ var p=players[turn];$('count').textContent=road===2?(p.name+' · misses '+p.miss+' of '+LIVES):(p.name+' · round '+(p.done+1)+' of '+ROUNDS);
+ $('q').innerHTML=cur.show;$('fb').textContent='';$('next').classList.add('hide');
+ var ch=$('choices');ch.innerHTML='';ch.classList.toggle('one',!!cur.one);
+ cur.choices.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='choice'+(c.txt?' txt':'');b.dataset.v=c.t;b.textContent=c.t;b.onclick=function(){choose(b,c)};ch.appendChild(b)});
+ setTimeout(function(){say(cur.speak)},250)}
+$('again').onclick=function(){if(cur)say(cur.speak)};
+function choose(btn,c){
+ if(answered)return;answered=true;var p=players[turn];p.done++;
+ var ok=c.t===cur.answer;
+ [].forEach.call(document.querySelectorAll('.choice'),function(b){if(b.dataset.v===cur.answer)b.classList.add('ok')});
+ if(ok){p.score+=ROADS[road].pts;try{if(window.GSU_SHELL)GSU_SHELL.add(ROADS[road].pts)}catch(e){}$('fb').innerHTML='<b style="color:#7CD67C">Right call.</b> '+esc(cur.why);say('Right call.')}
+ else{btn.classList.add('no');p.miss++;$('fb').innerHTML='<b style="color:#F0A0A0">Not this time.</b> The answer is <b>'+esc(cur.answer)+'</b>. '+esc(cur.why);say('Not this time.')}
+ board();$('next').classList.remove('hide');$('next').focus()}
+$('next').onclick=function(){nextTurn(false)};
+function board(){$('board').innerHTML=players.map(function(p,i){return '<div class="pl'+(i===turn?' now':'')+'">'+esc(p.name)+'<b>'+p.score+'</b>'+(road===2?'misses '+p.miss+'/'+LIVES:'')+'</div>'}).join('')}
+function finish(){
+ var best=players.slice().sort(function(a,b){return b.score-a.score});var h='';
+ if(mode==='room')h+='<p class="small">Room <b style="color:#FFE7A8;letter-spacing:.12em">'+esc(code)+'</b> · '+ROADS[road].name+' road. Everyone in this room got the same questions in the same order. Compare your scores.</p><div class="big">'+players[0].score+'</div><p>'+(players[0].score===1?'point':'points')+' for '+esc(players[0].name)+'</p>';
+ else h+=best.map(function(p,i){return '<p style="font-size:'+(i?18:24)+'px;margin:6px 0">'+(i===0?'<b style="color:#FFE7A8">':'')+esc(p.name)+': '+p.score+(p.score===1?' point':' points')+(i===0?'</b>':'')+'</p>'}).join('');
+ if(road===2)h+='<p class="small" style="margin-top:10px"><img class="ouro" style="width:34px;height:34px;vertical-align:middle;margin-right:6px" src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ab43c6865f7a71bbb4c3c7e_gsu-infinity-snake-jeweled.webp" alt="">The Best road never ends. Play again and beat today’s score.</p>';
+ else h+='<p class="small" style="margin-top:10px">Ready for more? Try the '+ROADS[road+1].name+' road.</p>';
+ $('result').innerHTML=h;show('end');try{speechSynthesis.cancel()}catch(e){}}
+$('replay').onclick=function(){if(mode==='room'){rnd=seeded('gsu-evidence-first-'+code)}players.forEach(function(p){p.score=0;p.miss=0;p.done=0});turn=0;nextTurn(true)};
+$('toSetup').onclick=function(){show('setup')};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var qq=new URLSearchParams(location.search).get('room');if(qq){setMode('room');$('codeIn').value=qq.toUpperCase().slice(0,6)}
+window.__EF={MAKERS:MAKERS,ROADS:ROADS,setRnd:function(f){rnd=f}};
+})();
+</script>
+<script src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ae7101b5899eb75f1bac139_gsu-top10-1.0.0.js"></script>
+<script src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6b0c63f627a9a6244898b907_gsu-gameshell-1.1.0.js"></script>
+<script>try{GSU_SHELL.init({game:'evidence-first',title:'Evidence First',unit:'proof points',ranks:[0,10,60,180,400],rules:[
+ 'GENO brings a job question or a service call. Pick the best answer. After each one you see the worked math or the reason, and the chapter it comes from.',
+ 'Pick your road. <b>Good</b> is fall, pressure, slope, gallons and the facts of the trade. <b>Better</b> is the service call: make the right first move. <b>Best</b> is labor, overhead, markup and temperature rise mixed with service calls, and it never ends: play until each player has three misses.',
+ '<b>One phone:</b> type up to four names and pass the phone when it tells you. <b>Own phones:</b> one player taps Make a room code and reads it out; everyone types it in, gets the same questions in the same order, and compares scores at the end.',
+ 'Tap <b>Read it again</b> to hear the question again, or turn GENO\'s voice off in the setup.',
+ 'Every right answer adds proof points to your career on this device: 1 on Good, 2 on Better, 3 on Best.']})}catch(e){}</script>
+</body>
+</html>
