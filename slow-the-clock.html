@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow the Clock! | A peace and preparedness game for 1 to 4 players | Global Sovereign University</title>
+<meta name="description" content="Slow the Clock!: when a crisis moves in minutes, choose the move that buys time. Calm responses, the three causes of war, rules that protect civilians, and warning-time math, from the book Beyond the Sword. One to four players on one phone or by room code. Free from Global Sovereign University.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/slow-the-clock.html">
+<!-- GSU Slow the Clock! v1.0.0 - Dec 3 2026 - Rule 17 teaching tool for the book Beyond the Sword: A Practical Blueprint to End the Undeclared World War (Dr. Gene A Constant). Built from the book: calm moves (Chapters 2 to 10), accident, miscalculation and madness (Chapter 1), rules for civilian infrastructure (Chapter 6), chapter ideas, and warning-time, water and reserve math (Chapters 2, 7, 8). Pass-and-play or room code (shared seed; no server). Good/Better/Best roads; Best never ends. Fires gsu:tool-used slow-the-clock. -->
+<style>
+:root{--gold:#C9A84C;--gold2:#FFE7A8;--ink:#F3EEE3;--dim:#CFC6B4}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:var(--ink);font:17px/1.5 Georgia,'Times New Roman',serif}
+a{color:var(--gold2)}
+main{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:30px;line-height:1.15;margin:8px 0 4px;color:#fff;text-align:center}
+.sub{text-align:center;color:var(--dim);margin:0 0 14px;font-size:16px}
+.card{border:2px solid var(--gold);border-radius:14px;padding:16px;margin:0 0 14px;background:#000}
+.lab{font:700 13px/1.3 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+button{font:700 17px/1.2 Arial,sans-serif;border-radius:10px;cursor:pointer;min-height:48px}
+.btn{background:var(--gold);color:#000;border:0;padding:12px 18px}
+.btn2{background:#000;color:var(--gold2);border:2px solid var(--gold);padding:10px 16px}
+.btn:focus-visible,.btn2:focus-visible,.choice:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.roads{display:grid;gap:10px}
+.road{display:flex;gap:12px;align-items:center;text-align:left;background:#000;color:var(--ink);border:2px solid #5a4a1c;padding:12px}
+.road[aria-pressed="true"]{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold) inset}
+.road b{color:var(--gold2);font-size:19px}.road span{font:400 15px/1.35 Georgia,serif;color:var(--dim)}
+.ouro{width:46px;height:46px;border-radius:50%;flex:none}
+input[type=text]{font:700 20px Arial,sans-serif;background:#000;color:#fff;border:2px solid var(--gold);border-radius:10px;padding:10px;width:100%;min-height:48px}
+.players input{margin:0 0 8px}
+.prompt{display:flex;gap:12px;align-items:flex-start}
+.geno{width:58px;height:58px;border-radius:50%;flex:none;border:2px solid var(--gold);background:#111;object-fit:cover}
+.q{font-size:22px;line-height:1.35;color:#fff}
+.q em{color:var(--gold2);font-style:normal;font-weight:700}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#000;color:#fff;border:2px solid var(--gold);padding:12px 8px;font:700 24px/1.15 Arial,sans-serif;min-height:78px}
+.choice small{font:400 14px/1.2 Arial,sans-serif;color:var(--dim)}
+.choice.ok{border-color:#7CD67C;box-shadow:0 0 0 3px #7CD67C inset}
+.choice.no{border-color:#E06666;box-shadow:0 0 0 3px #E06666 inset}
+.hear{font:700 14px Arial,sans-serif;background:#000;color:var(--gold2);border:1px solid var(--gold);border-radius:8px;padding:6px 10px;min-height:34px}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:0 0 12px}
+.pl{border:1px solid #5a4a1c;border-radius:10px;padding:8px;text-align:center;font:600 15px Arial,sans-serif}
+.pl.now{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold) inset}
+.pl b{display:block;font-size:24px;color:var(--gold2)}
+.sent{font-size:23px;line-height:1.45;color:#fff;margin-top:6px}
+.sent b{color:var(--gold2)}
+.choice.txt{font:700 18px/1.35 Georgia,serif;min-height:64px;text-align:left;align-items:flex-start}
+.choices.one{grid-template-columns:1fr}
+.echo{margin-top:12px;border:1px dashed var(--gold);border-radius:10px;padding:10px 12px;font-size:17px;color:var(--dim)}
+.echo b{color:var(--gold2)}
+.fb{margin-top:12px;font-size:18px;min-height:27px}
+.hide{display:none!important}
+.big{font:800 44px/1 Arial,sans-serif;color:var(--gold2);letter-spacing:.12em;text-align:center;margin:8px 0}
+.small{font-size:15px;color:var(--dim)}
+.toggle{display:flex;gap:8px;align-items:center;font:600 15px Arial,sans-serif;color:var(--dim)}
+.toggle input{width:22px;height:22px}
+footer{text-align:center;font-size:14px;color:var(--dim);margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Slow the Clock!</h1>
+  <p class="sub">When a crisis moves in minutes, wisdom buys time. GENO asks; you slow the clock.<br>From the book <a href="https://read.globalsovereignuniversity.org/beyond-the-sword.html"><i>Beyond the Sword</i></a>.</p>
+
+  <!-- SETUP -->
+  <section id="setup">
+    <div class="card">
+      <div class="lab">1 · Choose your road</div>
+      <div class="roads" id="roads" style="margin-top:10px">
+        <button type="button" class="road" data-r="0" aria-pressed="true"><div><b>Good</b><br><span>Choose the calm move in a crisis, learn the words of the book, and name the cause: accident, miscalculation or madness.</span></div></button>
+        <button type="button" class="road" data-r="1" aria-pressed="false"><div><b>Better</b><br><span>Protect what keeps civilians alive, match each event to the chapter that answers it, and keep choosing the move that buys time.</span></div></button>
+        <button type="button" class="road" data-r="2" aria-pressed="false"><img class="ouro" src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ab43c6865f7a71bbb4c3c7e_gsu-infinity-snake-jeweled.webp" alt="The GSU Ouroboros, the jeweled snake of endless learning"><div><b>Best, and it never ends</b><br><span>Warning-time, water and reserve math, plus everything on the Better road. This road never ends: play until each player has three misses.</span></div></button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="lab">2 · Who is playing?</div>
+      <div class="row" style="margin:10px 0">
+        <button type="button" class="btn2" id="modeOne" aria-pressed="true">One phone, pass it around</button>
+        <button type="button" class="btn2" id="modeRoom" aria-pressed="false">Each on your own phone</button>
+      </div>
+      <div id="onePane" class="players">
+        <p class="small" style="margin:0 0 8px">Type one to four names. Hand the phone to each player when it says so.</p>
+        <input type="text" maxlength="14" placeholder="Player 1" aria-label="Player 1 name" value="">
+        <input type="text" maxlength="14" placeholder="Player 2 (optional)" aria-label="Player 2 name">
+        <input type="text" maxlength="14" placeholder="Player 3 (optional)" aria-label="Player 3 name">
+        <input type="text" maxlength="14" placeholder="Player 4 (optional)" aria-label="Player 4 name">
+      </div>
+      <div id="roomPane" class="hide">
+        <p class="small" style="margin:0 0 10px">One player makes a room code and reads it out. Everyone else types it in. Every phone gets the same questions in the same order, so the race is fair. Compare scores at the end.</p>
+        <div class="row"><button type="button" class="btn2" id="makeCode">Make a room code</button></div>
+        <div id="codeOut" class="big hide" aria-live="polite"></div>
+        <p class="small" style="margin:12px 0 6px">Or join a room:</p>
+        <input type="text" id="codeIn" maxlength="6" placeholder="6-letter code" aria-label="Room code" autocomplete="off" style="text-transform:uppercase;letter-spacing:.15em">
+        <input type="text" id="roomName" maxlength="14" placeholder="Your name" aria-label="Your name" style="margin-top:8px">
+      </div>
+    </div>
+    <div class="card">
+      <label class="toggle"><input type="checkbox" id="voiceOn" checked> GENO reads each question aloud</label>
+    </div>
+    <div class="row" style="justify-content:center"><button type="button" class="btn" id="start">Start the game</button></div>
+    <p class="small" id="noVoice"></p>
+  </section>
+
+  <!-- PASS -->
+  <section id="pass" class="hide">
+    <div class="card" style="text-align:center">
+      <div class="lab">Pass the phone</div>
+      <p class="q" id="passTo" style="margin:10px 0 16px"></p>
+      <button type="button" class="btn" id="ready">I am ready</button>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="play" class="hide">
+    <div class="score" id="board"></div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><span class="lab" id="kind"></span><span class="lab" id="count"></span></div>
+      <div class="prompt" style="margin-top:10px">
+        <img class="geno" src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6958183c01f7dfdad3fdb32b_Geno%20head.png" alt="GENO, the GSU tutor">
+        <div><div class="q" id="q"></div></div>
+      </div>
+      <div class="row" style="margin-top:12px"><button type="button" class="btn2" id="again">Read it again</button></div>
+      <div class="choices" id="choices"></div>
+      <div class="fb" id="fb" aria-live="polite"></div>
+            <div class="row" style="justify-content:flex-end"><button type="button" class="btn hide" id="next">Next</button></div>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section id="end" class="hide">
+    <div class="card" style="text-align:center">
+      <div class="lab">Game over</div>
+      <div id="result" style="margin:10px 0"></div>
+      <div class="row" style="justify-content:center"><button type="button" class="btn" id="replay">Play again</button><button type="button" class="btn2" id="toSetup">Change road or players</button></div>
+    </div>
+  </section>
+
+  <div class="card">
+    <div class="lab">How the book uses this game</div>
+    <p style="margin:8px 0 0">Every question is an idea from the book. <b>Calm moves</b> slow a crisis down: verify, notify, protect civilians and refuse a false countdown (Chapters 2 to 10). <b>Accident, miscalculation and madness</b> are the three paths to a war no one chose (Chapter 1). <b>Rules for the shadows</b> keep water, power, hospitals and cables off limits (Chapter 6). <b>The math</b> shows how few minutes a leader may have, and how many days a family or a town can hold out (Chapters 2, 7 and 8).</p>
+  </div>
+  <footer>Global Sovereign University · free, no login, no ads · <a href="https://read.globalsovereignuniversity.org/beyond-the-sword.html">The book</a> · <a href="https://globalsovereignuniversity.org/geno">Ask GENO</a></footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var GAME='slow-the-clock';
+var sent=false;function used(){if(sent)return;sent=true;try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:GAME}}))}catch(e){}try{if(window.parent!==window)window.parent.postMessage({gsuToolUsed:GAME},'*')}catch(e){}}
+['pointerdown','keydown'].forEach(function(t){document.addEventListener(t,used,{capture:true})});
+
+/* ---------- speech: GENO reads each question ---------- */
+var voice=null;
+function pickVoice(){var v=(window.speechSynthesis&&speechSynthesis.getVoices())||[];voice=v.filter(function(x){return /^en[-_]US/i.test(x.lang)})[0]||v.filter(function(x){return /^en/i.test(x.lang)})[0]||null}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t){if(!window.speechSynthesis||!$('voiceOn').checked)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.rate=.95;if(voice)u.voice=voice;u.lang='en-US';speechSynthesis.speak(u)}
+
+/* ---------- seeded randomness (room codes share a seed) ---------- */
+var rnd=Math.random;
+function seeded(str){var h=1779033703^str.length;for(var i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
+function pick(a){return a[Math.floor(rnd()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function ri(a,b){return a+Math.floor(rnd()*(b-a+1))}
+function mc(kind,show,answer,wrong,why,one){wrong=wrong.filter(function(w,i){return w!==answer&&wrong.indexOf(w)===i});var ch=shuffle([answer].concat(shuffle(wrong).slice(0,3))).map(function(t){return {t:t,txt:true}});return {kind:kind,show:show,speak:show,answer:answer,choices:ch,why:why,one:one!==false}}
+/* ---------- Slow the Clock! question bank, built from Beyond the Sword ---------- */
+var MOVES=[
+ ['A satellite that warns of missile launches suddenly goes dark. Nobody knows why yet.','Ask for facts and open the hotline before anyone acts',['Launch at once before more systems fail','Announce on television that the country is under attack','Say nothing to anyone and wait'],'Blindness is not proof of attack. Chapter 2: the danger lies in what an opponent cannot know, so the first move is to know more.'],
+ ['A city water plant finds strange software on its control computers.','Switch to manual control, report it, and keep the water safe',['Blame a foreign country on social media within the hour','Shut off water to the whole city just in case','Delete everything and tell no one'],'Chapter 3: the invisible frontline is held by operators who can run the plant by hand and report what they find.'],
+ ['A video spreads showing a bridge collapse "caused by an enemy attack." No news outlet has confirmed it.','Pause, check two trusted sources, and do not share it yet',['Share it fast so your neighbors are warned','Reply with an angry comment','Believe it because it looks real'],'Chapter 9: cognitive immunity to fear means checking before you pass a frightening claim along.'],
+ ['A rival country announces a missile test with no warning, and radar operators see a launch.','Use the notification channel to ask what was launched and where it is going',['Treat it as a first strike','Fire defenses at everything in the sky','Cut every diplomatic line'],'Chapter 5: notification agreements, like the 1988 launch notification agreement, exist so a test is not mistaken for an attack.'],
+ ['A shipping lane is closed during a crisis, and food and medicine sit in port.','Open a monitored humanitarian corridor for food and medicine',['Let civilians go hungry to pressure the government','Seize every ship in the port','Wait until the crisis is over'],'Chapter 7: protected minimum supply keeps the basic transactions of survival from failing.'],
+ ['The power grid goes down across a region on a winter night.','Keep the hospital and shelters running on the local microgrid',['Blame a rival and threaten retaliation tonight','Tell everyone to drive to another state','Wait in the dark until power returns'],'Chapter 8: resilience by design means some places stay lit even when the big system fails.'],
+ ['A rumor says the banks will close tomorrow and everyone should withdraw cash today.','Check the bank and official sources before acting',['Withdraw everything and tell your friends to do it too','Post the rumor to warn others','Buy all the gas you can find'],'Chapter 9: urgency is exactly where judgment is needed most. A run on banks can be caused by the rumor itself.'],
+ ['Two navy ships come dangerously close to each other in international waters.','Follow agreed rules of the sea and talk ship to ship',['Ram the other ship to show strength','Fire a warning shot','Turn off all lights and radios'],'Chapter 10: the 1972 Incidents at Sea Agreement set practical rules that reduced dangerous encounters.'],
+ ['An AI system recommends an immediate strike based on data no human has checked.','Keep a human decision and check the evidence first',['Let the AI decide because it is faster','Turn off the warning system','Strike before the other side does'],'Chapter 10: the goal is civic AI, not autonomous authority. Speed is not the same as judgment.'],
+ ['A hospital network is hit by ransomware during a crisis.','Treat hospitals as off limits and help restore them fast',['Use the outage to pressure the other side','Close the hospital for good','Pay anyone who asks without telling the authorities'],'Chapter 6: rules for the shadows put hospitals, water and power off limits, because civilians are not hostages.'],
+ ['Your neighborhood loses phone and internet service for a day.','Use your family plan and check on the neighbors next door',['Panic and drive around looking for news','Assume the worst has happened','Stay inside and do nothing'],'Chapter 8: a prepared community keeps one another alive, one door at a time.'],
+ ['A leader says, "We must decide in the next five minutes or it will be too late."','Ask what happens if we wait and verify, and refuse a false countdown',['Decide at once because the leader said so','Let the loudest voice decide','Flip a coin'],'Chapter 9: refusing an artificial countdown is an act of civic discipline.']
+];
+var TERMS=[
+ ['The Sword of Damocles is a picture of:','Danger hanging over a life that looks comfortable',['A famous ancient battle','A king who loved swords','A weapon that was never used'],'Chapter 1: the banquet and the sword occupy the same room.'],
+ ['An "undeclared" war is one where:','Nations attack below the level of open war, hoping to avoid the costs and blame',['Nobody is harmed at all','Only soldiers fight','The war is announced on television'],'Chapter 1: the participants want deniability, options and advantage without the unifying effect of an open attack.'],
+ ['"Hypersonic" means faster than:','Mach 5, five times the speed of sound',['The speed of light','A jet airliner','The speed of sound'],'Chapter 2: hypersonic refers to speed above Mach 5.'],
+ ['A "firebreak" in this book is:','A stopping point where a crisis is made to slow down before it spreads',['A wall built around a city','A kind of missile','A forest fire rule only'],'Chapter 5: escalation firebreaks are places where speed is made to stop.'],
+ ['Weaponized interdependence means:','Turning trade, money and supply chains into tools of pressure',['Countries helping one another for free','A treaty to stop all trade','Sharing weapons between friends'],'Chapter 4: dependence on distant markets, currencies and parts can become a weapon.'],
+ ['Cognitive immunity to fear is:','The ability to stay oriented in reality when frightening claims spread',['Never feeling afraid of anything','Ignoring all the news','A medicine for anxiety'],'Chapter 9: fear becomes a force multiplier unless people can keep their heads.'],
+ ['A microgrid is:','A small local power system that can keep running when the main grid fails',['A tiny battery in a phone','A map of power lines','A kind of solar tax'],'Chapter 8: decentralized energy keeps clinics, shelters and water running.'],
+ ['Protected minimum supply means:','Food, medicine, water treatment and energy keep moving even during a conflict',['Every country stores weapons','Stores limit how much you can buy','The government owns all the food'],'Chapter 7: the basic transactions of survival must not be allowed to fail.'],
+ ['Civic AI means:','Artificial intelligence that serves people while humans keep the authority to decide',['Robots that run the government','AI that writes the laws','Machines that vote'],'Chapter 10: civic AI, not autonomous authority.'],
+ ['Grassroots diplomacy is:','Ordinary people building trust across borders through exchange and contact',['Secret deals between leaders','Planting gardens at embassies','A kind of protest march'],'Chapter 9: it must begin with safety and consent.'],
+ ['Interoperable diversity in finance means:','Many payment systems that can work together, so no single gate can be closed on a nation',['One world currency','Banning digital money','Only cash, everywhere'],'Chapter 7: resilience without financial anarchy.'],
+ ['A notification agreement is:','A promise to warn the other side before a missile launch or exercise',['A rule about mailing letters','A cell phone alert for weather','An agreement to stop all testing'],'Chapter 5: notification turns a frightening surprise into an expected event.']
+];
+var CAUSES=[
+ ['A radar computer mistakes a flock of geese for incoming missiles.','Accident',['Miscalculation','Madness']],
+ ['A government blocks a rival\'s shipping, sure the rival will back down. Instead the rival mobilizes its army.','Miscalculation',['Accident','Madness']],
+ ['A leader who no longer cares about consequences orders an attack on a city.','Madness',['Accident','Miscalculation']],
+ ['A training tape of a simulated attack is loaded into a live warning computer by mistake.','Accident',['Miscalculation','Madness']],
+ ['A country hacks a rival\'s power grid as a "small warning," not knowing the grid also runs the rival\'s military radar.','Miscalculation',['Accident','Madness']],
+ ['A sensor reads sunlight bouncing off high clouds as a missile launch.','Accident',['Miscalculation','Madness']],
+ ['Both sides believe the other is bluffing, and both keep raising the stakes.','Miscalculation',['Accident','Madness']]
+];
+var RULES=[
+ ['Under the rules proposed in Chapter 6, which of these should be off limits to attack, even in a conflict?','A city water treatment plant',['An enemy tank column','A military radar site','A warship at sea'],'Water, power, hospitals and emergency systems keep civilians alive. Chapter 6 puts them off limits.'],
+ ['Which of these should be protected from cyberattack in any conflict?','A hospital records network',['An enemy missile launcher','A military command bunker','An army supply depot'],'Hospitals are where human beings remain human during crisis.'],
+ ['Which of these does Chapter 6 say must not be secretly planted inside civilian systems?','Hidden malware waiting to be switched on',['A backup generator','Safety software','A fire alarm'],'Malware planted in a grid or hospital network is not harmless just because it has not yet been used.'],
+ ['Which of these should keep moving through a protected corridor during a crisis?','Medicine for civilians',['Weapons for one side','Spy equipment','Fuel for warships'],'Chapter 7: protected minimum supply covers food, medicine, water-treatment chemicals and emergency energy.'],
+ ['Which of these undersea systems carries most of the world\'s internet traffic and deserves protection?','Fiber-optic cables on the sea floor',['Submarine torpedoes','Oil rigs','Shipwrecks'],'Chapter 6: the same discipline applies below the surface of the sea.']
+];
+var WHICH=[
+ ['A town builds solar panels and batteries so its clinic and school stay open in a blackout.','Resilient by design',['Weaponized interdependence','Rules for the shadows','The geometry of minutes'],'Chapter 8.'],
+ ['Two rival nations agree to warn each other before missile tests.','Slowing the clock',['Disarming the economy','The invisible frontlines','Weaponized interdependence'],'Chapter 5.'],
+ ['A country threatens to cut off rare earth minerals unless a neighbor changes its vote at the United Nations.','Weaponized interdependence',['Resilient by design','The new dawn','The citizen\'s role in peace'],'Chapter 4.'],
+ ['A grain deal lets ships carry food out of a war zone under inspection.','Disarming the economy',['The geometry of minutes','The invisible frontlines','Slowing the clock'],'Chapter 7: the Black Sea Grain Initiative was an imperfect but important example.'],
+ ['Volunteers learn first aid and keep a list of neighbors who need help in an emergency.','The citizen\'s role in peace',['Weaponized interdependence','The geometry of minutes','Rules for the shadows'],'Chapter 9.'],
+ ['A false report of an attack spreads online faster than officials can check it.','The invisible frontlines',['Resilient by design','The new dawn','Disarming the economy'],'Chapter 3: information is one of the frontlines.'],
+ ['A weapon so fast that leaders have only minutes to decide.','The geometry of minutes',['Disarming the economy','The citizen\'s role in peace','Resilient by design'],'Chapter 2.'],
+ ['Former enemies pool their coal and steel so that war between them becomes impossible.','The new dawn',['Rules for the shadows','The invisible frontlines','Weaponized interdependence'],'Chapter 10: the European Coal and Steel Community.']
+];
+function mkMove(){var m=pick(MOVES);return mc('Slow the clock','<em>'+m[0]+'</em><br>Which move <b>slows the clock</b>?',m[1],m[2],m[3])}
+function mkTerm(){var t=pick(TERMS);return mc('Words from the book',t[0],t[1],t[2],t[3])}
+function mkCause(){var c=pick(CAUSES);return mc('Accident, miscalculation or madness?','<em>'+c[0]+'</em><br>Which of the three causes of war is this?',c[1],c[2],'Chapter 1: accident, miscalculation and madness are the three paths to a war no one chose.',false)}
+function mkRule(){var r=pick(RULES);return mc('Rules for the shadows',r[0],r[1],r[2],r[3])}
+function mkWhich(){var w=pick(WHICH);return mc('Name the chapter','<em>'+w[0]+'</em><br>Which idea from the book is this?',w[1],w[2],w[3])}
+function mkMinutes(){var d=pick([600,900,1200,1500,1800,2400,3000]),s=pick([50,60,75,100]);var m=Math.round(d/s);var w=[m*2,Math.round(m/2),m+5,m-3,m*3].filter(function(x){return x>0&&x!==m}).map(function(x){return x+' minutes'});
+ return mc('The geometry of minutes','A weapon flies <b>'+d.toLocaleString('en-US')+' miles</b> at about <b>'+s+' miles a minute</b>. How many minutes of warning, at most?',m+' minutes',w,'Distance divided by speed: '+d.toLocaleString('en-US')+' ÷ '+s+' = '+m+'. Real warning is shorter, because detecting and deciding take time too. That is the geometry of minutes.')}
+function mkWater(){var p=ri(2,6),g=pick([6,9,12,14,18,21]);var d=Math.floor(g/p);var w=[d+1,d*2,Math.max(1,d-1),g,p].filter(function(x){return x!==d}).map(function(x){return x+(x===1?' day':' days')});
+ return mc('Prepared by design','A household of <b>'+p+'</b> stores <b>'+g+' gallons</b> of water. At one gallon per person per day, how many full days will it last?',d+(d===1?' day':' days'),w,g+' ÷ '+p+' = '+(g/p).toFixed(1).replace('.0','')+', so '+d+' full '+(d===1?'day':'days')+'. Emergency planners advise at least one gallon per person per day, and several days of supply.')}
+function mkReserve(){var need=pick([400,500,600,800,1000]),days=pick([10,14,20,30]),pct=pick([25,50,75]);var d=Math.floor(days*pct/100);var have=need*d;var w=[days,d*2,days-d,d+3].filter(function(x){return x!==d&&x>0}).map(function(x){return x+' days'});
+ return mc('Protected minimum supply','A town uses <b>'+need+' tons</b> of grain a day. Its reserve holds <b>'+have.toLocaleString('en-US')+' tons</b>. If shipments stop, how many days does the reserve cover?',d+' days',w,have.toLocaleString('en-US')+' ÷ '+need+' = '+d+'. Chapter 7: time is itself a form of security.')}
+var MAKERS={move:mkMove,term:mkTerm,cause:mkCause,rule:mkRule,which:mkWhich,minutes:mkMinutes,water:mkWater,reserve:mkReserve};
+var ROADS=[{name:'Good',pts:1,kinds:['move','term','term','move','cause']},
+           {name:'Better',pts:2,kinds:['move','rule','which','cause','term']},
+           {name:'Best',pts:3,kinds:['minutes','water','reserve','move','rule','which','cause']}];
+var ROUNDS=6,LIVES=3;
+
+/* ---------- state ---------- */
+var road=0,mode='one',code='',players=[],turn=0,cur=null,answered=false;
+function setRoad(r){road=r;[].forEach.call(document.querySelectorAll('.road'),function(b){b.setAttribute('aria-pressed',String(+b.dataset.r===r))})}
+[].forEach.call(document.querySelectorAll('.road'),function(b){b.onclick=function(){setRoad(+b.dataset.r);if(mode==='room'&&code)showCode(makeCode())}});
+function setMode(m){mode=m;$('modeOne').setAttribute('aria-pressed',String(m==='one'));$('modeRoom').setAttribute('aria-pressed',String(m==='room'));$('onePane').classList.toggle('hide',m!=='one');$('roomPane').classList.toggle('hide',m!=='room')}
+$('modeOne').onclick=function(){setMode('one')};$('modeRoom').onclick=function(){setMode('room')};
+var ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+function makeCode(){var c='';for(var i=0;i<5;i++)c+=ABC[Math.floor(Math.random()*ABC.length)];var last=ABC.split('').filter(function(ch,i){return i%3===road});return c+last[Math.floor(Math.random()*last.length)]}
+function showCode(c){code=c;$('codeOut').textContent=c;$('codeOut').classList.remove('hide');$('codeIn').value=c}
+$('makeCode').onclick=function(){showCode(makeCode())};
+function roadFromCode(c){var i=ABC.indexOf(c[5]);return i<0?0:i%3}
+function show(id){['setup','pass','play','end'].forEach(function(s){$(s).classList.toggle('hide',s!==id)});window.scrollTo(0,0)}
+$('start').onclick=function(){
+ if(mode==='room'){var c=($('codeIn').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6){$('codeIn').focus();$('codeIn').placeholder='Type the 6-letter code first';return}code=c;setRoad(roadFromCode(c));rnd=seeded('gsu-slow-the-clock-'+c);players=[{name:($('roomName').value||'You').trim(),score:0,miss:0,done:0}]}
+ else{rnd=Math.random;var names=[].map.call(document.querySelectorAll('#onePane input'),function(i){return i.value.trim()}).filter(Boolean);if(!names.length)names=['Player 1'];players=names.slice(0,4).map(function(n){return {name:n,score:0,miss:0,done:0}})}
+ turn=0;nextTurn(true)};
+function alive(p){return road===2?p.miss<LIVES:p.done<ROUNDS}
+function nextTurn(first){
+ if(!players.filter(alive).length)return finish();
+ if(!first){for(var k=1;k<=players.length;k++){var t=(turn+k)%players.length;if(alive(players[t])){turn=t;break}}}else{turn=0}
+ if(players.length>1){$('passTo').innerHTML='Hand the phone to <b>'+esc(players[turn].name)+'</b>.';show('pass')}else{newRound()}}
+$('ready').onclick=newRound;
+function newRound(){
+ answered=false;var R=ROADS[road];cur=MAKERS[pick(R.kinds)]();
+ show('play');board();
+ $('kind').textContent=R.name+' road · '+cur.kind;
+ var p=players[turn];$('count').textContent=road===2?(p.name+' · misses '+p.miss+' of '+LIVES):(p.name+' · round '+(p.done+1)+' of '+ROUNDS);
+ $('q').innerHTML=cur.show;$('fb').textContent='';$('next').classList.add('hide');
+ var ch=$('choices');ch.innerHTML='';ch.classList.toggle('one',!!cur.one);
+ cur.choices.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='choice'+(c.txt?' txt':'');b.dataset.v=c.t;b.textContent=c.t;b.onclick=function(){choose(b,c)};ch.appendChild(b)});
+ setTimeout(function(){say(cur.speak)},250)}
+$('again').onclick=function(){if(cur)say(cur.speak)};
+function choose(btn,c){
+ if(answered)return;answered=true;var p=players[turn];p.done++;
+ var ok=c.t===cur.answer;
+ [].forEach.call(document.querySelectorAll('.choice'),function(b){if(b.dataset.v===cur.answer)b.classList.add('ok')});
+ if(ok){p.score+=ROADS[road].pts;try{if(window.GSU_SHELL)GSU_SHELL.add(ROADS[road].pts)}catch(e){}$('fb').innerHTML='<b style="color:#7CD67C">Clock slowed.</b> '+esc(cur.why);say('Clock slowed.')}
+ else{btn.classList.add('no');p.miss++;$('fb').innerHTML='<b style="color:#F0A0A0">Not this time.</b> The answer is <b>'+esc(cur.answer)+'</b>. '+esc(cur.why);say('Not this time.')}
+ board();$('next').classList.remove('hide');$('next').focus()}
+$('next').onclick=function(){nextTurn(false)};
+function board(){$('board').innerHTML=players.map(function(p,i){return '<div class="pl'+(i===turn?' now':'')+'">'+esc(p.name)+'<b>'+p.score+'</b>'+(road===2?'misses '+p.miss+'/'+LIVES:'')+'</div>'}).join('')}
+function finish(){
+ var best=players.slice().sort(function(a,b){return b.score-a.score});var h='';
+ if(mode==='room')h+='<p class="small">Room <b style="color:#FFE7A8;letter-spacing:.12em">'+esc(code)+'</b> · '+ROADS[road].name+' road. Everyone in this room got the same questions in the same order. Compare your scores.</p><div class="big">'+players[0].score+'</div><p>'+(players[0].score===1?'point':'points')+' for '+esc(players[0].name)+'</p>';
+ else h+=best.map(function(p,i){return '<p style="font-size:'+(i?18:24)+'px;margin:6px 0">'+(i===0?'<b style="color:#FFE7A8">':'')+esc(p.name)+': '+p.score+(p.score===1?' point':' points')+(i===0?'</b>':'')+'</p>'}).join('');
+ if(road===2)h+='<p class="small" style="margin-top:10px"><img class="ouro" style="width:34px;height:34px;vertical-align:middle;margin-right:6px" src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ab43c6865f7a71bbb4c3c7e_gsu-infinity-snake-jeweled.webp" alt="">The Best road never ends. Play again and beat today’s score.</p>';
+ else h+='<p class="small" style="margin-top:10px">Ready for more? Try the '+ROADS[road+1].name+' road.</p>';
+ $('result').innerHTML=h;show('end');try{speechSynthesis.cancel()}catch(e){}}
+$('replay').onclick=function(){if(mode==='room'){rnd=seeded('gsu-slow-the-clock-'+code)}players.forEach(function(p){p.score=0;p.miss=0;p.done=0});turn=0;nextTurn(true)};
+$('toSetup').onclick=function(){show('setup')};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var qq=new URLSearchParams(location.search).get('room');if(qq){setMode('room');$('codeIn').value=qq.toUpperCase().slice(0,6)}
+window.__PI={MAKERS:MAKERS,ROADS:ROADS,setRnd:function(f){rnd=f}};
+})();
+</script>
+<script src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ae7101b5899eb75f1bac139_gsu-top10-1.0.0.js"></script>
+<script src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6b0c63f627a9a6244898b907_gsu-gameshell-1.1.0.js"></script>
+<script>try{GSU_SHELL.init({game:'slow-the-clock',title:'Slow the Clock!',unit:'peace points',ranks:[0,10,60,180,400],rules:[
+ 'GENO describes a moment from an undeclared conflict, or asks about an idea from the book. Pick the best answer. After each one you see why, so every round teaches.',
+ 'Pick your road. <b>Good</b> is calm moves, the words of the book and the three causes of war. <b>Better</b> adds the rules that protect civilians and the chapter behind each idea. <b>Best</b> adds warning-time, water and reserve math, and it never ends: play until each player has three misses.',
+ '<b>One phone:</b> type up to four names and pass the phone when it tells you. <b>Own phones:</b> one player taps Make a room code and reads it out; everyone types it in, gets the same questions in the same order, and compares scores at the end.',
+ 'Tap <b>Read it again</b> to hear the question again, or turn GENO\'s voice off in the setup.',
+ 'Every right answer adds peace points to your career on this device: 1 on Good, 2 on Better, 3 on Best.']})}catch(e){}</script>
+</body>
+</html>
