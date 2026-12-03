@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prove It! | A science thinking game for 1 to 4 players | Global Sovereign University</title>
+<meta name="description" content="Prove It!: name the variable, find the missing control, catch the claim no test could ever disprove, spot the hidden third factor and do the science math. One to four players on one phone or by room code. Free from Global Sovereign University.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/prove-it.html">
+<!-- GSU Prove It! v1.0.0 - Dec 3 2026 - Rule 17 teaching tool for the book Science Explorer's Guide (Dr. Gene A Constant).
+     Built from the book's own content: Chapter 1 (variables, controls, falsifiability), Chapters 2 to 9 (facts, F = ma, pH, balanced
+     equations), Chapter 8 (correlation, red flags, relative and absolute risk, p-values). Pass-and-play for 1 to 4 players on one
+     phone, or each on their own phone with a 6-character room code (shared seed; no server). Good/Better/Best roads; Best never
+     ends. Fires gsu:tool-used 'prove-it'. -->
+<style>
+:root{--gold:#C9A84C;--gold2:#FFE7A8;--ink:#F3EEE3;--dim:#CFC6B4}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:var(--ink);font:17px/1.5 Georgia,'Times New Roman',serif}
+a{color:var(--gold2)}
+main{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:30px;line-height:1.15;margin:8px 0 4px;color:#fff;text-align:center}
+.sub{text-align:center;color:var(--dim);margin:0 0 14px;font-size:16px}
+.card{border:2px solid var(--gold);border-radius:14px;padding:16px;margin:0 0 14px;background:#000}
+.lab{font:700 13px/1.3 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+button{font:700 17px/1.2 Arial,sans-serif;border-radius:10px;cursor:pointer;min-height:48px}
+.btn{background:var(--gold);color:#000;border:0;padding:12px 18px}
+.btn2{background:#000;color:var(--gold2);border:2px solid var(--gold);padding:10px 16px}
+.btn:focus-visible,.btn2:focus-visible,.choice:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.roads{display:grid;gap:10px}
+.road{display:flex;gap:12px;align-items:center;text-align:left;background:#000;color:var(--ink);border:2px solid #5a4a1c;padding:12px}
+.road[aria-pressed="true"]{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold) inset}
+.road b{color:var(--gold2);font-size:19px}.road span{font:400 15px/1.35 Georgia,serif;color:var(--dim)}
+.ouro{width:46px;height:46px;border-radius:50%;flex:none}
+input[type=text]{font:700 20px Arial,sans-serif;background:#000;color:#fff;border:2px solid var(--gold);border-radius:10px;padding:10px;width:100%;min-height:48px}
+.players input{margin:0 0 8px}
+.prompt{display:flex;gap:12px;align-items:flex-start}
+.geno{width:58px;height:58px;border-radius:50%;flex:none;border:2px solid var(--gold);background:#111;object-fit:cover}
+.q{font-size:22px;line-height:1.35;color:#fff}
+.q em{color:var(--gold2);font-style:normal;font-weight:700}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#000;color:#fff;border:2px solid var(--gold);padding:12px 8px;font:700 24px/1.15 Arial,sans-serif;min-height:78px}
+.choice small{font:400 14px/1.2 Arial,sans-serif;color:var(--dim)}
+.choice.ok{border-color:#7CD67C;box-shadow:0 0 0 3px #7CD67C inset}
+.choice.no{border-color:#E06666;box-shadow:0 0 0 3px #E06666 inset}
+.hear{font:700 14px Arial,sans-serif;background:#000;color:var(--gold2);border:1px solid var(--gold);border-radius:8px;padding:6px 10px;min-height:34px}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:0 0 12px}
+.pl{border:1px solid #5a4a1c;border-radius:10px;padding:8px;text-align:center;font:600 15px Arial,sans-serif}
+.pl.now{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold) inset}
+.pl b{display:block;font-size:24px;color:var(--gold2)}
+.sent{font-size:23px;line-height:1.45;color:#fff;margin-top:6px}
+.sent b{color:var(--gold2)}
+.choice.txt{font:700 18px/1.35 Georgia,serif;min-height:64px;text-align:left;align-items:flex-start}
+.choices.one{grid-template-columns:1fr}
+.echo{margin-top:12px;border:1px dashed var(--gold);border-radius:10px;padding:10px 12px;font-size:17px;color:var(--dim)}
+.echo b{color:var(--gold2)}
+.fb{margin-top:12px;font-size:18px;min-height:27px}
+.hide{display:none!important}
+.big{font:800 44px/1 Arial,sans-serif;color:var(--gold2);letter-spacing:.12em;text-align:center;margin:8px 0}
+.small{font-size:15px;color:var(--dim)}
+.toggle{display:flex;gap:8px;align-items:center;font:600 15px Arial,sans-serif;color:var(--dim)}
+.toggle input{width:22px;height:22px}
+footer{text-align:center;font-size:14px;color:var(--dim);margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Prove It!</h1>
+  <p class="sub">Think like a scientist. GENO asks; you prove it.<br>From the book <a href="https://read.globalsovereignuniversity.org/science-explorer.html"><i>Science Explorer's Guide</i></a>.</p>
+
+  <!-- SETUP -->
+  <section id="setup">
+    <div class="card">
+      <div class="lab">1 · Choose your road</div>
+      <div class="roads" id="roads" style="margin-top:10px">
+        <button type="button" class="road" data-r="0" aria-pressed="true"><div><b>Good</b><br><span>Name what you change and what you measure, decide whether a claim can be tested, and check facts from every chapter.</span></div></button>
+        <button type="button" class="road" data-r="1" aria-pressed="false"><div><b>Better</b><br><span>Keep a test fair, find the missing control, catch the hidden third factor and spot the red flag. Chapters 1 and 8.</span></div></button>
+        <button type="button" class="road" data-r="2" aria-pressed="false"><img class="ouro" src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ab43c6865f7a71bbb4c3c7e_gsu-infinity-snake-jeweled.webp" alt="The GSU Ouroboros, the jeweled snake of endless learning"><div><b>Best, and it never ends</b><br><span>Relative and absolute risk, pH and F = ma math, balanced equations and p-values. Play until each player has three misses.</span></div></button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="lab">2 · Who is playing?</div>
+      <div class="row" style="margin:10px 0">
+        <button type="button" class="btn2" id="modeOne" aria-pressed="true">One phone, pass it around</button>
+        <button type="button" class="btn2" id="modeRoom" aria-pressed="false">Each on your own phone</button>
+      </div>
+      <div id="onePane" class="players">
+        <p class="small" style="margin:0 0 8px">Type one to four names. Hand the phone to each player when it says so.</p>
+        <input type="text" maxlength="14" placeholder="Player 1" aria-label="Player 1 name" value="">
+        <input type="text" maxlength="14" placeholder="Player 2 (optional)" aria-label="Player 2 name">
+        <input type="text" maxlength="14" placeholder="Player 3 (optional)" aria-label="Player 3 name">
+        <input type="text" maxlength="14" placeholder="Player 4 (optional)" aria-label="Player 4 name">
+      </div>
+      <div id="roomPane" class="hide">
+        <p class="small" style="margin:0 0 10px">One player makes a room code and reads it out. Everyone else types it in. Every phone gets the same questions in the same order, so the race is fair. Compare scores at the end.</p>
+        <div class="row"><button type="button" class="btn2" id="makeCode">Make a room code</button></div>
+        <div id="codeOut" class="big hide" aria-live="polite"></div>
+        <p class="small" style="margin:12px 0 6px">Or join a room:</p>
+        <input type="text" id="codeIn" maxlength="6" placeholder="6-letter code" aria-label="Room code" autocomplete="off" style="text-transform:uppercase;letter-spacing:.15em">
+        <input type="text" id="roomName" maxlength="14" placeholder="Your name" aria-label="Your name" style="margin-top:8px">
+      </div>
+    </div>
+    <div class="card">
+      <label class="toggle"><input type="checkbox" id="voiceOn" checked> GENO reads each question aloud</label>
+    </div>
+    <div class="row" style="justify-content:center"><button type="button" class="btn" id="start">Start the game</button></div>
+    <p class="small" id="noVoice"></p>
+  </section>
+
+  <!-- PASS -->
+  <section id="pass" class="hide">
+    <div class="card" style="text-align:center">
+      <div class="lab">Pass the phone</div>
+      <p class="q" id="passTo" style="margin:10px 0 16px"></p>
+      <button type="button" class="btn" id="ready">I am ready</button>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="play" class="hide">
+    <div class="score" id="board"></div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><span class="lab" id="kind"></span><span class="lab" id="count"></span></div>
+      <div class="prompt" style="margin-top:10px">
+        <img class="geno" src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6958183c01f7dfdad3fdb32b_Geno%20head.png" alt="GENO, the GSU tutor">
+        <div><div class="q" id="q"></div></div>
+      </div>
+      <div class="row" style="margin-top:12px"><button type="button" class="btn2" id="again">Read it again</button></div>
+      <div class="choices" id="choices"></div>
+      <div class="fb" id="fb" aria-live="polite"></div>
+            <div class="row" style="justify-content:flex-end"><button type="button" class="btn hide" id="next">Next</button></div>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section id="end" class="hide">
+    <div class="card" style="text-align:center">
+      <div class="lab">Game over</div>
+      <div id="result" style="margin:10px 0"></div>
+      <div class="row" style="justify-content:center"><button type="button" class="btn" id="replay">Play again</button><button type="button" class="btn2" id="toSetup">Change road or players</button></div>
+    </div>
+  </section>
+
+  <div class="card">
+    <div class="lab">How the book uses this game</div>
+    <p style="margin:8px 0 0">Every question is a skill from the book. <b>Variables and controls</b> make a test fair, and <b>falsifiability</b> separates science from stories (Chapter 1). <b>Facts</b> come from physics, chemistry, biology, Earth, space and the body (Chapters 2 to 7). <b>Hidden factors, red flags, risk and p-values</b> are how you judge a claim before it judges you (Chapter 8). Each Try It at Home experiment in the book is a chance to prove it for real.</p>
+  </div>
+  <footer>Global Sovereign University · free, no login, no ads · <a href="https://read.globalsovereignuniversity.org/scientification.html">Scientification</a> · <a href="https://read.globalsovereignuniversity.org/science-explorer.html">The book</a></footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var GAME='prove-it';
+var sent=false;function used(){if(sent)return;sent=true;try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:GAME}}))}catch(e){}try{if(window.parent!==window)window.parent.postMessage({gsuToolUsed:GAME},'*')}catch(e){}}
+['pointerdown','keydown'].forEach(function(t){document.addEventListener(t,used,{capture:true})});
+
+/* ---------- speech: GENO reads each question ---------- */
+var voice=null;
+function pickVoice(){var v=(window.speechSynthesis&&speechSynthesis.getVoices())||[];voice=v.filter(function(x){return /^en[-_]US/i.test(x.lang)})[0]||v.filter(function(x){return /^en/i.test(x.lang)})[0]||null}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t){if(!window.speechSynthesis||!$('voiceOn').checked)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.rate=.95;if(voice)u.voice=voice;u.lang='en-US';speechSynthesis.speak(u)}
+
+/* ---------- seeded randomness (room codes share a seed) ---------- */
+var rnd=Math.random;
+function seeded(str){var h=1779033703^str.length;for(var i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
+function pick(a){return a[Math.floor(rnd()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function ri(a,b){return a+Math.floor(rnd()*(b-a+1))}
+function mc(kind,show,answer,wrong,why,one){wrong=wrong.filter(function(w,i){return w!==answer&&wrong.indexOf(w)===i});var ch=shuffle([answer].concat(shuffle(wrong).slice(0,3))).map(function(t){return {t:t,txt:true}});return {kind:kind,show:show,speak:show,answer:answer,choices:ch,why:why,one:one!==false}}
+
+/* ---------- the experiments (Chapter 1) ---------- */
+var EXP=[
+ {d:'You water three bean plants with plain water and three with salty water, and measure how tall they grow.',i:'Whether the water is salty',m:'How tall the plants grow',c:['The kind of bean','The size of the pot','The amount of sunlight']},
+ {d:'You drop the same ball from 1, 2 and 3 feet and measure how high it bounces.',i:'The height you drop it from',m:'How high it bounces',c:['The ball you use','The floor it lands on','How you release it']},
+ {d:'You test which of three paper towel brands soaks up the most water.',i:'The brand of paper towel',m:'How much water it holds',c:['The size of each sheet','How long it soaks','How long it drips']},
+ {d:'You time how long ice cubes take to melt in cups of water at three different temperatures.',i:'The temperature of the water',m:'How long the ice takes to melt',c:['The size of the ice cubes','The amount of water','The kind of cup']},
+ {d:'You give one group of mice a new food and another group the usual food, and weigh them after a month.',i:'Which food the mice eat',m:'The weight of the mice',c:['The age of the mice','The size of their cages','How much they can exercise']},
+ {d:'You roll a toy car down a ramp set at different heights and measure how far it rolls.',i:'The height of the ramp',m:'How far the car rolls',c:['The car you use','The surface it rolls on','Where you let it go']},
+ {d:'You test whether bread grows mold faster in a warm cupboard or in the refrigerator.',i:'Where the bread is kept',m:'How many days until mold appears',c:['The kind of bread','The amount of water added','The type of bag']},
+ {d:'You check whether students who sleep eight hours score better on a quiz than students who sleep five.',i:'Hours of sleep',m:'The quiz score',c:['The quiz itself','The time of day of the quiz','The amount of studying']},
+ {d:'You measure how fast sugar dissolves in hot, warm and cold tea.',i:'The temperature of the tea',m:'How fast the sugar dissolves',c:['The amount of sugar','The amount of tea','Whether you stir']},
+ {d:'You plant seeds at three depths and count how many sprout.',i:'How deep the seeds are planted',m:'How many seeds sprout',c:['The kind of seed','The soil','How much water they get']}
+];
+function mkChange(){var e=pick(EXP);return mc('What are you changing?','<em>'+e.d+'</em><br>What is the <b>independent variable</b>, the one thing you change on purpose?',e.i,[e.m].concat(e.c),'The independent variable is what you change. '+e.m+' is what you measure, and everything else stays the same.')}
+function mkMeasure(){var e=pick(EXP);return mc('What are you measuring?','<em>'+e.d+'</em><br>What is the <b>dependent variable</b>, the thing you measure?',e.m,[e.i].concat(e.c),'The dependent variable is what you measure: '+e.m.toLowerCase()+'.')}
+function mkKeep(){var e=pick(EXP);var good=pick(e.c);return mc('What stays the same?','<em>'+e.d+'</em><br>Which of these must be kept <b>the same</b> to make it a fair test?',good,[e.i,e.m,'Nothing; it does not matter'],good+' is a controlled variable. If it changed too, you could not tell what caused the result.')}
+
+/* ---------- testable or not (Chapter 1) ---------- */
+var TESTABLE=['Water boils at a lower temperature on a high mountain.','Plants given more light grow taller.','Salt water freezes at a lower temperature than fresh water.','A heavier cart needs more force to speed up.','Bread molds faster in a warm place.','Vinegar turns red cabbage water pink.','Your heart beats faster after exercise.','Copper bracelets do not reduce joint pain more than look-alike bracelets.','Taller people have longer arm spans.','Mice given less sleep take longer to learn a maze.'];
+var UNTESTABLE=['The universe was created last Thursday with fake memories.','This crystal heals, but only if you truly believe in it.','Invisible fairies push the planets, and they leave no trace.','Everything happens exactly as it was always meant to happen.','The remedy works, but scientists cannot detect how.','My lucky number brings good luck in ways that cannot be measured.','There is a teapot orbiting the Sun too small for any telescope to ever see.'];
+function mkTestable(){var t=rnd()<.55;var c=t?pick(TESTABLE):pick(UNTESTABLE);return {kind:'Can it be tested?',show:'Is this claim <b>falsifiable</b>, something a test could prove wrong?<br><em>'+c+'</em>',speak:'Can this be tested? '+c,answer:t?'Yes, it can be tested':'No, no test could prove it wrong',choices:[{t:'Yes, it can be tested',txt:true},{t:'No, no test could prove it wrong',txt:true}],why:t?'You could design an experiment whose result might show it is wrong. That makes it scientific.':'No result could ever count against it. A claim that explains every outcome explains nothing.',one:true}}
+
+/* ---------- facts from every chapter ---------- */
+var FACTS=[
+ ['An object at rest stays at rest unless a force acts on it. That is called:','Inertia',['Momentum','Friction','Gravity'],'Newton\'s first law: inertia (Chapter 2).'],
+ ['Which of the four forces is the weakest?','Gravity',['Electromagnetism','The strong nuclear force','The weak nuclear force'],'A small magnet holds a paper against the pull of the whole Earth (Chapter 2).'],
+ ['Energy cannot be created or destroyed, only:','Changed from one form to another',['Stored forever','Used up','Made from nothing'],'Conservation of energy (Chapter 2).'],
+ ['Which particle\'s number defines an element?','The proton',['The neutron','The electron','The photon'],'The number of protons is the atomic number (Chapter 3).'],
+ ['A substance with a pH of 3 is:','An acid',['A base','Neutral','A metal'],'Below 7 is acidic (Chapter 3).'],
+ ['Baking soda is:','A base',['An acid','Neutral','A noble gas'],'Baking soda turns red cabbage water green or blue (Chapter 3).'],
+ ['What is the basic unit of life?','The cell',['The atom','The organ','The gene'],'All living things are made of cells (Chapter 4).'],
+ ['Which organelle releases energy from food?','The mitochondria',['The nucleus','The ribosome','The cell wall'],'Mitochondria are the cell\'s power plant (Chapter 4).'],
+ ['DNA bases pair up: A with T and G with:','C',['A','T','G'],'A pairs with T and G with C (Chapter 4).'],
+ ['Which layer of Earth makes its magnetic field?','The liquid outer core',['The crust','The inner core','The atmosphere'],'Moving liquid iron in the outer core (Chapter 5).'],
+ ['Rock formed from cooled lava is:','Igneous',['Sedimentary','Metamorphic','Fossil'],'Igneous rocks form from magma or lava (Chapter 5).'],
+ ['Weather is short-term. Climate is:','The long-term pattern, over decades',['Tomorrow\'s forecast','Only the temperature','Only rainfall'],'Climate is measured in averages over decades (Chapter 5).'],
+ ['How long does sunlight take to reach Earth?','About 8 minutes',['About 8 seconds','About 8 hours','About 8 days'],'You always see the Sun as it was eight minutes ago (Chapter 6).'],
+ ['What powers a star?','Nuclear fusion',['Burning coal','Electricity','Friction'],'Fusion turns hydrogen into helium (Chapter 6).'],
+ ['What causes the phases of the Moon?','How much of its sunlit half we can see',['Earth\'s shadow','Clouds','The Moon changing shape'],'The lamp-and-ball experiment shows it (Chapter 6).'],
+ ['How many bones are in an adult human body?','206',['106','306','600'],'206 bones; babies start with about 270 (Chapter 7).'],
+ ['Sweating to cool down is an example of:','Homeostasis',['Evolution','Photosynthesis','Inertia'],'A feedback loop keeps your temperature steady (Chapter 7).'],
+ ['In science, a theory is:','A well-tested explanation of many facts',['A guess','An opinion','A law that was disproved'],'Gravity and germ theory are theories (Chapters 1 and 8).'],
+ ['A study that compares a treatment group with a group that gets a look-alike uses a:','Placebo',['Testimonial','Hypothesis','Catalyst'],'The placebo group shows what happens without the real treatment (Chapter 1).'],
+ ['About how much of the extra heat from warming has the ocean absorbed?','About 90 percent',['About 10 percent','About half','None'],'Water stores heat well (Chapter 9).']
+];
+function mkFact(){var f=pick(FACTS);return mc('Science check',f[0],f[1],f[2],f[3])}
+
+/* ---------- correlation and causation (Chapter 8) ---------- */
+var CORR=[
+ ['Ice cream sales and drownings both rise.','Hot summer weather',['Ice cream causes drowning','Drowning makes people buy ice cream','It is pure magic']],
+ ['People who carry lighters get lung cancer more often.','Smoking',['Lighters cause cancer','Cancer makes people buy lighters','Pocket size']],
+ ['Towns with more firefighters at a fire have more damage.','The size of the fire',['Firefighters cause damage','Damage attracts firefighters for no reason','The color of the trucks']],
+ ['Children with bigger feet read better.','Age: older children have bigger feet and read more',['Big feet help reading','Reading makes feet grow','Shoe brands']],
+ ['More umbrellas are sold on days with more car crashes.','Rain',['Umbrellas cause crashes','Crashes make people buy umbrellas','Car color']],
+ ['Cities with more churches have more crime.','Population: big cities have more of both',['Churches cause crime','Crime builds churches','Street names']]
+];
+function mkCorr(){var c=pick(CORR);return mc('Hidden third factor','<em>'+c[0]+'</em><br>What <b>hidden factor</b> best explains both?',c[1],c[2],'Correlation is not causation. A confounding variable drives both.')}
+
+/* ---------- missing control (Chapter 1) ---------- */
+var CTRL=[
+ ['You take a cold remedy and feel better in a week.','A group with colds that does not take the remedy',['Take twice as much','Ask a friend if it worked','Read the label again']],
+ ['A new fertilizer is tried on every plant in the garden, and they grow well.','Some plants grown without the fertilizer',['More fertilizer next year','A bigger garden','Plants of a different color']],
+ ['A school gives every student a new reading program, and scores go up.','Similar students who did not get the program',['A harder test','Fewer students','A new principal']],
+ ['A man wears a copper bracelet and says his knee hurts less.','People wearing a look-alike bracelet without knowing which is real',['A more expensive bracelet','Wearing two bracelets','A bracelet on the other arm']]
+];
+function mkCtrl(){var c=pick(CTRL);return mc('Missing control','<em>'+c[0]+'</em><br>What is missing before you can say it worked?',c[1],c[2],'Without a control group you cannot tell the treatment from time, luck or hope.')}
+
+/* ---------- red flags (Chapter 8) ---------- */
+var FLAGS=[['"Doctors hate this one weird trick!"','A peer-reviewed study replicated by other labs'],['"Clinically proven" with no study named','Results from three independent studies'],['"Scientists are hiding the cure."','A study that names its sample size and methods'],['"Chemical-free!"','A claim with a measured result and a control group'],['"This breakthrough overturns all of science!"','A finding that agrees with many earlier studies'],['"Thousands of happy customers say it works!"','A double-blind study comparing it with a placebo']];
+function mkFlag(){var f=pick(FLAGS);var others=FLAGS.filter(function(x){return x!==f}).map(function(x){return x[1]});return mc('Spot the red flag','Which of these is a <b>red flag</b>?',f[0],others,'Testimonials, hidden-cure stories, vague words and "breakthrough" claims are red flags. Named studies, controls and replication are signs of good evidence.')}
+
+/* ---------- number sense (Best road, generated) ---------- */
+function mkRisk(){var a=ri(1,5)*2,b=a+ri(1,a*2);var rel=Math.round((b-a)/a*100);var absd=b-a;var t=rnd()<.5;
+ if(t)return mc('Relative risk','A food is said to raise the risk of an illness from <b>'+a+' in 1,000</b> people to <b>'+b+' in 1,000</b>. By what <b>percentage</b> did the risk rise (relative risk)?',rel+'%',[(absd)+'%',(rel*2)+'%',(Math.max(1,rel-25))+'%',b+'%'].filter(function(x){return x!==rel+'%'}),'('+b+' minus '+a+') divided by '+a+' = '+rel+'% relative increase. The absolute change is only '+absd+' in 1,000.');
+ return mc('Absolute risk','Risk rises from <b>'+a+' in 1,000</b> to <b>'+b+' in 1,000</b>. How many <b>more people per 1,000</b> are affected (absolute risk)?',''+absd,[''+rel,''+(b),''+(a+b),''+(absd*10)].filter(function(x){return x!==''+absd}),'The absolute change is '+b+' minus '+a+' = '+absd+' more people in every 1,000. Always ask: a percentage of what?')}
+function mkPH(){var a=ri(1,6),b=ri(a+1,9);var times=Math.pow(10,b-a);var f=function(n){return n.toLocaleString('en-US')};return mc('pH math','Each pH step is a factor of ten. How many times more acidic is something at <b>pH '+a+'</b> than something at <b>pH '+b+'</b>?',f(times),[f(b-a),f(times*10),f((b-a)*10),f(Math.max(10,times/10))].filter(function(x){return x!==f(times)}),'pH '+a+' is '+(b-a)+' steps below pH '+b+': 10 multiplied by itself '+(b-a)+' time'+(b-a===1?'':'s')+' = '+f(times)+'.')}
+function mkFMA(){var m=ri(2,20),acc=ri(2,9);var t=rnd()<.5;if(t)return mc('F = ma','A cart of <b>'+m+' kg</b> speeds up at <b>'+acc+' m/s²</b>. How much force, in newtons, pushes it?',''+(m*acc),[''+(m+acc),''+(m*acc*2),''+Math.max(1,m*acc-m),''+(m*(acc+1))].filter(function(x){return x!==''+(m*acc)}),'Force = mass × acceleration = '+m+' × '+acc+' = '+(m*acc)+' newtons.');
+ var F=m*acc;return mc('F = ma','A force of <b>'+F+' newtons</b> pushes a <b>'+m+' kg</b> cart. What is its acceleration in m/s²?',''+acc,[''+(F-m),''+(acc*2),''+(acc+m),''+Math.max(1,acc-1)].filter(function(x){return x!==''+acc}),'Acceleration = force ÷ mass = '+F+' ÷ '+m+' = '+acc+'.')}
+function mkPval(){var P=[['A study finds p = 0.03. What does that mean?','If there were no real effect, results this strong would happen by chance only about 3% of the time',['There is a 97% chance the finding is true','The effect is large and important','The study cannot be wrong']],['A study tests 20 different foods and finds one with p = 0.04. What should you think?','One result in twenty can cross the line by luck; wait for it to be replicated',['That food is proven dangerous','The other 19 foods are proven safe','p = 0.04 means 96% certain']],['A tiny p-value but a tiny effect tells you:','The effect is probably real, but it may be too small to matter',['The effect is huge','The study is fraud','Nothing at all']]];var p=pick(P);return mc('P-values',p[0],p[1],p[2],'A p-value measures surprise if nothing were going on. It is evidence, not certainty, and it says nothing about size (Chapter 8).')}
+function mkAtoms(){var E=[['2H₂ + O₂ → 2H₂O','hydrogen',4],['2H₂ + O₂ → 2H₂O','oxygen',2],['CH₄ + 2O₂ → CO₂ + 2H₂O','oxygen',4],['CH₄ + 2O₂ → CO₂ + 2H₂O','hydrogen',4],['N₂ + 3H₂ → 2NH₃','hydrogen',6],['2Na + Cl₂ → 2NaCl','chlorine',2]];var e=pick(E);return mc('Count the atoms','In the balanced equation <b>'+e[0]+'</b>, how many <b>'+e[1]+'</b> atoms are on each side?',''+e[2],[''+(e[2]+1),''+(e[2]*2),''+Math.max(1,e[2]-1),''+(e[2]+2)].filter(function(x){return x!==''+e[2]}),'Atoms are conserved: the same number on both sides. Multiply each small number by the big number in front.')}
+
+var MAKERS={change:mkChange,measure:mkMeasure,keep:mkKeep,test:mkTestable,fact:mkFact,corr:mkCorr,ctrl:mkCtrl,flag:mkFlag,risk:mkRisk,ph:mkPH,fma:mkFMA,pval:mkPval,atoms:mkAtoms};
+var ROADS=[{name:'Good',pts:1,kinds:['change','measure','test','fact','fact']},
+           {name:'Better',pts:2,kinds:['keep','ctrl','corr','flag','fact','test']},
+           {name:'Best',pts:3,kinds:['risk','ph','fma','pval','atoms','corr','ctrl','keep']}];
+var ROUNDS=6,LIVES=3;
+
+/* ---------- state ---------- */
+var road=0,mode='one',code='',players=[],turn=0,cur=null,answered=false;
+function setRoad(r){road=r;[].forEach.call(document.querySelectorAll('.road'),function(b){b.setAttribute('aria-pressed',String(+b.dataset.r===r))})}
+[].forEach.call(document.querySelectorAll('.road'),function(b){b.onclick=function(){setRoad(+b.dataset.r);if(mode==='room'&&code)showCode(makeCode())}});
+function setMode(m){mode=m;$('modeOne').setAttribute('aria-pressed',String(m==='one'));$('modeRoom').setAttribute('aria-pressed',String(m==='room'));$('onePane').classList.toggle('hide',m!=='one');$('roomPane').classList.toggle('hide',m!=='room')}
+$('modeOne').onclick=function(){setMode('one')};$('modeRoom').onclick=function(){setMode('room')};
+var ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+function makeCode(){var c='';for(var i=0;i<5;i++)c+=ABC[Math.floor(Math.random()*ABC.length)];var last=ABC.split('').filter(function(ch,i){return i%3===road});return c+last[Math.floor(Math.random()*last.length)]}
+function showCode(c){code=c;$('codeOut').textContent=c;$('codeOut').classList.remove('hide');$('codeIn').value=c}
+$('makeCode').onclick=function(){showCode(makeCode())};
+function roadFromCode(c){var i=ABC.indexOf(c[5]);return i<0?0:i%3}
+function show(id){['setup','pass','play','end'].forEach(function(s){$(s).classList.toggle('hide',s!==id)});window.scrollTo(0,0)}
+$('start').onclick=function(){
+ if(mode==='room'){var c=($('codeIn').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6){$('codeIn').focus();$('codeIn').placeholder='Type the 6-letter code first';return}code=c;setRoad(roadFromCode(c));rnd=seeded('gsu-prove-it-'+c);players=[{name:($('roomName').value||'You').trim(),score:0,miss:0,done:0}]}
+ else{rnd=Math.random;var names=[].map.call(document.querySelectorAll('#onePane input'),function(i){return i.value.trim()}).filter(Boolean);if(!names.length)names=['Player 1'];players=names.slice(0,4).map(function(n){return {name:n,score:0,miss:0,done:0}})}
+ turn=0;nextTurn(true)};
+function alive(p){return road===2?p.miss<LIVES:p.done<ROUNDS}
+function nextTurn(first){
+ if(!players.filter(alive).length)return finish();
+ if(!first){for(var k=1;k<=players.length;k++){var t=(turn+k)%players.length;if(alive(players[t])){turn=t;break}}}else{turn=0}
+ if(players.length>1){$('passTo').innerHTML='Hand the phone to <b>'+esc(players[turn].name)+'</b>.';show('pass')}else{newRound()}}
+$('ready').onclick=newRound;
+function newRound(){
+ answered=false;var R=ROADS[road];cur=MAKERS[pick(R.kinds)]();
+ show('play');board();
+ $('kind').textContent=R.name+' road · '+cur.kind;
+ var p=players[turn];$('count').textContent=road===2?(p.name+' · misses '+p.miss+' of '+LIVES):(p.name+' · round '+(p.done+1)+' of '+ROUNDS);
+ $('q').innerHTML=cur.show;$('fb').textContent='';$('next').classList.add('hide');
+ var ch=$('choices');ch.innerHTML='';ch.classList.toggle('one',!!cur.one);
+ cur.choices.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='choice'+(c.txt?' txt':'');b.dataset.v=c.t;b.textContent=c.t;b.onclick=function(){choose(b,c)};ch.appendChild(b)});
+ setTimeout(function(){say(cur.speak)},250)}
+$('again').onclick=function(){if(cur)say(cur.speak)};
+function choose(btn,c){
+ if(answered)return;answered=true;var p=players[turn];p.done++;
+ var ok=c.t===cur.answer;
+ [].forEach.call(document.querySelectorAll('.choice'),function(b){if(b.dataset.v===cur.answer)b.classList.add('ok')});
+ if(ok){p.score+=ROADS[road].pts;try{if(window.GSU_SHELL)GSU_SHELL.add(ROADS[road].pts)}catch(e){}$('fb').innerHTML='<b style="color:#7CD67C">Proven.</b> '+esc(cur.why);say('Proven.')}
+ else{btn.classList.add('no');p.miss++;$('fb').innerHTML='<b style="color:#F0A0A0">Not this time.</b> The answer is <b>'+esc(cur.answer)+'</b>. '+esc(cur.why);say('Not this time.')}
+ board();$('next').classList.remove('hide');$('next').focus()}
+$('next').onclick=function(){nextTurn(false)};
+function board(){$('board').innerHTML=players.map(function(p,i){return '<div class="pl'+(i===turn?' now':'')+'">'+esc(p.name)+'<b>'+p.score+'</b>'+(road===2?'misses '+p.miss+'/'+LIVES:'')+'</div>'}).join('')}
+function finish(){
+ var best=players.slice().sort(function(a,b){return b.score-a.score});var h='';
+ if(mode==='room')h+='<p class="small">Room <b style="color:#FFE7A8;letter-spacing:.12em">'+esc(code)+'</b> · '+ROADS[road].name+' road. Everyone in this room got the same questions in the same order. Compare your scores.</p><div class="big">'+players[0].score+'</div><p>'+(players[0].score===1?'point':'points')+' for '+esc(players[0].name)+'</p>';
+ else h+=best.map(function(p,i){return '<p style="font-size:'+(i?18:24)+'px;margin:6px 0">'+(i===0?'<b style="color:#FFE7A8">':'')+esc(p.name)+': '+p.score+(p.score===1?' point':' points')+(i===0?'</b>':'')+'</p>'}).join('');
+ if(road===2)h+='<p class="small" style="margin-top:10px"><img class="ouro" style="width:34px;height:34px;vertical-align:middle;margin-right:6px" src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ab43c6865f7a71bbb4c3c7e_gsu-infinity-snake-jeweled.webp" alt="">The Best road never ends. Play again and beat today’s score.</p>';
+ else h+='<p class="small" style="margin-top:10px">Ready for more? Try the '+ROADS[road+1].name+' road.</p>';
+ $('result').innerHTML=h;show('end');try{speechSynthesis.cancel()}catch(e){}}
+$('replay').onclick=function(){if(mode==='room'){rnd=seeded('gsu-prove-it-'+code)}players.forEach(function(p){p.score=0;p.miss=0;p.done=0});turn=0;nextTurn(true)};
+$('toSetup').onclick=function(){show('setup')};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var qq=new URLSearchParams(location.search).get('room');if(qq){setMode('room');$('codeIn').value=qq.toUpperCase().slice(0,6)}
+window.__PI={MAKERS:MAKERS,ROADS:ROADS,setRnd:function(f){rnd=f}};
+})();
+</script>
+<script src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ae7101b5899eb75f1bac139_gsu-top10-1.0.0.js"></script>
+<script src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6b0c63f627a9a6244898b907_gsu-gameshell-1.1.0.js"></script>
+<script>try{GSU_SHELL.init({game:'prove-it',title:'Prove It!',unit:'proof points',ranks:[0,10,60,180,400],rules:[
+ 'GENO asks a question about how science works. Pick the best answer. After each one you see why, so every round teaches.',
+ 'Pick your road. <b>Good</b> is variables, testable claims and facts. <b>Better</b> is fair tests, missing controls, hidden third factors and red flags. <b>Best</b> is risk, pH and force math, balanced equations and p-values, and it never ends: play until each player has three misses.',
+ '<b>One phone:</b> type up to four names and pass the phone when it tells you. <b>Own phones:</b> one player taps Make a room code and reads it out; everyone types it in, gets the same questions in the same order, and compares scores at the end.',
+ 'Tap <b>Read it again</b> to hear the question again, or turn GENO\'s voice off in the setup.',
+ 'Every right answer adds proof points to your career on this device: 1 on Good, 2 on Better, 3 on Best.']})}catch(e){}</script>
+</body>
+</html>
