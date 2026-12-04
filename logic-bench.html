@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Logic Bench: A Free Reasoning Game for 2 to 6 Players | Global Sovereign University</title>
+<meta name="description" content="Sort the claim, test its form, catch the fallacy. A free reasoning game for two to six players on one screen, from the book Basic Principles of Logic by Dr. Gene A Constant, Global Sovereign University.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/logic-bench.html">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:22px 18px 60px}
+.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#D4AF37}
+h1{font-family:Georgia,serif;font-size:2.2rem;color:#D4AF37;margin:6px 0}
+h2{font-family:Georgia,serif;color:#D4AF37;font-size:1.35rem;margin-bottom:8px}
+h3{font-family:Georgia,serif;color:#F5F1E8;font-size:1.1rem;margin:10px 0 6px}
+p{margin-bottom:8px}
+.sub{color:rgba(245,241,232,.75);margin-bottom:16px}
+.card{background:#000;border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.teach{border-left:4px solid #C8102E;padding:10px 14px;background:rgba(200,16,46,.07);border-radius:6px;margin:10px 0;font-size:.95rem}
+.teach b{color:#D4AF37}
+button{font:inherit;font-weight:700;border-radius:8px;border:2px solid #D4AF37;background:#D4AF37;color:#000;padding:10px 18px;cursor:pointer;margin:4px 6px 4px 0}
+button.alt{background:#000;color:#D4AF37}
+button.red{background:#C8102E;border-color:#C8102E;color:#fff}
+button.opt{display:block;width:100%;text-align:left;background:#000;color:#F5F1E8;border:1px solid rgba(212,175,55,.6);margin:8px 0}
+button.opt:hover{border-color:#D4AF37}
+button.opt.right{background:#D4AF37;color:#000}
+button.opt.wrong{background:#C8102E;border-color:#C8102E;color:#fff}
+button:disabled{cursor:default}
+input,select{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid #D4AF37;background:#000;color:#F5F1E8;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.pl{border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:10px 12px}
+.pl.active{border:2px solid #D4AF37;box-shadow:0 0 0 3px rgba(212,175,55,.15)}
+.pl h3{margin:0}
+.big{font-size:1.25rem;font-weight:800;color:#D4AF37}
+.claim{font-family:Georgia,serif;font-size:1.3rem;line-height:1.5;border:2px solid #D4AF37;border-radius:10px;padding:16px 18px;margin:10px 0}
+.tag{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.78rem;font-weight:800;letter-spacing:2px;background:#D4AF37;color:#000}
+.tag.b{background:#F5F1E8}.tag.x{background:#C8102E;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{border-bottom:1px solid rgba(212,175,55,.2);padding:6px 4px;text-align:left}
+th{color:#D4AF37}
+.tiers{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.tier{flex:1;min-width:150px;border:1px solid rgba(212,175,55,.35);border-radius:10px;padding:10px;text-align:center}
+.tier.won{background:#D4AF37;color:#000}
+.endless{display:flex;gap:14px;align-items:center}
+.endless img{width:96px;height:auto;border-radius:50%}
+.hide{display:none}
+a{color:#D4AF37}
+.btn-plan{display:inline-block;border:2px solid #D4AF37;border-radius:8px;padding:10px 16px;font-weight:700;text-decoration:none;margin:4px 6px 4px 0}
+.rank1{color:#D4AF37;font-weight:800}
+.lives{color:#C8102E;font-size:1.3rem;letter-spacing:4px}
+.attn{font-family:Georgia,serif;font-size:1.25rem;color:#D4AF37;margin:4px 0 10px}
+footer{margin-top:24px;font-size:.85rem;color:rgba(245,241,232,.6)}
+@media(max-width:600px){h1{font-size:1.7rem}.claim{font-size:1.12rem}#players{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}#players .pl{padding:6px 8px}#players small{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="eyebrow">From the book Basic Principles of Logic</div>
+<h1>The Logic Bench</h1>
+<p class="sub">A free reasoning game for 2 to 6 players on one screen. A card is dealt: a supervisor’s claim, a vendor’s letter, a technician’s report. Sort it, test its form and catch what is wrong with it. Pass the device around the table. No login, no cost.</p>
+
+<div id="setup">
+<div class="card">
+<h2>Set up your bench</h2>
+<div class="grid">
+<label>Table name<br><input id="town" maxlength="28" value="The Clear Thinkers"></label>
+<label>Players<br><select id="np"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
+</div>
+<p style="font-size:.85rem;margin-top:8px">Three players is the sweet spot. Only your table name can go on the world board, never a player’s name, so pick a table name you are proud of.</p>
+<div id="names" class="grid" style="margin-top:10px"></div>
+</div>
+<div class="grid">
+<div class="pl"><h3>The Standard Round</h3><p>Each player gets six cards: two Good, two Better, two Best. Climb the Trifurcation Road from sorting to naming the fallacy.</p><button onclick="start('term')">Start the Round</button></div>
+<div class="pl endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros, GSU's never-ending challenge"><div><h3>The Endless Bench</h3><p>The cards never stop and get harder. The table shares three lives. How many can you get right?</p><button class="red" onclick="start('endless')">Start Endless</button><div id="best" style="font-size:.85rem;margin-top:4px"></div></div></div>
+</div>
+<div class="card" style="margin-top:14px">
+<h2>The Hall of Fame</h2>
+<p class="attn">Three minds. One bench. One name at the top. Is it yours?</p>
+<h3>Top tables everywhere</h3><p style="font-size:.9rem">Every finished bench from every class, crew and family that plays. Only table names are shown, never a player’s name.</p><div id="world"></div>
+<h3>On this device</h3><div id="hall"></div>
+</div>
+<div class="card">
+<h2>The Trifurcation Road</h2>
+<div class="tiers"><div class="tier"><b>GOOD</b><br>Sort it: argument, explanation or assertion?</div><div class="tier"><b>BETTER</b><br>Test it: valid or invalid, and which form?</div><div class="tier"><b>BEST</b><br>Catch it: name the fallacy or the missing premise.</div></div>
+<p>Every card comes from the book’s own world: breakers, invoices, furnaces, deliveries and decisions. After each answer the card explains itself and names the chapter that teaches it.</p>
+<a class="btn-plan" href="logic-bench-lesson-plan.pdf">Free lesson plan for teachers and parents (PDF)</a>
+<a class="btn-plan" href="basic-principles-of-logic.html">Read Chapter 1 free</a>
+</div>
+</div>
+
+<div id="game" class="hide">
+<div class="card">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><b id="lbl" class="big"></b><span id="lives" class="lives"></span></div>
+<div id="players" class="grid" style="margin-top:10px"></div>
+</div>
+<div class="card" id="table"></div>
+</div>
+
+<div id="end" class="hide card"></div>
+
+<footer>The Logic Bench is a teaching game from <a href="https://globalsovereignuniversity.org/books/basic-principles-of-logic">Basic Principles of Logic: The Architecture of Clear Thought</a> by Dr. Gene A Constant. Global Sovereign University is a tuition-free 501(c)(3) nonprofit. <a href="https://globalsovereignuniversity.org">globalsovereignuniversity.org</a></footer>
+</div>
+<script>
+var LB='https://gsu-leaderboard.geneconstant36.workers.dev',GAME='logic-bench';
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var SORT=['An argument','An explanation','An assertion'];
+// t: tier 1 Good, 2 Better, 3 Best. c: claim, q: question, o: options, a: answer index, w: why, ch: chapter
+var CARDS=[
+{t:1,c:'“The breaker is off. Therefore, the circuit is not energized.”',o:SORT,a:0,w:'A reason (the breaker is off) is offered to prove a conclusion (the circuit is dead). That is an argument, and a weak one: another source or stored energy could still be present.',ch:1},
+{t:1,c:'“The delivery arrived late because a highway closure forced the truck onto a detour.”',o:SORT,a:1,w:'Everyone already accepts that the delivery was late. The sentence shows why it happened. That is an explanation.',ch:1},
+{t:1,c:'“This supplier is unreliable.”',o:SORT,a:2,w:'A claim with no reason attached is an assertion. The fair reply is not an insult. It is a question: “What makes you say that?”',ch:1},
+{t:1,c:'“The furnace starts, runs two minutes and shuts down before the house is warm, so we need a service call.”',o:SORT,a:0,w:'The observations are reasons offered to establish that a service call is needed. That is an argument.',ch:1},
+{t:1,c:'“The account balance was lower than the ledger because two supplier payments cleared the bank after the ledger was closed.”',o:SORT,a:1,w:'The difference is accepted as fact. The sentence explains its cause. That is an explanation.',ch:1},
+{t:1,c:'“The seal is broken and the container sat outside its temperature range. Therefore, the shipment should not be accepted.”',o:SORT,a:0,w:'Two premises, then “therefore,” then a decision. That is an argument.',ch:1},
+{t:1,c:'“Jordan should lead the installation team.”',o:SORT,a:2,w:'No reason is given, so it is an assertion. Add “because Jordan has the most experience” and it becomes an argument with a hidden premise to check.',ch:1},
+{t:1,c:'“Since the inspection report found a damaged grounding conductor, the repair should not be delayed.”',o:SORT,a:0,w:'“Since” introduces the premise; the recommendation is the conclusion. That is an argument.',ch:1},
+{t:1,c:'“The project is complete.”',o:SORT,a:2,w:'An assertion, and a dangerous word. Complete for inspection? Complete for payment? Chapter 2 asks you to define it before you accept it.',ch:2},
+{t:1,c:'“The garage went dark because the ground-fault receptacle in the laundry room tripped.”',o:SORT,a:1,w:'The outage is accepted. The sentence names its cause. That is an explanation, and it should be backed by a test.',ch:1},
+{t:1,c:'Which of these two can both be true without any contradiction?',o:['“Switch S-4 was open at 1:00 PM.” and “Switch S-4 was closed at 1:05 PM.”','“Switch S-4 was open at 1:00 PM.” and “Switch S-4 was not open at 1:00 PM.”','“The invoice was received on March 1.” and “The invoice was not received on March 1,” same office, same meaning.'],a:0,w:'Different times means change, not contradiction. Same subject, same time, same respect is what makes two claims collide.',ch:3},
+{t:1,c:'A technician says, “I don’t know yet whether the breaker tripped.” What is true about the claim “The breaker tripped”?',o:['It is either true or false; we just do not know which yet.','It is half true until someone checks.','It has no truth value at all.'],a:0,w:'The Law of Excluded Middle: a clear claim is true or false. “Unknown” describes our knowledge, not the breaker.',ch:4},
+{t:2,c:'If Taylor’s certification is current, Taylor may operate the lift. Taylor’s certification is current. Therefore, Taylor may operate the lift.',o:['Valid: Modus Ponens','Valid: Modus Tollens','Invalid: affirming the consequent','Invalid: denying the antecedent'],a:0,w:'If P then Q. P. Therefore Q. That is Modus Ponens, and it is valid. Whether it is sound depends on the policy and the record.',ch:8},
+{t:2,c:'If Breaker 14 is supplying the garage, the garage receptacles have power. The receptacles have no power. Therefore, Breaker 14 is not supplying the garage.',o:['Valid: Modus Ponens','Valid: Modus Tollens','Invalid: affirming the consequent','Invalid: denying the antecedent'],a:1,w:'If P then Q. Not Q. Therefore not P. That is Modus Tollens, valid.',ch:8},
+{t:2,c:'If the fuse blew, the sensor goes dark. The sensor is dark. Therefore, the fuse blew.',o:['Valid: Modus Ponens','Valid: Modus Tollens','Invalid: affirming the consequent','Invalid: denying the antecedent'],a:2,w:'If P then Q. Q. Therefore P. That is affirming the consequent. A loose wire or a failed sensor would also make it dark.',ch:12},
+{t:2,c:'If the invoice is valid, payment is due in thirty days. The invoice is not valid. Therefore, payment is not due in thirty days.',o:['Valid: Modus Ponens','Valid: Modus Tollens','Invalid: affirming the consequent','Invalid: denying the antecedent'],a:3,w:'If P then Q. Not P. Therefore not Q. That is denying the antecedent. The contract could require payment for another reason.',ch:12},
+{t:2,c:'If the seal is broken, the batch is quarantined. If the batch is quarantined, it cannot ship today. Therefore, if the seal is broken, the batch cannot ship today.',o:['Valid: hypothetical syllogism','Valid: disjunctive syllogism','Invalid: affirming the consequent','Invalid: undistributed middle'],a:0,w:'If P then Q. If Q then R. Therefore if P then R. A valid chain, as strong as its weakest link.',ch:8},
+{t:2,c:'Either the ground-fault receptacle tripped or the circuit has a wiring fault. The receptacle did not trip. Therefore, the circuit has a wiring fault.',o:['Valid in form, but the two options may not cover every case','Invalid: affirming the consequent','Valid and certainly sound','Invalid: denying the antecedent'],a:0,w:'P or Q. Not P. Therefore Q is a valid form, the disjunctive syllogism. But a failed receptacle or an open breaker were never listed. Check the premise before trusting the conclusion.',ch:8},
+{t:2,c:'All pressure switches released from quality hold have current certification. Switch 18 was released from quality hold. Therefore, Switch 18 has current certification.',o:['Valid categorical syllogism','Invalid: undistributed middle','Invalid: affirming the consequent','Invalid: hasty generalization'],a:0,w:'All M are P. S is M. Therefore S is P. The middle term links the two, so the form is valid.',ch:9},
+{t:2,c:'All certified switches are approved parts. Switch 22 is an approved part. Therefore, Switch 22 is certified.',o:['Valid categorical syllogism','Invalid: undistributed middle','Valid: Modus Tollens','Sound, because both premises are true'],a:1,w:'“Approved part” is the middle term, and neither premise talks about all approved parts. Many approved parts may not be certified. That is the undistributed middle.',ch:9},
+{t:2,c:'All fish can swim. A trout is a fish. Therefore, a trout can swim. Is this argument valid, sound or both?',o:['Valid and sound','Valid but not sound','Sound but not valid','Neither'],a:0,w:'The form is valid and both premises are true, so it is sound. A sound argument is always valid.',ch:7},
+{t:2,c:'All tools in this shop are made of gold. This hammer is in this shop. Therefore, this hammer is made of gold.',o:['Valid and sound','Valid but not sound','Sound but not valid','Invalid'],a:1,w:'If the premises were true the conclusion would have to be true, so it is valid. The first premise is false, so it is not sound.',ch:7},
+{t:2,c:'Two late deliveries from a supplier this year. Conclusion: “This supplier will always deliver late.” What kind of reasoning is this, and how strong?',o:['Induction, and weak: the sample is tiny','Deduction, and certain','Induction, and strong: the pattern is clear','Abduction, and proven'],a:0,w:'From cases to a general claim is induction. Two cases cannot carry “always.” Strength depends on sample and evidence.',ch:10},
+{t:2,c:'The sensor gives no signal. A technician lists a loose wire, a blown fuse and a faulty sensor, and tests the fuse first because it is quickest. What kind of reasoning is she using?',o:['Abduction: best explanation, then test','Deduction: the answer is certain','Induction: a general rule from many cases','Circular reasoning'],a:0,w:'Abduction picks the most likely explanation and tests it first. A good guess is a place to test, not a proof.',ch:11},
+{t:2,c:'P is “The breaker is on.” Q is “The receptacles have power.” The breaker is on and the receptacles have no power. What is the truth value of “P AND Q”?',o:['False','True','Unknown','Both'],a:0,w:'AND is true only when both parts are true. Q is false, so P AND Q is false.',ch:6},
+{t:2,c:'“If the alarm sounds, we evacuate.” The alarm did not sound and we evacuated anyway, for a drill. Was the conditional statement broken?',o:['No. A conditional is false only when the IF part is true and the THEN part is false.','Yes. We evacuated without the alarm.','Yes. Conditionals work both ways.','It is neither true nor false.'],a:0,w:'IF…THEN only promises what happens when the IF part is true. When it is false, the statement is not broken.',ch:6},
+{t:3,c:'“You can’t trust her report on the invoices. She used to work in shipping.”',o:['Ad hominem','Straw man','False dilemma','Slippery slope'],a:0,w:'The reply attacks the person, not the report. The question is what the records show.',ch:12},
+{t:3,c:'Auditor: “We should check vendor invoices for purchase-order numbers.” Manager: “So you think every vendor is a crook?”',o:['Straw man','Ad hominem','Post hoc','Appeal to authority'],a:0,w:'The manager restated the proposal as something extreme and easy to attack. That is a straw man.',ch:12},
+{t:3,c:'“Either we replace the whole wiring system or we live with dead outlets forever.”',o:['False dilemma','Circular reasoning','Hasty generalization','Equivocation'],a:0,w:'Only two choices are offered when many exist: reset a ground-fault receptacle, repair one connection, replace one device.',ch:12},
+{t:3,c:'“We changed the filter on Monday and the furnace shut down on Tuesday. The new filter caused it.”',o:['Post hoc','Straw man','Slippery slope','Appeal to authority'],a:0,w:'After is not because. The shutdown history may have started before the filter change.',ch:12},
+{t:3,c:'“If we let one vendor correct an invoice late, every vendor will ignore our deadlines and the department will collapse.”',o:['Slippery slope','False dilemma','Ad hominem','Circular reasoning'],a:0,w:'A chain of bad results is claimed without evidence for each link.',ch:12},
+{t:3,c:'“The count is correct because the inventory system says so, and the system is right because it matches the count.”',o:['Circular reasoning','Post hoc','Equivocation','Hasty generalization'],a:0,w:'The conclusion is being used to prove itself. An independent physical count is what breaks the circle.',ch:12},
+{t:3,c:'“The regional manager says the panel is safe, so it is safe to work on.”',o:['Appeal to authority','Straw man','Undistributed middle','Denying the antecedent'],a:0,w:'Status is not a voltage test. Safety is established by verification, not by who says so.',ch:12},
+{t:3,c:'“The panel was checked. Anything that has been checked is safe to work on. So the panel is safe to work on.”',o:['Equivocation','Ad hominem','False dilemma','Post hoc'],a:0,w:'“Checked” first means someone looked at it, then means tested dead. One word, two meanings. That is equivocation.',ch:2},
+{t:3,c:'“Three invoices from Vendor A had errors. Every invoice Vendor A ever sends must be wrong.”',o:['Hasty generalization','Circular reasoning','Valid deduction','Slippery slope'],a:0,w:'A small sample cannot carry “every.” Look at how many invoices exist and how these three were chosen.',ch:10},
+{t:3,c:'“Jordan should lead the team because Jordan has the most years of experience.” What unstated premise must be true for this to work?',o:['The person with the most years of experience is the best choice to lead.','Jordan wants to lead the team.','The team has worked together before.','Experience can be measured in years.'],a:0,w:'Every argument with a gap hides a premise. Here: most experience means best leader. That is the claim to test.',ch:1},
+{t:3,c:'“The breaker for Panel B is off, so Panel B is safe.” What hidden premise does this need?',o:['The breaker is the only source of power to Panel B, and it is labeled correctly.','Panel B is new.','Someone else checked it yesterday.','Breakers never fail.'],a:0,w:'The argument assumes one source and a correct label. A mislabeled breaker or a second feed breaks it. Test before touch.',ch:5},
+{t:3,c:'“Payment was late because accounting is lazy.”',o:['An arbitrary explanation: a label, not a cause','A sufficient reason','A valid deduction','A truth table'],a:0,w:'A label is not a cause. A sufficient explanation names what actually happened: the invoice lacked a purchase-order number, for example.',ch:5},
+{t:3,c:'A test for a rare fault is right 99 times in 100. The fault exists in 1 of every 1,000 units. A unit tests positive. Is it most likely faulty?',o:['No. Most positives will be false alarms because the fault is so rare.','Yes. The test is 99 percent accurate.','Exactly 99 percent likely.','There is no way to reason about it.'],a:0,w:'Of 1,000 units, about 1 is faulty and about 10 good units test positive by mistake. The base rate matters more than the headline accuracy.',ch:10},
+{t:3,c:'“The odds of two failures in one family are 1 in 73 million, so this must be a crime.” What is wrong?',o:['It assumes the two events are independent and ignores how rare the other explanation is.','Nothing. Small odds prove guilt.','It is circular reasoning.','It is a straw man.'],a:0,w:'This is the prosecutor’s fallacy from the Case Studies. Ask what was assumed, and compare the two explanations.',ch:10}
+];
+function pool(t){return CARDS.filter(function(c){return c.t===t})}
+var S=null;
+function names(){var n=+$('np').value,h='';for(var i=0;i<n;i++){h+='<label>Player '+(i+1)+' name<br><input id="nm'+i+'" maxlength="20" value="'+['Ana','Ben','Cal','Dee','Eli','Fay'][i]+'"></label>'}$('names').innerHTML=h}
+$('np').onchange=names;names();
+function hallGet(){try{return JSON.parse(localStorage.getItem('gsuLogicBenchHall')||'[]')}catch(e){return []}}
+function hallAdd(r){var h=hallGet();h.push(r);try{localStorage.setItem('gsuLogicBenchHall',JSON.stringify(h.slice(-60)))}catch(e){}return h}
+function hallShow(el,mark){var h=hallGet();if(!h.length){el.innerHTML='<p>No tables yet. Be the first name on the board.</p>';return}
+ var t=h.filter(function(r){return r.mode==='term'}).sort(function(a,b){return b.score-a.score}).slice(0,10),e=h.filter(function(r){return r.mode==='endless'}).sort(function(a,b){return b.score-a.score}).slice(0,10);
+ function tb(rows,lab){if(!rows.length)return '';return '<table><tr><th>#</th><th>Table</th><th>'+lab+'</th><th>Tier</th><th>Players</th><th>Date</th></tr>'+rows.map(function(r,i){return '<tr'+(r.id===mark?' class="rank1"':'')+'><td>'+(i+1)+'</td><td>'+esc(r.town)+'</td><td>'+r.score+'</td><td>'+(r.tier||'')+'</td><td>'+r.players+'</td><td>'+r.date+'</td></tr>'}).join('')+'</table>'}
+ el.innerHTML=(t.length?'<h3>Standard Round</h3>'+tb(t,'Score'):'')+(e.length?'<h3>Endless Bench</h3>'+tb(e,'Cards right'):'')}
+function worldShow(el,data,mark){if(!data){el.innerHTML='<p style="font-size:.9rem">The world board is resting right now. Your device board still counts.</p>';return}
+ function tb(rows,lab){if(!rows||!rows.length)return '<p style="font-size:.9rem">No tables yet. Yours could be first.</p>';return '<table><tr><th>#</th><th>Table</th><th>'+lab+'</th><th>Tier</th><th>Players</th><th>Date</th></tr>'+rows.map(function(r,i){var me=mark&&r.town===mark.town&&r.value===mark.value;return '<tr'+(me?' class="rank1"':'')+'><td>'+(i+1)+'</td><td>'+esc(r.town)+'</td><td>'+r.value+'</td><td>'+(r.tier||'')+'</td><td>'+r.players+'</td><td>'+r.date+'</td></tr>'}).join('')+'</table>'}
+ el.innerHTML='<h3 style="font-size:1rem">Standard Round</h3>'+tb(data.term,'Score')+'<h3 style="font-size:1rem">Endless Bench</h3>'+tb(data.endless,'Cards right')}
+function worldGet(el,mark){try{fetch(LB+'/top?game='+GAME).then(function(r){return r.json()}).then(function(d){worldShow(el,d&&d.term?d:null,mark)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function worldPost(rec,el){try{fetch(LB+'/submit?game='+GAME,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).then(function(r){return r.json()}).then(function(d){if(d&&d.board){worldShow(el,d.board,{town:rec.town.replace(/[^A-Za-z0-9 '\-]/g,'').replace(/\s+/g,' ').trim().slice(0,28),value:rec.mode==='endless'?rec.weeks:rec.score});if(d.place){var p=$('place');if(p)p.textContent='Your table placed #'+d.place+' on the world board!'}}else worldGet(el)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function bestGet(){try{return +localStorage.getItem('gsuLogicBenchBest')||0}catch(e){return 0}}
+function bestSet(v){try{localStorage.setItem('gsuLogicBenchBest',v)}catch(e){}}
+function showBest(){var b=bestGet();$('best').textContent=b?'Your best: '+b+' cards':''}
+showBest();hallShow($('hall'));worldGet($('world'));
+function start(mode){
+ var n=+$('np').value;S={mode:mode,town:($('town').value||'The Clear Thinkers').slice(0,28),players:[],turn:0,lives:3,right:0,queue:[],seen:{}};
+ for(var i=0;i<n;i++)S.players.push({name:($('nm'+i).value||('Player '+(i+1))).slice(0,20),pts:0,got:[0,0,0,0],had:[0,0,0,0]});
+ if(mode==='term'){
+  // two cards per player per tier, dealt in tier order, no card twice in a round
+  [1,2,3].forEach(function(t){var p=shuffle(pool(t)),k=0;for(var r=0;r<2;r++)for(var i=0;i<n;i++){S.queue.push({card:p[k%p.length],who:i});k++}});
+ }
+ $('setup').classList.add('hide');$('end').classList.add('hide');$('game').classList.remove('hide');deal();
+}
+function nextEndless(){
+ var t=S.right<5?1:(S.right<12?(Math.random()<.5?1:2):(Math.random()<.4?2:3));
+ var p=pool(t).filter(function(c){return !S.seen[CARDS.indexOf(c)]});
+ if(!p.length){pool(t).forEach(function(c){delete S.seen[CARDS.indexOf(c)]});p=pool(t)}
+ var c=p[Math.floor(Math.random()*p.length)];S.seen[CARDS.indexOf(c)]=1;return {card:c,who:S.turn%S.players.length};
+}
+function render(active){
+ $('lbl').textContent=S.town+(S.mode==='term'?' · Card '+(S.turn+1)+' of '+S.queue.length:' · Endless Bench · '+S.right+' right');
+ $('lives').textContent=S.mode==='endless'?Array(S.lives+1).join('♥ ')+Array(4-S.lives).join('♡ '):'';
+ $('players').innerHTML=S.players.map(function(p,i){return '<div class="pl'+(i===active?' active':'')+'"><h3>'+esc(p.name)+'</h3><div class="big">'+p.pts+' pts</div><small>Good '+p.got[1]+'/'+p.had[1]+' · Better '+p.got[2]+'/'+p.had[2]+' · Best '+p.got[3]+'/'+p.had[3]+'</small></div>'}).join('');
+}
+var CUR=null;
+function deal(){
+ if(S.mode==='term'&&S.turn>=S.queue.length)return finish();
+ CUR=S.mode==='term'?S.queue[S.turn]:nextEndless();
+ var c=CUR.card,p=S.players[CUR.who];render(CUR.who);
+ var tag=['','<span class="tag">GOOD · SORT IT</span>','<span class="tag b">BETTER · TEST IT</span>','<span class="tag x">BEST · CATCH IT</span>'][c.t];
+ var q=c.o===SORT?'What is it?':'';
+ var order=shuffle(c.o.map(function(o,i){return i}));
+ $('table').innerHTML='<p><b>'+esc(p.name)+'</b>, this card is yours. '+tag+'</p><div class="claim">'+esc(c.c)+'</div>'+(q?'<p><b>'+q+'</b></p>':'')+order.map(function(i){return '<button class="opt" id="o'+i+'" onclick="answer('+i+')">'+esc(c.o[i])+'</button>'}).join('')+'<div id="why"></div>';
+ if(window.innerWidth<700&&S.turn>0)$('table').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function answer(i){
+ var c=CUR.card,p=S.players[CUR.who],ok=i===c.a,pts=[0,1,2,3][c.t];
+ c.o.forEach(function(o,k){var b=$('o'+k);b.disabled=true;if(k===c.a)b.classList.add('right');else if(k===i)b.classList.add('wrong')});
+ p.had[c.t]++;if(ok){p.got[c.t]++;p.pts+=pts;S.right++}else if(S.mode==='endless')S.lives--;
+ render(CUR.who);
+ $('why').innerHTML='<div class="teach"><b>'+(ok?'Right. +'+pts+(pts>1?' points':' point'):'Not this time.')+'</b> '+esc(c.w)+' <i>(Chapter '+c.ch+')</i></div><button onclick="nxt()">'+((S.mode==='endless'&&S.lives<=0)?'See how your table did':'Next card')+'</button>';
+}
+function nxt(){S.turn++;if(S.mode==='endless'&&S.lives<=0)return finish();deal()}
+function ranking(){
+ var r=S.players.slice().sort(function(a,b){return b.pts-a.pts}),out=[],place=0,last=null;
+ r.forEach(function(p,i){if(p.pts!==last){place=i+1;last=p.pts}out.push('<tr'+(place===1?' class="rank1"':'')+'><td>'+place+'</td><td>'+esc(p.name)+'</td><td>'+p.pts+'</td><td>'+p.got[1]+'/'+p.had[1]+'</td><td>'+p.got[2]+'/'+p.had[2]+'</td><td>'+p.got[3]+'/'+p.had[3]+'</td></tr>')});
+ return '<h3>Player ranking</h3><table><tr><th>#</th><th>Player</th><th>Points</th><th>Good</th><th>Better</th><th>Best</th></tr>'+out.join('')+'</table><p style="font-size:.85rem">Player names stay on this screen. Only the table name goes on the boards.</p>';
+}
+function finish(){
+ $('game').classList.add('hide');var e=$('end');e.classList.remove('hide');var id=Date.now();
+ var date=new Date().toISOString().slice(0,10),n=S.players.length;
+ if(S.mode==='endless'){
+  var b=bestGet();if(S.right>b)bestSet(S.right);
+  hallAdd({id:id,mode:'endless',town:S.town,score:S.right,tier:'',players:n,date:date});
+  e.innerHTML='<div class="endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros"><div><h2>'+esc(S.town)+' got '+S.right+' cards right</h2><p>'+(S.right>b?'A new best for this device!':'Your best so far: '+b+' cards.')+'</p></div></div><div class="teach"><b>Talk it over:</b> which card cost your table a life? Name the chapter that teaches it, and read that section together.</div>'+ranking()+'<h3>Top tables everywhere</h3><p class="big" id="place"></p><div id="world2"></div><h3>On this device</h3><div id="hall2"></div><button onclick="again()">Play again</button>';
+  hallShow($('hall2'),id);if(S.right>0)worldPost({mode:'endless',town:S.town,weeks:S.right,players:n},$('world2'));else worldGet($('world2'));return}
+ function rate(t){var g=0,h=0;S.players.forEach(function(p){g+=p.got[t];h+=p.had[t]});return h?g/h:0}
+ var good=rate(1)>=.8,better=good&&rate(2)>=.75,best=better&&rate(3)>=.7;
+ var tier=best?'Best':better?'Better':good?'Good':'';
+ var score=S.players.reduce(function(s,p){return s+p.pts},0)+(best?50:better?25:good?10:0);
+ hallAdd({id:id,mode:'term',town:S.town,score:score,tier:tier,players:n,date:date});
+ e.innerHTML='<h2>'+esc(S.town)+': the round is over</h2><div class="tiers"><div class="tier'+(good?' won':'')+'"><b>GOOD</b><br>The table sorted 80% of its statements right.</div><div class="tier'+(better?' won':'')+'"><b>BETTER</b><br>Good, and 75% of the form tests right.</div><div class="tier'+(best?' won':'')+'"><b>BEST</b><br>Better, and 70% of the fallacies and missing premises caught.</div></div><p class="big">Table score: '+score+' '+tier+'</p><p style="font-size:.9rem">Table score = every player’s points (Good 1, Better 2, Best 3 per card) + a bonus for the highest rung reached (Good 10, Better 25, Best 50).</p><div class="teach"><b>Talk it over:</b> which card started the best argument at your table? Who changed their mind, and what changed it? '+(best?'Your table reached Best. Try the Endless Bench next.':'Play again and climb one more rung.')+'</div>'+ranking()+'<h3>Top tables everywhere</h3><p class="big" id="place"></p><div id="world2"></div><h3>On this device</h3><div id="hall2"></div><button onclick="again()">Play again</button>';
+ hallShow($('hall2'),id);if(score>0)worldPost({mode:'term',town:S.town,score:score,tier:tier,players:n},$('world2'));else worldGet($('world2'));
+}
+function again(){$('end').classList.add('hide');$('setup').classList.remove('hide');hallShow($('hall'));worldGet($('world'));showBest()}
+</script>
+</body>
+</html>
