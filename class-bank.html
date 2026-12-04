@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Class Bank: A Free Money Game for 2 to 6 Players | Global Sovereign University</title>
+<meta name="description" content="Take a job, collect your pay, pay rent and bills, save at the Bank Window, sell on Market Day and vote on the Common Pot. A free money game from The Little Economy, by Global Sovereign University.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/class-bank.html">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:22px 18px 60px}
+.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#D4AF37}
+h1{font-family:Georgia,serif;font-size:2.2rem;color:#D4AF37;margin:6px 0}
+h2{font-family:Georgia,serif;color:#D4AF37;font-size:1.35rem;margin-bottom:8px}
+h3{font-family:Georgia,serif;color:#F5F1E8;font-size:1.1rem;margin:10px 0 6px}
+p{margin-bottom:8px}
+.sub{color:rgba(245,241,232,.75);margin-bottom:16px}
+.card{background:#000;border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.teach{border-left:4px solid #C8102E;padding:10px 14px;background:rgba(200,16,46,.07);border-radius:6px;margin:10px 0;font-size:.95rem}
+.teach b{color:#D4AF37}
+button{font:inherit;font-weight:700;border-radius:8px;border:2px solid #D4AF37;background:#D4AF37;color:#000;padding:10px 18px;cursor:pointer;margin:4px 6px 4px 0}
+button.alt{background:#000;color:#D4AF37}
+button.red{background:#C8102E;border-color:#C8102E;color:#fff}
+button:disabled{opacity:.4;cursor:default}
+input,select{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid #D4AF37;background:#000;color:#F5F1E8;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pl{border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:12px}
+.pl.active{border:2px solid #D4AF37;box-shadow:0 0 0 3px rgba(212,175,55,.15)}
+.pl h3{margin-top:0}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:.95rem}
+.big{font-size:1.25rem;font-weight:800;color:#D4AF37}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{border-bottom:1px solid rgba(212,175,55,.2);padding:6px 4px;text-align:left}
+th{color:#D4AF37}
+.step{display:inline-flex;align-items:center;gap:6px}
+.step button{padding:4px 12px;margin:0}
+.pill{display:inline-block;border:1px solid #D4AF37;border-radius:999px;padding:2px 10px;font-size:.8rem;color:#D4AF37;margin:2px}
+.pill.on{background:#D4AF37;color:#000}
+.pot{font-size:1.1rem}
+.surprise{border:2px dashed #C8102E;border-radius:10px;padding:14px;margin:10px 0}
+.tiers{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.tier{flex:1;min-width:150px;border:1px solid rgba(212,175,55,.35);border-radius:10px;padding:10px;text-align:center}
+.tier.won{background:#D4AF37;color:#000}
+.endless{display:flex;gap:14px;align-items:center}
+.endless img{width:96px;height:auto;border-radius:50%}
+.log{max-height:220px;overflow:auto;font-size:.88rem}
+.hide{display:none}
+a{color:#D4AF37}
+.btn-plan{display:inline-block;border:2px solid #D4AF37;border-radius:8px;padding:10px 16px;font-weight:700;text-decoration:none}
+.rank1{color:#D4AF37;font-weight:800}
+footer{margin-top:24px;font-size:.85rem;color:rgba(245,241,232,.6)}
+@media(max-width:600px){h1{font-size:1.7rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="eyebrow">From the book The Little Economy</div>
+<h1>The Class Bank</h1>
+<p class="sub">A free money game for 2 to 6 players on one screen. Take a job, collect your pay, pay rent and bills, save at the Bank Window, sell on Market Day and vote on the Common Pot. Pass the device around the table. No login, no cost.</p>
+
+<div id="setup" class="card">
+<h2>Build your town</h2>
+<p>Name your town, choose how many citizens are playing, and pick a game.</p>
+<div class="grid" style="margin-bottom:10px">
+<div><label>Town name<br><input id="town" value="Little Economy Land"></label></div>
+<div><label>Players<br><select id="np"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
+</div>
+<div class="teach" style="border-left-color:#D4AF37"><b>Three is the sweet spot.</b> One saver, one spender, one seller who prices it just right. Every finished game is ranked against towns everywhere, and only one tops the Hall of Fame. Think your three can beat it?</div>
+<div id="names" class="grid"></div>
+<h3>Choose your road</h3>
+<div class="grid">
+<div class="pl"><h3>The Four-Week Term</h3><p>Play one month of Little Economy Land and climb the Trifurcation Road: <b>Good</b>, <b>Better</b>, <b>Best</b>.</p><button onclick="start('term')">Start the Term</button></div>
+<div class="pl endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros, GSU's never-ending challenge"><div><h3>The Endless Town</h3><p>Prices rise every few weeks and surprises grow. How many weeks can your town hold together?</p><button class="red" onclick="start('endless')">Start Endless</button><div id="best" style="font-size:.85rem;margin-top:4px"></div></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>The Hall of Fame</h2><h3>Top towns everywhere</h3><p style="font-size:.9rem">Every finished game from every family and class that plays. Only town names are shown, never a player's name.</p><div id="world"></div><h3>On this device</h3><div id="hall"></div></div>
+<p><a class="btn-plan" href="class-bank-lesson-plan.pdf" download>Download the free parent and teacher lesson plan (PDF)</a></p>
+<div class="teach"><b>How it works.</b> Each week has five stops: Payday, Rent Day, the Bank Window, Market Day and a Surprise. Then you close the books. Everyone earns the same base pay of 6 Bridges, just like Room 12. What you do with it is up to you.</div>
+</div>
+
+<div id="game" class="hide">
+<div class="card">
+<div class="row"><div><div class="eyebrow" id="weekLabel">Week 1</div><h2 id="phaseTitle">Payday</h2></div><div style="text-align:right"><div class="pot">Common Pot: <span class="big" id="pot">0</span> Bridges</div><div style="font-size:.85rem" id="prices"></div></div></div>
+<div id="phase"></div>
+</div>
+<div class="grid" id="players"></div>
+<div class="card"><h3>The town ledger</h3><div class="log" id="log"></div></div>
+</div>
+
+<div id="end" class="card hide"></div>
+
+<footer>
+<p><a href="class-bank-lesson-plan.pdf" download>Free lesson plan for parents and teachers (PDF)</a></p>
+<p>The Class Bank comes from <b>The Little Economy: How One Classroom Built a Town with Its Own Money</b>, by Dr. Gene A Constant. <a href="https://read.globalsovereignuniversity.org/the-little-economy.html">Read Chapter One free</a>. Questions about any money word? <a href="https://globalsovereignuniversity.org/geno">Ask GENO</a>, the free GSU tutor.</p>
+<p>The play money in this game has no value outside the game. Global Sovereign University is a tuition-free 501(c)(3) nonprofit.</p>
+</footer>
+</div>
+<script>
+var JOBS=['Banker','Mint Keeper','Market Crier','Gardener','Librarian','Messenger'];
+var GOODS=['bracelets','cookies','paper stars','bookmarks','paintings','lemonade'];
+var S={};
+function $(i){return document.getElementById(i)}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function names(){var n=+$('np').value,h='';for(var i=0;i<n;i++){h+='<div><label>Player '+(i+1)+' name<br><input id="nm'+i+'" value="'+['Theo','Imani','Jasper','Mina','Priya','Lucas'][i]+'"></label><small>Job: '+JOBS[i]+'</small></div>'}$('names').innerHTML=h}
+$('np').onchange=names;names();
+function hallGet(){try{return JSON.parse(localStorage.getItem('gsuClassBankHall')||'[]')}catch(e){return []}}
+function hallAdd(r){var h=hallGet();h.push(r);try{localStorage.setItem('gsuClassBankHall',JSON.stringify(h.slice(-60)))}catch(e){}return h}
+function hallShow(el,mark){var h=hallGet();if(!h.length){el.innerHTML='<p>No towns yet. Be the first name on the board.</p>';return}
+ var t=h.filter(function(r){return r.mode==='term'}).sort(function(a,b){return b.score-a.score}).slice(0,10),e=h.filter(function(r){return r.mode==='endless'}).sort(function(a,b){return b.weeks-a.weeks}).slice(0,5);
+ var row=function(r,i,v){return '<tr'+(r.id===mark?' class="rank1"':'')+'><td>'+(i+1)+'</td><td>'+esc(r.town)+'</td><td>'+esc(r.top)+'</td><td>'+v+'</td><td>'+esc(r.date)+'</td></tr>'};
+ el.innerHTML=(t.length?'<h3>Four-Week Term: top towns</h3><table><tr><th>#</th><th>Town</th><th>Top citizen</th><th>Score</th><th>Date</th></tr>'+t.map(function(r,i){return row(r,i,r.score+' '+r.tier)}).join('')+'</table>':'')+(e.length?'<h3>Endless Town: longest runs</h3><table><tr><th>#</th><th>Town</th><th>Top citizen</th><th>Weeks</th><th>Date</th></tr>'+e.map(function(r,i){return row(r,i,r.weeks)}).join('')+'</table>':'')}
+var LB='https://gsu-leaderboard.geneconstant36.workers.dev';
+function worldShow(el,data,mark){if(!data){el.innerHTML='<p style="font-size:.9rem">The world board is resting right now. Your device board still counts.</p>';return}
+ var row=function(r,i,v){return '<tr'+(mark&&r.town===mark.town&&r.value===mark.value?' class="rank1"':'')+'><td>'+(i+1)+'</td><td>'+esc(r.town)+'</td><td>'+v+'</td><td>'+r.players+'</td><td>'+esc(r.date)+'</td></tr>'};
+ var t=data.term||[],e=data.endless||[];
+ el.innerHTML=(t.length?'<table><tr><th>#</th><th>Four-Week Term town</th><th>Score</th><th>Players</th><th>Date</th></tr>'+t.map(function(r,i){return row(r,i,r.value+(r.tier?' ('+r.tier+')':''))}).join('')+'</table>':'<p>No towns on the world board yet. Yours could be the first.</p>')+(e.length?'<table style="margin-top:8px"><tr><th>#</th><th>Endless Town</th><th>Weeks</th><th>Players</th><th>Date</th></tr>'+e.map(function(r,i){return row(r,i,r.value)}).join('')+'</table>':'')}
+function worldGet(el,mark){try{fetch(LB+'/top?game=class-bank').then(function(r){return r.json()}).then(function(d){worldShow(el,d,mark)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function worldPost(rec,el){try{fetch(LB+'/submit?game=class-bank',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).then(function(r){return r.json()}).then(function(d){if(d&&d.board){worldShow(el,d.board,{town:rec.town.replace(/[^A-Za-z0-9 '\-]/g,'').replace(/\s+/g,' ').trim().slice(0,28),value:rec.mode==='endless'?rec.weeks:rec.score});if(d.place){var p=document.getElementById('place');if(p)p.textContent='Your town placed #'+d.place+' on the world board!'}}else worldGet(el)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function cscore(p){return p.cash+p.save+5*p.stars}
+function bestGet(){try{return +localStorage.getItem('gsuClassBankBest')||0}catch(e){return 0}}
+function bestSet(v){try{localStorage.setItem('gsuClassBankBest',v)}catch(e){}}
+(function(){var b=bestGet();if(b)$('best').textContent='Your best: '+b+' weeks'})();hallShow($('hall'));worldGet($('world'));
+function start(mode){
+ var n=+$('np').value;S={mode:mode,town:$('town').value||'Little Economy Land',week:1,pot:0,rent:2,bill:1,tax:1,pay:6,rescues:0,players:[],log:[]};
+ for(var i=0;i<n;i++)S.players.push({name:($('nm'+i).value||('Player '+(i+1))).slice(0,20),job:JOBS[i],good:GOODS[i],cash:0,save:0,stars:0,make:1,price:3,treat:false,earned:0,broke:false});
+ $('setup').classList.add('hide');$('end').classList.add('hide');$('game').classList.remove('hide');payday();
+}
+function L(t){S.log.unshift('Week '+S.week+': '+t);$('log').innerHTML=S.log.slice(0,80).map(esc).join('<br>')}
+function render(active){
+ $('weekLabel').textContent=S.town+' · Week '+S.week+(S.mode==='term'?' of 4':' · Endless');$('pot').textContent=S.pot;
+ $('prices').textContent='Rent '+S.rent+' · Bills '+S.bill+' · Tax '+S.tax+' · Pay '+S.pay;
+ $('players').innerHTML=S.players.map(function(p,i){return '<div class="pl'+(i===active?' active':'')+'"><h3>'+esc(p.name)+'</h3><div class="row"><span>'+p.job+'</span><span>sells '+p.good+'</span></div><div class="row"><span>Cash</span><span class="big">'+p.cash+'</span></div><div class="row"><span>Savings</span><span class="big">'+p.save+'</span></div><div class="row"><span>Stars</span><span>'+'★'.repeat(p.stars)+(p.stars?'':'none yet')+'</span></div></div>'}).join('');
+}
+function phase(title,html){$('phaseTitle').textContent=title;$('phase').innerHTML=html}
+function payday(){
+ var lines=[];
+ S.players.forEach(function(p){var interest=Math.floor(p.save/5);p.save+=interest;p.cash+=S.pay;var t=Math.min(S.tax,p.cash);p.cash-=t;S.pot+=t;
+  lines.push('<tr><td>'+esc(p.name)+'</td><td>+'+S.pay+'</td><td>-'+t+'</td><td>'+(interest?'+'+interest:'0')+'</td></tr>');
+  L(p.name+' was paid '+S.pay+', paid '+t+' tax'+(interest?', earned '+interest+' interest':''));});
+ render(-1);
+ phase('Payday','<p>Every citizen did a job that helps the town. Here is what came in.</p><table><tr><th>Citizen</th><th>Pay</th><th>Tax to the Common Pot</th><th>Interest on savings</th></tr>'+lines.join('')+'</table><div class="teach"><b>Chapter 3:</b> pay is what the town gives back for work it needs done. <b>Chapter 5:</b> the bank pays 1 Bridge of interest for every 5 you leave in savings for a whole week.</div><button onclick="rentDay()">Go to Rent Day</button>');
+}
+function rentDay(){
+ var lines=[],due=S.rent+S.bill;
+ S.players.forEach(function(p){
+  var fromCash=Math.min(p.cash,due),left=due-fromCash;p.cash-=fromCash;var fromSave=Math.min(p.save,left);p.save-=fromSave;left-=fromSave;var note=fromSave?'used '+fromSave+' from savings':'paid from cash';
+  if(left>0){ if(S.pot>=left){S.pot-=left;S.rescues++;note='<b style="color:#C8102E">Common Pot paid '+left+'</b>';L('The Common Pot rescued '+p.name+' with '+left);} else {p.broke=true;note='<b style="color:#C8102E">could not pay</b>';} }
+  lines.push('<tr><td>'+esc(p.name)+'</td><td>'+due+'</td><td>'+note+'</td></tr>');L(p.name+' paid rent and bills of '+due);
+ });
+ render(-1);
+ if(S.players.some(function(p){return p.broke}))return finish();
+ phase('Rent Day','<p>Rent is '+S.rent+' and bills are '+S.bill+'. Needs come first.</p><table><tr><th>Citizen</th><th>Due</th><th>How it was paid</th></tr>'+lines.join('')+'</table><div class="teach"><b>Chapter 4:</b> rent and bills come first. A plan tells your money where to go before the money is gone. Savings are your safety net when cash runs short.</div><button onclick="bank(0)">Open the Bank Window</button>');
+}
+function bank(i){
+ if(i>=S.players.length)return market(0);
+ var p=S.players[i];p._dep=0;render(i);
+ phase('The Bank Window','<p><b>'+esc(p.name)+'</b>, it is your turn at the window. You have <b>'+p.cash+'</b> cash and <b>'+p.save+'</b> in savings.</p><p>Move Bridges into savings (plus) or take them out (minus).</p><div class="step"><button class="alt" onclick="dep('+i+',-1)">−</button><span class="big" id="dep">0</span><button class="alt" onclick="dep('+i+',1)">+</button></div><p id="depnote" style="margin-top:6px"></p><div class="teach"><b>Chapter 5:</b> saving is waiting on purpose. Keep enough cash for Market Day supplies and maybe a treat. Six Bridges in savings is a good emergency fund.</div><button onclick="bankOk('+i+')">Done, next citizen</button>');
+ depShow(i);
+}
+function dep(i,d){var p=S.players[i];var v=p._dep+d;if(v>p.cash||-v>p.save)return;p._dep=v;depShow(i)}
+function depShow(i){var p=S.players[i];$('dep').textContent=(p._dep>0?'+':'')+p._dep;$('depnote').textContent='After this: cash '+(p.cash-p._dep)+', savings '+(p.save+p._dep)}
+function bankOk(i){var p=S.players[i];p.cash-=p._dep;p.save+=p._dep;if(p._dep)L(p.name+(p._dep>0?' deposited ':' withdrew ')+Math.abs(p._dep));bank(i+1)}
+function market(i){
+ if(i>=S.players.length)return marketRun();
+ var p=S.players[i];p.make=Math.min(p.make,p.cash);p.treat=false;render(i);
+ phase('Market Day: plan','<p><b>'+esc(p.name)+'</b>, you sell <b>'+p.good+'</b>. Each one costs 1 Bridge in supplies. Cash: <b>'+p.cash+'</b>.</p><p>How many will you make? <span class="step"><button class="alt" onclick="mk('+i+',-1)">−</button><span class="big" id="mk">'+p.make+'</span><button class="alt" onclick="mk('+i+',1)">+</button></span></p><p>Your price each: <span class="step"><button class="alt" onclick="pr('+i+',-1)">−</button><span class="big" id="pr">'+p.price+'</span><button class="alt" onclick="pr('+i+',1)">+</button></span> Bridges</p><p><label><input type="checkbox" style="width:auto" id="treat"> Buy a treat for 3 Bridges and earn a star (a want, not a need)</label></p><div class="teach"><b>Chapter 6:</b> a lower price sells sooner, a higher price earns more if someone will pay it. <b>Chapter 7:</b> profit is what is left after your costs.</div><button onclick="mkOk('+i+')">Done, next citizen</button>');
+}
+function mk(i,d){var p=S.players[i];var v=p.make+d;if(v<0||v>3||v>p.cash)return;p.make=v;$('mk').textContent=v}
+function pr(i,d){var p=S.players[i];var v=p.price+d;if(v<1||v>6)return;p.price=v;$('pr').textContent=v}
+function mkOk(i){var p=S.players[i];var t=$('treat').checked;if(t&&p.cash-p.make<3){alert('You need 3 Bridges left after supplies to buy a treat.');return}p.treat=t;p.cash-=p.make;p._stock=p.make;p._sold=0;p._income=0;if(t){p.cash-=3;S.pot+=0;p.stars++;L(p.name+' bought a treat')}market(i+1)}
+function marketRun(){
+ var mood=S._mood||0;S._mood=0;var buyers=rnd(4,7)+S.players.length+mood,lines=[];
+ for(var b=0;b<buyers;b++){var max=rnd(1,6);var pick=null;S.players.forEach(function(p){if(p._stock>p._sold&&p.price<=max&&(!pick||p.price<pick.price||(p.price===pick.price&&Math.random()<.5)))pick=p});if(pick){pick._sold++;pick._income+=pick.price;pick.cash+=pick.price}}
+ S.players.forEach(function(p){var profit=p._income-p.make;p.earned+=profit;lines.push('<tr><td>'+esc(p.name)+'</td><td>'+p.make+' at '+p.price+'</td><td>'+p._sold+'</td><td>'+p._income+'</td><td>'+(profit>=0?'+':'')+profit+'</td></tr>');L(p.name+' sold '+p._sold+' '+p.good+' for '+p._income+' (profit '+profit+')')});
+ render(-1);
+ phase('Market Day: results','<p>'+buyers+' shoppers came to Market Day'+(mood<0?' (rain kept some away)':mood>0?' (good news brought extra shoppers)':'')+'.</p><table><tr><th>Seller</th><th>Made / price</th><th>Sold</th><th>Took in</th><th>Profit</th></tr>'+lines.join('')+'</table><div class="teach"><b>Chapter 6:</b> prices carry news. If your goods did not sell, your price may be higher than what shoppers would pay, or too many sellers made too much.</div><button onclick="surprise()">Draw a Surprise</button>');
+}
+var CARDS=[
+ {t:'The window broke!',d:'A ball cracked the classroom window. The repair costs 6 Bridges from the Common Pot.',f:function(){return potPay(6)}},
+ {t:'Rain on Market Day',d:'Next week, fewer shoppers will come to the market.',f:function(){S._mood=-3;return ''}},
+ {t:'Good news travels',d:'A neighbor told friends about your market. Next week brings extra shoppers.',f:function(){S._mood=3;return ''}},
+ {t:'Messy desk fine',d:'Every citizen pays a fine of 1 Bridge into the Common Pot for a messy room.',f:function(){S.players.forEach(function(p){var x=Math.min(1,p.cash);p.cash-=x;S.pot+=x});return 'The fines went into the Common Pot.'}},
+ {t:'Supplies on sale',d:'Supply prices dropped. Everyone gets 1 Bridge back.',f:function(){S.players.forEach(function(p){p.cash+=1});return ''}},
+ {t:'Field trip fund',d:'The town needs 4 Bridges for a field trip bus from the Common Pot. Everyone who goes earns a star.',f:function(){var r=potPay(4);S.players.forEach(function(p){p.stars++});return r}},
+ {t:'Lost lunch money',d:'One citizen lost 2 Bridges on the playground.',f:function(){var p=S.players[rnd(0,S.players.length-1)];var x=Math.min(2,p.cash);p.cash-=x;var y=Math.min(2-x,p.save);p.save-=y;return esc(p.name)+' lost '+(x+y)+' Bridges.'}},
+ {t:'A quiet week',d:'Nothing went wrong. A calm week is a good time to save.',f:function(){return ''}}
+];
+function potPay(n){if(S.pot>=n){S.pot-=n;return 'The Common Pot paid '+n+'.'}var short=n-S.pot;S.pot=0;var each=Math.ceil(short/S.players.length),msg=[];S.players.forEach(function(p){var x=Math.min(each,p.cash);p.cash-=x;var y=Math.min(each-x,p.save);p.save-=y});return 'The Common Pot was short by '+short+', so every citizen chipped in '+each+'.'}
+function surprise(){
+ var n=S.mode==='endless'&&S.week>6?2:1,html='';
+ for(var k=0;k<n;k++){var c=CARDS[rnd(0,CARDS.length-1)];var r=c.f();html+='<div class="surprise"><h3>'+c.t+'</h3><p>'+c.d+'</p><p>'+r+'</p></div>';L('Surprise: '+c.t)}
+ render(-1);
+ phase('A Surprise',html+'<div class="teach"><b>Chapters 8 and 9:</b> surprises happen in every economy. The Common Pot and your own savings turn a surprise into a lesson instead of a disaster.</div><button onclick="closeBooks()">Close the books</button>');
+}
+function closeBooks(){
+ var rows=S.players.map(function(p){return '<tr><td>'+esc(p.name)+'</td><td>'+p.cash+'</td><td>'+p.save+'</td><td>'+(p.cash+p.save)+'</td><td>'+p.stars+'</td></tr>'}).join('');
+ var vote=S.week%4===0&&S.pot>=2*S.players.length;
+ render(-1);
+ phase('Closing the Books','<table><tr><th>Citizen</th><th>Cash</th><th>Savings</th><th>Total</th><th>Stars</th></tr>'+rows+'</table><p>Common Pot: <b>'+S.pot+'</b> Bridges.</p>'+(vote?'<div class="surprise"><h3>Town vote: a class party?</h3><p>A party costs '+(2*S.players.length)+' Bridges from the Common Pot and gives every citizen a star. Or keep the money for emergencies. Each citizen votes.</p><div id="votes">'+S.players.map(function(p,i){return '<span class="pill" id="v'+i+'" onclick="this.classList.toggle(\'on\')">'+esc(p.name)+': yes</span>'}).join('')+'</div><p style="font-size:.85rem">Tap your name to vote yes. Untapped means no.</p></div>':'')+'<div class="teach"><b>Chapter 10:</b> closing the books means counting what happened and telling the truth about it.</div><button onclick="nextWeek('+(vote?1:0)+')">'+(S.mode==='term'&&S.week>=4?'See how the town did':'Start the next week')+'</button>');
+}
+function nextWeek(v){
+ if(v){var yes=S.players.filter(function(p,i){return $('v'+i).classList.contains('on')}).length;if(yes>S.players.length/2){S.pot-=2*S.players.length;S.players.forEach(function(p){p.stars++});L('The town voted '+yes+' to '+(S.players.length-yes)+' for a party')}else L('The town voted to keep the Common Pot')}
+ if(S.mode==='term'&&S.week>=4)return finish();
+ S.week++;
+ if(S.mode==='endless'&&S.week%3===1){S.rent++;if(S.week%6===1)S.bill++;L('Prices rose: rent is now '+S.rent+', bills '+S.bill)}
+ payday();
+}
+function finish(){
+ $('game').classList.add('hide');var e=$('end');e.classList.remove('hide');
+ var broke=S.players.some(function(p){return p.broke});
+ var ranked=S.players.slice().sort(function(a,b){return cscore(b)-cscore(a)}),top=ranked[0];
+ var rankHtml='<h3>Citizen rankings</h3><p style="font-size:.9rem">Score = cash + savings + 5 for every star.</p><table><tr><th>Place</th><th>Citizen</th><th>Score</th></tr>'+ranked.map(function(p,i){var pl=ranked.findIndex(function(q){return cscore(q)===cscore(p)});return '<tr'+(pl===0?' class="rank1"':'')+'><td>'+['1st','2nd','3rd','4th','5th','6th'][pl]+(ranked.filter(function(q){return cscore(q)===cscore(p)}).length>1?' (tie)':'')+'</td><td>'+esc(p.name)+(pl===0?' · Citizen of the Term':'')+'</td><td>'+cscore(p)+'</td></tr>'}).join('')+'</table>';
+ var id=Date.now(),d=new Date().toLocaleDateString();
+ if(S.mode==='endless'){var weeks=broke?S.week-1:S.week;var b=bestGet();if(weeks>b)bestSet(weeks);hallAdd({id:id,mode:'endless',town:S.town,top:top.name,weeks:weeks,date:d});var wrec={mode:'endless',town:S.town,weeks:weeks,players:S.players.length};
+  e.innerHTML='<div class="endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros"><div><h2>'+esc(S.town)+' held together for '+weeks+' weeks</h2><p>'+(weeks>b?'A new best for this device!':'Your best so far: '+b+' weeks.')+'</p></div></div><p>Rent had risen to '+S.rent+' and bills to '+S.bill+'. When prices rise and pay does not, saving early is what keeps a town standing.</p>'+rankHtml+'<h3>Top towns everywhere</h3><p class="big" id="place"></p><div id="world2"></div><h3>On this device</h3><div id="hall2"></div><button onclick="again()">Play again</button>';hallShow($('hall2'),id);if(weeks>0)worldPost(wrec,$('world2'));else worldGet($('world2'));return}
+ var good=!broke&&S.rescues===0,better=good&&S.players.every(function(p){return p.save>=6}),best=better&&S.players.every(function(p){return p.stars>=2})&&S.pot>=3;
+ var tier=best?'(Best)':better?'(Better)':good?'(Good)':'',score=S.players.reduce(function(a,p){return a+cscore(p)},0)+S.pot+(best?50:better?25:good?10:0);
+ hallAdd({id:id,mode:'term',town:S.town,top:top.name,score:score,tier:tier,date:d});var wrec={mode:'term',town:S.town,score:score,tier:tier.replace(/[()]/g,''),players:S.players.length};
+ e.innerHTML='<h2>'+esc(S.town)+': the term is over</h2><div class="tiers"><div class="tier'+(good?' won':'')+'"><b>GOOD</b><br>Everyone paid their own rent and bills every week.</div><div class="tier'+(better?' won':'')+'"><b>BETTER</b><br>Good, and every citizen ended with 6 or more in savings.</div><div class="tier'+(best?' won':'')+'"><b>BEST</b><br>Better, every citizen earned 2 stars, and the Common Pot kept 3 or more.</div></div><table><tr><th>Citizen</th><th>Cash</th><th>Savings</th><th>Stars</th><th>Market profit</th></tr>'+S.players.map(function(p){return '<tr><td>'+esc(p.name)+'</td><td>'+p.cash+'</td><td>'+p.save+'</td><td>'+p.stars+'</td><td>'+p.earned+'</td></tr>'}).join('')+'</table><div class="teach"><b>Talk it over:</b> who saved first and spent later? Who set prices that sold? What would you change next term? '+(best?'Your town reached Best. Try the Endless Town next.':'Play again and climb one more rung.')+'</div><p class="big">Town score: '+score+' '+tier+'</p><p style="font-size:.9rem">Town score = every citizen\'s score + the Common Pot + a bonus for the highest rung reached (Good 10, Better 25, Best 50).</p>'+rankHtml+'<h3>Top towns everywhere</h3><p class="big" id="place"></p><div id="world2"></div><h3>On this device</h3><div id="hall2"></div><button onclick="again()">Play again</button>';hallShow($('hall2'),id);worldPost(wrec,$('world2'));
+}
+function again(){$('end').classList.add('hide');$('setup').classList.remove('hide');hallShow($('hall'));worldGet($('world'));(function(){var b=bestGet();if(b)$('best').textContent='Your best: '+b+' weeks'})()}
+</script>
+</body>
+</html>
