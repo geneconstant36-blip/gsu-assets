@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ballpark: A Free, Calm Math Game for Adults | Global Sovereign University</title>
+<meta name="description" content="No clock, no pressure. Read an everyday money or kitchen problem and pick the answer that is close enough. A free estimation game for 1 to 6 players on one screen, with an endless mode.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/ballpark.html">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 60px}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#D4AF37}
+h1{font-family:Georgia,serif;font-size:2.3rem;color:#D4AF37;margin:6px 0}
+h2{font-family:Georgia,serif;color:#D4AF37;font-size:1.4rem;margin-bottom:8px}
+h3{font-family:Georgia,serif;font-size:1.1rem;margin:10px 0 6px}
+p{margin-bottom:8px}.sub{color:rgba(245,241,232,.82);margin-bottom:16px}
+.card{border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.teach{border-left:4px solid #C8102E;padding:10px 14px;background:rgba(200,16,46,.07);border-radius:6px;margin:10px 0;font-size:.95rem}
+.teach b{color:#D4AF37}
+button{font:inherit;font-weight:700;border-radius:10px;border:2px solid #D4AF37;background:#D4AF37;color:#000;padding:11px 18px;cursor:pointer;margin:4px 6px 4px 0}
+button.alt{background:#000;color:#D4AF37}button.red{background:#C8102E;border-color:#C8102E;color:#fff}
+input,select{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid #D4AF37;background:#000;color:#F5F1E8;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pl{border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:12px}
+.text{font-family:Georgia,serif;font-size:1.15rem;background:#0d0d0d;border:1px solid rgba(212,175,55,.4);border-radius:10px;padding:16px;margin:8px 0}
+.stmt{font-weight:700;font-size:1.1rem;border-left:4px solid #D4AF37;padding:8px 12px;margin:10px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.choices button{margin:0;padding:14px;font-size:1.15rem}
+.ok{color:#2E8B57;font-weight:800}.bad{color:#C8102E;font-weight:800}
+.tiers{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.tier{flex:1;min-width:150px;border:1px solid rgba(212,175,55,.35);border-radius:10px;padding:10px;text-align:center}.tier.won{background:#D4AF37;color:#000}
+.endless{display:flex;gap:14px;align-items:center}.endless img{width:96px;border-radius:50%}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{border-bottom:1px solid rgba(212,175,55,.2);padding:6px 4px;text-align:left}th{color:#D4AF37}
+.hide{display:none}a{color:#D4AF37}.rank1{color:#D4AF37;font-weight:800}.speak{float:right;padding:6px 12px;font-size:.85rem}
+.btn-plan{display:inline-block;border:2px solid #D4AF37;border-radius:8px;padding:10px 16px;font-weight:700;text-decoration:none}
+footer{margin-top:24px;font-size:.85rem;color:rgba(245,241,232,.6)}
+@media(max-width:600px){h1{font-size:1.8rem}.choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="eyebrow">From the book Math Anxiety for Adults</div>
+<h1>Ballpark</h1>
+<p class="sub">No clock. No pressure. Each round shows an everyday problem: a grocery total, a tip, a sale price, a recipe. Each player picks, in secret, the answer that is <b>close enough</b>. Then everyone sees the friendly-number way to get there. For 1 to 6 players on one screen. No login, no cost.</p>
+
+<div id="setup" class="card">
+<h2>Set the table</h2>
+<div class="grid" style="margin-bottom:10px">
+<div><label>Table name<br><input id="town" value="Our Kitchen Table"></label></div>
+<div><label>Players<br><select id="np"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
+</div>
+<div class="teach" style="border-left-color:#D4AF37"><b>Only the table name</b> goes on the Hall of Fame, never a player's name.</div>
+<div id="names" class="grid"></div>
+<h3>Choose your road</h3>
+<div class="grid">
+<div class="pl"><h3>A Round</h3><p>Ten problems. Climb the Trifurcation Road: <b>Good</b>, <b>Better</b>, <b>Best</b>.</p><button onclick="start('term')">Start A Round</button></div>
+<div class="pl endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros, GSU's never-ending challenge"><div><h3>The Endless Ballpark</h3><p>New problems forever. Three table misses and the game ends.</p><button class="red" onclick="start('endless')">Start Endless</button><div id="best" style="font-size:.85rem"></div></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>How to win at Ballpark</h2>
+<p><b>Round to friendly numbers</b> first: 5, 10, 25, 50, 100. <b>Then</b> do the easy math. Only one answer is close; the others come from the most common slips, like subtracting the percent instead of taking it, or treating 1/4 as bigger than 1/3. <b>Accuracy over speed.</b> Take all the time you want.</p></div>
+<div class="card"><h2>The Hall of Fame</h2><h3>Top tables everywhere</h3><div id="world"></div></div>
+<p><a class="btn-plan" href="ballpark-lesson-plan.pdf" download>Download the free lesson plan for teachers and families (PDF)</a></p>
+</div>
+
+<div id="game" class="hide">
+<div class="card"><button class="alt speak" onclick="speak()">Read it to me</button>
+<div class="eyebrow" id="roundLabel">Problem 1</div><h2 id="phaseTitle">Read</h2><div id="phase"></div></div>
+<div class="grid" id="players"></div>
+</div>
+<div id="end" class="card hide"></div>
+
+<footer>
+<p><a href="ballpark-lesson-plan.pdf" download>Free lesson plan for teachers and families (PDF)</a></p>
+<p>Ballpark comes from <b>Math Anxiety for Adults</b>, by Dr. Gene A Constant. <a href="https://read.globalsovereignuniversity.org/math-anxiety-for-adults.html">Read Chapter 1 free</a>.</p>
+<p>Global Sovereign University is a tuition-free 501(c)(3) nonprofit.</p>
+</footer>
+</div>
+<script>
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pickOf(a){return a[rnd(0,a.length-1)]}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function money(v){return '$'+(Math.round(v*100)/100).toFixed(2)}
+function d(v){return '$'+Math.round(v).toLocaleString('en-US')}
+/* A problem: t = the situation, s = the question, o = choices (first is right), r = why */
+function mk(t,s,right,wrong,r){var o=[right];wrong.forEach(function(w){if(o.indexOf(w)<0&&w!=='$0')o.push(w)});var k=2;while(o.length<3){var x='$'+(parseFloat(right.replace(/[$,]/g,''))*k).toLocaleString('en-US',{maximumFractionDigits:2});if(o.indexOf(x)<0)o.push(x);k++}return {t:t,s:s,o:o.slice(0,4),a:right,r:r}}
+function spread(x,step){ /* three wrong answers far enough from x */
+ var c=[Math.round(x*0.5/step)*step,Math.round(x*1.5/step)*step,Math.round(x*2/step)*step,Math.round(x*0.25/step)*step,Math.round(x*3/step)*step];
+ var out=[];c.forEach(function(v){if(v>0&&Math.abs(v-x)>=step&&out.indexOf(v)<0&&out.length<3)out.push(v)});return out}
+var GEN=[
+ function(){var n=rnd(3,5),p=[],s=0,r=0;for(var i=0;i<n;i++){var v=rnd(150,1499)/100;p.push(v);s+=v;r+=Math.round(v)}
+  return mk('Your basket: '+p.map(money).join(', ')+'.','About how much will it cost?',d(r),spread(r,1).map(d),'Round each price to the nearest dollar: '+p.map(function(v){return '$'+Math.round(v)}).join(' + ')+' = about '+d(r)+'. The exact total is '+money(s)+'.')},
+ function(){var b=rnd(18,96)+pickOf([0,.25,.5,.75]),pc=pickOf([15,20]),t=b*pc/100,ten=b/10;
+  var right=pc===20?Math.round(ten*2):Math.round(ten*1.5);
+  return mk('Dinner for the table comes to '+money(b)+'.','About how much is a '+pc+'% tip?',d(right),[d(Math.max(1,Math.round(ten/2))),d(Math.round(ten)),d(Math.round(ten*4))],'Move the decimal one place to find 10%: about '+money(ten)+'. '+(pc===20?'Double it for 20%':'Add half again for 15%')+': about '+d(right)+'. Exact: '+money(t)+'.')},
+ function(){var p=pickOf([40,60,80,120,150,200,250]),o=pickOf([20,25,30,40,50]),sale=p*(100-o)/100;
+  return mk('A '+d(p)+' jacket is marked '+o+'% off.','About what will you pay?',d(sale),[d(p*o/100),d(p-o),d(p*(100+o)/100)].filter(function(x,i,a){return x!==d(sale)&&a.indexOf(x)===i}).slice(0,3),o+'% of '+d(p)+' is '+d(p*o/100)+'. That is the amount taken off, not the price. '+d(p)+' minus '+d(p*o/100)+' = '+d(sale)+'.')},
+ function(){var m=pickOf([120,180,240,300,360,450]),mpg=pickOf([20,25,30]),g=pickOf([3.09,3.49,3.89,4.19]),gal=m/mpg,c=gal*g;
+  var right=Math.round(c);
+  return mk('A '+m+'-mile trip. Your car gets '+mpg+' miles per gallon. Gas is '+money(g)+' a gallon.','About how much will the gas cost?',d(right),spread(right,1).map(d),m+' miles ÷ '+mpg+' = '+(Math.round(gal*10)/10)+' gallons. '+(Math.round(gal*10)/10)+' × '+money(g)+' = '+money(c)+', about '+d(right)+'. Quick check: '+(Math.round(gal*10)/10)+' gallons at about $'+Math.round(g)+' is about '+d(gal*Math.round(g))+'.')},
+ function(){var pairs=[['1/3','1/4'],['1/2','1/3'],['3/4','2/3'],['1/4','1/5'],['2/3','3/5'],['3/8','1/4']];var p=pickOf(pairs),v=function(f){var a=f.split('/');return a[0]/a[1]};
+  var big=v(p[0])>v(p[1])?p[0]:p[1],small=big===p[0]?p[1]:p[0];
+  return {t:'Two burgers cost the same. One has '+p[0]+' pound of beef. The other has '+p[1]+' pound.',s:'Which one gives you more beef?',o:[big+' pound',small+' pound','They are the same'],a:big+' pound',r:'Turn both into decimals or ounces: '+big+' = '+(v(big)*16).toFixed(1).replace('.0','')+' ounces, '+small+' = '+(v(small)*16).toFixed(1).replace('.0','')+' ounces. A bigger bottom number means smaller pieces.'}},
+ function(){var a=pickOf([[12,3.48],[16,4.32],[24,5.76],[8,2.96]]),b=pickOf([[32,7.04],[48,10.08],[64,11.52]]);var ua=a[1]/a[0],ub=b[1]/b[0];
+  var best=ua<ub?a:b;var lab=function(x){return x[0]+' oz for '+money(x[1])};
+  return {t:'Same cereal, two boxes: '+lab(a)+', or '+lab(b)+'.',s:'Which box costs less per ounce?',o:[lab(best),lab(best===a?b:a),'They cost the same per ounce'],a:lab(best),r:'Divide price by ounces: '+money(a[1])+' ÷ '+a[0]+' = about '+(ua*100).toFixed(0)+'¢ an ounce; '+money(b[1])+' ÷ '+b[0]+' = about '+(ub*100).toFixed(0)+'¢ an ounce.'}},
+ function(){var c=pickOf([[2,'cups of flour'],[3,'eggs'],[4,'tablespoons of butter'],[6,'ounces of cheese']]),k=pickOf([1.5,2,0.5]),v=c[0]*k;
+  var lab=function(x){return (x%1?x.toFixed(1):x)+' '+c[1]};var wr=[c[0]+k,c[0]*k*2,c[0]/k].filter(function(x){return x!==v&&x>0}).map(lab).filter(function(x,i,a){return a.indexOf(x)===i}).slice(0,3);
+  return mk('A recipe calls for '+lab(c[0])+'. It serves 4. You want to serve '+(4*k)+'.','How much do you need?',lab(v),wr,'Serving '+(4*k)+' instead of 4 is ×'+k+'. '+c[0]+' × '+k+' = '+(v%1?v.toFixed(1):v)+'. Scaling multiplies; it never just adds.')},
+ function(){var p=pickOf([1000,2000,5000]),rt=pickOf([3,4,5,6]),y=pickOf([2,3,4]),i=p*rt/100*y;
+  return mk('You put '+d(p)+' in a savings account paying '+rt+'% simple interest a year.','About how much interest after '+y+' years?',d(i),spread(i,10).map(d),'Interest = Principal × Rate × Time: '+d(p)+' × 0.0'+rt+' × '+y+' = '+d(i)+'.')},
+ function(){var pr=pickOf([19.99,29.99,49.99,59.99,79.99]),q=pickOf([3,4,6]),t=pr*q,right=Math.round(t/10)*10||10;
+  return mk('Each ticket is '+money(pr)+'. You need '+q+'.','About how much in all?',d(right),spread(right,10).map(d),'Call each ticket '+d(Math.round(pr))+'. '+q+' × '+d(Math.round(pr))+' = '+d(q*Math.round(pr))+'. Exact: '+money(t)+'.')},
+ function(){var b=pickOf([60,80,90,120,150]),k=pickOf([3,4,5,6]),s=b/k;
+  return mk('A '+d(b)+' bill is split evenly among '+k+' friends.','About how much does each pay?',d(s),spread(s,1).map(d),d(b)+' ÷ '+k+' = '+money(s)+'. Check it backward: '+k+' × '+money(s)+' = '+d(b)+'.')}
+];
+/* The ten problems of A Round: one from each kind, in a mixed order */
+function deal(){return shuffle(GEN.slice()).map(function(g){return g()})}
+var NAMES=['Player 1','Player 2','Player 3','Player 4','Player 5','Player 6'],S={};
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function names(){var n=+$('np').value,h='';for(var i=0;i<n;i++)h+='<div><label>Player '+(i+1)+'<br><input id="nm'+i+'" value="'+NAMES[i]+'"></label></div>';$('names').innerHTML=h}
+$('np').onchange=names;names();
+function speak(){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance($('phaseTitle').textContent+'. '+$('phase').innerText.replace(/\s+/g,' '));u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+var LB='https://gsu-leaderboard.geneconstant36.workers.dev',GAME='ballpark';
+function worldShow(el,d,mark){if(!d||d.error){el.innerHTML='<p style="font-size:.9rem">The world board is resting right now.</p>';return}
+ var row=function(r,i,v){return '<tr'+(mark&&r.town===mark.town&&r.value===mark.value?' class="rank1"':'')+'><td>'+(i+1)+'</td><td>'+esc(r.town)+'</td><td>'+v+'</td><td>'+r.players+'</td><td>'+esc(r.date)+'</td></tr>'};
+ var t=d.term||[],e=d.endless||[];
+ el.innerHTML='<h3>A Round, top scores</h3>'+(t.length?'<table><tr><th>#</th><th>Table</th><th>Score</th><th>Players</th><th>Date</th></tr>'+t.map(function(r,i){r.value=r.score;return row(r,i,r.score+(r.tier?' ('+esc(r.tier)+')':''))}).join('')+'</table>':'<p style="font-size:.9rem">No tables yet. Be the first.</p>')+'<h3>The Endless Ballpark, longest runs</h3>'+(e.length?'<table><tr><th>#</th><th>Table</th><th>Right</th><th>Players</th><th>Date</th></tr>'+e.map(function(r,i){r.value=r.weeks;return row(r,i,r.weeks)}).join('')+'</table>':'<p style="font-size:.9rem">No runs yet. Be the first.</p>')}
+function worldGet(el){try{fetch(LB+'/top?game='+GAME).then(function(r){return r.json()}).then(function(d){worldShow(el,d)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function worldPost(rec,el){try{fetch(LB+'/submit?game='+GAME,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).then(function(r){return r.json()}).then(function(d){if(d&&d.board){worldShow(el,d.board,{town:rec.town.replace(/[^A-Za-z0-9 '\-]/g,'').replace(/\s+/g,' ').trim().slice(0,28),value:rec.mode==='endless'?rec.weeks:rec.score});if(d.place){var p=document.createElement('p');p.className='rank1';p.textContent='Your table placed #'+d.place+' on the world board!';el.parentNode.insertBefore(p,el)}}else worldShow(el,null)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function bestGet(){try{return +localStorage.getItem('gsuBallparkBest')||0}catch(e){return 0}}
+function bestSet(v){try{localStorage.setItem('gsuBallparkBest',v)}catch(e){}}
+(function(){var b=bestGet();if(b)$('best').textContent='Your best: '+b+' problems'})();worldGet($('world'));
+function start(mode){
+ var n=+$('np').value;S={mode:mode,town:$('town').value||'Our Kitchen Table',deck:deal(),k:0,players:[],misses:0,score:0};
+ for(var i=0;i<n;i++)S.players.push({name:($('nm'+i).value||'Player '+(i+1)).slice(0,20),pts:0,ok:0});
+ $('setup').classList.add('hide');$('end').classList.add('hide');$('game').classList.remove('hide');next();
+}
+function cur(){return S.deck[S.k]}
+function render(){
+ $('roundLabel').textContent=S.town+' · '+(S.mode==='term'?'Problem '+(S.k+1)+' of 10':'Endless · problem '+(S.k+1)+' · misses '+S.misses+' of 3');
+ $('players').innerHTML=S.players.map(function(p){return '<div class="pl"><h3>'+esc(p.name)+'</h3><p>'+p.pts+' points · '+p.ok+' close enough</p></div>'}).join('');
+}
+function box(){var c=cur();return '<div class="text">'+esc(c.t)+'</div><div class="stmt">'+esc(c.s)+'</div>'}
+function next(){if(S.k>=S.deck.length)S.deck=S.deck.concat(deal());var c=cur();if(!c.order)c.order=shuffle(c.o.slice());S.turn=0;S.ans=[];ask()}
+function ask(){
+ render();var p=S.players[S.turn],multi=S.players.length>1,c=cur();
+ $('phaseTitle').textContent=multi?p.name+', your secret answer':'Your answer';
+ $('phase').innerHTML=(multi?'<p style="font-size:.9rem">Others, look away. '+esc(p.name)+' reads and taps an answer. There is no clock.</p>':'<p style="font-size:.9rem">There is no clock. Round first, then decide.</p>')+box()+'<div class="choices">'+c.order.map(function(o,i){return '<button class="alt" onclick="pick('+i+')">'+esc(o)+'</button>'}).join('')+'</div>';
+}
+function pick(i){S.ans.push(cur().order[i]);S.turn++;if(S.turn<S.players.length){$('phaseTitle').textContent='Pass the screen';$('phase').innerHTML='<p>Answer saved. Hand the screen to <b>'+esc(S.players[S.turn].name)+'</b>.</p><button onclick="ask()">I am '+esc(S.players[S.turn].name)+'</button>';return}reveal()}
+function reveal(){
+ var c=cur(),n=0;S.players.forEach(function(p,i){if(S.ans[i]===c.a){p.pts+=10;p.ok++;n++}});
+ var tableMiss=n*2<S.players.length||(S.players.length===1&&n===0);if(!tableMiss)S.score++;else S.misses++;
+ render();var last=(S.mode==='term'&&S.k>=9)||(S.mode==='endless'&&S.misses>=3);
+ $('phaseTitle').textContent='Close enough: '+c.a;
+ $('phase').innerHTML=box()+'<p class="'+(tableMiss?'bad':'ok')+'">'+(tableMiss?'A table miss. That is information, not failure.':'The table found the ballpark.')+'</p><table><tr><th>Player</th><th>Answer</th><th></th></tr>'+S.players.map(function(p,i){return '<tr><td>'+esc(p.name)+'</td><td>'+esc(S.ans[i])+'</td><td class="'+(S.ans[i]===c.a?'ok':'bad')+'">'+(S.ans[i]===c.a?'close enough':'not this time')+'</td></tr>'}).join('')+'</table><div class="teach"><b>The friendly-number way:</b> '+esc(c.r)+'</div><button onclick="advance()">'+(last?'See the results':'Next problem')+'</button>';
+}
+function advance(){S.k++;if((S.mode==='term'&&S.k>=10)||(S.mode==='endless'&&S.misses>=3))return finish();next()}
+function finish(){
+ $('game').classList.add('hide');var e=$('end');e.classList.remove('hide');
+ var ranked=S.players.slice().sort(function(a,b){return b.pts-a.pts});
+ var rk='<h3>Player rankings</h3><table><tr><th>Place</th><th>Player</th><th>Points</th><th>Close enough</th></tr>'+ranked.map(function(p,i){return '<tr'+(i===0?' class="rank1"':'')+'><td>'+['1st','2nd','3rd','4th','5th','6th'][i]+'</td><td>'+esc(p.name)+'</td><td>'+p.pts+'</td><td>'+p.ok+'</td></tr>'}).join('')+'</table>';
+ if(S.mode==='endless'){var w=S.score,b=bestGet();if(w>b)bestSet(w);
+  e.innerHTML='<div class="endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros"><div><h2>'+esc(S.town)+' found '+w+' ballpark'+(w===1?'':'s')+'</h2><p>'+(w>b?'A new best for this device!':'Your best so far: '+b)+'</p></div></div>'+rk+'<h3>The world Hall of Fame</h3><div id="wend"></div><button onclick="again()">Play again</button>';
+  if(w>0)worldPost({mode:'endless',town:S.town,weeks:w,players:S.players.length},$('wend'));else worldShow($('wend'),null);return}
+ var ok=S.score,good=ok>=6,better=ok>=8,best=ok>=10,tier=best?'Best':better?'Better':good?'Good':'';
+ var total=S.players.reduce(function(a,p){return a+p.pts},0)+(best?40:better?20:good?10:0);
+ e.innerHTML='<h2>'+esc(S.town)+': the round is done</h2><p>The table found the ballpark on <b>'+ok+' of 10</b> problems.</p><div class="tiers"><div class="tier'+(good?' won':'')+'"><b>GOOD</b><br>6 or more.</div><div class="tier'+(better?' won':'')+'"><b>BETTER</b><br>8 or more.</div><div class="tier'+(best?' won':'')+'"><b>BEST</b><br>All 10.</div></div><p>Table score: <b>'+total+'</b></p>'+rk+'<div class="teach"><b>Talk it over:</b> Which wrong answer pulled the most players? Was it a sale price where someone took the percent instead of the price? The free lesson plan has more questions.</div><h3>The world Hall of Fame</h3><div id="wend"></div><button onclick="again()">Play again</button> <button class="alt" onclick="start(\'endless\')">Try the Endless Ballpark</button>';
+ if(total>0)worldPost({mode:'term',town:S.town,score:Math.min(600,total),tier:tier,players:S.players.length},$('wend'));else worldShow($('wend'),null);
+}
+function again(){$('end').classList.add('hide');$('setup').classList.remove('hide');worldGet($('world'))}
+</script>
+</body>
+</html>
