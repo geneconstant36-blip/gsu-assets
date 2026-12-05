@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hold It Open: A Free Critical Reading Game | Global Sovereign University</title>
+<meta name="description" content="Read a short text, then decide in secret: does it say that, suggest it, leap past it, or can't the page tell? A free critical reading game for 1 to 6 players on one screen.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/hold-it-open.html">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 60px}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#D4AF37}
+h1{font-family:Georgia,serif;font-size:2.3rem;color:#D4AF37;margin:6px 0}
+h2{font-family:Georgia,serif;color:#D4AF37;font-size:1.4rem;margin-bottom:8px}
+h3{font-family:Georgia,serif;font-size:1.1rem;margin:10px 0 6px}
+p{margin-bottom:8px}.sub{color:rgba(245,241,232,.82);margin-bottom:16px}
+.card{border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.teach{border-left:4px solid #C8102E;padding:10px 14px;background:rgba(200,16,46,.07);border-radius:6px;margin:10px 0;font-size:.95rem}
+.teach b{color:#D4AF37}
+button{font:inherit;font-weight:700;border-radius:10px;border:2px solid #D4AF37;background:#D4AF37;color:#000;padding:11px 18px;cursor:pointer;margin:4px 6px 4px 0}
+button.alt{background:#000;color:#D4AF37}button.red{background:#C8102E;border-color:#C8102E;color:#fff}
+input,select{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid #D4AF37;background:#000;color:#F5F1E8;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pl{border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:12px}
+.text{font-family:Georgia,serif;font-size:1.15rem;background:#0d0d0d;border:1px solid rgba(212,175,55,.4);border-radius:10px;padding:16px;margin:8px 0}
+.stmt{font-weight:700;font-size:1.1rem;border-left:4px solid #D4AF37;padding:8px 12px;margin:10px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.choices button{margin:0;text-align:left;padding:12px}
+.choices small{display:block;font-weight:400;font-size:.85rem}
+.ok{color:#2E8B57;font-weight:800}.bad{color:#C8102E;font-weight:800}
+.tiers{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.tier{flex:1;min-width:150px;border:1px solid rgba(212,175,55,.35);border-radius:10px;padding:10px;text-align:center}.tier.won{background:#D4AF37;color:#000}
+.endless{display:flex;gap:14px;align-items:center}.endless img{width:96px;border-radius:50%}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{border-bottom:1px solid rgba(212,175,55,.2);padding:6px 4px;text-align:left}th{color:#D4AF37}
+.hide{display:none}a{color:#D4AF37}.rank1{color:#D4AF37;font-weight:800}.speak{float:right;padding:6px 12px;font-size:.85rem}
+.btn-plan{display:inline-block;border:2px solid #D4AF37;border-radius:8px;padding:10px 16px;font-weight:700;text-decoration:none}
+footer{margin-top:24px;font-size:.85rem;color:rgba(245,241,232,.6)}
+@media(max-width:600px){h1{font-size:1.8rem}.choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="eyebrow">From the book Reading to Question: Critical Reading</div>
+<h1>Hold It Open</h1>
+<p class="sub">Read a short text and a statement about it. Each player decides in secret: does the text <b>SAY</b> it, <b>SUGGEST</b> it, does the statement <b>LEAP</b> past it, or can the <b>PAGE NOT TELL</b>? Then everyone sees the answer and the reason. For 1 to 6 players on one screen. No login, no cost.</p>
+
+<div id="setup" class="card">
+<h2>Open the reading table</h2>
+<div class="grid" style="margin-bottom:10px">
+<div><label>Table name<br><input id="town" value="Our Reading Table"></label></div>
+<div><label>Players<br><select id="np"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
+</div>
+<div class="teach" style="border-left-color:#D4AF37"><b>Only the table name</b> goes on the Hall of Fame, never a player's name.</div>
+<div id="names" class="grid"></div>
+<h3>Choose your road</h3>
+<div class="grid">
+<div class="pl"><h3>A Reading</h3><p>Ten texts. Climb the Trifurcation Road: <b>Good</b>, <b>Better</b>, <b>Best</b>.</p><button onclick="start('term')">Start A Reading</button></div>
+<div class="pl endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros, GSU's never-ending challenge"><div><h3>The Endless Text</h3><p>The texts keep coming. Three table misses and the reading ends.</p><button class="red" onclick="start('endless')">Start Endless</button><div id="best" style="font-size:.85rem"></div></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>The four answers</h2>
+<p><b>SAYS</b>: the text states it, maybe in other words.<br><b>SUGGESTS</b>: a fair inference. Because X and Y, it suggests Z.<br><b>LEAPS</b>: the statement goes further than the text supports, often to a cause or a motive.<br><b>PAGE CAN'T TELL</b>: the text gives no evidence either way; you would need data, an expert or another source.</p></div>
+<div class="card"><h2>The Hall of Fame</h2><h3>Top reading tables everywhere</h3><div id="world"></div></div>
+<p><a class="btn-plan" href="hold-it-open-lesson-plan.pdf" download>Download the free lesson plan for teachers and book clubs (PDF)</a></p>
+</div>
+
+<div id="game" class="hide">
+<div class="card"><button class="alt speak" onclick="speak()">Read it to me</button>
+<div class="eyebrow" id="roundLabel">Text 1</div><h2 id="phaseTitle">Read</h2><div id="phase"></div></div>
+<div class="grid" id="players"></div>
+</div>
+<div id="end" class="card hide"></div>
+
+<footer>
+<p><a href="hold-it-open-lesson-plan.pdf" download>Free lesson plan for teachers and book clubs (PDF)</a></p>
+<p>Hold It Open comes from <b>Reading to Question: Critical Reading</b>, by Dr. Gene A Constant, Book 7 of The Reading Helix. <a href="https://read.globalsovereignuniversity.org/reading-to-question.html">Read Chapter 1 free</a>.</p>
+<p>Global Sovereign University is a tuition-free 501(c)(3) nonprofit.</p>
+</footer>
+</div>
+<script>
+var T=[
+{t:"The city raised parking fees in March. Downtown businesses reported fewer walk-in customers in April.",s:"Downtown businesses reported fewer walk-in customers after the fee went up.",a:'S',r:"Both facts are stated, in that order. Restating them is literal reading."},
+{t:"The city raised parking fees in March. Downtown businesses reported fewer walk-in customers in April.",s:"The higher parking fees drove customers away from downtown.",a:'L',r:"Two facts side by side are not a cause. Weather, road work or the season could explain April. The text never says why."},
+{t:"The city raised parking fees in March. Downtown businesses reported fewer walk-in customers in April.",s:"Other cities that raised parking fees saw the same drop.",a:'C',r:"The text says nothing about other cities. You would need data from somewhere else."},
+{t:"Maria dropped the beaker. The lab went silent.",s:"Something about the dropped beaker drew everyone's attention.",a:'G',r:"Because the silence followed the drop, the text suggests the drop mattered to the room. That is a fair bridging inference."},
+{t:"Maria dropped the beaker. The lab went silent.",s:"The beaker held something dangerous.",a:'L',r:"Silence fits many reasons: embarrassment, surprise, a broken expensive tool. Danger is one guess, not what the text supports."},
+{t:"Maria dropped the beaker. The lab went silent.",s:"Maria dropped a beaker in the lab.",a:'S',r:"Stated directly."},
+{t:"Our new schedule began in October. Sick days fell in November, rose in January, and fell again in March.",s:"Sick days went down, then up, then down again after the schedule changed.",a:'S',r:"That is the pattern as written."},
+{t:"Our new schedule began in October. Sick days fell in November, rose in January, and fell again in March.",s:"The new schedule cut sick days for good.",a:'L',r:"The January rise argues against 'for good.' At most the text suggests a short-term change."},
+{t:"Our new schedule began in October. Sick days fell in November, rose in January, and fell again in March.",s:"The January rise was caused by seasonal flu.",a:'C',r:"Flu season is a reasonable guess, but the page gives no evidence of the cause. You would need health records."},
+{t:"\"We have no comment at this time,\" the company spokesperson said when asked about the recall.",s:"The company declined to comment on the recall.",a:'S',r:"A restatement of what the spokesperson said."},
+{t:"\"We have no comment at this time,\" the company spokesperson said when asked about the recall.",s:"The company is hiding something about the recall.",a:'L',r:"Silence has many reasons: legal advice, missing facts, a policy. Reading motive into it is the least supported inference."},
+{t:"\"We have no comment at this time,\" the company spokesperson said when asked about the recall.",s:"The company may say more later.",a:'G',r:"'At this time' suggests the door is open later. It is a fair, modest inference."},
+{t:"In a survey of 200 parents at one school, 70 percent said they wanted later start times.",s:"Most parents across the country want later school start times.",a:'L',r:"Scope error. One school's 200 parents cannot speak for the whole country."},
+{t:"In a survey of 200 parents at one school, 70 percent said they wanted later start times.",s:"About 140 of the parents surveyed wanted later start times.",a:'S',r:"70 percent of 200 is 140. Doing the arithmetic still stays inside the text."},
+{t:"In a survey of 200 parents at one school, 70 percent said they wanted later start times.",s:"Later start times would raise test scores at this school.",a:'C',r:"The survey measured wishes, not results. Test scores would need a different study."},
+{t:"The new bridge opened in June. By September, the ferry company had cut its schedule in half.",s:"Fewer people were riding the ferry after the bridge opened.",a:'G',r:"A cut schedule after a new bridge suggests fewer riders. It is a fair inference, not a stated fact."},
+{t:"The new bridge opened in June. By September, the ferry company had cut its schedule in half.",s:"The ferry company will go out of business.",a:'L',r:"A smaller schedule is not a closing. The text does not go that far."},
+{t:"Sponsored content: Five reasons our bank's savings account beats the rest.",s:"The bank paid for or wrote this article.",a:'G',r:"'Sponsored content' and 'our bank' signal who is speaking. Asking who paid is the first perspective question."},
+{t:"Sponsored content: Five reasons our bank's savings account beats the rest.",s:"The bank's savings account really is the best.",a:'C',r:"An ad cannot settle its own claim. You would need to compare rates and fees from other banks."},
+{t:"Crime fell 8 percent last year, the mayor's office announced.",s:"The mayor's office said crime fell 8 percent.",a:'S',r:"Stated. Notice the text reports the announcement; it does not measure crime itself."},
+{t:"Crime fell 8 percent last year, the mayor's office announced.",s:"The mayor's new policies caused crime to fall.",a:'L',r:"Nothing in the text names a policy or a cause. Credit is a leap."},
+{t:"Crime fell 8 percent last year, the mayor's office announced.",s:"The drop matches the numbers kept by the state.",a:'C',r:"The page gives one source. Checking another source is the next step outside the page."},
+{t:"Jamal looked at the clock, grabbed his keys and ran out the door without his coat.",s:"Jamal was in a hurry.",a:'G',r:"Looking at the clock, running and forgetting a coat together suggest hurry. Because X and Y, it suggests Z."},
+{t:"Jamal looked at the clock, grabbed his keys and ran out the door without his coat.",s:"Jamal was late for work.",a:'L',r:"Hurry is supported; 'work' is not. He could be late for anything, or just eager."},
+{t:"Jamal looked at the clock, grabbed his keys and ran out the door without his coat.",s:"Jamal left without his coat.",a:'S',r:"Stated directly."},
+{t:"Studies show that people who eat breakfast tend to weigh less.",s:"Eating breakfast makes people lose weight.",a:'L',r:"'Tend to' describes a link, not a cause. People who eat breakfast may differ in many other ways."},
+{t:"Studies show that people who eat breakfast tend to weigh less.",s:"There is a link between eating breakfast and weight.",a:'S',r:"That is what 'tend to weigh less' says, in other words."},
+{t:"Studies show that people who eat breakfast tend to weigh less.",s:"The studies were well designed.",a:'C',r:"'Studies show' names no study. Judging the design takes the studies themselves, and sometimes an expert."},
+{t:"The library will close at 5 p.m. on Fridays starting next month, the board voted 4 to 3.",s:"The board was divided on the decision.",a:'G',r:"A 4 to 3 vote suggests real disagreement. It is a fair inference from the count."},
+{t:"The library will close at 5 p.m. on Fridays starting next month, the board voted 4 to 3.",s:"The library is running out of money.",a:'L',r:"Budget is one possible reason, but the text gives no reason at all."},
+{t:"The library will close at 5 p.m. on Fridays starting next month, the board voted 4 to 3.",s:"The board voted to close the library early on Fridays.",a:'S',r:"Stated, in other words."},
+{t:"A viral post shows a crowded beach with the caption: \"Nobody is following the rules.\"",s:"The photo proves nobody followed the rules.",a:'L',r:"One photo is one moment from one angle. 'Nobody' is a scope leap far past the picture."},
+{t:"A viral post shows a crowded beach with the caption: \"Nobody is following the rules.\"",s:"The photo was taken on the day the post says.",a:'C',r:"Old photos are often reposted. The date needs checking outside the post."},
+{t:"Sales of umbrellas rose 40 percent in the rainiest month of the year.",s:"More umbrellas sold in the rainiest month.",a:'S',r:"Stated: sales rose in that month."},
+{t:"Sales of umbrellas rose 40 percent in the rainiest month of the year.",s:"The rain probably had something to do with the rise.",a:'G',r:"Rain and umbrella sales have an obvious, plausible link, and 'probably' keeps the claim modest. A fair inference."},
+{t:"Our town's water meets every federal safety standard, the utility's annual report says.",s:"The utility reports that the water meets federal standards.",a:'S',r:"Stated, as the utility's own report."},
+{t:"Our town's water meets every federal safety standard, the utility's annual report says.",s:"An independent lab has confirmed the water is safe.",a:'C',r:"The report is the utility speaking about itself. Independent testing is a separate fact the page does not give."},
+{t:"Our town's water meets every federal safety standard, the utility's annual report says.",s:"The utility is lying about the water.",a:'L',r:"Doubting a self-report is fair; accusing it of lying with no evidence is cynicism, not critical reading."}
+];
+var K={S:'SAYS',G:'SUGGESTS',L:'LEAPS',C:"PAGE CAN'T TELL"};
+var NAMES=['Reader 1','Reader 2','Reader 3','Reader 4','Reader 5','Reader 6'],S={};
+function $(i){return document.getElementById(i)}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function names(){var n=+$('np').value,h='';for(var i=0;i<n;i++)h+='<div><label>Player '+(i+1)+'<br><input id="nm'+i+'" value="'+NAMES[i]+'"></label></div>';$('names').innerHTML=h}
+$('np').onchange=names;names();
+function speak(){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance($('phaseTitle').textContent+'. '+$('phase').innerText.replace(/\s+/g,' '));u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+var LB='https://gsu-leaderboard.geneconstant36.workers.dev',GAME='hold-it-open';
+function worldShow(el,d,mark){if(!d||d.error){el.innerHTML='<p style="font-size:.9rem">The world board is resting right now.</p>';return}
+ var row=function(r,i,v){return '<tr'+(mark&&r.town===mark.town&&r.value===mark.value?' class="rank1"':'')+'><td>'+(i+1)+'</td><td>'+esc(r.town)+'</td><td>'+v+'</td><td>'+r.players+'</td><td>'+esc(r.date)+'</td></tr>'};
+ var t=d.term||[],e=d.endless||[];
+ el.innerHTML=(t.length?'<table><tr><th>#</th><th>Reading table</th><th>Score</th><th>Players</th><th>Date</th></tr>'+t.map(function(r,i){return row(r,i,r.value+(r.tier?' ('+r.tier+')':''))}).join('')+'</table>':'<p>No tables on the world board yet. Yours could be the first.</p>')+(e.length?'<table style="margin-top:8px"><tr><th>#</th><th>Endless table</th><th>Texts</th><th>Players</th><th>Date</th></tr>'+e.map(function(r,i){return row(r,i,r.value)}).join('')+'</table>':'')}
+function worldGet(el){try{fetch(LB+'/top?game='+GAME).then(function(r){return r.json()}).then(function(d){worldShow(el,d)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function worldPost(rec,el){try{fetch(LB+'/submit?game='+GAME,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).then(function(r){return r.json()}).then(function(d){if(d&&d.board){worldShow(el,d.board,{town:rec.town.replace(/[^A-Za-z0-9 '\-]/g,'').replace(/\s+/g,' ').trim().slice(0,28),value:rec.mode==='endless'?rec.weeks:rec.score});if(d.place){var p=document.createElement('p');p.className='rank1';p.textContent='Your table placed #'+d.place+' on the world board!';el.parentNode.insertBefore(p,el)}}else worldShow(el,null)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function bestGet(){try{return +localStorage.getItem('gsuHoldBest')||0}catch(e){return 0}}
+function bestSet(v){try{localStorage.setItem('gsuHoldBest',v)}catch(e){}}
+(function(){var b=bestGet();if(b)$('best').textContent='Your best: '+b+' texts'})();worldGet($('world'));
+
+function start(mode){
+ var n=+$('np').value;S={mode:mode,town:$('town').value||'Our Reading Table',deck:shuffle(T.map(function(_,i){return i})),k:0,players:[],misses:0,read:0,right:0,asked:0};
+ for(var i=0;i<n;i++)S.players.push({name:($('nm'+i).value||'Player '+(i+1)).slice(0,20),pts:0,ok:0});
+ $('setup').classList.add('hide');$('end').classList.add('hide');$('game').classList.remove('hide');next();
+}
+function cur(){return T[S.deck[S.k%S.deck.length]]}
+function render(){
+ $('roundLabel').textContent=S.town+' · '+(S.mode==='term'?'Text '+(S.k+1)+' of 10':'Endless · text '+(S.k+1)+' · misses '+S.misses+' of 3');
+ $('players').innerHTML=S.players.map(function(p){return '<div class="pl"><h3>'+esc(p.name)+'</h3><p>'+p.pts+' points · '+p.ok+' right</p></div>'}).join('');
+}
+function textBox(){var c=cur();return '<div class="text">'+esc(c.t)+'</div><div class="stmt">Statement: '+esc(c.s)+'</div>'}
+function next(){S.turn=0;S.ans=[];if(S.k>0&&S.k%S.deck.length===0)shuffle(S.deck);ask()}
+function ask(){
+ render();var p=S.players[S.turn];
+ var multi=S.players.length>1;
+ $('phaseTitle').textContent=multi?esc(p.name)+', your secret answer':'Your answer';
+ $('phase').innerHTML=(multi?'<p style="font-size:.9rem">Others, look away. '+esc(p.name)+' reads and taps an answer.</p>':'')+textBox()+'<div class="choices">'+['S','G','L','C'].map(function(k){return '<button class="alt" onclick="pick(\''+k+'\')">'+K[k]+'<small>'+{S:'The text states it.',G:'A fair inference.',L:'Goes beyond the text.',C:'Needs outside evidence.'}[k]+'</small></button>'}).join('')+'</div>';
+}
+function pick(k){S.ans.push(k);S.turn++;if(S.turn<S.players.length){$('phaseTitle').textContent='Pass the screen';$('phase').innerHTML='<p>Answer saved. Hand the screen to <b>'+esc(S.players[S.turn].name)+'</b>.</p><button onclick="ask()">I am '+esc(S.players[S.turn].name)+'</button>';return}reveal()}
+function reveal(){
+ var c=cur(),n=0;S.players.forEach(function(p,i){S.asked++;if(S.ans[i]===c.a){p.pts+=10;p.ok++;n++;S.right++}});
+ S.read++;var tableMiss=n*2<S.players.length||(S.players.length===1&&n===0);if(!tableMiss)S.score=(S.score||0)+1;else S.misses++;
+ render();
+ $('phaseTitle').textContent='The answer: '+K[c.a];
+ $('phase').innerHTML=textBox()+'<p class="'+(tableMiss?'bad':'ok')+'">'+(tableMiss?'A table miss.':'The table read it right.')+'</p><table><tr><th>Reader</th><th>Answer</th><th></th></tr>'+S.players.map(function(p,i){return '<tr><td>'+esc(p.name)+'</td><td>'+K[S.ans[i]]+'</td><td class="'+(S.ans[i]===c.a?'ok':'bad')+'">'+(S.ans[i]===c.a?'right':'not this time')+'</td></tr>'}).join('')+'</table><div class="teach"><b>Why:</b> '+esc(c.r)+'</div><button onclick="advance()">'+((S.mode==='term'&&S.k>=9)||(S.mode==='endless'&&S.misses>=3)?'See the results':'Next text')+'</button>';
+}
+function advance(){S.k++;if((S.mode==='term'&&S.k>=10)||(S.mode==='endless'&&S.misses>=3))return finish();next()}
+function finish(){
+ $('game').classList.add('hide');var e=$('end');e.classList.remove('hide');
+ var ranked=S.players.slice().sort(function(a,b){return b.pts-a.pts});
+ var rk='<h3>Reader rankings</h3><table><tr><th>Place</th><th>Reader</th><th>Points</th><th>Right</th></tr>'+ranked.map(function(p,i){return '<tr'+(i===0?' class="rank1"':'')+'><td>'+['1st','2nd','3rd','4th','5th','6th'][i]+'</td><td>'+esc(p.name)+'</td><td>'+p.pts+'</td><td>'+p.ok+'</td></tr>'}).join('')+'</table>';
+ if(S.mode==='endless'){var w=S.score||0,b=bestGet();if(w>b)bestSet(w);
+  e.innerHTML='<div class="endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros"><div><h2>'+esc(S.town)+' read '+w+' text'+(w===1?'':'s')+' right</h2><p>'+(w>b?'A new best for this device!':'Your best so far: '+b)+'</p></div></div>'+rk+'<h3>The world Hall of Fame</h3><div id="wend"></div><button onclick="again()">Play again</button>';
+  if(w>0)worldPost({mode:'endless',town:S.town,weeks:w,players:S.players.length},$('wend'));else worldShow($('wend'),null);return}
+ var ok=S.score||0,good=ok>=6,better=ok>=8,best=ok>=10,tier=best?'Best':better?'Better':good?'Good':'';
+ var total=S.players.reduce(function(a,p){return a+p.pts},0)+(best?40:better?20:good?10:0);
+ e.innerHTML='<h2>'+esc(S.town)+': the reading is done</h2><p>The table read <b>'+ok+' of 10</b> texts right.</p><div class="tiers"><div class="tier'+(good?' won':'')+'"><b>GOOD</b><br>6 or more right.</div><div class="tier'+(better?' won':'')+'"><b>BETTER</b><br>8 or more right.</div><div class="tier'+(best?' won':'')+'"><b>BEST</b><br>All 10 right.</div></div><p>Table score: <b>'+total+'</b></p>'+rk+'<div class="teach"><b>Talk it over:</b> Which statement fooled the most readers? Was it a leap that felt like a fact? The free lesson plan has more questions.</div><h3>The world Hall of Fame</h3><div id="wend"></div><button onclick="again()">Play again</button> <button class="alt" onclick="start(\'endless\')">Try the Endless Text</button>';
+ if(total>0)worldPost({mode:'term',town:S.town,score:Math.min(600,total),tier:tier,players:S.players.length},$('wend'));else worldShow($('wend'),null);
+}
+function again(){$('end').classList.add('hide');$('setup').classList.remove('hide');worldGet($('world'))}
+</script>
+</body>
+</html>
