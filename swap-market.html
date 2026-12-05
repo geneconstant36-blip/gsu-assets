@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Swap Market: A Free Fair-Trading Game for Kids | Global Sovereign University</title>
+<meta name="description" content="Swap toys and snacks, make fair deals and fill your wish card. A free trading game for 1 to 6 players on one screen, from The Little Economist's Handbook.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/swap-market.html">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:22px 18px 60px}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#D4AF37}
+h1{font-family:Georgia,serif;font-size:2.3rem;color:#D4AF37;margin:6px 0}
+h2{font-family:Georgia,serif;color:#D4AF37;font-size:1.45rem;margin-bottom:8px}
+h3{font-family:Georgia,serif;font-size:1.12rem;margin:10px 0 6px}
+p{margin-bottom:8px}.sub{color:rgba(245,241,232,.8);margin-bottom:16px}
+.card{border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.teach{border-left:4px solid #C8102E;padding:10px 14px;background:rgba(200,16,46,.07);border-radius:6px;margin:10px 0;font-size:.95rem}
+.teach b{color:#D4AF37}
+button{font:inherit;font-weight:700;border-radius:10px;border:2px solid #D4AF37;background:#D4AF37;color:#000;padding:11px 18px;cursor:pointer;margin:4px 6px 4px 0}
+button.alt{background:#000;color:#D4AF37}button.red{background:#C8102E;border-color:#C8102E;color:#fff}
+button:disabled{opacity:.35;cursor:default}
+input,select{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid #D4AF37;background:#000;color:#F5F1E8;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.pl{border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:12px}
+.pl.active{border:2px solid #D4AF37}
+.items{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.it{border:2px solid rgba(245,241,232,.35);border-radius:10px;padding:5px 8px;font-size:.92rem;background:#0b0b0b;cursor:default;user-select:none}
+.it.pick{cursor:pointer}.it.sel{border-color:#D4AF37;background:rgba(212,175,55,.18)}
+.it.wish{border-style:dashed;border-color:#C8102E}.it.got{border-color:#2E8B57;background:rgba(46,139,87,.18)}
+.stars{color:#D4AF37;font-size:.8rem}
+.meter{height:18px;border-radius:9px;background:#222;position:relative;margin:8px 0}
+.meter i{position:absolute;top:0;bottom:0;width:4px;background:#F5F1E8;left:50%}
+.meter b{position:absolute;top:-2px;width:22px;height:22px;border-radius:50%;background:#D4AF37;transform:translateX(-50%)}
+.fair{font-weight:800}.ok{color:#2E8B57}.bad{color:#C8102E}
+.tiers{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.tier{flex:1;min-width:150px;border:1px solid rgba(212,175,55,.35);border-radius:10px;padding:10px;text-align:center}.tier.won{background:#D4AF37;color:#000}
+.endless{display:flex;gap:14px;align-items:center}.endless img{width:96px;border-radius:50%}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{border-bottom:1px solid rgba(212,175,55,.2);padding:6px 4px;text-align:left}th{color:#D4AF37}
+.log{max-height:200px;overflow:auto;font-size:.88rem}.hide{display:none}a{color:#D4AF37}
+.rank1{color:#D4AF37;font-weight:800}.speak{float:right;padding:6px 12px;font-size:.85rem}
+.btn-plan{display:inline-block;border:2px solid #D4AF37;border-radius:8px;padding:10px 16px;font-weight:700;text-decoration:none}
+footer{margin-top:24px;font-size:.85rem;color:rgba(245,241,232,.6)}
+@media(max-width:600px){h1{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="eyebrow">From the book The Little Economist's Handbook</div>
+<h1>The Swap Market</h1>
+<p class="sub">Every trader gets a basket of toys and snacks and a <b>wish card</b>. Trade with each other, or with the Market Stall, to fill your wish card. A <b>fairness meter</b> shows if a deal is fair. Fair trades score points. Lopsided trades cost points. For 1 to 6 players on one screen. No login, no cost.</p>
+
+<div id="setup" class="card">
+<h2>Open the market</h2>
+<div class="grid" style="margin-bottom:10px">
+<div><label>Table name<br><input id="town" value="Our Swap Table"></label></div>
+<div><label>Players<br><select id="np"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
+</div>
+<div class="teach" style="border-left-color:#D4AF37"><b>Three is the sweet spot.</b> More traders means more deals. Only your table name goes on the Hall of Fame, never a player's name.</div>
+<div id="names" class="grid"></div>
+<h3>Choose your road</h3>
+<div class="grid">
+<div class="pl"><h3>Market Day</h3><p>Five rounds of trading. Climb the Trifurcation Road: <b>Good</b>, <b>Better</b>, <b>Best</b>.</p><button onclick="start('term')">Start Market Day</button></div>
+<div class="pl endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros, GSU's never-ending challenge"><div><h3>The Endless Market</h3><p>Fill a wish card and a new one appears. Three lopsided trades and the market closes.</p><button class="red" onclick="start('endless')">Start Endless</button><div id="best" style="font-size:.85rem"></div></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>The Hall of Fame</h2><h3>Top tables everywhere</h3><div id="world"></div></div>
+<p><a class="btn-plan" href="swap-market-lesson-plan.pdf" download>Download the free parent and teacher lesson plan (PDF)</a></p>
+<div class="teach"><b>How a trade works.</b> On your turn, pick who to trade with. Tap the things you will <b>give</b> from your basket and the things you want to <b>get</b> from theirs. Watch the fairness meter. Then hand the screen to your partner: they say yes or no. The Market Stall only says yes to fair trades.</div>
+</div>
+
+<div id="game" class="hide">
+<div class="card"><button class="alt speak" onclick="speak()">Read it to me</button>
+<div class="eyebrow" id="roundLabel">Round 1</div><h2 id="phaseTitle">Trade</h2><div id="phase"></div></div>
+<div class="grid" id="players"></div>
+<div class="card"><h3>The market ledger</h3><div class="log" id="log"></div></div>
+</div>
+<div id="end" class="card hide"></div>
+
+<footer>
+<p><a href="swap-market-lesson-plan.pdf" download>Free lesson plan for parents and teachers (PDF)</a></p>
+<p>The Swap Market comes from <b>The Little Economist's Handbook</b>, by Dr. Gene A Constant, Book Two of the Little Economist Trilogy. <a href="https://read.globalsovereignuniversity.org/the-little-economists-handbook.html">Read Chapter 1 free</a>. Also play <a href="three-jars.html">The Three Jars</a> and <a href="class-bank.html">The Class Bank</a>.</p>
+<p>Global Sovereign University is a tuition-free 501(c)(3) nonprofit.</p>
+</footer>
+</div>
+<script>
+var ITEMS=[['Yo-yo','🪀',2],['Apple','🍎',1],['Cookie','🍪',1],['Kite','🪁',3],['Comic book','📘',2],['Toy car','🚗',3],['Crayons','🖍️',2],['Ball','⚽',3],['Bracelet','📿',2],['Juice box','🧃',1],['Balloon','🎈',1],['Teddy bear','🧸',4],['Puzzle','🧩',3],['Marbles','🔮',2]];
+var NAMES=['Mia','Leo','Ava','Sam','Jada','Ben'],S={};
+function $(i){return document.getElementById(i)}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function names(){var n=+$('np').value,h='';for(var i=0;i<n;i++)h+='<div><label>Player '+(i+1)+'<br><input id="nm'+i+'" value="'+NAMES[i]+'"></label></div>';$('names').innerHTML=h}
+$('np').onchange=names;names();
+function speak(){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance($('phaseTitle').textContent+'. '+$('phase').innerText.replace(/\s+/g,' '));u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+var LB='https://gsu-leaderboard.geneconstant36.workers.dev',GAME='swap-market';
+function worldShow(el,d,mark){if(!d||d.error){el.innerHTML='<p style="font-size:.9rem">The world board is resting right now.</p>';return}
+ var row=function(r,i,v){return '<tr'+(mark&&r.town===mark.town&&r.value===mark.value?' class="rank1"':'')+'><td>'+(i+1)+'</td><td>'+esc(r.town)+'</td><td>'+v+'</td><td>'+r.players+'</td><td>'+esc(r.date)+'</td></tr>'};
+ var t=d.term||[],e=d.endless||[];
+ el.innerHTML=(t.length?'<table><tr><th>#</th><th>Market Day table</th><th>Score</th><th>Players</th><th>Date</th></tr>'+t.map(function(r,i){return row(r,i,r.value+(r.tier?' ('+r.tier+')':''))}).join('')+'</table>':'<p>No tables on the world board yet. Yours could be the first.</p>')+(e.length?'<table style="margin-top:8px"><tr><th>#</th><th>Endless table</th><th>Wishes</th><th>Players</th><th>Date</th></tr>'+e.map(function(r,i){return row(r,i,r.value)}).join('')+'</table>':'')}
+function worldGet(el){try{fetch(LB+'/top?game='+GAME).then(function(r){return r.json()}).then(function(d){worldShow(el,d)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function worldPost(rec,el){try{fetch(LB+'/submit?game='+GAME,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).then(function(r){return r.json()}).then(function(d){if(d&&d.board){worldShow(el,d.board,{town:rec.town.replace(/[^A-Za-z0-9 '\-]/g,'').replace(/\s+/g,' ').trim().slice(0,28),value:rec.mode==='endless'?rec.weeks:rec.score});if(d.place){var p=document.createElement('p');p.className='rank1';p.textContent='Your table placed #'+d.place+' on the world board!';el.parentNode.insertBefore(p,el)}}else worldShow(el,null)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function bestGet(){try{return +localStorage.getItem('gsuSwapBest')||0}catch(e){return 0}}
+function bestSet(v){try{localStorage.setItem('gsuSwapBest',v)}catch(e){}}
+(function(){var b=bestGet();if(b)$('best').textContent='Your best: '+b+' wishes'})();worldGet($('world'));
+
+function tok(i,cls,click){var it=ITEMS[i];return '<span class="it '+(cls||'')+'"'+(click?' onclick="'+click+'"':'')+'>'+it[1]+' '+it[0]+' <span class="stars">'+'★'.repeat(it[2])+'</span></span>'}
+function newWish(p){var own={};p.bag.forEach(function(i){own[i]=1});var pool=shuffle(ITEMS.map(function(_,i){return i}).filter(function(i){return !own[i]}));p.wish=pool.slice(0,3)}
+function start(mode){
+ var n=+$('np').value;S={mode:mode,town:$('town').value||'Our Swap Table',round:1,turn:0,players:[],log:[],fair:0,lop:0,wishes:0,rounds:5};
+ for(var i=0;i<n;i++){var p={name:($('nm'+i).value||'Player '+(i+1)).slice(0,20),bag:[],pts:0,done:0,lop:0};for(var k=0;k<6;k++)p.bag.push(rnd(0,ITEMS.length-1));newWish(p);S.players.push(p)}
+ S.stall=shuffle(ITEMS.map(function(_,i){return i})).slice(0,7);
+ $('setup').classList.add('hide');$('end').classList.add('hide');$('game').classList.remove('hide');turn();
+}
+function L(t){S.log.unshift('Round '+S.round+': '+t);$('log').innerHTML=S.log.slice(0,80).map(esc).join('<br>')}
+function has(p,i){return p.bag.indexOf(i)>=0}
+function render(a){
+ $('roundLabel').textContent=S.town+' · Round '+S.round+(S.mode==='term'?' of '+S.rounds:' · Endless')+' · Fair trades '+S.fair+' · Lopsided '+S.lop;
+ $('players').innerHTML=S.players.map(function(p,i){return '<div class="pl'+(i===a?' active':'')+'"><h3>'+esc(p.name)+' <span class="stars">'+p.pts+' pts</span></h3><div style="font-size:.8rem">Basket</div><div class="items">'+p.bag.map(function(x){return tok(x)}).join('')+'</div><div style="font-size:.8rem">Wish card</div><div class="items">'+p.wish.map(function(x){return tok(x,has(p,x)?'got':'wish')}).join('')+'</div></div>'}).join('');
+}
+function phase(t,h){$('phaseTitle').textContent=t;$('phase').innerHTML=h}
+function turn(){
+ if(S.turn>=S.players.length){return endRound()}
+ var p=S.players[S.turn];S.give=[];S.get=[];S.partner=null;render(S.turn);
+ var opts=S.players.map(function(q,i){return i===S.turn?'':'<button class="alt" onclick="pick('+i+')">Trade with '+esc(q.name)+'</button>'}).join('');
+ phase(esc(p.name)+"'s turn",'<p>Who will you trade with? You need: '+p.wish.filter(function(x){return !has(p,x)}).map(function(x){return ITEMS[x][1]+' '+ITEMS[x][0]}).join(', ')+'.</p>'+opts+'<button class="alt" onclick="pick(-1)">Trade with the Market Stall</button><button onclick="pass()">Skip my turn</button><div class="teach"><b>Chapter 8:</b> a trade works when each person wants what the other has more than what they give up.</div>');
+}
+function partnerBag(){return S.partner<0?S.stall:S.players[S.partner].bag}
+function pick(i){S.partner=i;S.give=[];S.get=[];offer()}
+function toggle(list,idx){var a=S[list],k=a.indexOf(idx);if(k>=0)a.splice(k,1);else a.push(idx);offer()}
+function val(bag,idxs){return idxs.reduce(function(s,k){return s+ITEMS[bag[k]][2]},0)}
+function offer(){
+ var p=S.players[S.turn],pb=partnerBag(),pn=S.partner<0?'the Market Stall':S.players[S.partner].name;render(S.turn);
+ var g=val(p.bag,S.give),t=val(pb,S.get),d=g-t,pos=Math.max(5,Math.min(95,50+d*8)),fair=Math.abs(d)<=1;
+ phase('Make an offer to '+esc(pn),'<h3>Tap what you will give</h3><div class="items">'+p.bag.map(function(x,k){return tok(x,'pick'+(S.give.indexOf(k)>=0?' sel':''),"toggle('give',"+k+")")}).join('')+'</div><h3>Tap what you want to get from '+esc(pn)+'</h3><div class="items">'+pb.map(function(x,k){return tok(x,'pick'+(S.get.indexOf(k)>=0?' sel':''),"toggle('get',"+k+")")}).join('')+'</div>'+
+ '<p>You give <b>'+g+'★</b>. You get <b>'+t+'★</b>.</p><div class="meter"><i></i><b style="left:'+pos+'%"></b></div><p class="fair '+(fair?'ok':'bad')+'">'+(S.give.length&&S.get.length?(fair?'Fair trade: both sides are close.':(d>0?'Lopsided: you are giving too much.':'Lopsided: you are asking for too much.')):'Pick at least one thing on each side.')+'</p>'+
+ '<button '+(S.give.length&&S.get.length?'':'disabled ')+'onclick="ask()">Make the offer</button><button class="alt" onclick="turn()">Back</button>');
+}
+function ask(){
+ var p=S.players[S.turn],pb=partnerBag(),d=val(p.bag,S.give)-val(pb,S.get),fair=Math.abs(d)<=1;
+ if(S.partner<0){if(fair)return deal(true,fair);L(p.name+' offered the Market Stall a lopsided trade. The Stall said no.');phase('The Market Stall says no','<p>"That trade is not fair," says the Stall keeper. "Try again."</p><button onclick="offer()">Change my offer</button><button class="alt" onclick="next()">End my turn</button>');return}
+ var q=S.players[S.partner];
+ phase('Hand the screen to '+esc(q.name),'<p><b>'+esc(q.name)+'</b>, '+esc(p.name)+' offers you '+S.give.map(function(k){return ITEMS[p.bag[k]][1]+' '+ITEMS[p.bag[k]][0]}).join(', ')+' for your '+S.get.map(function(k){return ITEMS[pb[k]][1]+' '+ITEMS[pb[k]][0]}).join(', ')+'.</p><p class="fair '+(fair?'ok':'bad')+'">'+(fair?'The fairness meter says this is fair.':'The fairness meter says this is lopsided.')+'</p><button onclick="deal(true,'+fair+')">Yes, deal!</button><button class="alt" onclick="deal(false)">No thanks</button><div class="teach"><b>Saying no is OK.</b> A good trader only says yes to a deal they will still like tomorrow.</div>');
+}
+function deal(yes,fair){
+ var p=S.players[S.turn],pb=partnerBag(),pn=S.partner<0?'the Market Stall':S.players[S.partner].name;
+ if(!yes){L(pn+' said no to '+p.name);return next()}
+ var give=S.give.map(function(k){return p.bag[k]}),get=S.get.map(function(k){return pb[k]});
+ p.bag=p.bag.filter(function(_,k){return S.give.indexOf(k)<0}).concat(get);
+ var nb=pb.filter(function(_,k){return S.get.indexOf(k)<0}).concat(give);if(S.partner<0)S.stall=nb;else S.players[S.partner].bag=nb;
+ if(fair){S.fair++;p.pts+=2;if(S.partner>=0)S.players[S.partner].pts+=2}else{S.lop++;p.pts-=3;p.lop++}
+ L(p.name+' traded '+give.map(function(i){return ITEMS[i][0]}).join(', ')+' for '+get.map(function(i){return ITEMS[i][0]}).join(', ')+' with '+pn+(fair?' (fair)':' (lopsided)'));
+ [p].concat(S.partner>=0?[S.players[S.partner]]:[]).forEach(check);
+ if(S.mode==='endless'&&S.lop>=3)return finish();
+ next();
+}
+function check(p){var full=p.wish.every(function(x){return has(p,x)});
+ if(full&&S.mode==='term'&&p.done)return;
+ if(full){p.pts+=5;p.done++;S.wishes++;L(p.name+' filled a wish card! +5');if(S.mode==='endless'){newWish(p)}}}
+function pass(){L(S.players[S.turn].name+' skipped');next()}
+function next(){S.turn++;turn()}
+function endRound(){
+ if(S.mode==='term'&&S.round>=S.rounds)return finish();
+ S.round++;S.turn=0;
+ var add=rnd(0,ITEMS.length-1);S.stall.push(add);if(S.stall.length>9)S.stall.shift();
+ L('A new round. The Market Stall got a '+ITEMS[add][0]+'.');turn();
+}
+function finish(){
+ $('game').classList.add('hide');var e=$('end');e.classList.remove('hide');
+ S.players.forEach(function(p){if(S.mode==='term'){var n=p.wish.filter(function(x){return has(p,x)}).length;p.have=n;if(n===3&&!p.done){p.done=1;p.pts+=5}}});
+ var ranked=S.players.slice().sort(function(a,b){return b.pts-a.pts});
+ var rk='<h3>Trader rankings</h3><table><tr><th>Place</th><th>Trader</th><th>Points</th><th>Wish cards filled</th></tr>'+ranked.map(function(p,i){return '<tr'+(i===0?' class="rank1"':'')+'><td>'+['1st','2nd','3rd','4th','5th','6th'][i]+'</td><td>'+esc(p.name)+'</td><td>'+p.pts+'</td><td>'+p.done+'</td></tr>'}).join('')+'</table><p style="font-size:.9rem">Points: +2 for each fair trade (both traders), +5 for each full wish card, −3 for each lopsided trade you made.</p>';
+ var rec;
+ if(S.mode==='endless'){var w=S.wishes,b=bestGet();if(w>b)bestSet(w);rec={mode:'endless',town:S.town,weeks:Math.max(1,w),players:S.players.length};
+  e.innerHTML='<div class="endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros"><div><h2>'+esc(S.town)+' filled '+w+' wish cards</h2><p>'+(w>b?'A new best for this device!':'Your best so far: '+b)+'</p></div></div>'+rk+'<h3>The world Hall of Fame</h3><div id="wend"></div><button onclick="again()">Play again</button>';if(w>0)worldPost(rec,$('wend'));else worldShow($('wend'),null);return}
+ var good=S.players.every(function(p){return (p.have||0)>=1||p.done}),better=good&&S.lop===0,best=better&&S.players.every(function(p){return p.done>=1});
+ var tier=best?'Best':better?'Better':good?'Good':'',total=Math.max(1,S.players.reduce(function(a,p){return a+p.pts},0))+(best?40:better?20:good?10:0);
+ rec={mode:'term',town:S.town,score:Math.min(600,total),tier:tier,players:S.players.length};
+ e.innerHTML='<h2>'+esc(S.town)+': the market is closed</h2><div class="tiers"><div class="tier'+(good?' won':'')+'"><b>GOOD</b><br>Every trader got at least one wish.</div><div class="tier'+(better?' won':'')+'"><b>BETTER</b><br>Good, and no lopsided trades.</div><div class="tier'+(best?' won':'')+'"><b>BEST</b><br>Better, and every wish card is full.</div></div><p>Table score: <b>'+total+'</b></p>'+rk+'<div class="teach"><b>Talk it over:</b> Which trade made both people happiest? Did anyone say no? Why? The free lesson plan has more questions.</div><h3>The world Hall of Fame</h3><div id="wend"></div><button onclick="again()">Play again</button> <button class="alt" onclick="start(\'endless\')">Try the Endless Market</button>';
+ worldPost(rec,$('wend'));
+}
+function again(){$('end').classList.add('hide');$('setup').classList.remove('hide');worldGet($('world'))}
+</script>
+</body>
+</html>
