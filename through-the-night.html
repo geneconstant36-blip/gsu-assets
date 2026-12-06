@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Through the Night: A Free American Flag Game | Global Sovereign University</title>
+<meta name="description" content="Keep the flag flying over Fort McHenry until dawn. Answer questions about the American flag, the Pledge, Flag Day and the flag code. A free game for 1 to 6 players on one screen, with an endless mode.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/through-the-night.html">
+<!-- GSU Through the Night v1.0.0, Dec 6 2026: game for Old Glory -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:22px 18px 60px}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#D4AF37}
+h1{font-family:Georgia,serif;font-size:2.3rem;color:#D4AF37;margin:6px 0}
+h2{font-family:Georgia,serif;color:#D4AF37;font-size:1.4rem;margin-bottom:8px}
+h3{font-family:Georgia,serif;font-size:1.1rem;margin:10px 0 6px}
+p{margin-bottom:8px}.sub{color:rgba(245,241,232,.82);margin-bottom:16px}
+.card{border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.teach{border-left:4px solid #C8102E;padding:10px 14px;background:rgba(200,16,46,.07);border-radius:6px;margin:10px 0;font-size:.95rem}
+.teach b{color:#D4AF37}
+button{font:inherit;font-weight:700;border-radius:10px;border:2px solid #D4AF37;background:#D4AF37;color:#000;padding:11px 18px;cursor:pointer;margin:4px 6px 4px 0}
+button.alt{background:#000;color:#D4AF37}button.red{background:#C8102E;border-color:#C8102E;color:#fff}
+button.on{background:#D4AF37;color:#000}button.small{padding:6px 10px;font-size:.85rem}
+input,select{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid #D4AF37;background:#000;color:#F5F1E8;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pl{border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:12px}
+.pl.bond{border-color:#C8102E;background:rgba(200,16,46,.08)}
+.bar{height:12px;border-radius:6px;background:#222;overflow:hidden;margin:4px 0 8px}.bar i{display:block;height:100%;background:#D4AF37}.bar i.hot{background:#C8102E}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.stat{flex:1;min-width:130px;border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:8px 10px;text-align:center}.stat b{display:block;font-size:1.4rem;color:#D4AF37}
+.log{font-size:.92rem;max-height:260px;overflow:auto;border:1px solid rgba(212,175,55,.2);border-radius:8px;padding:8px 12px}
+.log p{margin-bottom:4px}
+.ok{color:#2E8B57;font-weight:800}.bad{color:#C8102E;font-weight:800}
+.tiers{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.tier{flex:1;min-width:150px;border:1px solid rgba(212,175,55,.35);border-radius:10px;padding:10px;text-align:center}.tier.won{background:#D4AF37;color:#000}
+.endless{display:flex;gap:14px;align-items:center}.endless img{width:96px;border-radius:50%}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{border-bottom:1px solid rgba(212,175,55,.2);padding:6px 4px;text-align:left}th{color:#D4AF37}
+.hide{display:none}a{color:#D4AF37}.rank1{color:#D4AF37;font-weight:800}.speak{float:right;padding:6px 12px;font-size:.85rem}
+.btn-plan{display:inline-block;border:2px solid #D4AF37;border-radius:8px;padding:10px 16px;font-weight:700;text-decoration:none}
+footer{margin-top:24px;font-size:.85rem;color:rgba(245,241,232,.6)}
+@media(max-width:600px){h1{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="eyebrow">From the book Old Glory</div>
+<h1>Through the Night</h1>
+<p class="sub">September 1814. British ships are firing on Fort McHenry in Baltimore, and the great flag must still be flying at dawn. Your crew keeps it up by knowing your flag: its history, its parts, the Pledge, the special days and the way we care for it. Every right answer keeps the flag strong. Every wrong answer is a hit. Take turns, help each other, and hold on until morning. For 1 to 6 players on one screen. No login, no cost.</p>
+<div id="setup" class="card">
+<h2>Name your crew</h2>
+<div class="grid" style="margin-bottom:10px">
+<div><label>Crew name<br><input id="town" value="Our Crew"></label></div>
+<div><label>Players<br><select id="np"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
+</div>
+<div class="teach" style="border-left-color:#D4AF37"><b>Only the crew’s name</b> goes on the Hall of Fame, never a player’s name.</div>
+<div id="names" class="grid"></div>
+<h3>Choose your night</h3>
+<div class="grid">
+<div class="pl"><h3>The Long Night</h3><p>Twenty questions until dawn. Climb the Trifurcation Road: <b>Good</b> if the flag lasts 10 hours, <b>Better</b> at 15, <b>Best</b> if it is still waving at dawn.</p><button onclick="start('term')">Start The Long Night</button></div>
+<div class="pl endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros, GSU's never-ending challenge"><div><h3>The Endless Night</h3><p>Dawn never comes, and the hits get harder. How many answers can your crew give?</p><button class="red" onclick="start('endless')">Start Endless</button><div id="best" style="font-size:.85rem"></div></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>How to play</h2>
+<p><b>1. Take turns.</b> Each hour, one player answers a question about the flag. Press <b>Read it to me</b> to hear it.</p>
+<p><b>2. Help is allowed.</b> Teammates may talk it over, but the player whose turn it is chooses.</p>
+<p><b>3. Keep it flying.</b> The flag starts at strength 10. A right answer keeps it strong, and three right in a row mends 1 point. A wrong answer is a hit of 2 points, and the game tells you the right answer so you learn it.</p>
+<p><b>The end.</b> The flag comes down at strength 0. In The Long Night, it is still waving at dawn after 20 questions.</p>
+<p><b>Score:</b> 10 points for each right answer, plus 10 more for a flag still waving at dawn.</p></div>
+<div class="card"><h2>The Hall of Fame</h2><h3>Top crews everywhere</h3><div id="world"></div></div>
+<p><a class="btn-plan" href="through-the-night-lesson-plan.pdf" download>Download the free lesson plan for teachers and families (PDF)</a></p>
+</div>
+<div id="game" class="hide">
+<div class="card"><button class="alt speak" onclick="speak()">Read it to me</button>
+<div class="eyebrow" id="roundLabel">Hour 1</div><h2 id="phaseTitle">Question</h2><div id="phase"></div></div>
+<div class="stats" id="stats"></div>
+<div class="grid" id="players"></div>
+<div class="card" style="margin-top:14px"><h3>The night log</h3><div class="log" id="log"></div></div>
+</div>
+<div id="end" class="card hide"></div>
+<footer>
+<p><a href="through-the-night-lesson-plan.pdf" download>Free lesson plan for teachers and families (PDF)</a></p>
+<p>Through the Night comes from <b>Old Glory</b>, by Dr. Gene A Constant. <a href="https://read.globalsovereignuniversity.org/old-glory.html">Read Chapter 1 free</a>.</p>
+<p>Global Sovereign University is a tuition-free 501(c)(3) nonprofit.</p>
+</footer>
+</div>
+<script>
+var NAMES=['Player 1','Player 2','Player 3','Player 4','Player 5','Player 6'],S={};
+var Q=[
+['On what date did Congress adopt the first official American flag?','June 14, 1777','July 4, 1776','September 14, 1814',1],
+['How many stripes are on the American flag?','13','50','15',2],
+['How many of the stripes are red?','7','6','13',2],
+['How many stars are on the flag today?','50','48','13',3],
+['What does each star on the flag stand for?','A state','A president','A battle',2],
+['What do the 13 stripes stand for?','The first 13 colonies','The first 13 presidents','13 famous battles',2],
+['What is the blue rectangle with the stars called?','The canton, or union','The field','The banner',2],
+['Who sewed the giant flag that flew over Fort McHenry in 1814?','Mary Pickersgill','Betsy Ross','Martha Washington',1],
+['In which city is Fort McHenry?','Baltimore, Maryland','Boston, Massachusetts','Philadelphia, Pennsylvania',4],
+['Who wrote the poem that became the national anthem?','Francis Scott Key','Francis Bellamy','George Washington',4],
+['In what year did "The Star-Spangled Banner" become the national anthem?','1931','1814','1776',4],
+['How many stars and stripes did the Fort McHenry flag have?','15 stars and 15 stripes','13 stars and 13 stripes','50 stars and 13 stripes',4],
+['How big was the Fort McHenry flag when it was made?','30 feet by 42 feet','3 feet by 5 feet','100 feet by 200 feet',4],
+['Who wrote the first Pledge of Allegiance in 1892?','Francis Bellamy','Francis Scott Key','Abraham Lincoln',5],
+['In what kind of publication did the Pledge first appear?','A magazine for young people','A newspaper ad','A law passed by Congress',5],
+['In what year were the words "under God" added to the Pledge?','1954','1892','1776',5],
+['What does "indivisible" mean in the Pledge?','It cannot be divided','It cannot be seen','It is very old',5],
+['Where do most people place their right hand during the Pledge?','Over the heart','On the head','In a pocket',5],
+['In 1943 the Supreme Court said students could not be forced to do what?','Salute the flag and say the Pledge','Go to school','Learn history',5],
+['What should never happen to the flag?','It should not touch the ground','It should not be washed','It should not be flown on Sundays',6],
+['If a flag flies all night, what should it have?','A light shining on it','A second flag beside it','A guard holding it',6],
+['When a flag is folded for a ceremony, what shape does it make?','A triangle','A square','A circle',6],
+['What should we do with a flag that is too worn to fly?','Retire it with dignity, often in a ceremony','Throw it in the trash','Cut it into rags',6],
+['On which day do we celebrate the flag itself?','Flag Day, June 14','Labor Day','New Year’s Day',7],
+['What does Independence Day, July 4, celebrate?','The Declaration of Independence in 1776','The first flag','The end of a war',7],
+['Memorial Day is for remembering whom?','Those who died serving in the military','All living veterans','Presidents',7],
+['On Veterans Day, November 11, we thank whom?','Everyone who served in the military','Only generals','Only people who died in war',7],
+['What does it mean when a flag flies at half-staff?','The nation is mourning or honoring someone','The flag is broken','It is a holiday',7],
+['Which two states were the last to add stars to the flag?','Alaska and Hawaii','Texas and California','Maine and Ohio',3],
+['When did the 50-star flag first fly officially?','July 4, 1960','June 14, 1777','July 4, 1912',3],
+['How long did the 48-star flag fly before a new star was added?','47 years','1 year','100 years',3],
+['When a new state joins, on what day is its star added to the flag?','The next July 4','The next New Year’s Day','The same day',3],
+['How many stripes did the flag have from 1795 to 1818?','15','13','20',3],
+['In what year did Marines raise the flag on Iwo Jima?','1945','1918','1969',4],
+['In what year did astronauts place an American flag on the Moon?','1969','1945','2000',4],
+['How many branches does the U.S. military have today, including the Space Force?','Six','Three','Ten',8],
+['What does the Betsy Ross story teach, according to historians?','A cherished tradition, but no document proves she made the first flag','A proven fact with a signed receipt','A story made up last year',1],
+['Who made the flag, according to the book: kings or citizens?','Citizens','Kings','Soldiers from another country',1],
+['In the book, what two things together make real patriotism?','Love and responsibility','Volume and noise','Money and power',9],
+['What does the book say you can do to carry the flag forward?','Learn, serve and keep your promises','Wave it louder than others','Keep it in a drawer',10]];
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function names(){var n=+$('np').value,h='';for(var i=0;i<n;i++)h+='<div><label>Player '+(i+1)+'<br><input id="nm'+i+'" value="'+NAMES[i]+'"></label></div>';$('names').innerHTML=h}
+$('np').onchange=names;names();
+function speak(){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance($('phaseTitle').textContent+'. '+$('phase').innerText.replace(/\s+/g,' '));u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+var LB='https://gsu-leaderboard.geneconstant36.workers.dev',GAME='through-the-night';
+function worldShow(el,d,mark){if(!d||d.error){el.innerHTML='<p style="font-size:.9rem">The world board is resting right now.</p>';return}
+ var row=function(r,i,v){return '<tr'+(mark&&r.town===mark.town&&r.value===mark.value?' class="rank1"':'')+'><td>'+(i+1)+'</td><td>'+esc(r.town)+'</td><td>'+v+'</td><td>'+r.players+'</td><td>'+esc(r.date)+'</td></tr>'};
+ var t=d.term||[],e=d.endless||[];
+ el.innerHTML='<h3>The Long Night, top scores</h3>'+(t.length?'<table><tr><th>#</th><th>Crew</th><th>Score</th><th>Players</th><th>Date</th></tr>'+t.map(function(r,i){r.value=r.score;return row(r,i,r.score+(r.tier?' ('+esc(r.tier)+')':''))}).join('')+'</table>':'<p style="font-size:.9rem">No crews yet. Be the first.</p>')+'<h3>The Endless Night, most questions answered</h3>'+(e.length?'<table><tr><th>#</th><th>Crew</th><th>Answers</th><th>Players</th><th>Date</th></tr>'+e.map(function(r,i){r.value=r.weeks;return row(r,i,r.weeks)}).join('')+'</table>':'<p style="font-size:.9rem">No crews yet. Be the first.</p>')}
+function worldGet(el){try{fetch(LB+'/top?game='+GAME).then(function(r){return r.json()}).then(function(d){worldShow(el,d)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function worldPost(rec,el){try{fetch(LB+'/submit?game='+GAME,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).then(function(r){return r.json()}).then(function(d){if(d&&d.board){worldShow(el,d.board,{town:rec.town.replace(/[^A-Za-z0-9 '\-]/g,'').replace(/\s+/g,' ').trim().slice(0,28),value:rec.mode==='endless'?rec.weeks:rec.score});if(d.place){var p=document.createElement('p');p.className='rank1';p.textContent='Your crew placed #'+d.place+' on the world board!';el.parentNode.insertBefore(p,el)}}else worldShow(el,null)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function bestGet(){try{return +localStorage.getItem('gsuThroughNightBest')||0}catch(e){return 0}}
+function bestSet(v){try{localStorage.setItem('gsuThroughNightBest',v)}catch(e){}}
+(function(){var b=bestGet();if(b)$('best').textContent='Your best: '+b+' answers'})();worldGet($('world'));
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function start(mode){
+ var n=+$('np').value;S={mode:mode,town:$('town').value||'Our Crew',hour:1,F:10,right:0,streak:0,turn:0,log:[],deck:shuffle(Q.slice()),pl:[]};
+ for(var i=0;i<n;i++)S.pl.push({name:($('nm'+i).value||'Player '+(i+1)).slice(0,20),right:0});
+ $('setup').classList.add('hide');$('end').classList.add('hide');$('game').classList.remove('hide');$('log').innerHTML='';
+ say('The bombardment begins. The flag is flying over Fort McHenry.');ask();
+}
+function say(t){S.log.unshift(t);$('log').innerHTML=S.log.slice(0,60).map(function(x){return '<p>'+x+'</p>'}).join('')}
+function render(){
+ $('roundLabel').textContent=esc(S.town)+' · '+(S.mode==='term'?'Hour '+S.hour+' of 20':'The Endless Night · question '+S.hour);
+ var pct=Math.max(0,S.F*10);
+ $('stats').innerHTML='<div class="stat"><b>'+S.F+'</b>flag strength<div class="bar"><i class="'+(S.F<4?'hot':'')+'" style="width:'+pct+'%"></i></div></div><div class="stat"><b>'+S.right+'</b>right answers</div><div class="stat"><b>'+S.streak+'</b>in a row</div>';
+ $('players').innerHTML=S.pl.map(function(p,i){return '<div class="pl'+(i===S.turn?' bond':'')+'"><h3>'+esc(p.name)+(i===S.turn?' <span style="font-size:.8rem;color:#D4AF37">(your turn)</span>':'')+'</h3><p>'+p.right+' right</p></div>'}).join('')}
+function ask(){
+ if(!S.deck.length)S.deck=shuffle(Q.slice());
+ var q=S.deck.pop(),opts=shuffle([1,2,3]);S.q={q:q,opts:opts};render();
+ $('phaseTitle').textContent=S.pl[S.turn].name+', your question';
+ $('phase').innerHTML='<p style="font-size:1.15rem">'+esc(q[0])+'</p>'+opts.map(function(k){return '<button class="alt" style="display:block;width:100%;text-align:left" onclick="answer('+k+')">'+esc(q[k])+'</button>'}).join('');
+}
+function answer(k){
+ var q=S.q.q,p=S.pl[S.turn],extra=S.mode==='endless'?Math.floor(S.hour/10):0;
+ if(k===1){p.right++;S.right++;S.streak++;var mend=S.streak%3===0&&S.F<10;if(mend)S.F++;
+  say('<span class="ok">Hour '+S.hour+': '+esc(p.name)+' was right.</span> '+esc(q[1])+'.'+(mend?' Three in a row: the crew mends the flag (+1).':''));
+  $('phase').innerHTML='<p class="ok">Right! '+esc(q[1])+'.</p><p style="font-size:.85rem">(Chapter '+q[4]+')</p><button onclick="next()">Next hour</button>'}
+ else{var hit=2+extra;S.F-=hit;S.streak=0;
+  say('<span class="bad">Hour '+S.hour+': a hit! −'+hit+'.</span> The answer was: '+esc(q[1])+'.');
+  $('phase').innerHTML='<p class="bad">A hit! The flag loses '+hit+'.</p><p>The right answer: <b>'+esc(q[1])+'</b>. <span style="font-size:.85rem">(Chapter '+q[4]+')</span></p><button onclick="next()">Next hour</button>'}
+ render();
+}
+function next(){
+ if(S.F<=0)return finish(false);
+ S.hour++;S.turn=(S.turn+1)%S.pl.length;
+ if(S.mode==='term'&&S.hour>20){S.hour=20;return finish(true)}
+ ask();
+}
+function finish(dawn){
+ $('game').classList.add('hide');var e=$('end');e.classList.remove('hide');
+ var hours=dawn?20:S.hour-1,score=Math.min(600,S.right*10+(dawn?10:0));
+ var lesson='<div class="teach"><b>Talk it over:</b> Which question surprised you most? Chapter 4 tells the story of Fort McHenry, Chapter 6 how we treat the flag, and Chapter 10 how you carry it forward. The free lesson plan has more questions.</div>';
+ var stats=S.right+' right answer'+(S.right===1?'':'s')+' · '+S.pl.map(function(p){return esc(p.name)+' '+p.right}).join(' · ');
+ if(S.mode==='endless'){var b=bestGet();if(S.right>b)bestSet(S.right);
+  e.innerHTML='<div class="endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros"><div><h2>'+esc(S.town)+' gave '+S.right+' right answer'+(S.right===1?'':'s')+' in the Endless Night</h2><p>'+stats+' · '+(S.right>b?'A new best for this device!':'Your best so far: '+b)+'</p></div></div>'+lesson+'<h3>The world Hall of Fame</h3><div id="wend"></div><button onclick="again()">Play again</button>';
+  if(S.right>0)worldPost({mode:'endless',town:S.town,weeks:Math.min(500,S.right),players:S.pl.length},$('wend'));else worldShow($('wend'),null);return}
+ var good=hours>=10,better=hours>=15,best=dawn,tier=best?'Best':better?'Better':good?'Good':'';
+ e.innerHTML='<h2>'+esc(S.town)+': '+(dawn?'at dawn the flag was still there':'the flag came down in hour '+S.hour)+'</h2><p>'+stats+'</p><div class="tiers"><div class="tier'+(good?' won':'')+'"><b>GOOD</b><br>10 hours.</div><div class="tier'+(better?' won':'')+'"><b>BETTER</b><br>15 hours.</div><div class="tier'+(best?' won':'')+'"><b>BEST</b><br>Still waving at dawn.</div></div><p>Crew score: <b>'+score+'</b></p>'+lesson+'<h3>The world Hall of Fame</h3><div id="wend"></div><button onclick="again()">Play again</button> <button class="alt" onclick="start(\'endless\')">Try the Endless Night</button>';
+ if(score>0)worldPost({mode:'term',town:S.town,score:score,tier:tier,players:S.pl.length},$('wend'));else worldShow($('wend'),null);
+}
+function again(){$('end').classList.add('hide');$('setup').classList.remove('hide');worldGet($('world'))}
+</script>
+</body>
+</html>

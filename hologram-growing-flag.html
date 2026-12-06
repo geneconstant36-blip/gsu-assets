@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D on the Kitchen Table: The Flag That Grew | Global Sovereign University</title>
+<meta name="description" content="Float a waving American flag in 3D above your phone with a clear plastic pyramid, and watch it grow from 13 stars in 1777 to 50 stars in 1960. Free, no app, no account.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/hologram-growing-flag.html">
+<!-- GSU hologram lesson v1.0.0, Dec 6 2026: Old Glory, Chapter 3. Four views for a phone pyramid (Pepper's ghost). -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.55}
+#stage{display:block;margin:0 auto;touch-action:manipulation}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px}
+button{font:inherit;font-weight:700;border-radius:10px;border:2px solid #D4AF37;background:#000;color:#D4AF37;padding:9px 14px;cursor:pointer;min-height:44px}
+button.main{background:#D4AF37;color:#000}button.red{background:#C8102E;border-color:#C8102E;color:#fff}
+.wrap{max-width:760px;margin:0 auto;padding:6px 18px 60px}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#D4AF37;text-align:center}
+h1{font-family:Georgia,serif;color:#D4AF37;font-size:2rem;text-align:center;margin:4px 0 6px}
+h2{font-family:Georgia,serif;color:#D4AF37;font-size:1.3rem;margin:22px 0 8px}
+p{margin-bottom:10px}.c{text-align:center}a{color:#D4AF37}
+.note{border-left:4px solid #D4AF37;padding:8px 12px;background:rgba(212,175,55,.07);border-radius:6px;font-size:.95rem}
+body.holo .wrap,body.holo .hide-holo{display:none}
+footer{margin-top:26px;font-size:.85rem;color:rgba(245,241,232,.6);text-align:center}
+</style>
+</head>
+<body>
+<div class="bar hide-holo">
+<button class="main" id="mode">Pyramid view</button>
+<button class="red" id="slate">Add a state</button>
+<button id="flip">Flip for my pyramid</button>
+</div>
+<canvas id="stage"></canvas>
+<div class="bar" id="holobar" style="display:none"><button id="exit">Exit pyramid view</button></div>
+<div class="wrap">
+<div class="eyebrow">3D on the Kitchen Table · From Old Glory, Chapter 3</div>
+<h1>The Flag That Grew</h1>
+<p>Chapter 3 tells how the flag grew up with the country. It began on June 14, 1777, with 13 stripes and 13 stars. As new states joined, new stars were added. Since 1818 the stripes have stayed at 13 to honor the first colonies, and a new star joins the flag on the Fourth of July after a state is admitted.</p>
+<p>Press <b>Add a state</b> and watch the flag change, year by year, from 13 stars to 50. Count the stars. Watch the stripes too: for a while, from 1795 to 1818, there were 15 of them.</p>
+<p id="gone" class="note">1777: 13 stars, 13 stripes. The first official flag.</p>
+<h2>See it float</h2>
+<p><b>1. Build the pyramid.</b> Print the free pattern on the <a href="https://www.globalsovereignuniversity.org/3d-tabletop">3D on the Kitchen Table</a> page, cut it from a clear salad lid or CD case, and tape it.</p>
+<p><b>2. Open this page on your phone</b> and press <b>Pyramid view</b>. Turn the brightness all the way up and lay the phone flat.</p>
+<p><b>3. Set the pyramid on the center</b>, small end down, and dim the lights. Look in from the side. Walk around the table and you see the flag from every side. Tap the screen to add a state.</p>
+<p><b>Upside down?</b> Pyramids differ. Press <b>Flip for my pyramid</b> once and the flag turns right side up.</p>
+<h2>Talk it over</h2>
+<p>The 48-star flag flew for 47 years, from 1912 to 1959. The 49-star flag flew for just one year. Today’s 50-star flag first flew on July 4, 1960, and has flown longer than any flag before it. Which star stands for your state? When did it join? What would have to happen for a 51st star?</p>
+<p class="c"><a href="https://read.globalsovereignuniversity.org/through-the-night.html">Play Through the Night</a> · <a href="https://read.globalsovereignuniversity.org/old-glory.html">Read Chapter 1 free</a></p>
+<footer>Global Sovereign University, a tuition-free 501(c)(3) nonprofit · free, no app, no login · <a href="https://www.globalsovereignuniversity.org">globalsovereignuniversity.org</a></footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var cv=document.getElementById('stage'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));R.setClearColor(0x000000,1);R.setScissorTest(true);
+var scene=new THREE.Scene();
+scene.add(new THREE.AmbientLight(0xffffff,.65));var L=new THREE.DirectionalLight(0xffffff,.7);L.position.set(2,3,4);scene.add(L);var L2=new THREE.DirectionalLight(0xffffff,.4);L2.position.set(-2,1,-4);scene.add(L2);
+var STEPS=[[13,1777,13,'The first official flag.'],[15,1795,15,'Vermont and Kentucky join. Stars and stripes both grow to 15.'],[20,1818,13,'Congress sets the stripes back at 13 for good. One star for each state.'],[21,1819,13,'Illinois.'],[23,1820,13,'Alabama and Maine.'],[24,1822,13,'Missouri.'],[25,1836,13,'Arkansas.'],[26,1837,13,'Michigan.'],[27,1845,13,'Florida.'],[28,1846,13,'Texas.'],[29,1847,13,'Iowa.'],[30,1848,13,'Wisconsin.'],[31,1851,13,'California.'],[32,1858,13,'Minnesota.'],[33,1859,13,'Oregon.'],[34,1861,13,'Kansas.'],[35,1863,13,'West Virginia.'],[36,1865,13,'Nevada.'],[37,1867,13,'Nebraska.'],[38,1877,13,'Colorado.'],[43,1890,13,'North Dakota, South Dakota, Montana, Washington and Idaho.'],[44,1891,13,'Wyoming.'],[45,1896,13,'Utah.'],[46,1908,13,'Oklahoma.'],[48,1912,13,'New Mexico and Arizona. This flag flies for 47 years.'],[49,1959,13,'Alaska.'],[50,1960,13,'Hawaii. The flag we fly today, first raised on July 4, 1960.']];
+var tc=document.createElement('canvas');tc.width=1024;tc.height=540;var g=tc.getContext('2d');
+function star(x,y,r){g.beginPath();for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.4:r;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}g.closePath();g.fill()}
+function draw(n,stripes){var W=tc.width,H=tc.height,sh=H/stripes;for(var i=0;i<stripes;i++){g.fillStyle=i%2?'#ffffff':'#b22234';g.fillRect(0,i*sh,W,sh+1)}
+ var cw=W*.4,ch=sh*(stripes===15?8:7);g.fillStyle='#3c3b6e';g.fillRect(0,0,cw,ch);g.fillStyle='#ffffff';
+ var rows=Math.round(Math.sqrt(n*ch/cw)),pos=[];if(n===13){for(var k=0;k<13;k++){var a=k/13*Math.PI*2;pos.push([cw/2+Math.cos(a)*ch*.34,ch/2+Math.sin(a)*ch*.34])}}
+ else{rows=Math.max(3,rows);var per=Math.ceil(n/rows),left=n;for(var r=0;r<rows;r++){var m=Math.min(per,left);left-=m;for(var c=0;c<m;c++)pos.push([cw*(c+.5+(per-m)/2)/per,ch*(r+.5)/rows])}}
+ var sr=Math.min(cw/Math.ceil(n/Math.max(1,rows))*.38,ch/rows*.4,26);if(n===13)sr=22;pos.forEach(function(p){star(p[0],p[1],sr)});tex.needsUpdate=true}
+var tex=new THREE.CanvasTexture(tc);
+var geo=new THREE.PlaneGeometry(3.2,1.7,40,20),mat=new THREE.MeshStandardMaterial({map:tex,side:THREE.DoubleSide,roughness:.8});
+var flag=new THREE.Mesh(geo,mat);var grp=new THREE.Group();flag.position.set(1.6,.55,0);grp.add(flag);scene.add(grp);
+var pole=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,4.2,16),new THREE.MeshStandardMaterial({color:0xd4af37,metalness:.6,roughness:.35}));pole.position.set(0,-.2,0);grp.add(pole);
+var ball=new THREE.Mesh(new THREE.SphereGeometry(.11,16,12),new THREE.MeshStandardMaterial({color:0xd4af37,metalness:.6,roughness:.35}));ball.position.set(0,1.95,0);grp.add(ball);
+grp.position.x=-1.3;
+var base=geo.attributes.position.array.slice(),step=0;draw(13,13);
+var cam=new THREE.PerspectiveCamera(30,1,.1,60),holo=false,flip=false,spin=0,t=0;
+function size(){var W=window.innerWidth,H=window.innerHeight;
+ if(holo){var s=Math.min(W,H-60);cv.style.width=s+'px';cv.style.height=s+'px';R.setSize(s,s,false)}
+ else{var s2=Math.min(W,560);cv.style.width=s2+'px';cv.style.height=Math.round(s2*.8)+'px';R.setSize(s2,Math.round(s2*.8),false)}}
+window.addEventListener('resize',size);
+function view(x,y,w,h,ang,roll){R.setViewport(x,y,w,h);R.setScissor(x,y,w,h);cam.aspect=w/h;cam.updateProjectionMatrix();
+ var d=holo?10.5:9.5;cam.position.set(Math.sin(ang)*d,.6,Math.cos(ang)*d);cam.up.set(0,1,0);cam.lookAt(0,0,0);cam.rotateZ(roll);R.render(scene,cam)}
+function frame(){requestAnimationFrame(frame);spin+=.006;t+=.05;scene.rotation.y=spin;
+ var p=geo.attributes.position.array;for(var i=0;i<p.length;i+=3){var x=base[i]+1.6,y=base[i+1];var amp=x/3.2;p[i+2]=Math.sin(x*2.2-t)*.22*amp+Math.sin(y*1.5+t*.7)*.05*amp;p[i+1]=y-Math.abs(Math.sin(x*1.1-t*.5))*.05*amp}
+ geo.attributes.position.needsUpdate=true;geo.computeVertexNormals();
+ var W=R.domElement.width/R.getPixelRatio(),H=R.domElement.height/R.getPixelRatio();R.setScissor(0,0,W,H);R.setViewport(0,0,W,H);R.clear();
+ if(!holo){view(0,0,W,H,0,0);return}
+ var c=W/3,f=flip?Math.PI:0;
+ view(c,0,c,c,0,Math.PI+f);view(2*c,c,c,c,Math.PI/2,Math.PI/2+f);view(c,2*c,c,c,Math.PI,0+f);view(0,c,c,c,-Math.PI/2,-Math.PI/2+f)}
+function $(i){return document.getElementById(i)}
+size();requestAnimationFrame(frame);
+$('mode').onclick=function(){holo=true;document.body.classList.add('holo');$('holobar').style.display='flex';size();window.scrollTo(0,0);try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'hologram-growing-flag'}}))}catch(e){}};
+$('exit').onclick=function(){holo=false;document.body.classList.remove('holo');$('holobar').style.display='none';size()};
+$('flip').onclick=function(){flip=!flip};
+$('slate').onclick=function(){step=(step+1)%STEPS.length;var s=STEPS[step];draw(s[0],s[2]);
+ $('gone').textContent=s[1]+': '+s[0]+' stars, '+s[2]+' stripes. '+s[3];this.textContent=step===STEPS.length-1?'Start again at 1777':'Add a state'};
+cv.addEventListener('click',function(){if(holo)$('slate').click()});
+})();
+</script>
+</body>
+</html>
