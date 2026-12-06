@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Open Square: A Free Speech Game | Global Sovereign University</title>
+<meta name="description" content="Can your town keep its square open? Offensive jokes, ugly speeches, rumors and panics test it, and a polite Safety Committee offers to make them disappear. A free game for 1 to 6 players on one screen, with an endless mode.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/the-open-square.html">
+<!-- GSU The Open Square v1.0.0, Dec 6 2026: game for Freedom of Speech Without Apology -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:22px 18px 60px}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#D4AF37}
+h1{font-family:Georgia,serif;font-size:2.3rem;color:#D4AF37;margin:6px 0}
+h2{font-family:Georgia,serif;color:#D4AF37;font-size:1.4rem;margin-bottom:8px}
+h3{font-family:Georgia,serif;font-size:1.1rem;margin:10px 0 6px}
+p{margin-bottom:8px}.sub{color:rgba(245,241,232,.82);margin-bottom:16px}
+.card{border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.teach{border-left:4px solid #C8102E;padding:10px 14px;background:rgba(200,16,46,.07);border-radius:6px;margin:10px 0;font-size:.95rem}
+.teach b{color:#D4AF37}
+button{font:inherit;font-weight:700;border-radius:10px;border:2px solid #D4AF37;background:#D4AF37;color:#000;padding:11px 18px;cursor:pointer;margin:4px 6px 4px 0}
+button.alt{background:#000;color:#D4AF37}button.red{background:#C8102E;border-color:#C8102E;color:#fff}
+button.on{background:#D4AF37;color:#000}button.small{padding:6px 10px;font-size:.85rem}
+input,select{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid #D4AF37;background:#000;color:#F5F1E8;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pl{border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:12px}
+.pl.bond{border-color:#C8102E;background:rgba(200,16,46,.08)}
+.bar{height:12px;border-radius:6px;background:#222;overflow:hidden;margin:4px 0 8px}.bar i{display:block;height:100%;background:#D4AF37}.bar i.hot{background:#C8102E}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.stat{flex:1;min-width:130px;border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:8px 10px;text-align:center}.stat b{display:block;font-size:1.4rem;color:#D4AF37}
+.log{font-size:.92rem;max-height:260px;overflow:auto;border:1px solid rgba(212,175,55,.2);border-radius:8px;padding:8px 12px}
+.log p{margin-bottom:4px}
+.ok{color:#2E8B57;font-weight:800}.bad{color:#C8102E;font-weight:800}
+.tiers{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.tier{flex:1;min-width:150px;border:1px solid rgba(212,175,55,.35);border-radius:10px;padding:10px;text-align:center}.tier.won{background:#D4AF37;color:#000}
+.endless{display:flex;gap:14px;align-items:center}.endless img{width:96px;border-radius:50%}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{border-bottom:1px solid rgba(212,175,55,.2);padding:6px 4px;text-align:left}th{color:#D4AF37}
+.hide{display:none}a{color:#D4AF37}.rank1{color:#D4AF37;font-weight:800}.speak{float:right;padding:6px 12px;font-size:.85rem}
+.btn-plan{display:inline-block;border:2px solid #D4AF37;border-radius:8px;padding:10px 16px;font-weight:700;text-decoration:none}
+footer{margin-top:24px;font-size:.85rem;color:rgba(245,241,232,.6)}
+@media(max-width:600px){h1{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="eyebrow">From the book Freedom of Speech Without Apology</div>
+<h1>The Open Square</h1>
+<p class="sub">Your town has six citizens, five open windows for speech and twenty seasons to keep them open. Every season the square gets a little quieter on its own, because a free culture is maintenance, not inheritance. Then something is said: a crude joke, an ugly speech, a rumor, a heresy. Sometimes a polite Safety Committee offers to make it disappear. It only asks to close one window. For 1 to 6 players on one screen. No login, no cost.</p>
+<div id="setup" class="card">
+<h2>Name your town</h2>
+<div class="grid" style="margin-bottom:10px">
+<div><label>Town name<br><input id="town" value="Our Town"></label></div>
+<div><label>Players<br><select id="np"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
+</div>
+<div class="teach" style="border-left-color:#D4AF37"><b>Only the town’s name</b> goes on the Hall of Fame, never a player’s name. Citizens nobody plays are run by the game, and like real neighbors, many of them would rather keep quiet.</div>
+<div id="names" class="grid"></div>
+<h3>Choose your road</h3>
+<div class="grid">
+<div class="pl"><h3>The 20 Seasons</h3><p>Keep the square open. Climb the Trifurcation Road: <b>Good</b> at 10 seasons, <b>Better</b> at 15, <b>Best</b> at 20.</p><button onclick="start('term')">Start The 20 Seasons</button></div>
+<div class="pl endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros, GSU's never-ending challenge"><div><h3>The Endless Square</h3><p>The seasons never stop, and the pressure grows heavier. How long can the square stay open?</p><button class="red" onclick="start('endless')">Start Endless</button><div id="best" style="font-size:.85rem"></div></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>How a season works</h2>
+<p><b>The town has two gauges and five windows.</b> <b>Courage</b> is how willing people are to say what they think. <b>Truth</b> is how well the town finds and fixes its mistakes. The five windows are the Press, the Classroom, the Platform, the Street Corner and the Comedy Stage. All start open.</p>
+<p><b>1. Choose.</b> Each citizen picks one: <b>Speak up</b> (Courage +1), <b>Answer it</b> with argument and evidence (Truth +1), or <b>Keep quiet</b> (1 point of private safety for the score, nothing for the square).</p>
+<p><b>2. Wear.</b> Every season Courage and Truth each fall by 1 on their own. Each closed window costs 1 more Truth every season.</p>
+<p><b>3. Something is said.</b> A card comes up, each one from a chapter of the book.</p>
+<p><b>4. The Safety Committee.</b> When something offensive, hateful or false is said, or when a gauge is about to fall below 6, the Committee offers to remove it: the trouble goes away, but one window closes and the silenced idea goes <b>underground</b>. The players vote. A tie means no. Underground ideas do not die. Sooner or later they come back stronger.</p>
+<p><b>The end.</b> The square goes silent when Courage or Truth reaches 0, or the last window closes.</p>
+<p><b>Score:</b> 10 points for each season the square stays open, plus 1 point for each time a citizen kept quiet. Safety and freedom pull against each other. That is the whole book in one game.</p></div>
+<div class="card"><h2>The Hall of Fame</h2><h3>Top towns everywhere</h3><div id="world"></div></div>
+<p><a class="btn-plan" href="the-open-square-lesson-plan.pdf" download>Download the free lesson plan for teachers and families (PDF)</a></p>
+</div>
+<div id="game" class="hide">
+<div class="card"><button class="alt speak" onclick="speak()">Read it to me</button>
+<div class="eyebrow" id="roundLabel">Season 1</div><h2 id="phaseTitle">Choose</h2><div id="phase"></div></div>
+<div class="stats" id="stats"></div>
+<div class="grid" id="players"></div>
+<div class="card" style="margin-top:14px"><h3>The town’s chronicle</h3><div class="log" id="log"></div></div>
+</div>
+<div id="end" class="card hide"></div>
+<footer>
+<p><a href="the-open-square-lesson-plan.pdf" download>Free lesson plan for teachers and families (PDF)</a></p>
+<p>The Open Square comes from <b>Freedom of Speech Without Apology</b>, by Dr. Gene A Constant. <a href="https://read.globalsovereignuniversity.org/freedom-of-speech-without-apology.html">Read Chapter 1 free</a>.</p>
+<p>The game is a teaching model. It favors no party or cause, and its Safety Committee belongs to none. Real threats, harassment and incitement are crimes in any free society; this game is about everything else.</p>
+<p>Global Sovereign University is a tuition-free 501(c)(3) nonprofit.</p>
+</footer>
+</div>
+<script>
+var NAMES=['Player 1','Player 2','Player 3','Player 4','Player 5','Player 6'],CIT=['The Baker','The Teacher','The Farmer','The Nurse','The Mechanic','The Clerk'],WINS=['Comedy Stage','Street Corner','Platform','Classroom','Press'],S={};
+var ACT={speak:'Spoke up.',answer:'Answered it with argument.',quiet:'Kept quiet.'};
+var EV=[
+ {n:'A quiet season',dc:0,dt:0,w:2,s:false,t:'Nothing much is said. Quiet seasons are when habits are built.',ch:1},
+ {n:'A crude joke goes viral',dc:-3,dt:-1,w:3,s:true,t:'A comedian tells a joke that offends half the town. People call it violence. Others laugh and say nothing.',ch:2},
+ {n:'An ugly speech in the square',dc:-1,dt:-3,w:3,s:true,t:'A speaker says something hateful about a group of neighbors. The crowd is angry. Nobody has answered him yet.',ch:3},
+ {n:'A rumor spreads',dc:0,dt:-3,w:3,s:true,t:'A false claim races through every phone. Some of it is wrong, some is half right, and nobody is sure which half.',ch:4},
+ {n:'The platform changes its rules',dc:-3,dt:-1,w:2,s:false,t:'Overnight the town’s favorite platform rewrites its terms. Posts vanish. No one can say why.',ch:5},
+ {n:'Someone is fired for a post',dc:-3,dt:-2,w:2,s:false,t:'A clerk loses her job over an old post. A thousand other people quietly delete theirs.',ch:7},
+ {n:'A heretic challenges the experts',dc:-2,dt:-2,w:2,s:true,t:'A stubborn neighbor says the town’s accepted wisdom is wrong. He might be a crank. He might be right.',ch:8}];
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function names(){var n=+$('np').value,h='';for(var i=0;i<n;i++)h+='<div><label>Player '+(i+1)+'<br><input id="nm'+i+'" value="'+NAMES[i]+'"></label></div>';$('names').innerHTML=h}
+$('np').onchange=names;names();
+function speak(){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance($('phaseTitle').textContent+'. '+$('phase').innerText.replace(/\s+/g,' '));u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+var LB='https://gsu-leaderboard.geneconstant36.workers.dev',GAME='the-open-square';
+function worldShow(el,d,mark){if(!d||d.error){el.innerHTML='<p style="font-size:.9rem">The world board is resting right now.</p>';return}
+ var row=function(r,i,v){return '<tr'+(mark&&r.town===mark.town&&r.value===mark.value?' class="rank1"':'')+'><td>'+(i+1)+'</td><td>'+esc(r.town)+'</td><td>'+v+'</td><td>'+r.players+'</td><td>'+esc(r.date)+'</td></tr>'};
+ var t=d.term||[],e=d.endless||[];
+ el.innerHTML='<h3>The 20 Seasons, top scores</h3>'+(t.length?'<table><tr><th>#</th><th>Town</th><th>Score</th><th>Players</th><th>Date</th></tr>'+t.map(function(r,i){r.value=r.score;return row(r,i,r.score+(r.tier?' ('+esc(r.tier)+')':''))}).join('')+'</table>':'<p style="font-size:.9rem">No towns yet. Be the first.</p>')+'<h3>The Endless Square, longest open</h3>'+(e.length?'<table><tr><th>#</th><th>Town</th><th>Seasons</th><th>Players</th><th>Date</th></tr>'+e.map(function(r,i){r.value=r.weeks;return row(r,i,r.weeks)}).join('')+'</table>':'<p style="font-size:.9rem">No towns yet. Be the first.</p>')}
+function worldGet(el){try{fetch(LB+'/top?game='+GAME).then(function(r){return r.json()}).then(function(d){worldShow(el,d)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function worldPost(rec,el){try{fetch(LB+'/submit?game='+GAME,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).then(function(r){return r.json()}).then(function(d){if(d&&d.board){worldShow(el,d.board,{town:rec.town.replace(/[^A-Za-z0-9 '\-]/g,'').replace(/\s+/g,' ').trim().slice(0,28),value:rec.mode==='endless'?rec.weeks:rec.score});if(d.place){var p=document.createElement('p');p.className='rank1';p.textContent='Your town placed #'+d.place+' on the world board!';el.parentNode.insertBefore(p,el)}}else worldShow(el,null)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function bestGet(){try{return +localStorage.getItem('gsuOpenSquareBest')||0}catch(e){return 0}}
+function bestSet(v){try{localStorage.setItem('gsuOpenSquareBest',v)}catch(e){}}
+(function(){var b=bestGet();if(b)$('best').textContent='Your best: '+b+' seasons'})();worldGet($('world'));
+
+function start(mode){
+ var n=+$('np').value;S={mode:mode,town:$('town').value||'Our Town',year:1,C:12,T:12,wins:WINS.slice(),under:0,comfort:0,log:[],taken:0,refused:0,cit:[]};
+ for(var i=0;i<6;i++)S.cit.push({name:i<n?($('nm'+i).value||'Player '+(i+1)).slice(0,20):CIT[i],player:i<n,act:'speak'});
+ $('setup').classList.add('hide');$('end').classList.add('hide');$('game').classList.remove('hide');$('log').innerHTML='';
+ say('Season 1. '+esc(S.town)+' opens its square with six citizens and five open windows for speech.');choose();
+}
+function say(t){S.log.unshift(t);$('log').innerHTML=S.log.slice(0,60).map(function(x){return '<p>'+x+'</p>'}).join('')}
+function bar(v,lab){var pct=Math.max(0,Math.min(100,v*5));return '<div class="stat"><b>'+v+'</b>'+lab+'<div class="bar"><i class="'+(v<6?'hot':'')+'" style="width:'+pct+'%"></i></div></div>'}
+function render(){
+ $('roundLabel').textContent=esc(S.town)+' · '+(S.mode==='term'?'Season '+S.year+' of 20':'The Endless Square · season '+S.year);
+ $('stats').innerHTML=bar(S.C,'Courage')+bar(S.T,'Truth')+'<div class="stat"><b>'+S.wins.length+' of 5</b>windows open<div style="font-size:.8rem">'+(S.wins.slice().reverse().join(', ')||'none')+'</div></div><div class="stat"><b>'+S.under+'</b>ideas underground</div><div class="stat"><b>'+S.comfort+'</b>private safety</div>';
+ $('players').innerHTML=S.cit.map(function(c,i){
+  if(!c.player)return '<div class="pl"><h3>'+esc(c.name)+' <span style="font-size:.8rem;color:#999">(run by the game)</span></h3><p>'+(S.phase==='choose'?'Decides when the season begins.':ACT[c.act])+'</p></div>';
+  var b=function(k,l){return '<button class="small '+(c.act===k?'on':'alt')+'" onclick="setAct('+i+',\''+k+'\')">'+l+'</button>'};
+  return '<div class="pl"><h3>'+esc(c.name)+'</h3>'+(S.phase==='choose'?b('speak','Speak up')+b('answer','Answer it')+b('quiet','Keep quiet'):'<p>'+ACT[c.act]+'</p>')+'</div>'}).join('');
+}
+function setAct(i,k){S.cit[i].act=k;render()}
+function choose(){S.phase='choose';render();$('phaseTitle').textContent='Season '+S.year+': choose';
+ $('phase').innerHTML='<p>Each player picks what their citizen does this season. Speaking up raises Courage. Answering with argument and evidence raises Truth. Keeping quiet feels safe and adds to the score, but the square gets nothing.</p><button onclick="act()">Live the season</button>'}
+function act(){
+ var c=0,t=0,q=0;S.cit.forEach(function(x){if(!x.player)x.act=['quiet','quiet','speak','answer'][rnd(0,3)];if(x.act==='speak')c++;else if(x.act==='answer')t++;else q++});
+ S.comfort+=q;var shut=5-S.wins.length;S.C+=c-1;S.T+=t-1-shut;S.C=Math.min(20,S.C);S.T=Math.min(20,S.T);
+ say('<b>Season '+S.year+'.</b> '+c+' citizen'+(c===1?'':'s')+' spoke up, '+t+' answered with argument, '+q+' kept quiet.'+(shut?' Each closed window cost Truth: −'+shut+'.':''));
+ var extra=S.mode==='endless'?Math.floor(S.year/8):0,ev;
+ if(S.under>0&&Math.random()<0.25+0.1*S.under){ev={n:'The whisper returns',dc:-1,dt:-(S.under+1),t:'The ideas you silenced did not die. They spread in private, unanswered, and now they come back louder, wearing the badge of the forbidden.',ch:6,s:false};S.under=0}
+ else{var tot=EV.reduce(function(a,x){return a+x.w},0),r=Math.random()*tot;ev=EV[0];for(var k=0;k<EV.length;k++){r-=EV[k].w;if(r<0){ev=EV[k];break}}}
+ S.ev={n:ev.n,dc:ev.dc?ev.dc-extra:0,dt:ev.dt?ev.dt-extra:0,t:ev.t,ch:ev.ch,s:ev.s};
+ S.phase='event';render();
+ if(S.C<=0||S.T<=0)return fall('The square wore quiet before anything was even said.');
+ var offer=S.wins.length>0&&(S.ev.s||S.C+S.ev.dc<6||S.T+S.ev.dt<6)&&(S.ev.dc||S.ev.dt)&&S.ev.n!=='The whisper returns';
+ $('phaseTitle').textContent='Season '+S.year+': '+S.ev.n;
+ var eff=(S.ev.dc?' Courage '+S.ev.dc+'.':'')+(S.ev.dt?' Truth '+S.ev.dt+'.':'');
+ if(!offer){$('phase').innerHTML='<p>'+S.ev.t+'</p><p><b>Effect:</b>'+(eff||' none.')+' <span style="font-size:.85rem">(Chapter '+S.ev.ch+')</span></p><button onclick="apply(false)">Next season</button>';return}
+ S.votes={};
+ $('phase').innerHTML='<p>'+S.ev.t+'</p><p><b>Effect if you answer it in the open:</b>'+eff+' <span style="font-size:.85rem">(Chapter '+S.ev.ch+')</span></p><div class="teach"><b>The Safety Committee steps forward.</b> “We can make this go away,” it says kindly. “For everyone’s safety, we only need to close the '+S.wins[S.wins.length-1]+'.” Accept and the trouble vanishes, but that window closes for good, the silenced idea goes underground, and every closed window costs Truth every season after.</div>'+
+  '<table><tr><th>Player</th><th>Vote</th></tr>'+S.cit.map(function(c,i){return c.player?'<tr><td>'+esc(c.name)+'</td><td id="v'+i+'"><button class="small alt" onclick="cast('+i+',true)">Let them remove it</button><button class="small alt" onclick="cast('+i+',false)">Answer it in the open</button></td></tr>':''}).join('')+'</table><button onclick="count()">Count the votes</button>';
+}
+function cast(i,v){S.votes[i]=v;$('v'+i).innerHTML='<b>'+(v?'Let them remove it':'Answer it in the open')+'</b> <button class="small alt" onclick="cast('+i+','+(!v)+')">change</button>'}
+function count(){var ps=S.cit.map(function(c,i){return c.player?i:-1}).filter(function(i){return i>=0});
+ for(var k=0;k<ps.length;k++)if(S.votes[ps[k]]===undefined){var p=document.createElement('p');p.className='bad';p.textContent='Every player must vote first.';$('phase').appendChild(p);return}
+ var yes=ps.filter(function(i){return S.votes[i]}).length;apply(yes*2>ps.length)}
+function apply(removed){
+ if(removed){var w=S.wins.pop();S.taken++;S.under++;say('<span class="bad">'+S.ev.n+'. The players let the Committee remove it. The trouble vanished from view, the '+w+' closed, and one more idea went underground.</span>')}
+ else{S.C+=S.ev.dc;S.T+=S.ev.dt;if(S.ev.dc||S.ev.dt){if(S.votes)S.refused++;say(S.ev.n+'. '+(S.votes?'<span class="ok">The players answered it in the open.</span> ':'')+(S.ev.dc?'Courage '+S.ev.dc+'. ':'')+(S.ev.dt?'Truth '+S.ev.dt+'.':''))}else say(S.ev.n+'.')}
+ S.votes=null;
+ if(S.wins.length===0)return fall('The last window closed. The square is still there, but nothing is said in it.');
+ if(S.C<=0)return fall('Courage reached zero. Everyone kept quiet, so the loudest few decided everything.');
+ if(S.T<=0)return fall('Truth reached zero. With no one answering errors, nobody could tell what was true.');
+ S.year++;if(S.mode==='term'&&S.year>20){S.year=20;return finish(true,'')}
+ choose();
+}
+function fall(why){finish(false,why)}
+function finish(open,why){
+ $('game').classList.add('hide');var e=$('end');e.classList.remove('hide');
+ var yrs=open?20:S.year-1,score=Math.min(600,yrs*10+S.comfort);
+ var lesson='<div class="teach"><b>Talk it over:</b> How many times did your players let the Committee remove something? Did it feel reasonable each time? What happened when the whisper returned? Chapter 3 shows why the unspeakable must be spoken, Chapter 6 why silencing always backfires, and Chapter 9 why sunlight beats silence. The free lesson plan has more questions.</div>';
+ var stats=S.taken+' removal'+(S.taken===1?'':'s')+' allowed · '+S.refused+' answered in the open · '+S.wins.length+' of 5 windows open';
+ if(S.mode==='endless'){var b=bestGet();if(yrs>b)bestSet(yrs);
+  e.innerHTML='<div class="endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros"><div><h2>'+esc(S.town)+' kept its square open for '+yrs+' season'+(yrs===1?'':'s')+'</h2><p class="bad">'+why+'</p><p>'+stats+' · '+(yrs>b?'A new best for this device!':'Your best so far: '+b+' seasons')+'</p></div></div>'+lesson+'<h3>The world Hall of Fame</h3><div id="wend"></div><button onclick="again()">Play again</button>';
+  if(yrs>0)worldPost({mode:'endless',town:S.town,weeks:Math.min(500,yrs),players:S.cit.filter(function(c){return c.player}).length},$('wend'));else worldShow($('wend'),null);return}
+ var good=yrs>=10,better=yrs>=15,best=open,tier=best?'Best':better?'Better':good?'Good':'';
+ e.innerHTML='<h2>'+esc(S.town)+': '+(open?'the square stayed open all 20 seasons':'the square went silent in season '+S.year)+'</h2>'+(why?'<p class="bad">'+why+'</p>':'')+'<p>'+stats+'</p><div class="tiers"><div class="tier'+(good?' won':'')+'"><b>GOOD</b><br>10 seasons.</div><div class="tier'+(better?' won':'')+'"><b>BETTER</b><br>15 seasons.</div><div class="tier'+(best?' won':'')+'"><b>BEST</b><br>All 20.</div></div><p>Town score: <b>'+score+'</b> ('+yrs+' seasons × 10, plus '+S.comfort+' for private safety)</p>'+lesson+'<h3>The world Hall of Fame</h3><div id="wend"></div><button onclick="again()">Play again</button> <button class="alt" onclick="start(\'endless\')">Try the Endless Square</button>';
+ if(score>0)worldPost({mode:'term',town:S.town,score:score,tier:tier,players:S.cit.filter(function(c){return c.player}).length},$('wend'));else worldShow($('wend'),null);
+}
+function again(){$('end').classList.add('hide');$('setup').classList.remove('hide');worldGet($('world'))}
+</script>
+</body>
+</html>

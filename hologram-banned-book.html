@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D on the Kitchen Table: The Book That Will Not Stay Banned | Global Sovereign University</title>
+<meta name="description" content="Float a glowing book in 3D above your phone with a clear plastic pyramid. Ban it and watch its pages scatter, then come back stronger. Free, no app, no account.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/hologram-banned-book.html">
+<!-- GSU hologram lesson v1.0.0, Dec 6 2026: Freedom of Speech Without Apology, Chapter 6. Four views for a phone pyramid (Pepper's ghost). -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.55}
+#stage{display:block;margin:0 auto;touch-action:manipulation}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px}
+button{font:inherit;font-weight:700;border-radius:10px;border:2px solid #D4AF37;background:#000;color:#D4AF37;padding:9px 14px;cursor:pointer;min-height:44px}
+button.main{background:#D4AF37;color:#000}button.red{background:#C8102E;border-color:#C8102E;color:#fff}
+.wrap{max-width:760px;margin:0 auto;padding:6px 18px 60px}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#D4AF37;text-align:center}
+h1{font-family:Georgia,serif;color:#D4AF37;font-size:2rem;text-align:center;margin:4px 0 6px}
+h2{font-family:Georgia,serif;color:#D4AF37;font-size:1.3rem;margin:22px 0 8px}
+p{margin-bottom:10px}.c{text-align:center}a{color:#D4AF37}
+.note{border-left:4px solid #D4AF37;padding:8px 12px;background:rgba(212,175,55,.07);border-radius:6px;font-size:.95rem}
+body.holo .wrap,body.holo .hide-holo{display:none}
+footer{margin-top:26px;font-size:.85rem;color:rgba(245,241,232,.6);text-align:center}
+</style>
+</head>
+<body>
+<div class="bar hide-holo">
+<button class="main" id="mode">Pyramid view</button>
+<button class="red" id="slate">Ban the book</button>
+<button id="flip">Flip for my pyramid</button>
+</div>
+<canvas id="stage"></canvas>
+<div class="bar" id="holobar" style="display:none"><button id="exit">Exit pyramid view</button></div>
+<div class="wrap">
+<div class="eyebrow">3D on the Kitchen Table · From Freedom of Speech Without Apology, Chapter 6</div>
+<h1>The Book That Will Not Stay Banned</h1>
+<p>Chapter 6 walks through the historical graveyard of censorship. Again and again, rulers banned a book, burned a pamphlet or jailed a writer, and again and again the idea came back, copied by hand, whispered, smuggled and read all the more because it was forbidden.</p>
+<p>Press <b>Ban the book</b>. The book slams shut and its pages scatter. Wait a moment and watch what comes back. Ban it again, and again. Every ban sends out more pages than it stopped. That is the lesson: <b>banned ideas return stronger</b>, and they return without anyone there to answer them.</p>
+<p id="gone" class="note">The book is open. Nobody has banned it yet.</p>
+<h2>See it float</h2>
+<p><b>1. Build the pyramid.</b> Print the free pattern on the <a href="https://www.globalsovereignuniversity.org/3d-tabletop">3D on the Kitchen Table</a> page, cut it from a clear salad lid or CD case, and tape it.</p>
+<p><b>2. Open this page on your phone</b> and press <b>Pyramid view</b>. Turn the brightness all the way up and lay the phone flat.</p>
+<p><b>3. Set the pyramid on the center</b>, small end down, and dim the lights. Look in from the side. Walk around the table and you see the book from every side. Tap the screen to ban it.</p>
+<p><b>Upside down?</b> Pyramids differ. Press <b>Flip for my pyramid</b> once and the book turns right side up.</p>
+<h2>Talk it over</h2>
+<p>The Catholic Church kept an official Index of Forbidden Books from 1559 until 1966, and many books once on it are now read in schools. Galileo’s <i>Dialogue</i> was banned in 1633 and stayed on the Index for two centuries. Did the bans stop those ideas? Name one book or idea banned in your lifetime. Did the ban make people more curious or less? Chapter 6 ends with a warning worth remembering: the tool you build to silence your enemy will one day be used on you.</p>
+<p class="c"><a href="https://read.globalsovereignuniversity.org/the-open-square.html">Play The Open Square</a> · <a href="https://read.globalsovereignuniversity.org/freedom-of-speech-without-apology.html">Read Chapter 1 free</a></p>
+<footer>Global Sovereign University, a tuition-free 501(c)(3) nonprofit · free, no app, no login · <a href="https://www.globalsovereignuniversity.org">globalsovereignuniversity.org</a></footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var cv=document.getElementById('stage'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));R.setClearColor(0x000000,1);R.setScissorTest(true);
+var scene=new THREE.Scene();
+scene.add(new THREE.AmbientLight(0xffffff,.5));var L=new THREE.DirectionalLight(0xfff1d6,.9);L.position.set(2,3,4);scene.add(L);var L2=new THREE.DirectionalLight(0xd4af37,.4);L2.position.set(-3,1,-2);scene.add(L2);
+var leather=new THREE.MeshStandardMaterial({color:0x5a2a14,roughness:.7}),goldm=new THREE.MeshStandardMaterial({color:0xd4af37,roughness:.35,metalness:.6}),
+ paper=new THREE.MeshStandardMaterial({color:0xf3e6c4,roughness:.8,emissive:0xd4af37,emissiveIntensity:.15}),
+ ink=new THREE.MeshBasicMaterial({color:0x3a2a10}),
+ sheetM=new THREE.MeshStandardMaterial({color:0xf6ecd0,emissive:0xd4af37,emissiveIntensity:.35,side:THREE.DoubleSide,transparent:true,opacity:1}),
+ chainM=new THREE.MeshStandardMaterial({color:0xc8102e,roughness:.4,metalness:.5,transparent:true,opacity:0});
+var book=new THREE.Group();scene.add(book);
+var spine=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,2.2,16),leather);book.add(spine);
+function half(sign){var g=new THREE.Group();var cover=new THREE.Mesh(new THREE.BoxGeometry(1.45,2.2,.07),leather);cover.position.set(.74,0,0);g.add(cover);
+ var trim=new THREE.Mesh(new THREE.BoxGeometry(1.45,.08,.08),goldm);trim.position.set(.74,1.06,0);g.add(trim);var trim2=trim.clone();trim2.position.y=-1.06;g.add(trim2);
+ var pages=new THREE.Mesh(new THREE.BoxGeometry(1.32,2.04,.2),paper);pages.position.set(.72,0,sign*.13);g.add(pages);
+ for(var k=0;k<7;k++){var ln=new THREE.Mesh(new THREE.PlaneGeometry(k%3===2?.7:1.0,.045),ink);ln.position.set(.74-(k%3===2?.15:0),.7-k*.22,sign*.235);if(sign<0)ln.rotation.y=Math.PI;g.add(ln)}
+ book.add(g);return g}
+var right=half(1),left=half(1);
+var lock=new THREE.Mesh(new THREE.TorusGeometry(.95,.07,10,40),chainM);lock.rotation.x=Math.PI/2;book.add(lock);
+var sheets=[];
+function addSheet(far){var m=new THREE.Mesh(new THREE.PlaneGeometry(.34,.44),sheetM.clone());var o={m:m,r:1.9+Math.random()*1.2,a:Math.random()*Math.PI*2,y:-1+Math.random()*2.2,sp:.004+Math.random()*.008,s:far?0:1,out:0};m.material.opacity=far?0:1;scene.add(m);sheets.push(o);return o}
+for(var i=0;i<4;i++)addSheet(false);
+var bans=0,state='open',timer=0,theta=.55,glow=.15;
+var cam=new THREE.PerspectiveCamera(30,1,.1,60),holo=false,flip=false,spin=0;
+function size(){var W=window.innerWidth,H=window.innerHeight;
+ if(holo){var s=Math.min(W,H-60);cv.style.width=s+'px';cv.style.height=s+'px';R.setSize(s,s,false)}
+ else{var s2=Math.min(W,560);cv.style.width=s2+'px';cv.style.height=Math.round(s2*.8)+'px';R.setSize(s2,Math.round(s2*.8),false)}}
+window.addEventListener('resize',size);
+function view(x,y,w,h,ang,roll){R.setViewport(x,y,w,h);R.setScissor(x,y,w,h);cam.aspect=w/h;cam.updateProjectionMatrix();
+ var d=holo?10.5:9.5;cam.position.set(Math.sin(ang)*d,.9,Math.cos(ang)*d);cam.up.set(0,1,0);cam.lookAt(0,0,0);cam.rotateZ(roll);R.render(scene,cam)}
+function frame(){requestAnimationFrame(frame);spin+=.006;book.rotation.y=spin;
+ var tt=state==='banned'?Math.PI/2-.02:.55;theta+=(tt-theta)*.08;right.rotation.y=-theta;left.rotation.y=Math.PI+theta;
+ var lo=state==='banned'?1:0;chainM.opacity+=(lo-chainM.opacity)*.1;
+ var tg=state==='banned'?.02:Math.min(1.1,.15+bans*.18);glow+=(tg-glow)*.05;paper.emissiveIntensity=glow;
+ if(state==='banned'&&--timer<=0){state='open';var n=Math.min(40,4+bans*5)-sheets.filter(function(o){return o.out===0}).length;for(var j=0;j<n;j++)addSheet(true);
+  $('gone').textContent='The book is back after '+bans+' ban'+(bans===1?'':'s')+', and it is brighter than before. '+sheets.filter(function(o){return o.out===0}).length+' pages are flying now. Nobody is answering them.'}
+ for(var k=sheets.length-1;k>=0;k--){var o=sheets[k];
+  if(o.out){o.r+=.06;o.m.material.opacity-=.02;if(o.m.material.opacity<=0){scene.remove(o.m);sheets.splice(k,1);continue}}
+  else{o.s+=(1-o.s)*.05;o.m.material.opacity=Math.min(1,o.m.material.opacity+.03)}
+  o.a+=o.sp*(1+bans*.15);o.m.position.set(Math.cos(o.a)*o.r,o.y+Math.sin(o.a*2)*.15,Math.sin(o.a)*o.r);o.m.rotation.y=-o.a;o.m.rotation.z=Math.sin(o.a*3)*.4;o.m.scale.setScalar(Math.max(.01,o.s));
+  o.m.material.emissiveIntensity=.35+bans*.12}
+ var W=R.domElement.width/R.getPixelRatio(),H=R.domElement.height/R.getPixelRatio();R.setScissor(0,0,W,H);R.setViewport(0,0,W,H);R.clear();
+ if(!holo){view(0,0,W,H,0,0);return}
+ var c=W/3,f=flip?Math.PI:0;
+ view(c,0,c,c,0,Math.PI+f);
+ view(2*c,c,c,c,Math.PI/2,Math.PI/2+f);
+ view(c,2*c,c,c,Math.PI,0+f);
+ view(0,c,c,c,-Math.PI/2,-Math.PI/2+f);
+}
+function $(i){return document.getElementById(i)}
+size();requestAnimationFrame(frame);
+$('mode').onclick=function(){holo=true;document.body.classList.add('holo');$('holobar').style.display='flex';size();window.scrollTo(0,0);try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'hologram-banned-book'}}))}catch(e){}};
+$('exit').onclick=function(){holo=false;document.body.classList.remove('holo');$('holobar').style.display='none';size()};
+$('flip').onclick=function(){flip=!flip};
+$('slate').onclick=function(){if(state==='banned')return;
+ if(bans>=6){bans=0;sheets.forEach(function(o){o.out=1});for(var i=0;i<4;i++)addSheet(true);this.textContent='Ban the book';$('gone').textContent='The book is open. Nobody has banned it yet.';return}
+ bans++;state='banned';timer=150;sheets.forEach(function(o){o.out=1});
+ $('gone').textContent='Banned! The book is chained shut and its pages are scattered. Wait a moment.';
+ if(bans>=6)this.textContent='Start over'};
+cv.addEventListener('click',function(){if(holo)$('slate').click()});
+})();
+</script>
+</body>
+</html>
