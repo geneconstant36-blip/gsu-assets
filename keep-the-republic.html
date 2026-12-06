@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keep the Republic: A Free Civic Game | Global Sovereign University</title>
+<meta name="description" content="Can your citizens keep their republic? Distraction, outrage, gridlock and crisis wear it down, and a smiling strongman offers shortcuts. A free game for 1 to 6 players on one screen, with an endless mode.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/keep-the-republic.html">
+<!-- GSU Keep the Republic v1.0.0, Dec 6 2026: game for The Suicide of the Republic -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:22px 18px 60px}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#D4AF37}
+h1{font-family:Georgia,serif;font-size:2.3rem;color:#D4AF37;margin:6px 0}
+h2{font-family:Georgia,serif;color:#D4AF37;font-size:1.4rem;margin-bottom:8px}
+h3{font-family:Georgia,serif;font-size:1.1rem;margin:10px 0 6px}
+p{margin-bottom:8px}.sub{color:rgba(245,241,232,.82);margin-bottom:16px}
+.card{border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.teach{border-left:4px solid #C8102E;padding:10px 14px;background:rgba(200,16,46,.07);border-radius:6px;margin:10px 0;font-size:.95rem}
+.teach b{color:#D4AF37}
+button{font:inherit;font-weight:700;border-radius:10px;border:2px solid #D4AF37;background:#D4AF37;color:#000;padding:11px 18px;cursor:pointer;margin:4px 6px 4px 0}
+button.alt{background:#000;color:#D4AF37}button.red{background:#C8102E;border-color:#C8102E;color:#fff}
+button.on{background:#D4AF37;color:#000}button.small{padding:6px 10px;font-size:.85rem}
+input,select{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid #D4AF37;background:#000;color:#F5F1E8;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pl{border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:12px}
+.pl.bond{border-color:#C8102E;background:rgba(200,16,46,.08)}
+.bar{height:12px;border-radius:6px;background:#222;overflow:hidden;margin:4px 0 8px}.bar i{display:block;height:100%;background:#D4AF37}.bar i.hot{background:#C8102E}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.stat{flex:1;min-width:130px;border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:8px 10px;text-align:center}.stat b{display:block;font-size:1.4rem;color:#D4AF37}
+.log{font-size:.92rem;max-height:260px;overflow:auto;border:1px solid rgba(212,175,55,.2);border-radius:8px;padding:8px 12px}
+.log p{margin-bottom:4px}
+.ok{color:#2E8B57;font-weight:800}.bad{color:#C8102E;font-weight:800}
+.tiers{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.tier{flex:1;min-width:150px;border:1px solid rgba(212,175,55,.35);border-radius:10px;padding:10px;text-align:center}.tier.won{background:#D4AF37;color:#000}
+.endless{display:flex;gap:14px;align-items:center}.endless img{width:96px;border-radius:50%}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{border-bottom:1px solid rgba(212,175,55,.2);padding:6px 4px;text-align:left}th{color:#D4AF37}
+.hide{display:none}a{color:#D4AF37}.rank1{color:#D4AF37;font-weight:800}.speak{float:right;padding:6px 12px;font-size:.85rem}
+.btn-plan{display:inline-block;border:2px solid #D4AF37;border-radius:8px;padding:10px 16px;font-weight:700;text-decoration:none}
+footer{margin-top:24px;font-size:.85rem;color:rgba(245,241,232,.6)}
+@media(max-width:600px){h1{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="eyebrow">From the book The Suicide of the Republic</div>
+<h1>Keep the Republic</h1>
+<p class="sub">Your republic has six citizens, five columns and twenty years to last. Every year it wears down a little on its own, because freedom is maintenance, not inheritance. Then something happens: a season of distraction, an outrage storm, gridlock, a scandal, an emergency. Sometimes a smiling strongman offers to make the trouble go away. He only asks for one of the columns. For 1 to 6 players on one screen. No login, no cost.</p>
+<div id="setup" class="card">
+<h2>Found your republic</h2>
+<div class="grid" style="margin-bottom:10px">
+<div><label>Republic name<br><input id="town" value="Our Republic"></label></div>
+<div><label>Players<br><select id="np"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
+</div>
+<div class="teach" style="border-left-color:#D4AF37"><b>Only the republic’s name</b> goes on the Hall of Fame, never a player’s name. Citizens nobody plays are run by the game, and like real neighbors, most of them like to take it easy.</div>
+<div id="names" class="grid"></div>
+<h3>Choose your road</h3>
+<div class="grid">
+<div class="pl"><h3>The 20 Years</h3><p>Keep the republic standing. Climb the Trifurcation Road: <b>Good</b> at 10 years, <b>Better</b> at 15, <b>Best</b> at 20.</p><button onclick="start('term')">Start The 20 Years</button></div>
+<div class="pl endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros, GSU's never-ending challenge"><div><h3>The Endless Republic</h3><p>The years never stop, and the crises grow heavier. How long can it stand?</p><button class="red" onclick="start('endless')">Start Endless</button><div id="best" style="font-size:.85rem"></div></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>How a year works</h2>
+<p><b>The republic has two gauges and five columns.</b> <b>Participation</b> is how many people show up. <b>Trust</b> is how much people believe the courts, the ballot and each other. The five columns are the Courts, the Free Press, the Ballot, the Town Hall and the Rule of Law. All start strong.</p>
+<p><b>1. Choose.</b> Each citizen picks one: <b>Show up</b> (Participation +1), <b>Check the facts</b> (Trust +1), or <b>Take it easy</b> (1 point of private comfort for the score, nothing for the republic).</p>
+<p><b>2. Wear.</b> Every year Participation and Trust each fall by 1 on their own. Each fallen column costs 1 more Trust every year.</p>
+<p><b>3. Something happens.</b> An event card comes up, each one from a chapter of the book.</p>
+<p><b>4. The strongman.</b> In gridlock, in an emergency, or when a gauge is about to fall below 6, a strongman offers a shortcut: the event simply goes away, but one column falls. The players vote. A tie means no.</p>
+<p><b>The end.</b> The republic falls when Participation or Trust reaches 0, or the last column falls.</p>
+<p><b>Score:</b> 10 points for each year the republic stands, plus 1 point for each time a citizen took it easy. Comfort and freedom pull against each other. That is the whole book in one game.</p></div>
+<div class="card"><h2>The Hall of Fame</h2><h3>Top republics everywhere</h3><div id="world"></div></div>
+<p><a class="btn-plan" href="keep-the-republic-lesson-plan.pdf" download>Download the free lesson plan for teachers and families (PDF)</a></p>
+</div>
+<div id="game" class="hide">
+<div class="card"><button class="alt speak" onclick="speak()">Read it to me</button>
+<div class="eyebrow" id="roundLabel">Year 1</div><h2 id="phaseTitle">Choose</h2><div id="phase"></div></div>
+<div class="stats" id="stats"></div>
+<div class="grid" id="players"></div>
+<div class="card" style="margin-top:14px"><h3>The republic’s chronicle</h3><div class="log" id="log"></div></div>
+</div>
+<div id="end" class="card hide"></div>
+<footer>
+<p><a href="keep-the-republic-lesson-plan.pdf" download>Free lesson plan for teachers and families (PDF)</a></p>
+<p>Keep the Republic comes from <b>The Suicide of the Republic</b>, by Dr. Gene A Constant. <a href="https://read.globalsovereignuniversity.org/the-suicide-of-the-republic.html">Read Chapter 1 free</a>.</p>
+<p>The game is a teaching model. It favors no party, and its strongman belongs to none.</p>
+<p>Global Sovereign University is a tuition-free 501(c)(3) nonprofit.</p>
+</footer>
+</div>
+<script>
+var NAMES=['Player 1','Player 2','Player 3','Player 4','Player 5','Player 6'],CIT=['The Baker','The Teacher','The Farmer','The Nurse','The Mechanic','The Clerk'],COLS=['Courts','Free Press','Ballot','Town Hall','Rule of Law'],S={};
+var EV=[
+ {n:'A quiet year',dp:0,dt:0,w:2,s:false,t:'Nothing much happens. Quiet years are when maintenance pays off.',ch:1},
+ {n:'An outrage storm',dp:0,dt:-3,w:3,s:false,t:'A furious story sweeps every screen. Neighbors stop speaking. It turns out to be half true.',ch:4},
+ {n:'A season of distraction',dp:-3,dt:0,w:2,s:false,t:'A new show, a new game, a new feed. The meeting hall is empty all season.',ch:2},
+ {n:'Gridlock',dp:-2,dt:-2,w:3,s:true,t:'The legislature deadlocks for months. Nothing passes. People ask why anyone bothers.',ch:5},
+ {n:'A scandal',dp:0,dt:-2,w:2,s:false,t:'An official is caught lying. Everyone says the others are just as bad.',ch:6},
+ {n:'An emergency',dp:-2,dt:-3,w:1,s:true,t:'A real danger arrives. Fear is everywhere, and fear is impatient.',ch:7},
+ {n:'The local meeting nobody attended',dp:-3,dt:-1,w:2,s:false,t:'A big decision is made in a nearly empty room. When people find out, they feel cheated.',ch:3}];
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function names(){var n=+$('np').value,h='';for(var i=0;i<n;i++)h+='<div><label>Player '+(i+1)+'<br><input id="nm'+i+'" value="'+NAMES[i]+'"></label></div>';$('names').innerHTML=h}
+$('np').onchange=names;names();
+function speak(){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance($('phaseTitle').textContent+'. '+$('phase').innerText.replace(/\s+/g,' '));u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+var LB='https://gsu-leaderboard.geneconstant36.workers.dev',GAME='keep-the-republic';
+function worldShow(el,d,mark){if(!d||d.error){el.innerHTML='<p style="font-size:.9rem">The world board is resting right now.</p>';return}
+ var row=function(r,i,v){return '<tr'+(mark&&r.town===mark.town&&r.value===mark.value?' class="rank1"':'')+'><td>'+(i+1)+'</td><td>'+esc(r.town)+'</td><td>'+v+'</td><td>'+r.players+'</td><td>'+esc(r.date)+'</td></tr>'};
+ var t=d.term||[],e=d.endless||[];
+ el.innerHTML='<h3>The 20 Years, top scores</h3>'+(t.length?'<table><tr><th>#</th><th>Republic</th><th>Score</th><th>Players</th><th>Date</th></tr>'+t.map(function(r,i){r.value=r.score;return row(r,i,r.score+(r.tier?' ('+esc(r.tier)+')':''))}).join('')+'</table>':'<p style="font-size:.9rem">No villages yet. Be the first.</p>')+'<h3>The Endless Republic, longest stands</h3>'+(e.length?'<table><tr><th>#</th><th>Republic</th><th>Years</th><th>Players</th><th>Date</th></tr>'+e.map(function(r,i){r.value=r.weeks;return row(r,i,r.weeks)}).join('')+'</table>':'<p style="font-size:.9rem">No cities yet. Be the first.</p>')}
+function worldGet(el){try{fetch(LB+'/top?game='+GAME).then(function(r){return r.json()}).then(function(d){worldShow(el,d)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function worldPost(rec,el){try{fetch(LB+'/submit?game='+GAME,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).then(function(r){return r.json()}).then(function(d){if(d&&d.board){worldShow(el,d.board,{town:rec.town.replace(/[^A-Za-z0-9 '\-]/g,'').replace(/\s+/g,' ').trim().slice(0,28),value:rec.mode==='endless'?rec.weeks:rec.score});if(d.place){var p=document.createElement('p');p.className='rank1';p.textContent='Your republic placed #'+d.place+' on the world board!';el.parentNode.insertBefore(p,el)}}else worldShow(el,null)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function bestGet(){try{return +localStorage.getItem('gsuKeepRepublicBest')||0}catch(e){return 0}}
+function bestSet(v){try{localStorage.setItem('gsuKeepRepublicBest',v)}catch(e){}}
+(function(){var b=bestGet();if(b)$('best').textContent='Your best: '+b+' years'})();worldGet($('world'));
+
+
+function start(mode){
+ var n=+$('np').value;S={mode:mode,town:$('town').value||'Our Republic',year:1,P:12,T:12,cols:COLS.slice(),comfort:0,log:[],taken:0,refused:0,cit:[]};
+ for(var i=0;i<6;i++)S.cit.push({name:i<n?($('nm'+i).value||'Player '+(i+1)).slice(0,20):CIT[i],player:i<n,act:'show'});
+ $('setup').classList.add('hide');$('end').classList.add('hide');$('game').classList.remove('hide');$('log').innerHTML='';
+ say('Year 1. '+esc(S.town)+' is founded with six citizens, five columns and every freedom intact.');choose();
+}
+function say(t){S.log.unshift(t);$('log').innerHTML=S.log.slice(0,60).map(function(x){return '<p>'+x+'</p>'}).join('')}
+function bar(v,lab){var pct=Math.max(0,Math.min(100,v*5));return '<div class="stat"><b>'+v+'</b>'+lab+'<div class="bar"><i class="'+(v<6?'hot':'')+'" style="width:'+pct+'%"></i></div></div>'}
+function render(){
+ $('roundLabel').textContent=esc(S.town)+' · '+(S.mode==='term'?'Year '+S.year+' of 20':'The Endless Republic · year '+S.year);
+ $('stats').innerHTML=bar(S.P,'Participation')+bar(S.T,'Trust')+'<div class="stat"><b>'+S.cols.length+' of 5</b>columns standing<div style="font-size:.8rem">'+(S.cols.join(', ')||'none')+'</div></div><div class="stat"><b>'+S.comfort+'</b>private comfort</div>';
+ $('players').innerHTML=S.cit.map(function(c,i){
+  if(!c.player)return '<div class="pl"><h3>'+esc(c.name)+' <span style="font-size:.8rem;color:#999">(run by the game)</span></h3><p>'+(S.phase==='choose'?'Decides when the year begins.':({show:'Showed up.',check:'Checked the facts.',easy:'Took it easy.'})[c.act])+'</p></div>';
+  var b=function(k,l){return '<button class="small '+(c.act===k?'on':'alt')+'" onclick="setAct('+i+',\''+k+'\')">'+l+'</button>'};
+  return '<div class="pl"><h3>'+esc(c.name)+'</h3>'+(S.phase==='choose'?b('show','Show up')+b('check','Check the facts')+b('easy','Take it easy'):'<p>'+({show:'Showed up.',check:'Checked the facts.',easy:'Took it easy.'})[c.act]+'</p>')+'</div>'}).join('');
+}
+function setAct(i,k){S.cit[i].act=k;render()}
+function choose(){S.phase='choose';render();$('phaseTitle').textContent='Year '+S.year+': choose';
+ $('phase').innerHTML='<p>Each player picks what their citizen does this year. Showing up raises Participation. Checking the facts raises Trust. Taking it easy feels good and adds to the score, but the republic gets nothing.</p><button onclick="act()">Live the year</button>'}
+function act(){
+ var p=0,t=0,e=0;S.cit.forEach(function(c){if(!c.player)c.act=['easy','easy','show','check'][rnd(0,3)];if(c.act==='show')p++;else if(c.act==='check')t++;else e++});
+ S.comfort+=e;var lost=5-S.cols.length;S.P+=p-1;S.T+=t-1-lost;S.P=Math.min(20,S.P);S.T=Math.min(20,S.T);
+ say('<b>Year '+S.year+'.</b> '+p+' citizen'+(p===1?'':'s')+' showed up, '+t+' checked the facts, '+e+' took it easy.'+(lost?' Each fallen column cost Trust: −'+lost+'.':''));
+ var tot=EV.reduce(function(a,x){return a+x.w},0),r=Math.random()*tot,ev=EV[0];for(var k=0;k<EV.length;k++){r-=EV[k].w;if(r<0){ev=EV[k];break}}
+ var extra=S.mode==='endless'?Math.floor(S.year/8):0;S.ev={n:ev.n,dp:ev.dp?ev.dp-extra:0,dt:ev.dt?ev.dt-extra:0,t:ev.t,ch:ev.ch,s:ev.s};
+ S.phase='event';render();
+ if(S.P<=0||S.T<=0)return fall('The republic wore down before anything even happened.');
+ var offer=S.cols.length>0&&(S.ev.s||S.P+S.ev.dp<6||S.T+S.ev.dt<6)&&(S.ev.dp||S.ev.dt);
+ $('phaseTitle').textContent='Year '+S.year+': '+S.ev.n;
+ var eff=(S.ev.dp?' Participation '+S.ev.dp+'.':'')+(S.ev.dt?' Trust '+S.ev.dt+'.':'');
+ if(!offer){$('phase').innerHTML='<p>'+S.ev.t+'</p><p><b>Effect:</b>'+(eff||' none.')+' <span style="font-size:.85rem">(Chapter '+S.ev.ch+')</span></p><button onclick="apply(false)">Next year</button>';return}
+ S.votes={};
+ $('phase').innerHTML='<p>'+S.ev.t+'</p><p><b>Effect if you face it:</b>'+eff+' <span style="font-size:.85rem">(Chapter '+S.ev.ch+')</span></p><div class="teach"><b>A smiling strongman steps forward.</b> “I can make this go away,” he says. “All I need is a little room to work. Let me set aside the '+S.cols[S.cols.length-1]+'.” Take the shortcut and the event never happens, but that column falls for good, and every fallen column costs Trust every year after.</div>'+
+  '<table><tr><th>Player</th><th>Vote</th></tr>'+S.cit.map(function(c,i){return c.player?'<tr><td>'+esc(c.name)+'</td><td id="v'+i+'"><button class="small alt" onclick="cast('+i+',true)">Take the shortcut</button><button class="small alt" onclick="cast('+i+',false)">Refuse</button></td></tr>':''}).join('')+'</table><button onclick="count()">Count the votes</button>';
+}
+function cast(i,v){S.votes[i]=v;$('v'+i).innerHTML='<b>'+(v?'Take the shortcut':'Refuse')+'</b> <button class="small alt" onclick="cast('+i+','+(!v)+')">change</button>'}
+function count(){var ps=S.cit.map(function(c,i){return c.player?i:-1}).filter(function(i){return i>=0});
+ for(var k=0;k<ps.length;k++)if(S.votes[ps[k]]===undefined){var p=document.createElement('p');p.className='bad';p.textContent='Every player must vote first.';$('phase').appendChild(p);return}
+ var yes=ps.filter(function(i){return S.votes[i]}).length;apply(yes*2>ps.length)}
+function apply(shortcut){
+ if(shortcut){var c=S.cols.pop();S.taken++;say('<span class="bad">'+S.ev.n+'. The players took the strongman’s shortcut. The trouble vanished, and the '+c+' fell.</span>')}
+ else{S.P+=S.ev.dp;S.T+=S.ev.dt;if(S.ev.dp||S.ev.dt){if(S.phase==='event'&&S.votes)S.refused++;say(S.ev.n+'. '+(S.votes?'<span class="ok">The players refused the shortcut</span> and faced it together. ':'')+(S.ev.dp?'Participation '+S.ev.dp+'. ':'')+(S.ev.dt?'Trust '+S.ev.dt+'.':''))}else say(S.ev.n+'.')}
+ S.votes=null;
+ if(S.cols.length===0)return fall('The last column fell. The republic’s name survives, but nothing holds it up.');
+ if(S.P<=0)return fall('Participation reached zero. No one was left to run the republic, so someone else did.');
+ if(S.T<=0)return fall('Trust reached zero. Without a shared truth, there was no shared rule.');
+ S.year++;if(S.mode==='term'&&S.year>20){S.year=20;return finish(true,'')}
+ choose();
+}
+function fall(why){finish(false,why)}
+function finish(stood,why){
+ $('game').classList.add('hide');var e=$('end');e.classList.remove('hide');
+ var years=stood?20:S.year-1,score=Math.min(600,years*10+S.comfort);
+ var lesson='<div class="teach"><b>Talk it over:</b> How many times did your players take the strongman’s shortcut? Did it feel reasonable each time? Chapter 5 shows how gridlock makes citizens beg for a shortcut, Chapter 7 how emergencies open the gate, and Chapter 10 how citizens defy Adams’ prophecy. The free lesson plan has more questions.</div>';
+ var stats=S.taken+' shortcut'+(S.taken===1?'':'s')+' taken · '+S.refused+' refused · '+S.cols.length+' of 5 columns standing';
+ if(S.mode==='endless'){var b=bestGet();if(years>b)bestSet(years);
+  e.innerHTML='<div class="endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros"><div><h2>'+esc(S.town)+' stood for '+years+' year'+(years===1?'':'s')+'</h2><p class="bad">'+why+'</p><p>'+stats+' · '+(years>b?'A new best for this device!':'Your best so far: '+b+' years')+'</p></div></div>'+lesson+'<h3>The world Hall of Fame</h3><div id="wend"></div><button onclick="again()">Play again</button>';
+  if(years>0)worldPost({mode:'endless',town:S.town,weeks:Math.min(500,years),players:S.cit.filter(function(c){return c.player}).length},$('wend'));else worldShow($('wend'),null);return}
+ var good=years>=10,better=years>=15,best=stood,tier=best?'Best':better?'Better':good?'Good':'';
+ e.innerHTML='<h2>'+esc(S.town)+': '+(stood?'the republic stood all 20 years':'the republic fell in year '+S.year)+'</h2>'+(why?'<p class="bad">'+why+'</p>':'')+'<p>'+stats+'</p><div class="tiers"><div class="tier'+(good?' won':'')+'"><b>GOOD</b><br>10 years.</div><div class="tier'+(better?' won':'')+'"><b>BETTER</b><br>15 years.</div><div class="tier'+(best?' won':'')+'"><b>BEST</b><br>All 20.</div></div><p>Republic score: <b>'+score+'</b> ('+years+' years × 10, plus '+S.comfort+' for comfort)</p>'+lesson+'<h3>The world Hall of Fame</h3><div id="wend"></div><button onclick="again()">Play again</button> <button class="alt" onclick="start(\'endless\')">Try the Endless Republic</button>';
+ if(score>0)worldPost({mode:'term',town:S.town,score:score,tier:tier,players:S.cit.filter(function(c){return c.player}).length},$('wend'));else worldShow($('wend'),null);
+}
+function again(){$('end').classList.add('hide');$('setup').classList.remove('hide');worldGet($('world'))}
+</script>
+</body>
+</html>
