@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D on the Kitchen Table: A Babylonian Debt Tablet | Global Sovereign University</title>
+<meta name="description" content="Float a Babylonian clay debt tablet in 3D above your phone with a clear plastic pyramid, then break it the way a Clean Slate did. Free, no app, no account.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/hologram-debt-tablet.html">
+<!-- GSU hologram lesson v1.0.0, Dec 6 2026: The Tyranny of Debt, Chapter 2. Four views for a phone pyramid (Pepper's ghost). -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.55}
+#stage{display:block;margin:0 auto;touch-action:manipulation}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px}
+button{font:inherit;font-weight:700;border-radius:10px;border:2px solid #D4AF37;background:#000;color:#D4AF37;padding:9px 14px;cursor:pointer;min-height:44px}
+button.main{background:#D4AF37;color:#000}button.red{background:#C8102E;border-color:#C8102E;color:#fff}
+.wrap{max-width:760px;margin:0 auto;padding:6px 18px 60px}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#D4AF37;text-align:center}
+h1{font-family:Georgia,serif;color:#D4AF37;font-size:2rem;text-align:center;margin:4px 0 6px}
+h2{font-family:Georgia,serif;color:#D4AF37;font-size:1.3rem;margin:22px 0 8px}
+p{margin-bottom:10px}.c{text-align:center}a{color:#D4AF37}
+.note{border-left:4px solid #D4AF37;padding:8px 12px;background:rgba(212,175,55,.07);border-radius:6px;font-size:.95rem}
+body.holo .wrap,body.holo .hide-holo{display:none}
+footer{margin-top:26px;font-size:.85rem;color:rgba(245,241,232,.6);text-align:center}
+</style>
+</head>
+<body>
+<div class="bar hide-holo">
+<button class="main" id="mode">Pyramid view</button>
+<button class="red" id="slate">Declare a Clean Slate</button>
+<button id="flip">Flip for my pyramid</button>
+</div>
+<canvas id="stage"></canvas>
+<div class="bar" id="holobar" style="display:none"><button id="exit">Exit pyramid view</button></div>
+<div class="wrap">
+<div class="eyebrow">3D on the Kitchen Table · From The Tyranny of Debt, Chapter 2</div>
+<h1>A Debt Written in Clay</h1>
+<p>Four thousand years ago in Babylon, a debt was not a number in a bank’s computer. It was a lump of wet clay, pressed with a reed into rows of wedge-shaped marks, then dried hard. A scribe wrote who owed, who was owed, how much barley or silver, the rate of interest, when it was due, and the names of the witnesses. The tablet was the debt.</p>
+<p>That is why a Clean Slate was so physical. When a king such as Ammi-saduqa declared a misharum, the old debt tablets could be broken. Press <b>Declare a Clean Slate</b> and watch it happen.</p>
+<div class="note"><b>A model, not a museum piece.</b> The marks on this tablet are drawn in the style of cuneiform. They are not a copy of a real tablet’s text.</div>
+<h2>See it float</h2>
+<p><b>1. Build the pyramid.</b> Print the free pattern on the <a href="https://www.globalsovereignuniversity.org/3d-tabletop">3D on the Kitchen Table</a> page, cut it from a clear salad lid or CD case, and tape it.</p>
+<p><b>2. Open this page on your phone</b> and press <b>Pyramid view</b>. Turn the brightness all the way up and lay the phone flat.</p>
+<p><b>3. Set the pyramid on the center</b>, small end down, and dim the lights. Look in from the side. Walk around the table and you see the front, the sides and the back of the tablet.</p>
+<p><b>Upside down?</b> Pyramids differ. Press <b>Flip for my pyramid</b> once and the tablet turns right side up.</p>
+<h2>Talk it over</h2>
+<p>Why would a ruler want to break debt tablets rather than collect them? Who on the tablet would cheer, and who would protest? What would a modern Clean Slate break: a credit report, a court judgment, a loan servicer’s file?</p>
+<p class="c"><a href="https://read.globalsovereignuniversity.org/clean-slate.html">Play Clean Slate, the village debt game</a> · <a href="https://read.globalsovereignuniversity.org/the-tyranny-of-debt.html">Read Chapter 1 free</a></p>
+<footer>Global Sovereign University, a tuition-free 501(c)(3) nonprofit · free, no app, no login · <a href="https://www.globalsovereignuniversity.org">globalsovereignuniversity.org</a></footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var cv=document.getElementById('stage'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));R.setClearColor(0x000000,1);R.setScissorTest(true);
+var scene=new THREE.Scene();
+scene.add(new THREE.AmbientLight(0xffffff,.55));var L=new THREE.DirectionalLight(0xfff1d6,.9);L.position.set(2,3,4);scene.add(L);var L2=new THREE.DirectionalLight(0xd4af37,.35);L2.position.set(-3,1,-2);scene.add(L2);
+function rnd(a,b){return a+Math.random()*(b-a)}
+function faceTex(seed,w,h){var c=document.createElement('canvas');c.width=512;c.height=Math.round(512*h/w);var g=c.getContext('2d');
+ var gr=g.createLinearGradient(0,0,c.width,c.height);gr.addColorStop(0,'#b98a55');gr.addColorStop(1,'#8f6438');g.fillStyle=gr;g.fillRect(0,0,c.width,c.height);
+ for(var i=0;i<900;i++){g.fillStyle='rgba('+(seed?90:70)+',50,25,'+rnd(.03,.12)+')';g.fillRect(rnd(0,c.width),rnd(0,c.height),rnd(1,4),rnd(1,4))}
+ var rows=Math.floor(c.height/46);g.strokeStyle='rgba(60,35,15,.55)';g.lineWidth=2;
+ for(var r=0;r<rows;r++){var y=30+r*46;g.beginPath();g.moveTo(22,y+18);g.lineTo(c.width-22,y+18);g.stroke();
+  var x=30;while(x<c.width-40){var n=Math.floor(rnd(1,4));for(var k=0;k<n;k++){var t=Math.random();g.fillStyle='rgba(55,30,12,.85)';g.beginPath();
+   if(t<.6){g.moveTo(x,y-4);g.lineTo(x+9,y-4);g.lineTo(x+4.5,y+4);g.closePath();g.fill();g.fillRect(x+3.5,y+3,2,11)}
+   else{g.moveTo(x,y+6);g.lineTo(x+9,y+1);g.lineTo(x+9,y+11);g.closePath();g.fill();g.fillRect(x+8,y+5,10,2)}
+   x+=12}x+=rnd(10,22)}}
+ var tx=new THREE.CanvasTexture(c);tx.anisotropy=4;return tx}
+var clay=new THREE.MeshStandardMaterial({color:0xa77748,roughness:.95});
+function half(top){var w=1.6,h=1.1,d=.34,m=[clay,clay,clay,clay,new THREE.MeshStandardMaterial({map:faceTex(top?1:0,w,h),roughness:.9}),new THREE.MeshStandardMaterial({map:faceTex(top?0:1,w,h),roughness:.9})];
+ var b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.y=top?h/2:-h/2;return b}
+var tab=new THREE.Group(),A=half(true),B=half(false);tab.add(A);tab.add(B);scene.add(tab);
+var cam=new THREE.PerspectiveCamera(30,1,.1,50),holo=false,flip=false,broken=0,target=0,spin=0;
+function size(){var W=window.innerWidth,H=window.innerHeight;
+ if(holo){var s=Math.min(W,H-60);cv.style.width=s+'px';cv.style.height=s+'px';R.setSize(s,s,false)}
+ else{var s2=Math.min(W,560);cv.style.width=s2+'px';cv.style.height=Math.round(s2*.8)+'px';R.setSize(s2,Math.round(s2*.8),false)}}
+window.addEventListener('resize',size);
+function view(x,y,w,h,ang,roll){R.setViewport(x,y,w,h);R.setScissor(x,y,w,h);cam.aspect=w/h;cam.updateProjectionMatrix();
+ var d=holo?7.6:6.4;cam.position.set(Math.sin(ang)*d,.9,Math.cos(ang)*d);cam.up.set(0,1,0);cam.lookAt(0,0,0);cam.rotateZ(roll);R.render(scene,cam)}
+function frame(t){requestAnimationFrame(frame);spin+=.006;tab.rotation.y=spin;
+ broken+=(target-broken)*.06;A.position.y=.55+broken*.3;B.position.y=-.55-broken*.3;A.rotation.z=broken*.3;B.rotation.z=-broken*.24;A.position.x=broken*.18;B.position.x=-broken*.14;
+ var W=R.domElement.width/R.getPixelRatio(),H=R.domElement.height/R.getPixelRatio();R.setScissor(0,0,W,H);R.setViewport(0,0,W,H);R.clear();
+ if(!holo){view(0,0,W,H,0,0);return}
+ var c=W/3,f=flip?Math.PI:0;
+ view(c,0,c,c,0,Math.PI+f);          // bottom edge: front of the tablet, top pointing out
+ view(2*c,c,c,c,Math.PI/2,Math.PI/2+f); // right edge
+ view(c,2*c,c,c,Math.PI,0+f);        // top edge: the back
+ view(0,c,c,c,-Math.PI/2,-Math.PI/2+f); // left edge
+}
+size();requestAnimationFrame(frame);
+function $(i){return document.getElementById(i)}
+$('mode').onclick=function(){holo=true;document.body.classList.add('holo');$('holobar').style.display='flex';size();window.scrollTo(0,0);try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'hologram-debt-tablet'}}))}catch(e){}};
+$('exit').onclick=function(){holo=false;document.body.classList.remove('holo');$('holobar').style.display='none';size()};
+$('flip').onclick=function(){flip=!flip};
+$('slate').onclick=function(){target=target?0:1;this.textContent=target?'Mend the tablet':'Declare a Clean Slate'};
+cv.addEventListener('click',function(){if(holo)$('slate').click()});
+})();
+</script>
+</body>
+</html>
