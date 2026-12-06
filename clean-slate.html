@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clean Slate: A Free Village Debt Game | Global Sovereign University</title>
+<meta name="description" content="Run a Bronze Age village where harvests grow slowly and debts grow by a third every year. Every seventh year, vote on a Clean Slate. A free game for 1 to 6 players on one screen, with an endless mode.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/clean-slate.html">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:22px 18px 60px}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#D4AF37}
+h1{font-family:Georgia,serif;font-size:2.3rem;color:#D4AF37;margin:6px 0}
+h2{font-family:Georgia,serif;color:#D4AF37;font-size:1.4rem;margin-bottom:8px}
+h3{font-family:Georgia,serif;font-size:1.1rem;margin:10px 0 6px}
+p{margin-bottom:8px}.sub{color:rgba(245,241,232,.82);margin-bottom:16px}
+.card{border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.teach{border-left:4px solid #C8102E;padding:10px 14px;background:rgba(200,16,46,.07);border-radius:6px;margin:10px 0;font-size:.95rem}
+.teach b{color:#D4AF37}
+button{font:inherit;font-weight:700;border-radius:10px;border:2px solid #D4AF37;background:#D4AF37;color:#000;padding:11px 18px;cursor:pointer;margin:4px 6px 4px 0}
+button.alt{background:#000;color:#D4AF37}button.red{background:#C8102E;border-color:#C8102E;color:#fff}
+button.on{background:#D4AF37;color:#000}button.small{padding:6px 10px;font-size:.85rem}
+input,select{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid #D4AF37;background:#000;color:#F5F1E8;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pl{border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:12px}
+.pl.bond{border-color:#C8102E;background:rgba(200,16,46,.08)}
+.bar{height:12px;border-radius:6px;background:#222;overflow:hidden;margin:4px 0 8px}.bar i{display:block;height:100%;background:#D4AF37}.bar i.hot{background:#C8102E}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.stat{flex:1;min-width:130px;border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:8px 10px;text-align:center}.stat b{display:block;font-size:1.4rem;color:#D4AF37}
+.log{font-size:.92rem;max-height:260px;overflow:auto;border:1px solid rgba(212,175,55,.2);border-radius:8px;padding:8px 12px}
+.log p{margin-bottom:4px}
+.ok{color:#2E8B57;font-weight:800}.bad{color:#C8102E;font-weight:800}
+.tiers{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.tier{flex:1;min-width:150px;border:1px solid rgba(212,175,55,.35);border-radius:10px;padding:10px;text-align:center}.tier.won{background:#D4AF37;color:#000}
+.endless{display:flex;gap:14px;align-items:center}.endless img{width:96px;border-radius:50%}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{border-bottom:1px solid rgba(212,175,55,.2);padding:6px 4px;text-align:left}th{color:#D4AF37}
+.hide{display:none}a{color:#D4AF37}.rank1{color:#D4AF37;font-weight:800}.speak{float:right;padding:6px 12px;font-size:.85rem}
+.btn-plan{display:inline-block;border:2px solid #D4AF37;border-radius:8px;padding:10px 16px;font-weight:700;text-decoration:none}
+footer{margin-top:24px;font-size:.85rem;color:rgba(245,241,232,.6)}
+@media(max-width:600px){h1{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="eyebrow">From the book The Tyranny of Debt</div>
+<h1>Clean Slate</h1>
+<p class="sub">You run a Bronze Age village of six farming households. Harvests grow slowly. Debts to the palace grow by <b>one third every year</b>, the old Babylonian rate for grain. A household that owes more than its land is worth falls into bondage, and a household in bondage cannot defend the city. Every seventh year, the free households vote: <b>declare a Clean Slate</b>, or keep the debts on the books. For 1 to 6 players on one screen. No login, no cost.</p>
+
+<div id="setup" class="card">
+<h2>Found your village</h2>
+<div class="grid" style="margin-bottom:10px">
+<div><label>Village name<br><input id="town" value="Our Village"></label></div>
+<div><label>Players<br><select id="np"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
+</div>
+<div class="teach" style="border-left-color:#D4AF37"><b>Only the village name</b> goes on the Hall of Fame, never a player's name. Households nobody plays are run by the village.</div>
+<div id="names" class="grid"></div>
+<h3>Choose your road</h3>
+<div class="grid">
+<div class="pl"><h3>The 28 Years</h3><p>Keep the city standing. Climb the Trifurcation Road: <b>Good</b> at 14 years, <b>Better</b> at 21, <b>Best</b> at 28.</p><button onclick="start('term')">Start The 28 Years</button></div>
+<div class="pl endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros, GSU's never-ending challenge"><div><h3>The Endless City</h3><p>The years never stop, and the raiders come more often and in bigger bands. How long can it stand?</p><button class="red" onclick="start('endless')">Start Endless</button><div id="best" style="font-size:.85rem"></div></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>How a year works</h2>
+<p><b>1. Choose.</b> Each free household chooses: <b>Pay the palace</b> with any extra grain, or <b>Keep a reserve</b> in the storehouse for a bad year.</p>
+<p><b>2. Harvest.</b> Each household harvests 5 to 14 measures of grain and eats 10. A short year is covered from the reserve, then by borrowing from the palace.</p>
+<p><b>3. Interest.</b> Every debt grows by one third. A debt of 9 becomes 12, then 16, then 21.</p>
+<p><b>4. Bondage.</b> A household that owes more than 40, the value of its land, loses the land. Its surplus now feeds the palace treasury, and it can no longer fight.</p>
+<p><b>5. Raiders.</b> Some years raiders come, and each band needs <b>3 to 5 defenders</b> to turn back. Each free household is one defender. The treasury can hire a mercenary for 25 grain. Too few defenders and the city falls.</p>
+<p><b>6. The seventh year.</b> The free households vote on a Clean Slate: every debt cancelled, every bonded household freed and given its land back. The treasury keeps its grain, but the palace's claims are gone. Village-run households vote for a Clean Slate when they owe more than 12, or when two or more neighbors are in bondage.</p>
+<p><b>Score:</b> 10 points for each year the city stands, plus 1 point for every 10 grain in the treasury. A rich palace and a strong city pull against each other. That is the whole book in one game.</p></div>
+<div class="card"><h2>The Hall of Fame</h2><h3>Top villages everywhere</h3><div id="world"></div></div>
+<p><a class="btn-plan" href="clean-slate-lesson-plan.pdf" download>Download the free lesson plan for teachers and families (PDF)</a></p>
+</div>
+
+<div id="game" class="hide">
+<div class="card"><button class="alt speak" onclick="speak()">Read it to me</button>
+<div class="eyebrow" id="roundLabel">Year 1</div><h2 id="phaseTitle">Choose</h2><div id="phase"></div></div>
+<div class="stats" id="stats"></div>
+<div class="grid" id="players"></div>
+<div class="card" style="margin-top:14px"><h3>The village chronicle</h3><div class="log" id="log"></div></div>
+</div>
+<div id="end" class="card hide"></div>
+
+<footer>
+<p><a href="clean-slate-lesson-plan.pdf" download>Free lesson plan for teachers and families (PDF)</a></p>
+<p>Clean Slate comes from <b>The Tyranny of Debt</b>, by Dr. Gene A Constant. <a href="https://read.globalsovereignuniversity.org/the-tyranny-of-debt.html">Read Chapter 1 free</a>.</p>
+<p>The village, its harvests and its raiders are a teaching model. The one-third yearly rate on grain loans comes from the laws and contracts of ancient Babylon.</p>
+<p>Global Sovereign University is a tuition-free 501(c)(3) nonprofit.</p>
+</footer>
+</div>
+<script>
+var NAMES=['Player 1','Player 2','Player 3','Player 4','Player 5','Player 6'],HH=['House of the Well','House of the River','House of the Fig','House of the Kiln','House of the Ox','House of the Reed'],S={};
+var LAND=40,NEED=10,MERC=25;
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function names(){var n=+$('np').value,h='';for(var i=0;i<n;i++)h+='<div><label>Player '+(i+1)+'<br><input id="nm'+i+'" value="'+NAMES[i]+'"></label></div>';$('names').innerHTML=h}
+$('np').onchange=names;names();
+function speak(){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance($('phaseTitle').textContent+'. '+$('phase').innerText.replace(/\s+/g,' '));u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+var LB='https://gsu-leaderboard.geneconstant36.workers.dev',GAME='clean-slate';
+function worldShow(el,d,mark){if(!d||d.error){el.innerHTML='<p style="font-size:.9rem">The world board is resting right now.</p>';return}
+ var row=function(r,i,v){return '<tr'+(mark&&r.town===mark.town&&r.value===mark.value?' class="rank1"':'')+'><td>'+(i+1)+'</td><td>'+esc(r.town)+'</td><td>'+v+'</td><td>'+r.players+'</td><td>'+esc(r.date)+'</td></tr>'};
+ var t=d.term||[],e=d.endless||[];
+ el.innerHTML='<h3>The 28 Years, top scores</h3>'+(t.length?'<table><tr><th>#</th><th>Village</th><th>Score</th><th>Players</th><th>Date</th></tr>'+t.map(function(r,i){r.value=r.score;return row(r,i,r.score+(r.tier?' ('+esc(r.tier)+')':''))}).join('')+'</table>':'<p style="font-size:.9rem">No villages yet. Be the first.</p>')+'<h3>The Endless City, longest stands</h3>'+(e.length?'<table><tr><th>#</th><th>Village</th><th>Years</th><th>Players</th><th>Date</th></tr>'+e.map(function(r,i){r.value=r.weeks;return row(r,i,r.weeks)}).join('')+'</table>':'<p style="font-size:.9rem">No cities yet. Be the first.</p>')}
+function worldGet(el){try{fetch(LB+'/top?game='+GAME).then(function(r){return r.json()}).then(function(d){worldShow(el,d)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function worldPost(rec,el){try{fetch(LB+'/submit?game='+GAME,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).then(function(r){return r.json()}).then(function(d){if(d&&d.board){worldShow(el,d.board,{town:rec.town.replace(/[^A-Za-z0-9 '\-]/g,'').replace(/\s+/g,' ').trim().slice(0,28),value:rec.mode==='endless'?rec.weeks:rec.score});if(d.place){var p=document.createElement('p');p.className='rank1';p.textContent='Your village placed #'+d.place+' on the world board!';el.parentNode.insertBefore(p,el)}}else worldShow(el,null)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function bestGet(){try{return +localStorage.getItem('gsuCleanSlateBest')||0}catch(e){return 0}}
+function bestSet(v){try{localStorage.setItem('gsuCleanSlateBest',v)}catch(e){}}
+(function(){var b=bestGet();if(b)$('best').textContent='Your best: '+b+' years'})();worldGet($('world'));
+
+function start(mode){
+ var n=+$('np').value;S={mode:mode,town:$('town').value||'Our Village',year:1,treasury:0,hh:[],log:[],slates:0,raids:0,peak:0};
+ for(var i=0;i<6;i++)S.hh.push({name:i<n?($('nm'+i).value||'Player '+(i+1)).slice(0,20):HH[i],player:i<n,debt:0,reserve:6,free:true,pay:true});
+ $('setup').classList.add('hide');$('end').classList.add('hide');$('game').classList.remove('hide');$('log').innerHTML='';
+ say('Year 1. The village of '+esc(S.town)+' is founded. Every household owns its land, owes nothing and keeps 6 grain in reserve.');choose();
+}
+function say(t){S.log.unshift(t);$('log').innerHTML=S.log.slice(0,60).map(function(x){return '<p>'+x+'</p>'}).join('')}
+function freeCount(){return S.hh.filter(function(h){return h.free}).length}
+function render(){
+ $('roundLabel').textContent=esc(S.town)+' · '+(S.mode==='term'?'Year '+S.year+' of 28':'The Endless City · year '+S.year)+(S.year%7===0?' · a seventh year':'');
+ var owed=S.hh.reduce(function(a,h){return a+h.debt},0);
+ $('stats').innerHTML='<div class="stat"><b>'+freeCount()+' of 6</b>free households (defenders)</div><div class="stat"><b>'+S.treasury+'</b>grain in the treasury</div><div class="stat"><b>'+owed+'</b>grain owed to the palace</div><div class="stat"><b>'+(7-((S.year-1)%7))+'</b>year'+((7-((S.year-1)%7))===1?'':'s')+' to the vote</div>';
+ $('players').innerHTML=S.hh.map(function(h,i){var pct=Math.min(100,Math.round(h.debt/LAND*100));
+  return '<div class="pl'+(h.free?'':' bond')+'"><h3>'+esc(h.name)+(h.player?'':' <span style="font-size:.8rem;color:#999">(village)</span>')+'</h3>'+(h.free?'<p>Land: <b>its own</b> · reserve <b>'+h.reserve+'</b></p>':'<p class="bad">In bondage. The land belongs to the palace.</p>')+'<p>Owes <b>'+h.debt+'</b> of the land’s worth of '+LAND+'</p><div class="bar"><i class="'+(pct>=75?'hot':'')+'" style="width:'+pct+'%"></i></div>'+
+  (h.free&&h.player&&S.phase==='choose'?'<button class="small '+(h.pay?'on':'alt')+'" onclick="setPay('+i+',true)">Pay the palace</button><button class="small '+(!h.pay?'on':'alt')+'" onclick="setPay('+i+',false)">Keep a reserve</button>':'')+'</div>'}).join('');
+}
+function setPay(i,v){S.hh[i].pay=v;render()}
+function choose(){
+ S.phase='choose';render();
+ $('phaseTitle').textContent='Year '+S.year+': choose';
+ $('phase').innerHTML='<p>Each free household picks <b>Pay the palace</b> or <b>Keep a reserve</b> on its card below. Paying shrinks the debt before interest grows it. A reserve protects you in a bad year without borrowing.</p><button onclick="harvest()">Bring in the harvest</button>';
+}
+function harvest(){
+ S.phase='harvest';var drought=Math.random()<1/7,y=S.year,lines=[];
+ if(drought)lines.push('<span class="bad">Drought.</span> Every harvest is cut in half this year.');
+ S.hh.forEach(function(h){
+  var g=rnd(5,14);if(drought)g=Math.floor(g/2);
+  if(!h.free){var sur=Math.max(0,g-NEED);S.treasury+=sur;h.debt=Math.ceil(h.debt*4/3);return}
+  var s=g-NEED;
+  if(s<0){var need=-s,from=Math.min(h.reserve,need);h.reserve-=from;need-=from;if(need>0){h.debt+=need;lines.push(esc(h.name)+' harvested '+g+' and borrowed '+need+' grain to eat.')}}
+  else if(s>0){if(h.pay&&h.debt>0){var p=Math.min(s,h.debt);h.debt-=p;S.treasury+=p;s-=p}h.reserve+=s}
+  if(h.debt>0)h.debt=Math.ceil(h.debt*4/3);
+  if(h.debt>LAND){h.free=false;lines.push('<span class="bad">'+esc(h.name)+' owes '+h.debt+', more than its land is worth. The palace takes the land, and the household falls into bondage.</span>')}
+ });
+ var p=S.mode==='term'?0.25:Math.min(0.6,0.2+y*0.01);
+ if(y>2&&Math.random()<p){
+  S.raids++;var need=S.mode==='term'?rnd(3,5):3+rnd(0,2+Math.floor(y/12)),f=freeCount(),short=Math.max(0,need-f),hire=Math.min(short,Math.floor(S.treasury/MERC));S.treasury-=hire*MERC;
+  if(f+hire>=need){lines.push('A band of raiders comes; the walls need '+need+' defenders. '+f+' free household'+(f===1?'':'s')+(hire?' and '+hire+' hired mercenar'+(hire===1?'y':'ies')+' ('+(hire*MERC)+' grain)':'')+' hold the walls. <span class="ok">The city stands.</span>')}
+  else{lines.push('<span class="bad">A band of raiders comes; the walls need '+need+' defenders. Only '+(f+hire)+' defender'+(f+hire===1?'':'s')+' stand on the walls. The city falls.</span>');S.lines=lines;return fall()}
+ }
+ S.peak=Math.max(S.peak,S.treasury);
+ say('<b>Year '+y+'.</b> '+(lines.length?lines.join(' '):'A quiet year. Every household ate.'));
+ if(y%7===0)return vote();
+ nextYear();
+}
+function vote(){
+ S.phase='vote';render();var owed=S.hh.reduce(function(a,h){return a+h.debt},0),bond=6-freeCount();
+ $('phaseTitle').textContent='Year '+S.year+': the seventh year';
+ S.votes={};
+ var voters=S.hh.map(function(h,i){return i}).filter(function(i){return S.hh[i].free});
+ S.hh.forEach(function(h,i){if(h.free&&!h.player)S.votes[i]=h.debt>12||bond>=2})
+ $('phase').innerHTML='<p>The households owe the palace <b>'+owed+'</b> grain. <b>'+bond+'</b> household'+(bond===1?' is':'s are')+' in bondage and cannot vote. The free households decide: declare a <b>Clean Slate</b>, or keep the debts on the books?</p>'+
+  '<div class="teach"><b>The trade-off.</b> A Clean Slate frees every household and gives back its land, so the city has its defenders. Keeping the debts keeps the palace’s claims, and bonded households keep feeding the treasury. That is the choice Chapter 5 says Greece and Rome made the other way.</div>'+
+  '<table><tr><th>Free household</th><th>Owes</th><th>Vote</th></tr>'+voters.map(function(i){var h=S.hh[i];return '<tr><td>'+esc(h.name)+'</td><td>'+h.debt+'</td><td id="v'+i+'">'+(h.player?'<button class="small alt" onclick="cast('+i+',true)">Clean Slate</button><button class="small alt" onclick="cast('+i+',false)">Keep the debts</button>':(S.votes[i]?'Clean Slate':'Keep the debts'))+'</td></tr>'}).join('')+'</table><button onclick="count()">Count the votes</button>';
+}
+function cast(i,v){S.votes[i]=v;$('v'+i).innerHTML='<b>'+(v?'Clean Slate':'Keep the debts')+'</b> <button class="small alt" onclick="cast('+i+','+(!v)+')">change</button>'}
+function count(){
+ var voters=S.hh.map(function(h,i){return i}).filter(function(i){return S.hh[i].free});
+ for(var k=0;k<voters.length;k++)if(S.votes[voters[k]]===undefined){alertMsg('Every free household must vote first.');return}
+ var yes=voters.filter(function(i){return S.votes[i]}).length;
+ if(yes*2>voters.length){var owed=S.hh.reduce(function(a,h){return a+h.debt},0),freed=6-freeCount();S.hh.forEach(function(h){h.debt=0;h.free=true});S.slates++;
+  say('<b>Year '+S.year+': a Clean Slate.</b> '+yes+' of '+voters.length+' free households voted for it. '+owed+' grain of debt is cancelled'+(freed?' and '+freed+' household'+(freed===1?' goes':'s go')+' home to its land':'')+'. The tablets are broken.')}
+ else say('<b>Year '+S.year+': the debts stand.</b> Only '+yes+' of '+voters.length+' free households voted for a Clean Slate. The palace keeps every claim.');
+ nextYear();
+}
+function alertMsg(t){var p=document.createElement('p');p.className='bad';p.textContent=t;$('phase').appendChild(p)}
+function nextYear(){
+ if(freeCount()===0){S.lines=['Every household is in bondage. No one is left to defend the city.'];return fall()}
+ S.year++;
+ if(S.mode==='term'&&S.year>28){S.year=28;return finish(true)}
+ choose();
+}
+function fall(){say('<b>Year '+S.year+'.</b> '+S.lines.join(' '));finish(false)}
+function finish(stood){
+ $('game').classList.add('hide');var e=$('end');e.classList.remove('hide');
+ var years=stood?28:S.year-1,score=Math.min(600,years*10+Math.floor(S.treasury/10));
+ var lesson='<div class="teach"><b>Talk it over:</b> How many Clean Slates did your village declare? Did anyone vote to keep the debts, and why? Chapter 4 shows why a one-third yearly rate outruns any harvest, and Chapter 5 shows what happened to Greece and Rome when the debts were never cancelled. The free lesson plan has more questions.</div>';
+ if(S.mode==='endless'){var b=bestGet();if(years>b)bestSet(years);
+  e.innerHTML='<div class="endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros"><div><h2>'+esc(S.town)+' stood for '+years+' year'+(years===1?'':'s')+'</h2><p>'+S.slates+' Clean Slate'+(S.slates===1?'':'s')+' · '+S.raids+' raid'+(S.raids===1?'':'s')+' · '+(years>b?'A new best for this device!':'Your best so far: '+b+' years')+'</p></div></div>'+lesson+'<h3>The world Hall of Fame</h3><div id="wend"></div><button onclick="again()">Play again</button>';
+  if(years>0)worldPost({mode:'endless',town:S.town,weeks:Math.min(500,years),players:S.hh.filter(function(h){return h.player}).length},$('wend'));else worldShow($('wend'),null);return}
+ var good=years>=14,better=years>=21,best=stood,tier=best?'Best':better?'Better':good?'Good':'';
+ e.innerHTML='<h2>'+esc(S.town)+': '+(stood?'the city stood all 28 years':'the city fell in year '+S.year)+'</h2><p>'+S.slates+' Clean Slate'+(S.slates===1?'':'s')+' · '+S.raids+' raid'+(S.raids===1?'':'s')+' · '+S.treasury+' grain left in the treasury</p><div class="tiers"><div class="tier'+(good?' won':'')+'"><b>GOOD</b><br>14 years.</div><div class="tier'+(better?' won':'')+'"><b>BETTER</b><br>21 years.</div><div class="tier'+(best?' won':'')+'"><b>BEST</b><br>All 28.</div></div><p>Village score: <b>'+score+'</b> ('+years+' years × 10, plus 1 for every 10 grain in the treasury)</p>'+lesson+'<h3>The world Hall of Fame</h3><div id="wend"></div><button onclick="again()">Play again</button> <button class="alt" onclick="start(\'endless\')">Try the Endless City</button>';
+ if(score>0)worldPost({mode:'term',town:S.town,score:score,tier:tier,players:S.hh.filter(function(h){return h.player}).length},$('wend'));else worldShow($('wend'),null);
+}
+function again(){$('end').classList.add('hide');$('setup').classList.remove('hide');worldGet($('world'))}
+</script>
+</body>
+</html>
