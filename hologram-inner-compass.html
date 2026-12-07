@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D on the Kitchen Table: The Inner Compass | Global Sovereign University</title>
+<meta name="description" content="Float a golden compass in 3D above your phone with a clear plastic pyramid. Tap and its needle swings to Truth, Ownership, Impact, Repair and Plan. Free, no app, no account.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/hologram-inner-compass.html">
+<!-- GSU hologram lesson v1.0.0, Dec 6 2026: Morals, Character, Values, Chapter 5. Four views for a phone pyramid (Pepper's ghost). -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.55}
+#stage{display:block;margin:0 auto;touch-action:manipulation}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px}
+button{font:inherit;font-weight:700;border-radius:10px;border:2px solid #D4AF37;background:#000;color:#D4AF37;padding:9px 14px;cursor:pointer;min-height:44px}
+button.main{background:#D4AF37;color:#000}button.red{background:#C8102E;border-color:#C8102E;color:#fff}
+.wrap{max-width:760px;margin:0 auto;padding:6px 18px 60px}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#D4AF37;text-align:center}
+h1{font-family:Georgia,serif;color:#D4AF37;font-size:2rem;text-align:center;margin:4px 0 6px}
+h2{font-family:Georgia,serif;color:#D4AF37;font-size:1.3rem;margin:22px 0 8px}
+p{margin-bottom:10px}.c{text-align:center}a{color:#D4AF37}
+.note{border-left:4px solid #D4AF37;padding:8px 12px;background:rgba(212,175,55,.07);border-radius:6px;font-size:.95rem}
+body.holo .wrap,body.holo .hide-holo{display:none}
+footer{margin-top:26px;font-size:.85rem;color:rgba(245,241,232,.6);text-align:center}
+</style>
+</head>
+<body>
+<div class="bar hide-holo">
+<button class="main" id="mode">Pyramid view</button>
+<button class="red" id="slate">Next point</button>
+<button id="flip">Flip for my pyramid</button>
+</div>
+<canvas id="stage"></canvas>
+<div class="bar" id="holobar" style="display:none"><button id="exit">Exit pyramid view</button></div>
+<div class="wrap">
+<div class="eyebrow">3D on the Kitchen Table · From Morals, Character, Values, Chapter 5</div>
+<h1>The Inner Compass</h1>
+<p>Chapter 5 says morals are the map and character is the engine. The inner compass is what keeps a young person pointed in the right direction when nobody is watching. This book gives that compass five points, five questions to ask after any choice or mistake.</p>
+<p>Press <b>Next point</b> and the golden needle swings to the next one. Read the question aloud together and answer it about something that happened this week.</p>
+<p id="gone" class="note">TRUTH: What actually happened, step by step?</p>
+<h2>See it float</h2>
+<p><b>1. Build the pyramid.</b> Print the free pattern on the <a href="https://www.globalsovereignuniversity.org/3d-tabletop">3D on the Kitchen Table</a> page, cut it from a clear salad lid or CD case, and tape it.</p>
+<p><b>2. Open this page on your phone</b> and press <b>Pyramid view</b>. Turn the brightness all the way up and lay the phone flat.</p>
+<p><b>3. Set the pyramid on the center</b>, small end down, and dim the lights. Look in from the side. Walk around the table and you see the compass from every side. Tap the screen to swing the needle.</p>
+<p><b>Upside down?</b> Pyramids differ. Press <b>Flip for my pyramid</b> once and the compass turns right side up.</p>
+<h2>Talk it over</h2>
+<p>A real compass works because the needle is drawn toward something steady, no matter which way you turn. What is the steady thing your family wants your compass drawn toward? Which of the five points is hardest for you: truth, ownership, impact, repair or plan?</p>
+<p class="c"><a href="https://read.globalsovereignuniversity.org/the-crossing.html">Play The Crossing</a> · <a href="https://read.globalsovereignuniversity.org/morals-character-values.html">Read Chapter 1 free</a></p>
+<footer>Global Sovereign University, a tuition-free 501(c)(3) nonprofit · free, no app, no login · <a href="https://www.globalsovereignuniversity.org">globalsovereignuniversity.org</a></footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var cv=document.getElementById('stage'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));R.setClearColor(0x000000,1);R.setScissorTest(true);
+var scene=new THREE.Scene();
+scene.add(new THREE.AmbientLight(0xffffff,.55));var L=new THREE.DirectionalLight(0xffffff,.9);L.position.set(2,4,5);scene.add(L);var L2=new THREE.DirectionalLight(0xfff0c0,.5);L2.position.set(-3,2,-4);scene.add(L2);
+var PTS=[['TRUTH','What actually happened, step by step?'],['OWNERSHIP','Which part is mine to own?'],['IMPACT','Who was affected, and how?'],['REPAIR','What needs to be made right?'],['PLAN','What will I do differently next time?']];
+var tc=document.createElement('canvas');tc.width=1024;tc.height=1024;var g=tc.getContext('2d');
+function dial(hi){var c=512;g.fillStyle='#f3e7c4';g.beginPath();g.arc(c,c,512,0,7);g.fill();
+ g.strokeStyle='#8a6a1f';g.lineWidth=10;g.beginPath();g.arc(c,c,470,0,7);g.stroke();g.lineWidth=3;g.beginPath();g.arc(c,c,300,0,7);g.stroke();
+ for(var i=0;i<60;i++){var a=i/60*Math.PI*2;g.lineWidth=i%12===0?8:3;g.beginPath();g.moveTo(c+Math.sin(a)*470,c-Math.cos(a)*470);g.lineTo(c+Math.sin(a)*(i%12===0?425:445),c-Math.cos(a)*(i%12===0?425:445));g.stroke()}
+ g.textAlign='center';g.textBaseline='middle';
+ for(var k=0;k<5;k++){var a2=k/5*Math.PI*2,x=c+Math.sin(a2)*365,y=c-Math.cos(a2)*365;g.save();g.translate(x,y);g.rotate(a2);g.font='bold '+(k===hi?62:52)+'px Georgia';g.fillStyle=k===hi?'#a4161a':'#3a2a08';g.fillText(PTS[k][0],0,0);g.restore()}
+ g.fillStyle='#8a6a1f';for(var j=0;j<5;j++){var a3=j/5*Math.PI*2;g.beginPath();g.moveTo(c+Math.sin(a3)*290,c-Math.cos(a3)*290);g.lineTo(c+Math.sin(a3+.12)*120,c-Math.cos(a3+.12)*120);g.lineTo(c+Math.sin(a3-.12)*120,c-Math.cos(a3-.12)*120);g.fill()}
+ tex.needsUpdate=true}
+var tex=new THREE.CanvasTexture(tc);
+var gold=new THREE.MeshStandardMaterial({color:0xd4af37,metalness:.85,roughness:.28});
+var comp=new THREE.Group();
+var face=new THREE.Mesh(new THREE.CircleGeometry(1.5,64),new THREE.MeshStandardMaterial({map:tex,roughness:.7}));face.position.z=.13;comp.add(face);
+var back=new THREE.Mesh(new THREE.CylinderGeometry(1.62,1.62,.22,64),gold);back.rotation.x=Math.PI/2;comp.add(back);
+var ring=new THREE.Mesh(new THREE.TorusGeometry(1.6,.11,20,80),gold);ring.position.z=.12;comp.add(ring);
+var bow=new THREE.Mesh(new THREE.TorusGeometry(.22,.06,12,30),gold);bow.position.set(0,1.93,0);comp.add(bow);
+var stem=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.25,16),gold);stem.position.set(0,1.72,0);comp.add(stem);
+var needle=new THREE.Group();
+var n1=new THREE.Mesh(new THREE.ConeGeometry(.1,1.05,4),new THREE.MeshStandardMaterial({color:0xc8102e,metalness:.3,roughness:.4}));n1.position.y=.52;needle.add(n1);
+var n2=new THREE.Mesh(new THREE.ConeGeometry(.1,.85,4),new THREE.MeshStandardMaterial({color:0x222222,metalness:.4,roughness:.4}));n2.rotation.z=Math.PI;n2.position.y=-.42;needle.add(n2);
+var hub=new THREE.Mesh(new THREE.SphereGeometry(.12,16,12),gold);needle.add(hub);needle.position.z=.22;comp.add(needle);
+var glass=new THREE.Mesh(new THREE.CircleGeometry(1.5,64),new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.06,metalness:0,roughness:.1}));glass.position.z=.3;comp.add(glass);
+scene.add(comp);
+var step=0,target=0,cur=0;dial(0);
+var cam=new THREE.PerspectiveCamera(30,1,.1,60),holo=false,flip=false,spin=0,t=0;
+function size(){var W=window.innerWidth,H=window.innerHeight;
+ if(holo){var s=Math.min(W,H-60);cv.style.width=s+'px';cv.style.height=s+'px';R.setSize(s,s,false)}
+ else{var s2=Math.min(W,560);cv.style.width=s2+'px';cv.style.height=Math.round(s2*.8)+'px';R.setSize(s2,Math.round(s2*.8),false)}}
+window.addEventListener('resize',size);
+function view(x,y,w,h,ang,roll){R.setViewport(x,y,w,h);R.setScissor(x,y,w,h);cam.aspect=w/h;cam.updateProjectionMatrix();
+ var d=holo?10.5:9.5;cam.position.set(Math.sin(ang)*d,.6,Math.cos(ang)*d);cam.up.set(0,1,0);cam.lookAt(0,0,0);cam.rotateZ(roll);R.render(scene,cam)}
+function frame(){requestAnimationFrame(frame);t+=.03;spin+=.006;comp.rotation.y=Math.sin(spin)*.9;comp.rotation.x=Math.sin(t*.5)*.05;
+ cur+=(target-cur)*.06;needle.rotation.z=-cur+Math.sin(t*3)*.015*Math.max(0,1-Math.abs(target-cur));
+ var W=R.domElement.width/R.getPixelRatio(),H=R.domElement.height/R.getPixelRatio();R.setScissor(0,0,W,H);R.setViewport(0,0,W,H);R.clear();
+ if(!holo){view(0,0,W,H,0,0);return}
+ var c=W/3,f=flip?Math.PI:0;
+ view(c,0,c,c,0,Math.PI+f);view(2*c,c,c,c,Math.PI/2,Math.PI/2+f);view(c,2*c,c,c,Math.PI,0+f);view(0,c,c,c,-Math.PI/2,-Math.PI/2+f)}
+function $(i){return document.getElementById(i)}
+size();requestAnimationFrame(frame);
+$('mode').onclick=function(){holo=true;document.body.classList.add('holo');$('holobar').style.display='flex';size();window.scrollTo(0,0);try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'hologram-inner-compass'}}))}catch(e){}};
+$('exit').onclick=function(){holo=false;document.body.classList.remove('holo');$('holobar').style.display='none';size()};
+$('flip').onclick=function(){flip=!flip};
+$('slate').onclick=function(){step++;target=step*Math.PI*2/5;var k=step%5;dial(k);$('gone').textContent=PTS[k][0]+': '+PTS[k][1]};
+cv.addEventListener('click',function(){if(holo)$('slate').click()});
+})();
+</script>
+</body>
+</html>

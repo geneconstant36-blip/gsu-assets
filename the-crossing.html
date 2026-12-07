@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Crossing: A Free Character Game for Parents and Tweens | Global Sovereign University</title>
+<meta name="description" content="Cross the bridge of the middle years one plank at a time. Choose the wisest response to real dilemmas about honesty, peer pressure, screens, mistakes and self-control. A free game for parents and tweens, 1 to 6 players on one screen, with an endless mode.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/the-crossing.html">
+<!-- GSU The Crossing v1.0.0, Dec 6 2026: game for Morals, Character, Values -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:22px 18px 60px}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#D4AF37}
+h1{font-family:Georgia,serif;font-size:2.3rem;color:#D4AF37;margin:6px 0}
+h2{font-family:Georgia,serif;color:#D4AF37;font-size:1.4rem;margin-bottom:8px}
+h3{font-family:Georgia,serif;font-size:1.1rem;margin:10px 0 6px}
+p{margin-bottom:8px}.sub{color:rgba(245,241,232,.82);margin-bottom:16px}
+.card{border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.teach{border-left:4px solid #C8102E;padding:10px 14px;background:rgba(200,16,46,.07);border-radius:6px;margin:10px 0;font-size:.95rem}
+.teach b{color:#D4AF37}
+button{font:inherit;font-weight:700;border-radius:10px;border:2px solid #D4AF37;background:#D4AF37;color:#000;padding:11px 18px;cursor:pointer;margin:4px 6px 4px 0}
+button.alt{background:#000;color:#D4AF37}button.red{background:#C8102E;border-color:#C8102E;color:#fff}
+button.on{background:#D4AF37;color:#000}button.small{padding:6px 10px;font-size:.85rem}
+input,select{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid #D4AF37;background:#000;color:#F5F1E8;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pl{border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:12px}
+.pl.bond{border-color:#C8102E;background:rgba(200,16,46,.08)}
+.bar{height:12px;border-radius:6px;background:#222;overflow:hidden;margin:4px 0 8px}.bar i{display:block;height:100%;background:#D4AF37}.bar i.hot{background:#C8102E}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.stat{flex:1;min-width:130px;border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:8px 10px;text-align:center}.stat b{display:block;font-size:1.4rem;color:#D4AF37}
+.log{font-size:.92rem;max-height:260px;overflow:auto;border:1px solid rgba(212,175,55,.2);border-radius:8px;padding:8px 12px}
+.log p{margin-bottom:4px}
+.ok{color:#2E8B57;font-weight:800}.bad{color:#C8102E;font-weight:800}
+.tiers{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.tier{flex:1;min-width:150px;border:1px solid rgba(212,175,55,.35);border-radius:10px;padding:10px;text-align:center}.tier.won{background:#D4AF37;color:#000}
+.endless{display:flex;gap:14px;align-items:center}.endless img{width:96px;border-radius:50%}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{border-bottom:1px solid rgba(212,175,55,.2);padding:6px 4px;text-align:left}th{color:#D4AF37}
+.hide{display:none}a{color:#D4AF37}.rank1{color:#D4AF37;font-weight:800}.speak{float:right;padding:6px 12px;font-size:.85rem}
+.btn-plan{display:inline-block;border:2px solid #D4AF37;border-radius:8px;padding:10px 16px;font-weight:700;text-decoration:none}
+footer{margin-top:24px;font-size:.85rem;color:rgba(245,241,232,.6)}
+@media(max-width:600px){h1{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="eyebrow">From the book Morals, Character, Values</div>
+<h1>The Crossing</h1>
+<p class="sub">The middle years are a bridge, and every plank is a choice. Your family crosses together by choosing the wisest response to the dilemmas tweens really face: a friend’s secret, a cruel group chat, a tempting shortcut, a mistake nobody saw. Every wise choice is a step forward. Every poor one makes the bridge wobble, and the game explains the better choice. Built for parents and tweens to play side by side. For 1 to 6 players on one screen. No login, no cost.</p>
+<div id="setup" class="card">
+<h2>Name your team</h2>
+<div class="grid" style="margin-bottom:10px">
+<div><label>Team name<br><input id="town" value="Our Family"></label></div>
+<div><label>Players<br><select id="np"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
+</div>
+<div class="teach" style="border-left-color:#D4AF37"><b>Only the team’s name</b> goes on the Hall of Fame, never a player’s name.</div>
+<div id="names" class="grid"></div>
+<h3>Choose your bridge</h3>
+<div class="grid">
+<div class="pl"><h3>The Crossing</h3><p>Twenty planks to the far side. Climb the Trifurcation Road: <b>Good</b> if you reach plank 10, <b>Better</b> at 15, <b>Best</b> if you cross all 20 with the bridge still standing.</p><button onclick="start('term')">Start The Crossing</button></div>
+<div class="pl endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros, GSU's never-ending challenge"><div><h3>The Endless Bridge</h3><p>The far side never comes, and the wobbles get worse. How many wise choices can your team make?</p><button class="red" onclick="start('endless')">Start Endless</button><div id="best" style="font-size:.85rem"></div></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>How to play</h2>
+<p><b>1. Take turns.</b> On each plank, one player chooses the wisest response. Press <b>Read it to me</b> to hear it.</p>
+<p><b>2. Help is allowed.</b> Teammates may talk it over, but the player whose turn it is chooses.</p>
+<p><b>3. Keep the bridge steady.</b> The bridge starts at steadiness 10. A wise choice keeps it steady, and three in a row mends 1 point. A poor choice is a wobble of 2 points, and the game shows the wiser choice and why.</p><p><b>4. Talk it over.</b> After each plank, ask: would we really do that? The best part of this game is the conversation.</p>
+<p><b>The end.</b> The bridge gives way at steadiness 0. In The Crossing, you reach the far side after 20 planks.</p>
+<p><b>Score:</b> 10 points for each wise choice, plus 10 more for reaching the far side.</p></div>
+<div class="card"><h2>The Hall of Fame</h2><h3>Top teams everywhere</h3><div id="world"></div></div>
+<p><a class="btn-plan" href="the-crossing-lesson-plan.pdf" download>Download the free lesson plan for teachers and families (PDF)</a></p>
+</div>
+<div id="game" class="hide">
+<div class="card"><button class="alt speak" onclick="speak()">Read it to me</button>
+<div class="eyebrow" id="roundLabel">Plank 1</div><h2 id="phaseTitle">Question</h2><div id="phase"></div></div>
+<div class="stats" id="stats"></div>
+<div class="grid" id="players"></div>
+<div class="card" style="margin-top:14px"><h3>The crossing log</h3><div class="log" id="log"></div></div>
+</div>
+<div id="end" class="card hide"></div>
+<footer>
+<p><a href="the-crossing-lesson-plan.pdf" download>Free lesson plan for teachers and families (PDF)</a></p>
+<p>The Crossing comes from <b>Morals, Character, Values</b>, by Dr. Gene A Constant. <a href="https://read.globalsovereignuniversity.org/morals-character-values.html">Read Chapter 1 free</a>.</p>
+<p>Global Sovereign University is a tuition-free 501(c)(3) nonprofit.</p>
+</footer>
+</div>
+<script>
+var NAMES=['Player 1','Player 2','Player 3','Player 4','Player 5','Player 6'],S={};
+var Q=[
+['Your friend asks, “Do you like my drawing?” You think it needs work. What is the wisest answer?','Name something you honestly like, then ask what they were trying to show','Say “It’s amazing!” so they feel good','Tell them it is not very good',3,'Honesty and kindness can travel together. Truth with care is still truth.'],
+['A friend tells you something unsafe is happening and begs you not to tell anyone. What should you do?','Tell a trusted adult, because secrets that hide harm are not private','Keep the secret, because loyalty comes first','Post about it so everyone knows',3,'Privacy protects dignity. Secrecy hides harm. Protecting a person can mean telling.'],
+['Your little brother broke your favorite mug, then said sorry. What shows justice and mercy together?','Ask him to help replace it, and forgive him','Break something of his so it is fair','Say nothing and stay angry',3,'Justice asks what needs to be made right. Mercy asks what helps them come back stronger.'],
+['Everyone in the group chat is laughing at an embarrassing photo of a classmate. What is a wise move?','Don’t forward it, say “Not funny,” or leave the chat','Laugh too so nobody notices you','Forward it to one person only',4,'If you pass it, you own it. Even one forward is an action.'],
+['Before you post an angry comment, which question helps most?','Would I say this face to face?','How many likes will this get?','Will anyone find out it was me?',4,'Online is real life with receipts. Pause, think, choose.'],
+['An AI tool offers to write your whole history paragraph. Which use is support, not substitution?','Ask it to explain the event, then write the paragraph yourself','Copy its paragraph and change a few words','Let it write the paragraph and put your name on it',4,'Support helps you do the work. Substitution does it for you.'],
+['You copied two sentences from a website into your report. What is the honest fix?','Rewrite them in your own words or quote them and give credit','Leave them in, since nobody will check','Change one word in each sentence',4,'Plagiarism says “these words are mine” when they are not. Credit is honesty.'],
+['You lost a game and want to throw the controller. What does character look like?','Name the feeling, take a breath, then choose what to do','Throw it, since anger is natural','Blame your sister for distracting you',5,'You can be angry. You cannot be cruel. Name the feeling, do not obey it.'],
+['Your math homework is hard and you want to quit. What is grit?','Take the next smallest honest step and keep going','Copy the answers from the back','Decide you are just bad at math',5,'Frustration is not a stop sign. The gap between knowing and doing is where character lives.'],
+['You know you should practice piano, but you do not feel like it. What helps most?','Follow the plan even when the mood says no','Wait until you feel inspired','Skip it and promise to do double tomorrow',7,'Plan beats mood. Fast relief is usually expensive.'],
+['You broke a neighbor’s window with a baseball and nobody saw. What comes first?','Tell the truth about what happened','Hope they think it was the wind','Fix it quietly and say nothing',6,'Truth comes first. A mistake told is a mistake that can be repaired.'],
+['After a mistake, what does ownership sound like?','“This part was my choice, and I will fix it.”','“It wasn’t that big a deal.”','“Everyone else was doing it too.”',6,'Ownership asks: what part is mine to own? Excuses shrink the impact to avoid repair.'],
+['Which is the best apology?','“I was wrong. It probably made you feel hurt. Next time I will ask first.”','“Sorry if you were offended.”','“Sorry, okay? Can we move on?”',6,'A real apology names the wrong, honors the hurt and says what will change.'],
+['You keep forgetting your library books. What is the best plan?','Give the books one home and check it every night','Promise to remember harder','Stop checking out books',6,'A good plan builds a system, not just a promise.'],
+['You can buy a cheap toy today or save four weeks for a bike you really want. What is delayed gratification?','Save for the bike, the larger later good','Buy the toy, since today is what counts','Borrow money for both',7,'Choose the larger, later good over the smaller, faster one.'],
+['Your friend texts something that makes you furious. What should you do first?','Wait until you are calm before you reply','Reply right away so they know how you feel','Screenshot it and share it',7,'Pause before you send. Cool down before you post.'],
+['Someone at co-op is rude to you. What does empathy add?','Wonder what might be happening in their life, and still set a boundary','Decide they are a bad person','Be rude back so it is fair',8,'Walk in their shoes and see more than one story. Empathy is not permission.'],
+['You disagree with a friend about a big question. What keeps it healthy?','Attack the idea, never the person','Call them dumb so they get the point','Stop talking to them',8,'Disagree without dehumanizing. People are not tools.'],
+['A pile-on starts against a kid in your class. What is a courage script?','“I’m out. This isn’t fair to them.”','“I didn’t start it, so it’s fine.”','Add a mild comment so you fit in',8,'Leave the pile-on. Courage scripts help you exit.'],
+['You hurt a friend’s feelings in an argument. What matters most?','Repair the friendship, even if you were partly right','Win the argument first','Wait for them to apologize first',8,'Care is stronger than winning. Repair relationships.'],
+['You start to wonder whether a family rule makes sense. What is wise?','Ask your parent respectfully why the rule matters','Break the rule secretly to test it','Decide your family is wrong about everything',9,'Testing is not rejecting. Questions build ownership.'],
+['What is a value?','Something you protect, even when it costs you','Something that is popular right now','A rule you follow only when watched',9,'Values are what you protect even when it costs.'],
+['Your family values generosity. How do you make it your own?','Choose a way to give that you care about and do it','Give only when someone is watching','Say you value it but never act on it',9,'Values move from borrowed to owned when you choose them on purpose.'],
+['You finished cleaning the kitchen fast, but the counters are still sticky. Are you done?','No. Done means it holds up for the next person','Yes, because you did something','Yes, if nobody checks',10,'Done means it holds up, not just finished.'],
+['You are asked to feed the neighbor’s cat for a week. What builds trust?','Do it on time every day, even when it is boring','Do it when you remember','Ask your mom to do it for you',10,'Can I be counted on? Work answers it.'],
+['Would you put your name on a job you rushed?','No. Quality is a kind of identity','Yes, nobody reads names anyway','Only if it got a good grade',10,'Quality is identity. Would I put my name on it?'],
+['You get $20 for your birthday. What does stewardship look like?','Make a plan: some to spend, some to save, some to give','Spend it all today before it disappears','Hide it and forget it',11,'Stewardship manages what you were given. Money is trade-offs, saving and giving.'],
+['You think an assignment will take 10 minutes. It usually takes 40. What helps?','Track how long things really take and plan for that','Start it at the last minute anyway','Skip it if it takes too long',11,'Time is a resource. Plan it, protect it and use it well.'],
+['Your room slid into chaos again. What is the wise restart?','Use a two-minute reset and start fresh, without shame','Give up, since you are just messy','Shove everything under the bed',11,'Systems beat chaos. Restart after slips.'],
+['You notice the park near your house is covered in trash. What is civic responsibility?','Notice it, ask how to help, then join or organize a clean-up','Complain that someone should fix it','Add your wrapper, since it is already messy',12,'Notice, ask, learn, act, review.'],
+['You volunteered at a food pantry once. What makes service real?','Keep showing up so it actually helps','Post a picture and stop','Only go when friends go',12,'Service is help that holds up. Reliability is a gift.'],
+['Your choices only affect you. True or false?','False. Choices bump into other people’s lives','True, it is your life','True, if nobody sees',12,'Beyond myself: choices bump into others’ lives.'],
+['A video says a food cures everything. What should you ask first?','Who made this, and what is the evidence?','How many views does it have?','Does it make me feel excited?',13,'Check the source. True? Sloppy? Selling anger?'],
+['In a debate with your sibling, what is the goal?','Understand, and seek the truth','Win at any cost','Get the last word',13,'Understand, not just win. Seek truth over victory.'],
+['Why ask “why”?','Curiosity opens learning and protects you from being fooled','It annoys adults','It gets you out of work',13,'Ask why. Curiosity opens learning.'],
+['A headline makes you instantly angry. What is discernment?','Slow down and check whether it is true before you share it','Share it fast so others know','Believe it because it feels true',13,'“This feels true” is not the same as “this is true.” Stay awake.'],
+['What is the best way to learn character?','Practice it in real choices, not just talk about it','Memorize a list of good words','Wait until you are older',14,'Live it, not just discuss it.'],
+['What does a parent who guides, rather than controls, do?','Walks beside you and lets you practice decisions','Makes every choice for you','Lets you do anything with no help',14,'Guide, not control. Walk beside them.'],
+['Which five questions help after any mistake?','Truth, ownership, impact, repair, plan','Who, what, when, where, why','Blame, excuse, hide, deny, forget',14,'The family compass: truth, ownership, impact, repair, plan.'],
+['The middle years are like a bridge. What are you crossing toward?','From rules you are told to values you own','From fun to boredom','From family to being alone',1,'From rules to reasoning. The goal is a person who can govern themselves.'],
+['Why does a good home make questions safe?','Because kids who are punished for asking stop asking, not questioning','Because questions are always right','Because adults never need to answer',1,'If questions are safe, honesty is safe too.'],
+['What is the difference between obedience and ownership?','Obedience: told to. Ownership: believe it','There is no difference','Ownership means doing whatever you want',2,'Obedience is a beginning. Ownership is the direction.']];
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function names(){var n=+$('np').value,h='';for(var i=0;i<n;i++)h+='<div><label>Player '+(i+1)+'<br><input id="nm'+i+'" value="'+NAMES[i]+'"></label></div>';$('names').innerHTML=h}
+$('np').onchange=names;names();
+function speak(){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance($('phaseTitle').textContent+'. '+$('phase').innerText.replace(/\s+/g,' '));u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+var LB='https://gsu-leaderboard.geneconstant36.workers.dev',GAME='the-crossing';
+function worldShow(el,d,mark){if(!d||d.error){el.innerHTML='<p style="font-size:.9rem">The world board is resting right now.</p>';return}
+ var row=function(r,i,v){return '<tr'+(mark&&r.town===mark.town&&r.value===mark.value?' class="rank1"':'')+'><td>'+(i+1)+'</td><td>'+esc(r.town)+'</td><td>'+v+'</td><td>'+r.players+'</td><td>'+esc(r.date)+'</td></tr>'};
+ var t=d.term||[],e=d.endless||[];
+ el.innerHTML='<h3>The Crossing, top scores</h3>'+(t.length?'<table><tr><th>#</th><th>Team</th><th>Score</th><th>Players</th><th>Date</th></tr>'+t.map(function(r,i){r.value=r.score;return row(r,i,r.score+(r.tier?' ('+esc(r.tier)+')':''))}).join('')+'</table>':'<p style="font-size:.9rem">No teams yet. Be the first.</p>')+'<h3>The Endless Bridge, most wise choices</h3>'+(e.length?'<table><tr><th>#</th><th>Team</th><th>Answers</th><th>Players</th><th>Date</th></tr>'+e.map(function(r,i){r.value=r.weeks;return row(r,i,r.weeks)}).join('')+'</table>':'<p style="font-size:.9rem">No teams yet. Be the first.</p>')}
+function worldGet(el){try{fetch(LB+'/top?game='+GAME).then(function(r){return r.json()}).then(function(d){worldShow(el,d)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function worldPost(rec,el){try{fetch(LB+'/submit?game='+GAME,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).then(function(r){return r.json()}).then(function(d){if(d&&d.board){worldShow(el,d.board,{town:rec.town.replace(/[^A-Za-z0-9 '\-]/g,'').replace(/\s+/g,' ').trim().slice(0,28),value:rec.mode==='endless'?rec.weeks:rec.score});if(d.place){var p=document.createElement('p');p.className='rank1';p.textContent='Your team placed #'+d.place+' on the world board!';el.parentNode.insertBefore(p,el)}}else worldShow(el,null)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function bestGet(){try{return +localStorage.getItem('gsuCrossingBest')||0}catch(e){return 0}}
+function bestSet(v){try{localStorage.setItem('gsuCrossingBest',v)}catch(e){}}
+(function(){var b=bestGet();if(b)$('best').textContent='Your best: '+b+' wise choices'})();worldGet($('world'));
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function start(mode){
+ var n=+$('np').value;S={mode:mode,town:$('town').value||'Our Family',hour:1,F:10,right:0,streak:0,turn:0,log:[],deck:shuffle(Q.slice()),pl:[]};
+ for(var i=0;i<n;i++)S.pl.push({name:($('nm'+i).value||'Player '+(i+1)).slice(0,20),right:0});
+ $('setup').classList.add('hide');$('end').classList.add('hide');$('game').classList.remove('hide');$('log').innerHTML='';
+ say('Your family steps onto the bridge.');ask();
+}
+function say(t){S.log.unshift(t);$('log').innerHTML=S.log.slice(0,60).map(function(x){return '<p>'+x+'</p>'}).join('')}
+function render(){
+ $('roundLabel').textContent=esc(S.town)+' · '+(S.mode==='term'?'Plank '+S.hour+' of 20':'The Endless Bridge · plank '+S.hour);
+ var pct=Math.max(0,S.F*10);
+ $('stats').innerHTML='<div class="stat"><b>'+S.F+'</b>bridge steadiness<div class="bar"><i class="'+(S.F<4?'hot':'')+'" style="width:'+pct+'%"></i></div></div><div class="stat"><b>'+S.right+'</b>wise choices</div><div class="stat"><b>'+S.streak+'</b>in a row</div>';
+ $('players').innerHTML=S.pl.map(function(p,i){return '<div class="pl'+(i===S.turn?' bond':'')+'"><h3>'+esc(p.name)+(i===S.turn?' <span style="font-size:.8rem;color:#D4AF37">(your turn)</span>':'')+'</h3><p>'+p.right+' right</p></div>'}).join('')}
+function ask(){
+ if(!S.deck.length)S.deck=shuffle(Q.slice());
+ var q=S.deck.pop(),opts=shuffle([1,2,3]);S.q={q:q,opts:opts};render();
+ $('phaseTitle').textContent=S.pl[S.turn].name+', your choice';
+ $('phase').innerHTML='<p style="font-size:1.15rem">'+esc(q[0])+'</p>'+opts.map(function(k){return '<button class="alt" style="display:block;width:100%;text-align:left" onclick="answer('+k+')">'+esc(q[k])+'</button>'}).join('');
+}
+function answer(k){
+ var q=S.q.q,p=S.pl[S.turn],extra=S.mode==='endless'?Math.floor(S.hour/10):0;
+ if(k===1){p.right++;S.right++;S.streak++;var mend=S.streak%3===0&&S.F<10;if(mend)S.F++;
+  say('<span class="ok">Plank '+S.hour+': '+esc(p.name)+' chose wisely.</span> '+esc(q[1])+'.'+(mend?' Three in a row: the team steadies the bridge (+1).':''));
+  $('phase').innerHTML='<p class="ok">A wise choice! '+esc(q[1])+'.</p><div class="teach"><b>Why:</b> '+esc(q[5])+' <span style="font-size:.85rem">(Chapter '+q[4]+')</span></div><button onclick="next()">Next plank</button>'}
+ else{var hit=2+extra;S.F-=hit;S.streak=0;
+  say('<span class="bad">Plank '+S.hour+': the bridge wobbles! −'+hit+'.</span> The wiser choice: '+esc(q[1])+'.');
+  $('phase').innerHTML='<p class="bad">The bridge wobbles! Steadiness −'+hit+'.</p><p>The wiser choice: <b>'+esc(q[1])+'</b>.</p><div class="teach"><b>Why:</b> '+esc(q[5])+' <span style="font-size:.85rem">(Chapter '+q[4]+')</span></div><button onclick="next()">Next plank</button>'}
+ render();
+}
+function next(){
+ if(S.F<=0)return finish(false);
+ S.hour++;S.turn=(S.turn+1)%S.pl.length;
+ if(S.mode==='term'&&S.hour>20){S.hour=20;return finish(true)}
+ ask();
+}
+function finish(dawn){
+ $('game').classList.add('hide');var e=$('end');e.classList.remove('hide');
+ var hours=dawn?20:S.hour-1,score=Math.min(600,S.right*10+(dawn?10:0));
+ var lesson='<div class="teach"><b>Talk it over:</b> Which choice was hardest? Would you really do the wise thing in real life, and what would make it easier? Chapter 6 walks through truth, ownership, impact, repair and plan. The free lesson plan has more questions.</div>';
+ var stats=S.right+' wise choice'+(S.right===1?'':'s')+' · '+S.pl.map(function(p){return esc(p.name)+' '+p.right}).join(' · ');
+ if(S.mode==='endless'){var b=bestGet();if(S.right>b)bestSet(S.right);
+  e.innerHTML='<div class="endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros"><div><h2>'+esc(S.town)+' made '+S.right+' wise choice'+(S.right===1?'':'s')+' on the Endless Bridge</h2><p>'+stats+' · '+(S.right>b?'A new best for this device!':'Your best so far: '+b)+'</p></div></div>'+lesson+'<h3>The world Hall of Fame</h3><div id="wend"></div><button onclick="again()">Play again</button>';
+  if(S.right>0)worldPost({mode:'endless',town:S.town,weeks:Math.min(500,S.right),players:S.pl.length},$('wend'));else worldShow($('wend'),null);return}
+ var good=hours>=10,better=hours>=15,best=dawn,tier=best?'Best':better?'Better':good?'Good':'';
+ e.innerHTML='<h2>'+esc(S.town)+': '+(dawn?'you crossed the bridge together':'the bridge gave way on plank '+S.hour)+'</h2><p>'+stats+'</p><div class="tiers"><div class="tier'+(good?' won':'')+'"><b>GOOD</b><br>Plank 10.</div><div class="tier'+(better?' won':'')+'"><b>BETTER</b><br>Plank 15.</div><div class="tier'+(best?' won':'')+'"><b>BEST</b><br>All 20 planks.</div></div><p>Team score: <b>'+score+'</b></p>'+lesson+'<h3>The world Hall of Fame</h3><div id="wend"></div><button onclick="again()">Play again</button> <button class="alt" onclick="start(\'endless\')">Try the Endless Bridge</button>';
+ if(score>0)worldPost({mode:'term',town:S.town,score:score,tier:tier,players:S.pl.length},$('wend'));else worldShow($('wend'),null);
+}
+function again(){$('end').classList.add('hide');$('setup').classList.remove('hide');worldGet($('world'))}
+</script>
+</body>
+</html>
