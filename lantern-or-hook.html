@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lantern or Hook: A Free Persuasion Game for 1 to 6 Players | Global Sovereign University</title>
+<meta name="description" content="Honest persuasion is a lantern. Manipulation is a hook. Tell them apart, name the hook and choose the honest alternative. A free game from the book Trivium Rhetoric for families, classes and co-ops, 1 to 6 players on one screen, with an endless mode.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/lantern-or-hook.html">
+<!-- GSU Lantern or Hook v1.0.0, Dec 8 2026: game for Trivium Rhetoric (engine from The Crossing 1.0.0) -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:22px 18px 60px}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#D4AF37}
+h1{font-family:Georgia,serif;font-size:2.3rem;color:#D4AF37;margin:6px 0}
+h2{font-family:Georgia,serif;color:#D4AF37;font-size:1.4rem;margin-bottom:8px}
+h3{font-family:Georgia,serif;font-size:1.1rem;margin:10px 0 6px}
+p{margin-bottom:8px}.sub{color:rgba(245,241,232,.82);margin-bottom:16px}
+.card{border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.teach{border-left:4px solid #C8102E;padding:10px 14px;background:rgba(200,16,46,.07);border-radius:6px;margin:10px 0;font-size:.95rem}
+.teach b{color:#D4AF37}
+button{font:inherit;font-weight:700;border-radius:10px;border:2px solid #D4AF37;background:#D4AF37;color:#000;padding:11px 18px;cursor:pointer;margin:4px 6px 4px 0}
+button.alt{background:#000;color:#D4AF37}button.red{background:#C8102E;border-color:#C8102E;color:#fff}
+button.on{background:#D4AF37;color:#000}button.small{padding:6px 10px;font-size:.85rem}
+input,select{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid #D4AF37;background:#000;color:#F5F1E8;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pl{border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:12px}
+.pl.bond{border-color:#C8102E;background:rgba(200,16,46,.08)}
+.bar{height:12px;border-radius:6px;background:#222;overflow:hidden;margin:4px 0 8px}.bar i{display:block;height:100%;background:#D4AF37}.bar i.hot{background:#C8102E}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.stat{flex:1;min-width:130px;border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:8px 10px;text-align:center}.stat b{display:block;font-size:1.4rem;color:#D4AF37}
+.log{font-size:.92rem;max-height:260px;overflow:auto;border:1px solid rgba(212,175,55,.2);border-radius:8px;padding:8px 12px}
+.log p{margin-bottom:4px}
+.ok{color:#2E8B57;font-weight:800}.bad{color:#C8102E;font-weight:800}
+.tiers{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.tier{flex:1;min-width:150px;border:1px solid rgba(212,175,55,.35);border-radius:10px;padding:10px;text-align:center}.tier.won{background:#D4AF37;color:#000}
+.endless{display:flex;gap:14px;align-items:center}.endless img{width:96px;border-radius:50%}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{border-bottom:1px solid rgba(212,175,55,.2);padding:6px 4px;text-align:left}th{color:#D4AF37}
+.hide{display:none}a{color:#D4AF37}.rank1{color:#D4AF37;font-weight:800}.speak{float:right;padding:6px 12px;font-size:.85rem}
+.btn-plan{display:inline-block;border:2px solid #D4AF37;border-radius:8px;padding:10px 16px;font-weight:700;text-decoration:none}
+footer{margin-top:24px;font-size:.85rem;color:rgba(245,241,232,.6)}
+@media(max-width:600px){h1{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="eyebrow">From the book Trivium Rhetoric</div>
+<h1>Lantern or Hook</h1>
+<p class="sub">Honest persuasion is a lantern: it helps a person see. Manipulation is a hook: it makes a person react. Your team walks a dark road with one lantern. Each step brings a line someone might say at the kitchen table, at work, in an ad or at a town meeting. Tell the lantern from the hook, name the hook and choose the honest alternative. Every right answer is a step forward. Every miss spills lamp oil, and the game explains the better answer. For 1 to 6 players on one screen. No login, no cost.</p>
+<div id="setup" class="card">
+<h2>Name your team</h2>
+<div class="grid" style="margin-bottom:10px">
+<div><label>Team name<br><input id="town" value="Our Table"></label></div>
+<div><label>Players<br><select id="np"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
+</div>
+<div class="teach" style="border-left-color:#D4AF37"><b>Only the team’s name</b> goes on the Hall of Fame, never a player’s name.</div>
+<div id="names" class="grid"></div>
+<h3>Choose your road</h3>
+<div class="grid">
+<div class="pl"><h3>The Lantern Walk</h3><p>Twenty steps to the far gate. Climb the Trifurcation Road: <b>Good</b> if you reach step 10, <b>Better</b> at 15, <b>Best</b> if you walk all 20 with the lantern still lit.</p><button onclick="start('term')">Start The Lantern Walk</button></div>
+<div class="pl endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros, GSU's never-ending challenge"><div><h3>The Endless Road</h3><p>The gate never comes, and every miss spills more oil. How many right answers can your team give?</p><button class="red" onclick="start('endless')">Start Endless</button><div id="best" style="font-size:.85rem"></div></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>How to play</h2>
+<p><b>1. Take turns.</b> On each step, one player chooses the best answer. Press <b>Read it to me</b> to hear it.</p>
+<p><b>2. Help is allowed.</b> Teammates may talk it over, but the player whose turn it is chooses.</p>
+<p><b>3. Keep the lantern lit.</b> The lantern starts with 10 measures of oil. A right answer keeps it burning, and three in a row adds 1 measure. A miss spills 2 measures, and the game shows the better answer and why.</p><p><b>4. Talk it over.</b> After each step, ask: where have we heard that line? The best part of this game is the conversation.</p>
+<p><b>The end.</b> The lantern goes out at 0. In The Lantern Walk, you reach the gate after 20 steps.</p>
+<p><b>Score:</b> 10 points for each right answer, plus 10 more for reaching the gate.</p></div>
+<div class="card"><h2>The Hall of Fame</h2><h3>Top teams everywhere</h3><div id="world"></div></div>
+<p><a class="btn-plan" href="lantern-or-hook-lesson-plan.pdf" download>Download the free lesson plan for teachers and families (PDF)</a></p>
+</div>
+<div id="game" class="hide">
+<div class="card"><button class="alt speak" onclick="speak()">Read it to me</button>
+<div class="eyebrow" id="roundLabel">Step 1</div><h2 id="phaseTitle">Question</h2><div id="phase"></div></div>
+<div class="stats" id="stats"></div>
+<div class="grid" id="players"></div>
+<div class="card" style="margin-top:14px"><h3>The road log</h3><div class="log" id="log"></div></div>
+</div>
+<div id="end" class="card hide"></div>
+<footer>
+<p><a href="lantern-or-hook-lesson-plan.pdf" download>Free lesson plan for teachers and families (PDF)</a></p>
+<p>Lantern or Hook comes from <b>Trivium Rhetoric</b>, by Dr. Gene A Constant.</p>
+<p>Global Sovereign University is a tuition-free 501(c)(3) nonprofit.</p>
+</footer>
+</div>
+<script>
+var NAMES=['Player 1','Player 2','Player 3','Player 4','Player 5','Player 6'],S={};
+var Q=[
+["Classically defined, what is rhetoric?", "The art of leading a person toward a true or fitting judgment with honest, well-arranged words", "The art of winning arguments", "A polite word for empty talk", 1, "Rhetoric is not the art of winning. It is the art of speaking truth."],
+["A speaker lays out the facts and leaves you free to decide. Lantern or hook?", "A lantern: it helps you see", "A hook: it makes you react", "Neither. It is only talk", 1, "Honest rhetoric is lantern light. Manipulation is the hook."],
+["Someone says, “That’s just rhetoric.” What do they usually mean today?", "Empty talk, which is a modern misunderstanding of the word", "A carefully reasoned speech", "A classical education", 2, "The word was reduced to mean empty talk. The real discipline is honest, skilled and disciplined."],
+["Why does the lost meaning of the word matter?", "People who cannot name persuasion cannot tell honest persuasion from manipulation", "Old words are always better", "It makes speeches shorter", 2, "When the word is lost, the skill of telling a lantern from a hook is lost with it."],
+["In the Trivium, why does rhetoric come third?", "You gather what is so and reason about it before you speak it", "Speaking is the least important skill", "It is the easiest of the three", 3, "Know it. Test it. Then say it."],
+["Which is the order of the Trivium?", "Grammar, Logic, Rhetoric", "Rhetoric, Logic, Grammar", "Logic, Rhetoric, Grammar", 3, "Grammar gathers, Logic reasons, Rhetoric speaks."],
+["Before you persuade anyone, what should you believe about your listener?", "A reasoning person who is free to say yes or no", "A target to be managed", "A market to be captured", 4, "The listener is a reasoning person, never raw material."],
+["A manager plans a talk by asking, “Which buttons can I push?” What is the better first question?", "Who is in the room, and what do they fear, believe and have at stake?", "How do I sound most impressive?", "How fast can I get a yes?", 4, "Read the audience as people with real constraints, not as levers."],
+["What is ethos?", "The trust a listener places in the speaker’s character", "The speaker’s job title", "A confident tone of voice", 5, "Ethos is the authority of character. It is not a title, a résumé or a tone."],
+["A speaker is caught in one small exaggeration. What happens to ethos?", "It breaks. Trust is earned slowly and lost in a sentence", "Nothing. Everyone exaggerates", "It grows, because the story was better", 5, "Ethos is destroyed by being caught in even one small exaggeration."],
+["Which of these builds real ethos?", "Admitting what you do not know", "Listing your awards first", "Never showing doubt", 5, "Ethos is built by truth that costs you and by admitting what you do not know."],
+["What is the honest test for an emotional appeal?", "Would they feel this if they had all the facts and could think calmly?", "Did it make the room cry?", "Did it get the result I wanted?", 6, "If yes, the appeal is honest. If no, the emotion is being pumped."],
+["An ad shows a frightened child to sell something the child does not need. What is this?", "Pumped emotion: the feeling does not fit the facts", "Honest pathos", "A reasoned argument", 6, "Emotion out of proportion to the subject is manipulation."],
+["Grief at a funeral. Joy at a wedding. Why are these honest pathos?", "The emotion fits the subject", "They are loud", "They make people agree", 6, "Pathos is the appropriate appeal to feeling. The emotion must fit."],
+["What is logos?", "The reasoned argument: reasons that hold up a conclusion", "The speaker’s reputation", "A stirring story", 7, "Logos is the structure of reasoning itself."],
+["Why does an honest speaker care about logos?", "A reasoning audience is an awake audience", "It makes a talk longer", "It hides weak points", 7, "An audience that is only feeling can be moved anywhere. An audience that is reasoning is awake."],
+["A talk is all feeling. No reasons are given and no trust is earned. What is missing?", "Balance: ethos and logos", "More volume", "A bigger crowd", 8, "Remove one leg of the stool and the truth falls over."],
+["Why use all three appeals together?", "Character, emotion and reason check one another", "Three is a lucky number", "So the talk runs longer", 8, "The balance of the three appeals separates ethical persuasion from manipulation."],
+["What does invention ask you to do first?", "Take inventory of arguments, examples and fitting emotions before you compose", "Start writing and hope the ideas arrive", "Choose the fanciest words", 9, "Take inventory before you compose."],
+["In classical arrangement, what comes right after the introduction?", "The facts: what is actually happening", "The conclusion", "The refutation", 10, "Introduction, facts, partition, proof, refutation, conclusion."],
+["In classical arrangement, what does the refutation do?", "Names the strongest fair objection and answers it", "Insults the other side", "Repeats your claim more loudly", 10, "An honest speaker names the best objection and answers it in the open."],
+["What is the partition?", "Telling your listeners where you are going", "Dividing the audience into sides", "A pause for applause", 10, "The partition says, “Here are the two things I am going to cover.”"],
+["You are explaining how to fill out a form. Which style fits?", "Plain", "Grand", "Middle, with heavy ornament", 11, "Plain style is clear and conversational. It is for teaching and explaining."],
+["Why use the grand style sparingly?", "Heightened language can smuggle in emotional pressure", "It is too hard to pronounce", "Audiences dislike long words", 11, "The grand style is for rare moments. It is powerful, so it is dangerous."],
+["Which five pegs are enough to carry a talk?", "Claim, two reasons, the objection, the closing sentence", "Five jokes", "The first five words", 12, "Five pegs are enough."],
+["What was classical memory for?", "Owning your material so you can be present with your listener", "Showing off without notes", "Reciting a speech word for word", 12, "Own your material. Then look at your listener."],
+["What does a pause before an important sentence do?", "Gives the listener time to receive it", "Shows you lost your place", "Wastes time", 13, "Silence is part of delivery. A pause is part of the speech."],
+["In delivery, what should the body do?", "Serve the sentence, not perform it", "Move constantly", "Stay frozen", 13, "The body serves the sentence. The voice matches the subject."],
+["Which question tests honesty before you speak?", "Could I say each sentence under oath?", "Will this get attention?", "Will they like me?", 14, "The conscience check: honesty, restraint, repair."],
+["You overstated a point in the middle of a conversation. What is repair?", "“I overstated that. Let me say it again more truthfully.”", "Change the subject quickly", "Repeat it more firmly", 14, "Repair is openly correcting an overstatement."],
+["“You have to decide right now.” No reason is given. Name the hook.", "False urgency", "Flattery", "Loaded question", 15, "False urgency creates time pressure to prevent examination. If urgency is real, say why it is real."],
+["“Either you trust me or you don’t.” Name the hook.", "False dilemma", "Guilt trip", "Bandwagon", 15, "A false dilemma offers two options when more exist. Name the other options."],
+["“Have you stopped lying to your spouse?” Name the hook.", "Loaded question", "False urgency", "Flattery", 15, "A loaded question smuggles in an unproven claim. Ask the assumed claim separately."],
+["“After all I’ve done for you, you can’t do this one thing?” Name the hook.", "Guilt trip", "False dilemma", "Loaded question", 15, "A guilt trip uses love or duty against judgment. Make the request on its merits."],
+["“A smart person like you can see I’m right.” Name the hook.", "Flattery", "Fear", "Strawman", 15, "Flattery is praise meant to lower your guard. Praise only what is true and relevant."],
+["“Everyone is doing it.” What is the honest alternative?", "Give the actual reason the thing should be done", "Say it more loudly", "Name more people who do it", 15, "If the only reason is that others are doing it, you have no reason."],
+["“That never happened. You’re imagining it.” What is the honest alternative?", "“That happened. I see it differently than you do.”", "“You always remember things wrong.”", "“Nobody else remembers it either.”", 15, "Disagree about meaning, not memory."],
+["Someone restates your view in a weak form, then knocks it down. What is the honest alternative?", "Restate the other view in a form its owner would call fair", "Do the same thing back", "Refuse to answer", 15, "If you cannot state their argument fairly, you have not understood it."],
+["Where does persuasion stop and coercion begin?", "Where saying no is punished", "Where the speaker is confident", "Where the listener disagrees", 16, "In persuasion, the listener is free to say no."],
+["“I think you are wrong, and you are free to disagree with me.” Which side of the line is this?", "Persuasion: the listener stays free", "Coercion", "Manipulation", 16, "Stay on the side of the open door."],
+["What does the steel-man drill ask you to write?", "The strongest objection, in a form your opponent would call fair", "Your sharpest comeback", "A longer list of reasons", 17, "Three minutes a day: the fair objection."],
+["How many reasons does the two-reasons drill ask for?", "Two that can withstand examination", "Ten, to be safe", "As many as possible", 17, "Not ten. Two that can withstand examination."],
+["You miss a day of practice. What does the plan say?", "Pick up where you left off", "Start over from day one", "Stop, since the streak is broken", 17, "If you miss a day, do not start over."],
+["What is the capstone assignment?", "Deliver something true to one other human being, out loud", "Post your best argument online", "Win a debate", 18, "Not posted. Spoken, to a person whose eyes can change."],
+["Logic teaches you to keep your mind when heat rises. What does rhetoric teach you to keep?", "Your neighbor", "The last word", "A bigger audience", 18, "Rhetoric teaches you to keep your neighbor when heat rises."]];
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function names(){var n=+$('np').value,h='';for(var i=0;i<n;i++)h+='<div><label>Player '+(i+1)+'<br><input id="nm'+i+'" value="'+NAMES[i]+'"></label></div>';$('names').innerHTML=h}
+$('np').onchange=names;names();
+function speak(){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance($('phaseTitle').textContent+'. '+$('phase').innerText.replace(/\s+/g,' '));u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+var LB='https://gsu-leaderboard.geneconstant36.workers.dev',GAME='lantern-or-hook';
+function worldShow(el,d,mark){if(!d||d.error){el.innerHTML='<p style="font-size:.9rem">The world board is resting right now.</p>';return}
+ var row=function(r,i,v){return '<tr'+(mark&&r.town===mark.town&&r.value===mark.value?' class="rank1"':'')+'><td>'+(i+1)+'</td><td>'+esc(r.town)+'</td><td>'+v+'</td><td>'+r.players+'</td><td>'+esc(r.date)+'</td></tr>'};
+ var t=d.term||[],e=d.endless||[];
+ el.innerHTML='<h3>The Lantern Walk, top scores</h3>'+(t.length?'<table><tr><th>#</th><th>Team</th><th>Score</th><th>Players</th><th>Date</th></tr>'+t.map(function(r,i){r.value=r.score;return row(r,i,r.score+(r.tier?' ('+esc(r.tier)+')':''))}).join('')+'</table>':'<p style="font-size:.9rem">No teams yet. Be the first.</p>')+'<h3>The Endless Road, most right answers</h3>'+(e.length?'<table><tr><th>#</th><th>Team</th><th>Answers</th><th>Players</th><th>Date</th></tr>'+e.map(function(r,i){r.value=r.weeks;return row(r,i,r.weeks)}).join('')+'</table>':'<p style="font-size:.9rem">No teams yet. Be the first.</p>')}
+function worldGet(el){try{fetch(LB+'/top?game='+GAME).then(function(r){return r.json()}).then(function(d){worldShow(el,d)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function worldPost(rec,el){try{fetch(LB+'/submit?game='+GAME,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).then(function(r){return r.json()}).then(function(d){if(d&&d.board){worldShow(el,d.board,{town:rec.town.replace(/[^A-Za-z0-9 '\-]/g,'').replace(/\s+/g,' ').trim().slice(0,28),value:rec.mode==='endless'?rec.weeks:rec.score});if(d.place){var p=document.createElement('p');p.className='rank1';p.textContent='Your team placed #'+d.place+' on the world board!';el.parentNode.insertBefore(p,el)}}else worldShow(el,null)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function bestGet(){try{return +localStorage.getItem('gsuLanternBest')||0}catch(e){return 0}}
+function bestSet(v){try{localStorage.setItem('gsuLanternBest',v)}catch(e){}}
+(function(){var b=bestGet();if(b)$('best').textContent='Your best: '+b+' right answers'})();worldGet($('world'));
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function start(mode){
+ var n=+$('np').value;S={mode:mode,town:$('town').value||'Our Table',hour:1,F:10,right:0,streak:0,turn:0,log:[],deck:shuffle(Q.slice()),pl:[]};
+ for(var i=0;i<n;i++)S.pl.push({name:($('nm'+i).value||'Player '+(i+1)).slice(0,20),right:0});
+ $('setup').classList.add('hide');$('end').classList.add('hide');$('game').classList.remove('hide');$('log').innerHTML='';
+ say('Your team lifts the lantern and steps onto the road.');ask();
+}
+function say(t){S.log.unshift(t);$('log').innerHTML=S.log.slice(0,60).map(function(x){return '<p>'+x+'</p>'}).join('')}
+function render(){
+ $('roundLabel').textContent=esc(S.town)+' · '+(S.mode==='term'?'Step '+S.hour+' of 20':'The Endless Road · step '+S.hour);
+ var pct=Math.max(0,S.F*10);
+ $('stats').innerHTML='<div class="stat"><b>'+S.F+'</b>lamp oil<div class="bar"><i class="'+(S.F<4?'hot':'')+'" style="width:'+pct+'%"></i></div></div><div class="stat"><b>'+S.right+'</b>right answers</div><div class="stat"><b>'+S.streak+'</b>in a row</div>';
+ $('players').innerHTML=S.pl.map(function(p,i){return '<div class="pl'+(i===S.turn?' bond':'')+'"><h3>'+esc(p.name)+(i===S.turn?' <span style="font-size:.8rem;color:#D4AF37">(your turn)</span>':'')+'</h3><p>'+p.right+' right</p></div>'}).join('')}
+function ask(){
+ if(!S.deck.length)S.deck=shuffle(Q.slice());
+ var q=S.deck.pop(),opts=shuffle([1,2,3]);S.q={q:q,opts:opts};render();
+ $('phaseTitle').textContent=S.pl[S.turn].name+', your answer';
+ $('phase').innerHTML='<p style="font-size:1.15rem">'+esc(q[0])+'</p>'+opts.map(function(k){return '<button class="alt" style="display:block;width:100%;text-align:left" onclick="answer('+k+')">'+esc(q[k])+'</button>'}).join('');
+}
+function answer(k){
+ var q=S.q.q,p=S.pl[S.turn],extra=S.mode==='endless'?Math.floor(S.hour/10):0;
+ if(k===1){p.right++;S.right++;S.streak++;var mend=S.streak%3===0&&S.F<10;if(mend)S.F++;
+  say('<span class="ok">Step '+S.hour+': '+esc(p.name)+' saw it clearly.</span> '+esc(q[1])+'.'+(mend?' Three in a row: the team tops up the lantern (+1).':''));
+  $('phase').innerHTML='<p class="ok">Right! '+esc(q[1])+'.</p><div class="teach"><b>Why:</b> '+esc(q[5])+' <span style="font-size:.85rem">(Chapter '+q[4]+')</span></div><button onclick="next()">Next step</button>'}
+ else{var hit=2+extra;S.F-=hit;S.streak=0;
+  say('<span class="bad">Step '+S.hour+': oil spills! −'+hit+'.</span> The better answer: '+esc(q[1])+'.');
+  $('phase').innerHTML='<p class="bad">Oil spills! Lamp oil −'+hit+'.</p><p>The better answer: <b>'+esc(q[1])+'</b>.</p><div class="teach"><b>Why:</b> '+esc(q[5])+' <span style="font-size:.85rem">(Chapter '+q[4]+')</span></div><button onclick="next()">Next step</button>'}
+ render();
+}
+function next(){
+ if(S.F<=0)return finish(false);
+ S.hour++;S.turn=(S.turn+1)%S.pl.length;
+ if(S.mode==='term'&&S.hour>20){S.hour=20;return finish(true)}
+ ask();
+}
+function finish(dawn){
+ $('game').classList.add('hide');var e=$('end');e.classList.remove('hide');
+ var hours=dawn?20:S.hour-1,score=Math.min(600,S.right*10+(dawn?10:0));
+ var lesson='<div class="teach"><b>Talk it over:</b> Which hook have you heard most often, and which one have you been tempted to use yourself? What would the honest version have sounded like? Chapter 15 names each hook and its honest alternative. The free lesson plan has more questions.</div>';
+ var stats=S.right+' right answer'+(S.right===1?'':'s')+' · '+S.pl.map(function(p){return esc(p.name)+' '+p.right}).join(' · ');
+ if(S.mode==='endless'){var b=bestGet();if(S.right>b)bestSet(S.right);
+  e.innerHTML='<div class="endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros"><div><h2>'+esc(S.town)+' gave '+S.right+' right answer'+(S.right===1?'':'s')+' on the Endless Road</h2><p>'+stats+' · '+(S.right>b?'A new best for this device!':'Your best so far: '+b)+'</p></div></div>'+lesson+'<h3>The world Hall of Fame</h3><div id="wend"></div><button onclick="again()">Play again</button>';
+  if(S.right>0)worldPost({mode:'endless',town:S.town,weeks:Math.min(500,S.right),players:S.pl.length},$('wend'));else worldShow($('wend'),null);return}
+ var good=hours>=10,better=hours>=15,best=dawn,tier=best?'Best':better?'Better':good?'Good':'';
+ e.innerHTML='<h2>'+esc(S.town)+': '+(dawn?'you reached the gate with the lantern lit':'the lantern went out on step '+S.hour)+'</h2><p>'+stats+'</p><div class="tiers"><div class="tier'+(good?' won':'')+'"><b>GOOD</b><br>Step 10.</div><div class="tier'+(better?' won':'')+'"><b>BETTER</b><br>Step 15.</div><div class="tier'+(best?' won':'')+'"><b>BEST</b><br>All 20 steps.</div></div><p>Team score: <b>'+score+'</b></p>'+lesson+'<h3>The world Hall of Fame</h3><div id="wend"></div><button onclick="again()">Play again</button> <button class="alt" onclick="start(\'endless\')">Try the Endless Road</button>';
+ if(score>0)worldPost({mode:'term',town:S.town,score:score,tier:tier,players:S.pl.length},$('wend'));else worldShow($('wend'),null);
+}
+function again(){$('end').classList.add('hide');$('setup').classList.remove('hide');worldGet($('world'))}
+</script>
+</body>
+</html>
