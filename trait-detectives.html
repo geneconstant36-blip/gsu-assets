@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trait Detectives: A Free Genetics Game for 1 to 6 Players | Global Sovereign University</title>
+<meta name="description" content="Recipe or dish? Fair claim or overclaim? A free genetics game from the book Genetics: Homeschool Edition, for families, classes and co-ops, 1 to 6 players on one screen, with an endless mode.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/trait-detectives.html">
+<!-- GSU Trait Detectives v1.0.0, Dec 9 2026: game for Genetics - Homeschool Edition (engine from Trait Detectives 1.0.0; no world Hall of Fame) -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:22px 18px 60px}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#D4AF37}
+h1{font-family:Georgia,serif;font-size:2.3rem;color:#D4AF37;margin:6px 0}
+h2{font-family:Georgia,serif;color:#D4AF37;font-size:1.4rem;margin-bottom:8px}
+h3{font-family:Georgia,serif;font-size:1.1rem;margin:10px 0 6px}
+p{margin-bottom:8px}.sub{color:rgba(245,241,232,.82);margin-bottom:16px}
+.card{border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.teach{border-left:4px solid #C8102E;padding:10px 14px;background:rgba(200,16,46,.07);border-radius:6px;margin:10px 0;font-size:.95rem}
+.teach b{color:#D4AF37}
+button{font:inherit;font-weight:700;border-radius:10px;border:2px solid #D4AF37;background:#D4AF37;color:#000;padding:11px 18px;cursor:pointer;margin:4px 6px 4px 0}
+button.alt{background:#000;color:#D4AF37}button.red{background:#C8102E;border-color:#C8102E;color:#fff}
+button.on{background:#D4AF37;color:#000}button.small{padding:6px 10px;font-size:.85rem}
+input,select{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid #D4AF37;background:#000;color:#F5F1E8;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pl{border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:12px}
+.pl.bond{border-color:#C8102E;background:rgba(200,16,46,.08)}
+.bar{height:12px;border-radius:6px;background:#222;overflow:hidden;margin:4px 0 8px}.bar i{display:block;height:100%;background:#D4AF37}.bar i.hot{background:#C8102E}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.stat{flex:1;min-width:130px;border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:8px 10px;text-align:center}.stat b{display:block;font-size:1.4rem;color:#D4AF37}
+.log{font-size:.92rem;max-height:260px;overflow:auto;border:1px solid rgba(212,175,55,.2);border-radius:8px;padding:8px 12px}
+.log p{margin-bottom:4px}
+.ok{color:#2E8B57;font-weight:800}.bad{color:#C8102E;font-weight:800}
+.tiers{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.tier{flex:1;min-width:150px;border:1px solid rgba(212,175,55,.35);border-radius:10px;padding:10px;text-align:center}.tier.won{background:#D4AF37;color:#000}
+.endless{display:flex;gap:14px;align-items:center}.endless img{width:96px;border-radius:50%}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{border-bottom:1px solid rgba(212,175,55,.2);padding:6px 4px;text-align:left}th{color:#D4AF37}
+.hide{display:none}a{color:#D4AF37}.rank1{color:#D4AF37;font-weight:800}.speak{float:right;padding:6px 12px;font-size:.85rem}
+.btn-plan{display:inline-block;border:2px solid #D4AF37;border-radius:8px;padding:10px 16px;font-weight:700;text-decoration:none}
+footer{margin-top:24px;font-size:.85rem;color:rgba(245,241,232,.6)}
+@media(max-width:600px){h1{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="eyebrow">From the book Genetics: Homeschool Edition</div>
+<h1>Trait Detectives</h1>
+<p class="sub">A mirror, a bowl of strawberries, two coins and a patch of clover. Your team opens a case folder and works through the clues. Is it the recipe or the dish? Is that a fair claim, or does it say more than the notes can prove? Every right answer keeps the folder in order. Every miss smudges some pages, and the game explains the better answer. For 1 to 6 players on one screen. No login, no cost.</p>
+<div id="setup" class="card">
+<h2>Name your team</h2>
+<div class="grid" style="margin-bottom:10px">
+<div><label>Team name<br><input id="town" value="Our Table"></label></div>
+<div><label>Players<br><select id="np"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
+</div>
+
+<div id="names" class="grid"></div>
+<h3>Choose your case</h3>
+<div class="grid">
+<div class="pl"><h3>The Kitchen Lab</h3><p>Twenty clues to close the case. Climb the Trifurcation Road: <b>Good</b> if you reach clue 10, <b>Better</b> at 15, <b>Best</b> if you work all 20 clues with pages still in the folder.</p><button onclick="start('term')">Start The Kitchen Lab</button></div>
+<div class="pl endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros, GSU's never-ending challenge"><div><h3>The Endless Case</h3><p>The case never closes, and every miss smudges more pages. How many right answers can your team give?</p><button class="red" onclick="start('endless')">Start Endless</button><div id="best" style="font-size:.85rem"></div></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>How to play</h2>
+<p><b>1. Take turns.</b> On each step, one player chooses the best answer. Press <b>Read it to me</b> to hear it.</p>
+<p><b>2. Help is allowed.</b> Teammates may talk it over, but the player whose turn it is chooses.</p>
+<p><b>3. Keep the folder in order.</b> The folder starts with 10 clean pages. A right answer keeps them clean, and three in a row adds 1 page. A miss smudges 2 pages, and the game shows the better answer and why.</p><p><b>4. Talk it over.</b> After each step, ask: when has that happened to one of us? The best part of this game is the conversation.</p>
+<p><b>The end.</b> The folder is empty at 0. In The Kitchen Lab, you finish after 20 clues.</p>
+<p><b>Score:</b> 10 points for each right answer, plus 10 more for closing the case.</p></div>
+<div id="world" class="hide"></div>
+<p><a class="btn-plan" href="trait-detectives-lesson-plan.pdf" download>Download the free lesson plan for teachers and families (PDF)</a></p>
+</div>
+<div id="game" class="hide">
+<div class="card"><button class="alt speak" onclick="speak()">Read it to me</button>
+<div class="eyebrow" id="roundLabel">Clue 1</div><h2 id="phaseTitle">Question</h2><div id="phase"></div></div>
+<div class="stats" id="stats"></div>
+<div class="grid" id="players"></div>
+<div class="card" style="margin-top:14px"><h3>The case log</h3><div class="log" id="log"></div></div>
+</div>
+<div id="end" class="card hide"></div>
+<footer>
+<p><a href="trait-detectives-lesson-plan.pdf" download>Free lesson plan for teachers and families (PDF)</a></p>
+<p>Trait Detectives comes from <b>Genetics: Homeschool Edition</b>, by Dr. Gene A Constant. <a href="https://read.globalsovereignuniversity.org/biology/genetics.html">Take the free genetics lesson</a>. This game is science education. It is not medical or genetic advice, and it does not diagnose anyone.</p>
+<p>Global Sovereign University is a tuition-free 501(c)(3) nonprofit.</p>
+</footer>
+</div>
+<script>
+var NAMES=['Player 1','Player 2','Player 3','Player 4','Player 5','Player 6'],S={};
+var Q=[["Alex looks in the mirror. Which note is the best observation?", "“Small point in my hairline”", "“Weird hairline”", "“Hairline just like Dad’s, so it came from Dad”", 1, "A good note says what you see. It does not judge, and it does not guess the cause."],
+["Mia laughs at her brother’s ears. What is the family rule?", "We describe, we do not insult", "The funniest trait wins", "Only grown-ups may observe", 1, "Traits are not prizes and they are not failures."],
+["What turns a list of traits into science?", "A question you can investigate", "A neater list", "A longer list", 1, "A question turns a list into a science adventure."],
+["On a pedigree chart, what does a question mark mean?", "Unsure or mixed", "The person is missing", "The trait is bad", 1, "A question mark is an honest unknown."],
+["Grandma does not want to answer a question about a family trait. What do you do?", "Respect her answer", "Ask until she gives in", "Guess and write it as a fact", 1, "Real scientists respect people. Genetics is personal."],
+["In this book’s kitchen, what is a gene like?", "One recipe", "The whole cookbook", "The finished dish", 2, "DNA is the cookbook. A gene is one recipe in it."],
+["What is an allele?", "One version of a gene", "A kind of cell", "A whole chromosome", 2, "Two cards for the same recipe can differ. Each card is an allele."],
+["How many pairs of chromosomes do people have?", "23", "8", "46", 2, "23 pairs make 46 chromosomes in all."],
+["Where does each of your two alleles for a gene come from?", "One from each parent", "Both from your mother", "From what you eat", 2, "You carry two cards for a recipe, one from each parent."],
+["Why are a brother and a sister not exact copies?", "Each one gets a different mix of the parents’ alleles", "They eat different food", "One was born first", 2, "Same parents, different deal."],
+["Recipe or dish? “Freckles across the nose.”", "Dish: a phenotype", "Recipe: a genotype", "Neither", 3, "A phenotype is the trait you can see."],
+["Recipe or dish? “Aa.”", "Recipe: a genotype", "Dish: a phenotype", "A chromosome", 3, "A genotype is the pair of alleles. You cannot see it in a mirror."],
+["In the simple model, when does a recessive trait show?", "Only when both alleles are recessive", "Whenever one allele is recessive", "Never", 3, "One dominant allele is enough to hide a recessive one."],
+["A trait skips a generation. What is one fair explanation?", "A parent carried a recessive allele that did not show", "The trait got tired", "Someone copied the chart wrong on purpose", 3, "A carrier has the allele and does not show the trait."],
+["Mia’s earlobes are “mostly attached.” What should the note say?", "Describe what is seen: “mostly attached, tiny flap”", "Force it to “attached”", "Leave her out", 3, "Many traits are a spectrum. Describe, do not force a box."],
+["Why are strawberries so good for the DNA experiment?", "Their cells hold eight sets of chromosomes, so there is plenty of DNA", "They are red", "They have seeds on the outside", 4, "A person has two sets. A garden strawberry has eight."],
+["Who pours the rubbing alcohol in the strawberry lab?", "An adult", "The youngest scientist", "Whoever is fastest", 4, "Safety first. Science second. Always."],
+["The white threads in the cup do not look like a twisted ladder. Why?", "You are seeing many, many strands clumped together", "It is not really DNA", "The ladder melted", 4, "One strand is far too thin to see. A clump is not."],
+["In DNA, the letter A always pairs with:", "T", "G", "A", 4, "A pairs with T, and C pairs with G."],
+["What is true of every model?", "It helps you think, and it leaves something out", "It shows every detail", "It is the same as the real thing", 4, "Models give your brain handles. They are not the thing itself."],
+["Both parents are Aa. What is the chance a child is aa?", "1 in 4", "1 in 2", "4 in 4", 5, "One box out of four in the Punnett square is aa."],
+["Alex flips two coins ten times and gets no “aa” at all. What is the best conclusion?", "Ten flips is a small sample. Flip more", "The coins are broken", "The Punnett square is wrong", 5, "Small samples wander. Big ones settle down."],
+["What does a Punnett square tell you?", "What could happen, and how likely", "Exactly what will happen", "Nothing useful", 5, "A chance is not a promise."],
+["After 100 flips Alex has 27, 51 and 22. The prediction was 25, 50 and 25. Is that a problem?", "No. Close and not exact is what chance looks like", "Yes. The model failed", "Yes. Someone cheated", 5, "Real counts land near a prediction, not on it."],
+["The book says inheritance is not a photocopier. What is it more like?", "A shuffle plus a swap", "A stamp", "A mirror", 5, "Chromosomes are shuffled, and pieces are swapped, before they are passed on."],
+["What is Rule 1 in the envelope?", "We study conditions, not people", "We guess who has what", "We keep score", 6, "Genetics touches real lives. It has manners."],
+["A classmate coughs a lot. May you tell her she has a genetic condition?", "No. We do not diagnose anyone", "Yes, if you read about it", "Yes, if you are sure", 6, "Only a doctor can diagnose. A book cannot."],
+["What is a reference genome?", "A shared map built so scientists can compare DNA. It is not one person", "The DNA of the smartest person", "A list of bad genes", 6, "It works like a map grid that everyone agrees to use."],
+["A science app asks for your location. What do you share?", "A general area, never your home address", "Your exact address", "Your address and your name", 6, "Safety first. Science second. Always."],
+["You cannot tell what kind of bird you photographed. What do you enter?", "“Unknown”", "Your best guess, as if you were sure", "Nothing. Delete the photo", 6, "Scientists would rather have an honest unknown than a confident wrong."],
+["Which question can you test in the yard?", "“How many clovers out of 100 have four leaves here?”", "“Are four-leaf clovers magic?”", "“Why is our yard the best yard?”", 7, "A testable question can be answered by counting or measuring."],
+["Why count every clover inside a string square?", "Every sample is the same size, and you count the plain ones too", "Squares are lucky", "It is faster", 7, "If you only count the lucky ones, you cannot say how rare they are."],
+["When do you write your prediction?", "Before you count", "After you see the results", "Whenever it matches", 7, "A prediction written afterward is only a story."],
+["Dad says “No aiming” when the square is tossed. Why?", "Aiming at a good spot would make the sample unfair", "Aiming is too slow", "The string might break", 7, "Brains try to cheat without meaning to."],
+["One day of counting neither proves nor disproves the prediction. What is the honest report?", "“Needs more data”", "“Proven”", "“Science does not work”", 7, "“Keep investigating” is a real answer."],
+["What does validation mean?", "Testing a prediction again to see if the model still holds", "Asking a friend to agree", "Throwing away results you dislike", 8, "Evidence chooses the strongest model."],
+["“Notes protect me from…”", "Overclaiming", "Homework", "Rain", 8, "With notes, you can see exactly how much you really know."],
+["Aunt Lina says the family “always had dimples.” How do you record it?", "As a family story, marked as told to you", "As a fact you observed", "Not at all", 8, "Write who told you. A story is a clue, not a count."],
+["Fair claim or overclaim? “In our family, freckles show more in summer.”", "Fair claim. It says only what was observed", "Overclaim", "Not a claim", 8, "It reports what was seen, where, and no more."],
+["Fair claim or overclaim? “One gene controls tongue rolling in all people.”", "Overclaim. Your notes cannot prove that", "Fair claim", "Not a claim", 8, "One family’s chart is not a rule for everyone, and many traits involve more than one gene."]];
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function names(){var n=+$('np').value,h='';for(var i=0;i<n;i++)h+='<div><label>Player '+(i+1)+'<br><input id="nm'+i+'" value="'+NAMES[i]+'"></label></div>';$('names').innerHTML=h}
+$('np').onchange=names;names();
+function speak(){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance($('phaseTitle').textContent+'. '+$('phase').innerText.replace(/\s+/g,' '));u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+var LB='https://gsu-leaderboard.geneconstant36.workers.dev',GAME='trait-detectives';
+function worldShow(el,d,mark){if(!d||d.error){el.innerHTML='<p style="font-size:.9rem">The world board is resting right now.</p>';return}
+ var row=function(r,i,v){return '<tr'+(mark&&r.town===mark.town&&r.value===mark.value?' class="rank1"':'')+'><td>'+(i+1)+'</td><td>'+esc(r.town)+'</td><td>'+v+'</td><td>'+r.players+'</td><td>'+esc(r.date)+'</td></tr>'};
+ var t=d.term||[],e=d.endless||[];
+ el.innerHTML='<h3>The Lantern Walk, top scores</h3>'+(t.length?'<table><tr><th>#</th><th>Team</th><th>Score</th><th>Players</th><th>Date</th></tr>'+t.map(function(r,i){return row(r,i,r.value+(r.tier?' ('+esc(r.tier)+')':''))}).join('')+'</table>':'<p style="font-size:.9rem">No teams yet. Be the first.</p>')+'<h3>The Endless Case, most right answers</h3>'+(e.length?'<table><tr><th>#</th><th>Team</th><th>Answers</th><th>Players</th><th>Date</th></tr>'+e.map(function(r,i){return row(r,i,r.value)}).join('')+'</table>':'<p style="font-size:.9rem">No teams yet. Be the first.</p>')}
+function worldGet(el){try{fetch(LB+'/top?game='+GAME).then(function(r){return r.json()}).then(function(d){worldShow(el,d)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function worldPost(rec,el){try{fetch(LB+'/submit?game='+GAME,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).then(function(r){return r.json()}).then(function(d){if(d&&d.board){worldShow(el,d.board,{town:rec.town.replace(/[^A-Za-z0-9 '\-]/g,'').replace(/\s+/g,' ').trim().slice(0,28),value:rec.mode==='endless'?rec.weeks:rec.score});if(d.place){var p=document.createElement('p');p.className='rank1';p.textContent='Your team placed #'+d.place+' on the world board!';el.parentNode.insertBefore(p,el)}}else worldShow(el,null)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function bestGet(){try{return +localStorage.getItem('gsuTraitBest')||0}catch(e){return 0}}
+function bestSet(v){try{localStorage.setItem('gsuTraitBest',v)}catch(e){}}
+(function(){var b=bestGet();if(b)$('best').textContent='Your best: '+b+' right answers'})();
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function start(mode){
+ var n=+$('np').value;S={mode:mode,town:$('town').value||'Our Table',hour:1,F:10,right:0,streak:0,turn:0,log:[],deck:shuffle(Q.slice()),pl:[]};
+ for(var i=0;i<n;i++)S.pl.push({name:($('nm'+i).value||'Player '+(i+1)).slice(0,20),right:0});
+ $('setup').classList.add('hide');$('end').classList.add('hide');$('game').classList.remove('hide');$('log').innerHTML='';
+ say('Your team opens the case folder and picks up a pencil.');ask();
+}
+function say(t){S.log.unshift(t);$('log').innerHTML=S.log.slice(0,60).map(function(x){return '<p>'+x+'</p>'}).join('')}
+function render(){
+ $('roundLabel').textContent=esc(S.town)+' · '+(S.mode==='term'?'Clue '+S.hour+' of 20':'The Endless Case · clue '+S.hour);
+ var pct=Math.max(0,S.F*10);
+ $('stats').innerHTML='<div class="stat"><b>'+S.F+'</b>clean pages<div class="bar"><i class="'+(S.F<4?'hot':'')+'" style="width:'+pct+'%"></i></div></div><div class="stat"><b>'+S.right+'</b>right answers</div><div class="stat"><b>'+S.streak+'</b>in a row</div>';
+ $('players').innerHTML=S.pl.map(function(p,i){return '<div class="pl'+(i===S.turn?' bond':'')+'"><h3>'+esc(p.name)+(i===S.turn?' <span style="font-size:.8rem;color:#D4AF37">(your turn)</span>':'')+'</h3><p>'+p.right+' right</p></div>'}).join('')}
+function ask(){
+ if(!S.deck.length)S.deck=shuffle(Q.slice());
+ var q=S.deck.pop(),opts=shuffle([1,2,3]);S.q={q:q,opts:opts};render();
+ $('phaseTitle').textContent=S.pl[S.turn].name+', your answer';
+ $('phase').innerHTML='<p style="font-size:1.15rem">'+esc(q[0])+'</p>'+opts.map(function(k){return '<button class="alt" style="display:block;width:100%;text-align:left" onclick="answer('+k+')">'+esc(q[k])+'</button>'}).join('');
+}
+function answer(k){
+ var q=S.q.q,p=S.pl[S.turn],extra=S.mode==='endless'?Math.floor(S.hour/10):0;
+ if(k===1){p.right++;S.right++;S.streak++;var mend=S.streak%3===0&&S.F<10;if(mend)S.F++;
+  say('<span class="ok">Clue '+S.hour+': '+esc(p.name)+' made the correction.</span> '+esc(q[1])+'.'+(mend?' Three in a row: a clean page is added (+1).':''));
+  $('phase').innerHTML='<p class="ok">Right! '+esc(q[1])+'.</p><div class="teach"><b>Why:</b> '+esc(q[5])+' <span style="font-size:.85rem">(Chapter '+q[4]+' of the book)</span></div><button onclick="next()">Next clue</button>'}
+ else{var hit=2+extra;S.F-=hit;S.streak=0;
+  say('<span class="bad">Clue '+S.hour+': smudged! −'+hit+'.</span> The better answer: '+esc(q[1])+'.');
+  $('phase').innerHTML='<p class="bad">Smudged! Pages −'+hit+'.</p><p>The better answer: <b>'+esc(q[1])+'</b>.</p><div class="teach"><b>Why:</b> '+esc(q[5])+' <span style="font-size:.85rem">(Chapter '+q[4]+' of the book)</span></div><button onclick="next()">Next clue</button>'}
+ render();
+}
+function next(){
+ if(S.F<=0)return finish(false);
+ S.hour++;S.turn=(S.turn+1)%S.pl.length;
+ if(S.mode==='term'&&S.hour>20){S.hour=20;return finish(true)}
+ ask();
+}
+function finish(dawn){
+ $('game').classList.add('hide');var e=$('end');e.classList.remove('hide');
+ var hours=dawn?20:S.hour-1,score=Math.min(600,S.right*10+(dawn?10:0));
+ var lesson='<div class="teach"><b>Talk it over:</b> Which clue surprised you? Pick one trait in your own family and say what you have seen yourself, what you were told, and what is still unknown. The free lesson plan has more questions.</div>';
+ var stats=S.right+' right answer'+(S.right===1?'':'s')+' · '+S.pl.map(function(p){return esc(p.name)+' '+p.right}).join(' · ');
+ if(S.mode==='endless'){var b=bestGet();if(S.right>b)bestSet(S.right);
+  e.innerHTML='<div class="endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros"><div><h2>'+esc(S.town)+' gave '+S.right+' right answer'+(S.right===1?'':'s')+' on the Endless Case</h2><p>'+stats+' · '+(S.right>b?'A new best for this device!':'Your best so far: '+b)+'</p></div></div>'+lesson+'<div id="wend" class="hide"></div><button onclick="again()">Play again</button>';
+  return}
+ var good=hours>=10,better=hours>=15,best=dawn,tier=best?'Best':better?'Better':good?'Good':'';
+ e.innerHTML='<h2>'+esc(S.town)+': '+(dawn?'you closed the case with pages still in the folder':'the folder was empty at clue '+S.hour)+'</h2><p>'+stats+'</p><div class="tiers"><div class="tier'+(good?' won':'')+'"><b>GOOD</b><br>Clue 10.</div><div class="tier'+(better?' won':'')+'"><b>BETTER</b><br>Clue 15.</div><div class="tier'+(best?' won':'')+'"><b>BEST</b><br>All 20 clues.</div></div><p>Team score: <b>'+score+'</b></p>'+lesson+'<div id="wend" class="hide"></div><button onclick="again()">Play again</button> <button class="alt" onclick="start(\'endless\')">Try the Endless Case</button>';
+}
+function again(){$('end').classList.add('hide');$('setup').classList.remove('hide');0}
+</script>
+</body>
+</html>
