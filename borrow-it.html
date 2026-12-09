@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borrow It, Bring It Back Better: A Free Game for Kids | Global Sovereign University</title>
+<meta name="description" content="A free game for one to four players about borrowing tools the right way. Every answer is Good, Better or Best. Finish the shelf, then try the Endless Shelf. No login, no ads.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/borrow-it.html">
+<!-- GSU Borrow It, Bring It Back Better v1.0.0 - Dec 8 2026. Kids' game of The Community Tool Library. Trifurcation Road: Good, Better, Best. Endless Shelf. -->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:#F3EEE3;font:19px/1.55 Arial,Helvetica,sans-serif}
+main{max-width:720px;margin:0 auto;padding:14px 14px 50px}
+h1{font:800 32px/1.15 Georgia,serif;color:#D4AF37;text-align:center;margin:6px 0}
+.lab{font:700 13px/1.3 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#D4AF37;text-align:center}
+.sub{text-align:center;color:#CFC6B4;margin:0 0 14px}
+a{color:#FFE7A8}
+button{font:800 18px Arial,sans-serif;border-radius:12px;border:2px solid #D4AF37;background:#000;color:#FFE7A8;padding:12px 16px;cursor:pointer;min-height:48px}
+button.main{background:#D4AF37;color:#000}button.red{background:#C8102E;border-color:#C8102E;color:#fff}
+button:focus-visible{outline:3px solid #fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.box{border:2px solid #D4AF37;border-radius:14px;padding:16px;margin:12px 0}
+.opt{display:block;width:100%;text-align:left;margin:10px 0;font-weight:700;line-height:1.4}
+.opt.good{border-color:#8a8a8a;color:#ddd}.opt.better{border-color:#FFE7A8}.opt.best{background:#D4AF37;color:#000}
+#shelf{display:flex;gap:5px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.slot{width:26px;height:34px;border:2px solid #D4AF37;border-radius:5px}.slot.g{background:#555}.slot.b{background:#FFE7A8}.slot.x{background:#D4AF37}
+.who{text-align:center;font-weight:800;color:#FFE7A8;font-size:21px}
+.tag{display:inline-block;font:800 14px Arial;letter-spacing:.06em;padding:3px 9px;border-radius:20px;margin-right:6px}
+.tag.good{background:#555;color:#fff}.tag.better{background:#FFE7A8;color:#000}.tag.best{background:#D4AF37;color:#000}
+#ouro{width:54px;height:54px;border-radius:50%;object-fit:cover;background:#000;vertical-align:middle;margin-right:8px}
+table{border-collapse:collapse;margin:8px auto}td,th{border:1px solid #D4AF37;padding:6px 12px}
+footer{margin-top:30px;font-size:15px;color:#CFC6B4;text-align:center}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<div class="lab">The Community Tool Library · for kids</div>
+<h1>Borrow It, Bring It Back Better</h1>
+<p class="sub">Every answer is Good, Better or Best. Can you find the Best?</p>
+
+<section id="start" class="box">
+<p>You have joined a tool library. You may borrow hand tools, with a grown-up, and bring them back. Ten things are about to happen. Each time, pick what you would do.</p>
+<p><b>How many players?</b> Take turns on one screen.</p>
+<div class="row"><button class="main" data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button></div>
+<p style="font-size:16px;color:#CFC6B4">Good = 1 point. Better = 2. Best = 3. A grown-up or a strong reader can press <b>Read it to me</b>.</p>
+</section>
+
+<section id="play" class="hide">
+<div id="shelf" aria-label="Your shelf"></div>
+<p class="who" id="who"></p>
+<div class="box"><p id="q" style="font-size:21px;font-weight:700;margin:0 0 6px"></p>
+<div class="row" style="justify-content:flex-start;margin:6px 0"><button id="say">Read it to me</button></div>
+<div id="opts"></div></div>
+<div id="fb" class="box hide"><p id="fbt" style="margin:0 0 8px"></p><div class="row"><button class="main" id="next">Next</button></div></div>
+</section>
+
+<section id="end" class="box hide">
+<h2 style="color:#D4AF37;text-align:center;margin:0 0 6px" id="endh"></h2>
+<div id="scores"></div>
+<p id="endp" style="text-align:center"></p>
+<div class="row"><button class="red" id="endless"><img id="ouro" src="ouroboros-ring.jpg" alt="">The Endless Shelf</button><button id="again">Play again</button></div>
+<p style="text-align:center;font-size:16px;color:#CFC6B4">The Endless Shelf never runs out. It ends only when you miss Best three times.</p>
+</section>
+
+<p style="text-align:center"><a href="https://read.globalsovereignuniversity.org/borrow-it-lesson-plan.html">Lesson plan for grown-ups</a> · <a href="https://read.globalsovereignuniversity.org/tool-library.html">Start a Tool Library</a> · <a href="https://www.globalsovereignuniversity.org/geno">Ask GENO</a></p>
+<footer>Global Sovereign University, a tuition-free 501(c)(3) nonprofit · free, no login, no ads · <a href="https://www.globalsovereignuniversity.org">globalsovereignuniversity.org</a></footer>
+</main>
+<script>
+(function(){
+// each: question, [good, better, best], why
+var Q=[
+["You are done with the garden trowel. It has mud on it.",["Take it back on time, mud and all.","Knock the mud off outside, then take it back.","Wash it, dry it, and take it back on time."],"Clean and dry keeps a steel tool from rusting. The next gardener gets a tool that is ready."],
+["The tape measure will not roll back in. It was like that when you got it.",["Put it back on the shelf and say nothing.","Tell the steward when you bring it back.","Tell the steward right away, before you use it, and again when you bring it back."],"Telling early means nobody thinks you broke it, and it gets fixed sooner."],
+["Your birdhouse is not finished and the hand drill is due today.",["Keep it one more day and hope nobody minds.","Bring it back late and say sorry.","Go today and ask the steward if you may renew it."],"Asking keeps your word good. If someone is waiting, they get their turn."],
+["Your friend wants to use the hammer you borrowed.",["Let your friend take it home for a day.","Let your friend use it at your house while you watch.","Tell your friend how to join the library, and keep the hammer with you."],"You signed for it, so you are the one who answers for it. Joining lets your friend borrow too."],
+["You pick up a hand saw to check it out. The handle is cracked.",["Take it anyway and be careful.","Put it back and choose a different saw.","Show the steward the crack so it gets fixed, then choose a different saw."],"A cracked handle can hurt the next person. Showing the steward protects everyone."],
+["You have never used a hand saw before.",["Try it and see what happens.","Watch a video first.","Ask a grown-up to show you, and wear eye protection."],"Tools are safe in trained hands. Asking is what smart builders do."],
+["One small screwdriver bit is missing when you pack up the set.",["Return the set and hope no one counts.","Look for it, then return the set.","Look for it, and if you cannot find it, tell the steward and offer to help make it right."],"Tools get lost. Trust gets lost only when we hide it."],
+["It rained on the shovel you left outside.",["Bring it back wet.","Wipe it with a rag.","Dry it, wipe the blade with a little oil, and bring it back."],"Water makes rust. Dry and oiled, a shovel can last for many years."],
+["You finished your job two days early.",["Keep the tool until the due date.","Bring it back when you think of it.","Clean it and bring it back now, so someone else can use it."],"A tool on the shelf can help a neighbor. A tool in your closet cannot."],
+["Your family wants to give a tool to join the library.",["Give the one that is broken.","Give one that works but is dirty.","Give one that works, cleaned up, with its parts together."],"A gift to the library should be something you would be glad to borrow yourself."],
+["The chisel you borrowed was dull when you got it.",["Use it dull and return it dull.","Tell the steward it is dull.","Tell the steward, and ask a grown-up to teach you how it is sharpened."],"A dull blade slips. Learning to sharpen is a skill you keep for life."],
+["You are about to hammer nails. Your safety glasses are in the other room.",["Start anyway. It is only a few nails.","Squint and turn your head away.","Stop and get the glasses first."],"Eyes do not grow back. Thirty seconds is a small price."],
+["You return the level, and the steward is busy with someone else.",["Leave it by the door and go.","Put it on any open shelf.","Wait your turn, so it is checked and signed back in."],"Until it is signed in, the log says you still have it."],
+["You see that someone left the wheelbarrow dirty.",["Leave it. It was not you.","Tell the steward.","Tell the steward and offer to help clean it."],"A shared shelf stays good when everyone looks after it."],
+["A younger child wants to borrow a tool but cannot read the rules yet.",["Tell them they are too little.","Read them the rules.","Read them the rules and help them find a grown-up to sign with them."],"Children borrow with a grown-up. Helping someone join the right way grows the library."],
+["You borrowed a paint scraper and the paint job made it sticky.",["Return it sticky.","Wipe it with a dry rag.","Ask a grown-up how to clean it properly, then clean and dry it."],"Different messes need different cleaning. Asking gets it truly clean."]
+];
+var N=10,players=[],turn=0,count=0,order=[],endless=false,miss=0,streak=0,bestStreak=0,cur=null,v=null;
+function $(i){return document.getElementById(i)}
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function pv(){if(!window.speechSynthesis)return;var a=speechSynthesis.getVoices();v=a.filter(function(x){return /^en[-_]US/i.test(x.lang)})[0]||null}
+if(window.speechSynthesis){pv();speechSynthesis.onvoiceschanged=pv}else{$('say').classList.add('hide')}
+function say(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=.9;if(v)u.voice=v;speechSynthesis.speak(u)}
+function shelf(){var h='',p=players[turn];if(endless){$('shelf').innerHTML='<b style="color:#FFE7A8">Endless Shelf · Best in a row: '+streak+' · misses: '+miss+' of 3</b>';return}
+ for(var i=0;i<Math.ceil(N/players.length);i++){var m=p.marks[i];h+='<div class="slot '+(m===3?'x':m===2?'b':m===1?'g':'')+'"></div>'}$('shelf').innerHTML=h}
+function ask(){if(!order.length)order=shuf(Q.slice());cur=order.pop();var p=players[turn];
+ $('who').textContent=players.length>1?('Player '+(turn+1)+', your turn'):(endless?'Keep the streak going':'Thing '+(count+1)+' of '+N);
+ $('q').textContent=cur[0];shelf();$('fb').classList.add('hide');
+ var o=shuf([0,1,2]),h='';o.forEach(function(k){h+='<button class="opt" data-k="'+k+'">'+cur[1][k]+'</button>'});$('opts').innerHTML=h;
+ [].forEach.call($('opts').children,function(b){b.onclick=function(){pick(+b.dataset.k)}})}
+function pick(k){if(window.speechSynthesis)speechSynthesis.cancel();var p=players[turn],names=['good','better','best'],lab=['GOOD','BETTER','BEST'];
+ [].forEach.call($('opts').children,function(b){b.disabled=true;b.classList.add(names[+b.dataset.k])});
+ p.score+=k+1;p.marks.push(k+1);
+ if(endless){if(k===2){streak++;if(streak>bestStreak)bestStreak=streak}else{miss++;streak=0}}
+ $('fbt').innerHTML='<span class="tag '+names[k]+'">'+lab[k]+'</span>'+(k===2?'You found the Best. ':'The Best was: <b>'+cur[1][2]+'</b> ')+cur[2];
+ $('fb').classList.remove('hide');shelf();$('next').focus()}
+$('next').onclick=function(){count++;if(endless){if(miss>=3){finish();return}}else if(count>=N){finish();return}turn=(turn+1)%players.length;ask()};
+$('say').onclick=function(){if(cur)say(cur[0]+' . Choices. '+[].map.call($('opts').children,function(b){return b.textContent}).join(' . Or. '))};
+function finish(){$('play').classList.add('hide');$('end').classList.remove('hide');var h='';
+ if(endless){$('endh').textContent='The Endless Shelf';$('endp').textContent='Longest run of Best answers: '+bestStreak+'. Come back and beat it.';try{var o=+localStorage.getItem('borrowit_best')||0;if(bestStreak>o)localStorage.setItem('borrowit_best',bestStreak);$('endp').textContent+=' Your best on this device: '+Math.max(o,bestStreak)+'.'}catch(e){}$('scores').innerHTML='';return}
+ var top=Math.max.apply(null,players.map(function(p){return p.score})),max=Math.ceil(N/players.length)*3;
+ if(players.length>1){h='<table><tr><th>Player</th><th>Points</th></tr>';players.forEach(function(p,i){h+='<tr><td>Player '+(i+1)+(p.score===top?' ★':'')+'</td><td>'+p.score+'</td></tr>'});h+='</table>';$('endh').textContent='The shelf is full'}
+ else{var s=players[0].score;$('endh').textContent=s>=max*.9?'Best borrower':s>=max*.7?'Better borrower':'Good borrower';h='<p style="text-align:center;font-size:24px;font-weight:800;color:#FFE7A8">'+s+' of '+max+' points</p>'}
+ $('scores').innerHTML=h;$('endp').textContent='Clean, dry, working, on time. That is how you bring it back better.'}
+function begin(n,e){players=[];for(var i=0;i<n;i++)players.push({score:0,marks:[]});turn=0;count=0;order=[];endless=!!e;miss=0;streak=0;bestStreak=0;
+ $('start').classList.add('hide');$('end').classList.add('hide');$('play').classList.remove('hide');ask();
+ try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:e?'borrow-it-endless':'borrow-it'}}))}catch(x){}}
+[].forEach.call(document.querySelectorAll('#start button[data-n]'),function(b){b.onclick=function(){N=+b.dataset.n>2?12:10;begin(+b.dataset.n,false)}});
+$('endless').onclick=function(){begin(1,true)};
+$('again').onclick=function(){$('end').classList.add('hide');$('start').classList.remove('hide')};
+})();
+</script>
+</body>
+</html>
