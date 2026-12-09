@@ -9,14 +9,17 @@ var R='https://read.globalsovereignuniversity.org/';
 function addStop(){
  var li=document.querySelector('nav.gn li.gtm');if(!li)return false;
  var cols=li.querySelectorAll('.mega-col');if(!cols.length)return false;
- if(li.querySelector('a[data-gtm-tl]'))return true;
- var nums=[].slice.call(li.querySelectorAll('.mega-col a i')).map(function(i){return parseInt(i.textContent,10)}).filter(function(v){return !isNaN(v)});
- if(!nums.length)return false;
- var cb=li.querySelector('a[data-gtm-cb]'),n=cb?(parseInt(cb.querySelector('i').textContent,10)||Math.max.apply(null,nums)):Math.max.apply(null,nums)+1;
- var a=document.createElement('a');a.href=R+'tool-library.html';a.setAttribute('data-gtm-tl','1');a.setAttribute('role','menuitem');
- a.setAttribute('aria-label','Stop '+n+': The Community Tool Library');a.innerHTML='<i aria-hidden="true">'+n+'</i>The Community Tool Library';
- if(cb)cb.parentNode.insertBefore(a,cb);else cols[cols.length-1].appendChild(a);
- if(cb){var ci=cb.querySelector('i');ci.textContent=String(n+1);cb.setAttribute('aria-label','Stop '+(n+1)+': The Class Bank')}
+ var a=li.querySelector('a[data-gtm-tl]'),cb=li.querySelector('a[data-gtm-cb]');
+ if(!a){var nums=[].slice.call(li.querySelectorAll('.mega-col a i')).map(function(i){return parseInt(i.textContent,10)}).filter(function(v){return !isNaN(v)});
+  if(!nums.length)return false;var n=Math.max.apply(null,nums)+(cb?0:1);
+  a=document.createElement('a');a.href=R+'tool-library.html';a.setAttribute('data-gtm-tl','1');a.setAttribute('role','menuitem');
+  a.setAttribute('aria-label','Stop '+n+': The Community Tool Library');a.innerHTML='<i aria-hidden="true">'+n+'</i>The Community Tool Library'}
+ // keep it directly before The Class Bank (which stays last); with no Class Bank, keep it last
+ if(cb){if(a.nextElementSibling!==cb)cb.parentNode.insertBefore(a,cb)}
+ else{var last=cols[cols.length-1];if(last.lastElementChild!==a)last.appendChild(a)}
+ // number in menu order when another layer has not already done so
+ var stops=[].slice.call(li.querySelectorAll('.mega-col a')).filter(function(x){var i=x.querySelector('i');return i&&/^\d+$/.test(i.textContent.trim())});
+ if(stops.length){var f=parseInt(stops[0].querySelector('i').textContent,10)||1;stops.forEach(function(x,k){var i=x.querySelector('i'),v=String(f+k);if(i.textContent!==v){i.textContent=v;if(x.getAttribute('aria-label')!==null)x.setAttribute('aria-label','Stop '+v+': '+x.textContent.replace(/^\d+/,'').trim())}})}
  return true;
 }
 function addBand(){
@@ -37,6 +40,6 @@ function addBand(){
  '<div class="b"><a class="x g" href="'+R+'tool-library.html">Start a Tool Library</a><a class="x" href="'+R+'tool-library-kit.html">The printable Starter Kit</a><a class="x r" href="'+R+'borrow-it.html">Kids: Borrow It, Bring It Back Better</a></div></div>';
  before.parentNode.insertBefore(d,before);return true;
 }
-function run(){var n=0,t=setInterval(function(){var a=addStop(),b=addBand();if((a&&b)||++n>150)clearInterval(t)},200)}
+function run(){var n=0,t=setInterval(function(){addStop();addBand();if(++n>150)clearInterval(t)},200)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
