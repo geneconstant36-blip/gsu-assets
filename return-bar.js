@@ -1,195 +1,121 @@
 /* ============================================================
-   GSU RETURN BAR · v2.1 · Aug 8 2026
+   GSU RETURN BAR v3.0 (Dec 10 2026, the AEO chat) = THE SITE NAVBAR ON EVERY READ-SITE PAGE
    ------------------------------------------------------------
-   One line in any read.globalsovereignuniversity.org page:
+   The Chancellor, 2:21 pm: "Will you find the means of getting a navbar on the header?
+   Too many of our pages coming from GitHub cuts the visitor off our website."
 
+   One line in any read.globalsovereignuniversity.org page, just before </body>:
      <script src="/return-bar.js" defer></script>
+   (298 pages carried this line already for v2.1; v3.0 keeps the file name so every one of them
+   changes at once, and the line was added to every other stand-alone page on Dec 10 2026.)
 
-   Place it just before </body>.
+   WHAT v3.0 DRAWS: a 44 px bar pinned to the top, the site's own black and gold: the GSU wordmark
+   (home); when the visitor came from a page on www, a "Back to <that page>" link (kept from v2);
+   then the main site's own navbar links (Start Here, Everything, Homeschool, Library, Open My Book,
+   Certificates, Campus Tour, Donate; every address answered 200 on Dec 10); and on wide screens the
+   v2.1 trust line (501(c)(3) Nonprofit, Free Forever, No Logins - all still true). On a phone the
+   link row scrolls sideways; nothing is hidden.
 
-   v2.0 changes from v1.0 (Jun 26 2026):
-     · Adds persistent quick-links (Library / Free Tutor /
-       Certification) so a visitor is never one dead end away
-       from the university.
-     · v2.1: Google rating confirmed to be at zero - no reviews
-       exist. Rather than show nothing or invent a number, the
-       bar now carries a TRUST badge of permanently true facts.
-       The rating slot remains wired and disabled for the day
-       real reviews exist.
-     · Mobile-aware: collapses to a single Home link under 560px.
-     · Respects pages that already have their own fixed header
-       (set data-gsu-nooffset="1" on <body> to skip the spacer).
-     · Idempotent: will not double-inject.
+   HOW IT FITS A PAGE IT WAS NOT DESIGNED FOR: the html element gets 44 px more top padding so no
+   content is covered; any element the page pins near the top (position fixed or sticky with top under
+   44 px) is moved down 44 px; scroll-padding-top keeps #anchor jumps visible. Does nothing inside an
+   iframe (the main site has its navbar there), nothing when <body data-gsu-nonav> is set, nothing in
+   print. The v2 data-gsu-nooffset flag is no longer needed (the shift handles a page's own header)
+   and is ignored. Idempotent. No counting, no cookies, nothing sent.
+
+   v2.1 (Aug 8 2026) is in git history (gold gradient strip, Back link + Library / Free Tutor /
+   Certification + trust line). TO ROLL BACK: restore that version of this file.
    ============================================================ */
 (function () {
   'use strict';
-
-  /* ==========================================================
-     CONFIG
-     ========================================================== */
-  var HOME = 'https://www.globalsovereignuniversity.org';
-
-  var LINKS = [
-    { label: 'Library',       href: HOME + '/library' },
-    { label: 'Free Tutor',    href: HOME + '/free-tutor' },
-    { label: 'Certification', href: HOME + '/certification' }
-  ];
-
-  /* ---- TRUST BADGE ---------------------------------------
-     There is no Google rating yet. Zero reviews, zero score.
-     So the bar shows what IS true instead of what would sell.
-     Every claim below is verifiable and permanent.
-
-     WHEN REAL GOOGLE REVIEWS EXIST: set RATING.enabled = true
-     and fill score / count / href from the live Google Business
-     Profile. The trust badge steps aside automatically. Do not
-     enable it with estimated, aspirational, or placeholder
-     numbers - GSU is a 501(c)(3) that solicits donations, and a
-     star rating is a material representation to donors.
-     ------------------------------------------------------- */
-  var TRUST = {
-    enabled: true,
-    text: '501(c)(3) Nonprofit \u00b7 Free Forever \u00b7 No Logins',
-    href: HOME + '/mission'
-  };
-
-  var RATING = {
-    enabled: false,
-    score:   null,
-    count:   null,
-    href:    null
-  };
-
-  /* ==========================================================
-     GUARD
-     ========================================================== */
   if (window.__gsuReturnBar) return;
   window.__gsuReturnBar = true;
+  try { if (window.self !== window.top) return; } catch (e) { return; }
 
-  /* ==========================================================
-     BACK DESTINATION
-     Prefer the referring GSU page; otherwise the home page.
-     ========================================================== */
+  var HOME = 'https://www.globalsovereignuniversity.org';
+  var H = 44;
+  var LINKS = [
+    ['/begin', 'Start Here'],
+    ['/future-of-education', 'Everything'],
+    ['/homeschool', 'Homeschool'],
+    ['/library', 'Library'],
+    ['/open-my-book', 'Open My Book'],
+    ['/certification', 'Certificates'],
+    ['/campus-tour', 'Campus Tour']
+  ];
+  var TRUST = { text: '501(c)(3) Nonprofit · Free Forever · No Logins', href: HOME + '/mission' };
+
+  /* Back destination: the referring www page, if there is one. */
+  var backUrl = '', backLabel = '';
   var ref = document.referrer || '';
-  var backUrl = HOME;
-  var backLabel = 'Global Sovereign University';
-
-  if (ref && ref.indexOf('globalsovereignuniversity.org') !== -1 &&
-      ref.indexOf('read.globalsovereignuniversity.org') === -1) {
+  if (ref && ref.indexOf('globalsovereignuniversity.org') !== -1 && ref.indexOf('read.globalsovereignuniversity.org') === -1) {
     try {
       var u = new URL(ref);
       var seg = u.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
-      if (seg.length) {
-        var pretty = decodeURIComponent(seg[seg.length - 1])
-          .replace(/[-_]+/g, ' ')
-          .replace(/\.[a-z]{2,4}$/i, '')
-          .replace(/\b\w/g, function (c) { return c.toUpperCase(); });
-        if (pretty.length > 34) pretty = pretty.slice(0, 32).trim() + '…';
-        backUrl = ref;
-        backLabel = 'Back to ' + pretty;
-      } else {
-        backUrl = ref;
-      }
-    } catch (e) { /* keep defaults */ }
+      var pretty = seg.length ? decodeURIComponent(seg[seg.length - 1]).replace(/[-_]+/g, ' ').replace(/\.[a-z]{2,4}$/i, '').replace(/\b\w/g, function (c) { return c.toUpperCase(); }) : 'Home';
+      if (pretty.length > 26) pretty = pretty.slice(0, 24).trim() + '…';
+      backUrl = ref; backLabel = '← Back to ' + pretty;
+    } catch (e) { backUrl = ''; }
   }
 
-  /* ==========================================================
-     STYLES
-     ========================================================== */
-  var css = [
-    '#gsu-return-bar{',
-    ' position:fixed;top:0;left:0;right:0;z-index:2147483000;',
-    ' background:linear-gradient(90deg,#C9A84C,#DDBE62,#C9A84C);',
-    ' box-shadow:0 2px 10px rgba(0,0,0,.4);',
-    ' font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;',
-    ' font-size:14px;line-height:1.2;',
-    '}',
-    '#gsu-return-bar .gsu-rb-in{',
-    ' max-width:1180px;margin:0 auto;padding:9px 16px;',
-    ' display:flex;align-items:center;gap:18px;flex-wrap:wrap;',
-    '}',
-    '#gsu-return-bar a{color:#000;text-decoration:none;font-weight:700;}',
-    '#gsu-return-bar a:hover,#gsu-return-bar a:focus{text-decoration:underline;}',
-    '#gsu-return-bar .gsu-rb-home{font-size:14.5px;}',
-    '#gsu-return-bar .gsu-rb-links{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap;}',
-    '#gsu-return-bar .gsu-rb-links a{font-weight:600;font-size:13.5px;opacity:.88;}',
-    '#gsu-return-bar .gsu-rb-rating{',
-    ' display:flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px;color:#000;',
-    '}',
-    '#gsu-return-bar .gsu-rb-stars{letter-spacing:1px;}',
-    '#gsu-return-bar .gsu-rb-trust{font-weight:700;font-size:13px;color:#000;opacity:.86;white-space:nowrap;}',
-    '@media (max-width:820px){#gsu-return-bar .gsu-rb-trust{display:none;}}',
-    '#gsu-return-spacer{display:block;height:40px;}',
-    '@media (max-width:560px){',
-    ' #gsu-return-bar .gsu-rb-links{display:none;}',
-    ' #gsu-return-bar .gsu-rb-in{padding:8px 12px;justify-content:center;}',
-    ' #gsu-return-bar .gsu-rb-home{font-size:14px;}',
-    ' #gsu-return-spacer{height:36px;}',
-    '}',
-    '@media print{#gsu-return-bar,#gsu-return-spacer{display:none!important;}}'
-  ].join('');
+  var css =
+    '#gsu-return-bar{position:fixed;top:0;left:0;right:0;height:' + H + 'px;z-index:2147483000;background:#000;border-bottom:1px solid #C9A84C;display:flex;align-items:center;gap:12px;padding:0 12px;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1;letter-spacing:.02em;-webkit-font-smoothing:antialiased;text-align:left}' +
+    '#gsu-return-bar *{box-sizing:border-box}' +
+    '#gsu-return-bar .rb-home{color:#F2C14E;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;letter-spacing:.06em;flex:0 0 auto}' +
+    '#gsu-return-bar .rb-home span{font-weight:400;color:#F5F1E8;font-size:12px;letter-spacing:.02em;margin-left:8px}' +
+    '#gsu-return-bar .rb-back{color:#F2C14E;text-decoration:none;white-space:nowrap;flex:0 0 auto;padding:8px 9px;border:1px solid rgba(201,168,76,.55);border-radius:5px}' +
+    '#gsu-return-bar .rb-back:hover,#gsu-return-bar .rb-back:focus{border-color:#F2C14E;outline:none}' +
+    '#gsu-return-bar .rb-links{display:flex;align-items:center;gap:2px;flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;-ms-overflow-style:none}' +
+    '#gsu-return-bar .rb-links::-webkit-scrollbar{display:none}' +
+    '#gsu-return-bar .rb-links a{color:#F5F1E8;text-decoration:none;padding:8px 9px;border-radius:5px;flex:0 0 auto;font-weight:400}' +
+    '#gsu-return-bar .rb-links a:hover,#gsu-return-bar .rb-links a:focus{color:#F2C14E;background:rgba(201,168,76,.12);outline:none;text-decoration:none}' +
+    '#gsu-return-bar .rb-donate{color:#000!important;background:#C9A84C;font-weight:700!important;margin-left:4px}' +
+    '#gsu-return-bar .rb-donate:hover,#gsu-return-bar .rb-donate:focus{background:#F2C14E!important;color:#000!important}' +
+    '#gsu-return-bar .rb-trust{color:#D9D2C5;text-decoration:none;white-space:nowrap;font-size:12px;flex:0 0 auto;margin-left:auto}' +
+    '#gsu-return-bar .rb-trust:hover{color:#F2C14E}' +
+    '@media(max-width:1100px){#gsu-return-bar .rb-trust{display:none}}' +
+    '@media(max-width:700px){#gsu-return-bar{gap:8px;padding:0 10px}#gsu-return-bar .rb-home span{display:none}#gsu-return-bar .rb-links a{padding:8px 7px}#gsu-return-bar .rb-back{padding:7px 7px;max-width:40vw;overflow:hidden;text-overflow:ellipsis}}' +
+    '@media print{#gsu-return-bar{display:none!important}html{padding-top:0!important}}';
 
-  /* ==========================================================
-     BUILD
-     ========================================================== */
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c];
-    });
-  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
 
   function build() {
-    if (document.getElementById('gsu-return-bar')) return;
+    var b = document.body;
+    if (!b || document.getElementById('gsu-return-bar') || b.hasAttribute('data-gsu-nonav')) return;
+    var style = document.createElement('style'); style.id = 'gsu-return-bar-style'; style.appendChild(document.createTextNode(css));
+    (document.head || document.documentElement).appendChild(style);
+    var h = '<a class="rb-home" href="' + HOME + '/">GSU<span>Global Sovereign University</span></a>';
+    if (backUrl) h += '<a class="rb-back" href="' + esc(backUrl) + '">' + esc(backLabel) + '</a>';
+    h += '<div class="rb-links">';
+    for (var i = 0; i < LINKS.length; i++) h += '<a href="' + HOME + LINKS[i][0] + '">' + LINKS[i][1] + '</a>';
+    h += '<a class="rb-donate" href="' + HOME + '/quid-pro-quo">Donate</a></div>';
+    h += '<a class="rb-trust" href="' + TRUST.href + '">' + TRUST.text + '</a>';
+    var bar = document.createElement('nav'); bar.id = 'gsu-return-bar'; bar.setAttribute('aria-label', 'Global Sovereign University');
+    bar.innerHTML = h;
+    b.insertBefore(bar, b.firstChild);
+    /* make room */
+    var de = document.documentElement;
+    var pt = parseFloat(getComputedStyle(de).paddingTop) || 0;
+    de.style.paddingTop = (pt + H) + 'px';
+    de.style.scrollPaddingTop = H + 'px';
+    shift(bar);
+    if (document.readyState !== 'complete') window.addEventListener('load', function () { shift(bar); });
+  }
 
-    var style = document.createElement('style');
-    style.id = 'gsu-return-bar-style';
-    style.textContent = css;
-    document.head.appendChild(style);
-
-    var inner = '<a class="gsu-rb-home" href="' + esc(backUrl) + '">&larr; ' +
-                esc(backLabel) + '</a>';
-
-    var showedBadge = false;
-    if (RATING.enabled && RATING.score && RATING.count && RATING.href) {
-      var full = Math.round(Number(RATING.score));
-      var stars = '';
-      for (var i = 0; i < 5; i++) stars += (i < full ? '\u2605' : '\u2606');
-      inner += '<a class="gsu-rb-rating" href="' + esc(RATING.href) + '"' +
-               ' target="_blank" rel="noopener">' +
-               '<span class="gsu-rb-stars">' + stars + '</span>' +
-               '<span>' + esc(RATING.score) + ' on Google (' +
-               esc(RATING.count) + ' reviews)</span></a>';
-      showedBadge = true;
-    }
-
-    if (!showedBadge && TRUST.enabled && TRUST.text) {
-      inner += '<a class="gsu-rb-trust" href="' + esc(TRUST.href) + '">' +
-               esc(TRUST.text) + '</a>';
-    }
-
-    var linkHtml = LINKS.map(function (l) {
-      return '<a href="' + esc(l.href) + '">' + esc(l.label) + '</a>';
-    }).join('');
-    inner += '<span class="gsu-rb-links">' + linkHtml + '</span>';
-
-    var bar = document.createElement('div');
-    bar.id = 'gsu-return-bar';
-    bar.setAttribute('role', 'navigation');
-    bar.setAttribute('aria-label', 'Return to Global Sovereign University');
-    bar.innerHTML = '<div class="gsu-rb-in">' + inner + '</div>';
-
-    document.body.insertBefore(bar, document.body.firstChild);
-
-    if (document.body.getAttribute('data-gsu-nooffset') !== '1') {
-      var spacer = document.createElement('div');
-      spacer.id = 'gsu-return-spacer';
-      document.body.insertBefore(spacer, bar.nextSibling);
+  /* move anything the page itself pins near the top */
+  function shift(bar) {
+    var all = document.querySelectorAll('body *'), k, el, cs, t, r;
+    for (k = 0; k < all.length; k++) {
+      el = all[k];
+      if (el === bar || bar.contains(el) || el.getAttribute('data-gsu-rb')) continue;
+      if (el.tagName.indexOf('-') !== -1) continue; /* custom elements such as the GENO widget host */
+      cs = getComputedStyle(el);
+      if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+      t = parseFloat(cs.top); if (isNaN(t) || t >= H) continue;
+      r = el.getBoundingClientRect();
+      if (r.top < H && r.bottom > 0) { el.style.top = (t + H) + 'px'; el.setAttribute('data-gsu-rb', '1'); }
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', build);
-  } else {
-    build();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();
