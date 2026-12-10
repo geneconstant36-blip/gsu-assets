@@ -1,0 +1,383 @@
+/* GSU Store Buttons 1.19.22 — Global Sovereign University
+   1.19.22 (Dec 9 2026, Claude, the Chancellor's single chat): GSU Bookstore button added for Genetics: Homeschool Edition (/books/genetics-homeschool-edition, constantgene.gumroad.com/l/genetics-homeschool-edition, $3.99). Built on 1.19.21. No other change. Rollback: 1.19.21.
+   1.19.21 (Dec 9 2026, Claude, the Chancellor's single chat): GSU Bookstore button added for SELF-RELIANT, Issue 1 (/books/self-reliant-issue-1, constantgene.gumroad.com/l/self-reliant-issue-1, $3.99). No other change.
+   1.19.20 (Dec 7 2026, Reading Claude): 2 IngramSpark paperbacks newly seen on Amazon added to PAPERBACK: Fractured Words, Fractured Worlds (/books/fractured-words-fractured-worlds, B0HPDQN45F, $14.99) and Freedom's Ring and Light (/books/freedoms-ring-and-light, B0HTSWRNX4, $23.99). Source: the Chancellor's three saved Amazon search pages of Dec 7, 10:11 AM ('gene constant'), ASIN from each line's own product link. All 33 other paperbacks on those pages already listed, prices unchanged. Math as a Language (B0HQBLMVLL) shows 'See options', no Amazon price: not added. Built on 1.19.18. No other change. Rollback: 1.19.18.
+   1.19.18 (Dec 4 2026, Reading Claude): Basic Principles of Logic added to STORE (/books/basic-principles-of-logic, Gumroad basic-principles-of-logic, $3.99). Built on 1.19.17. No other change. Rollback: 1.19.17.
+   1.19.17 (Dec 4 2026, Reading Claude): The Little Economy added to STORE (/books/the-little-economy, Gumroad the-little-economy, $3.99). Built on 1.19.16. No other change. Rollback: 1.19.16.
+   1.19.16 (Dec 3 2026, Reading Claude): Freedom's Ring and Light added to STORE (/books/freedoms-ring-and-light, Gumroad freedoms-ring-and-light, $3.99). Built on 1.19.15. No other change. Rollback: 1.19.15.
+   1.19.15 (Dec 3 2026, Reading Claude): two new /books pages that had Gumroad listings but no page: fractured-words-fractured-worlds and morals-character-values added to STORE ($3.99). Built on 1.19.14. No other change. Rollback: 1.19.14.
+   1.19.14 (Dec 3 2026, Reading Claude): Moral Arithmetic added to STORE (/books/moral-arithmetic, Gumroad moral-arithmetic, $3.99; PDF and EPUB). Paperback not yet on Amazon. Built on 1.19.13. No other change. Rollback: 1.19.13.
+   1.19.13 (Dec 3 2026, Reading Claude): three new /books pages the Chancellor asked to finish: Raising a Little Communist, 50 Ways to Master the Digital Age, 50 Essential Tools to Think for Yourself. Added to STORE (Gumroad raising-a-little-communist, 50-ways-to-master-the-digital-age, think-for-yourself, $3.99) and PAPERBACK (B0HTH868XV $29.99, B0HRQNRRN3 $17.99, B0HS8ZHBDT $39.99, from the Chancellor's Amazon search pages of Dec 3). Built on 1.19.12. Rollback: 1.19.12.
+   1.19.12 (Dec 3 2026, Reading Claude): 2 IngramSpark paperbacks newly seen on Amazon added to PAPERBACK: The Dignity of the Deal (B0HTGYT42Q, $19.99), The Efficiency Classroom (B0HTGMT6W1, $16.99). Source: the Chancellor's four saved Amazon search pages of Dec 3, 12:16-12:18 PM ('gene constant'), ASIN from each line's own product link, price as Amazon shows it. All 44 earlier ASINs (46 with these two) are on those pages; prices unchanged. Not added (no /books page yet): 50 Essential Tools to Think for Yourself (B0HS8ZHBDT $39.99), 50 Ways to Master the Digital Age (B0HRQNRRN3 $17.99), Raising a Little Communist (B0HTH868XV $29.99). Math as a Language shows Out of Print on Amazon: not added. Built on 1.19.11. Rollback: 1.19.11.
+   1.19.11 (Dec 3 2026, Reading Claude): The HVAC Apprentice's Field Guide added to STORE (/books/hvac-apprentices-field-guide, Gumroad hvac-apprentices-field-guide, $3.99; PDF and EPUB). Built on 1.19.10. No other change. Rollback: 1.19.10.
+   1.19.10 (Dec 3 2026, Reading Claude): Beyond the Sword added to STORE (/books/beyond-the-sword, Gumroad beyond-the-sword, $3.99; PDF and EPUB). Built on 1.19.9. No other change. Rollback: 1.19.9.
+  1.19.9 (Dec 3 2026, Plumbing Book Claude): Principles of Professional Plumbing added to STORE (/books/principles-of-professional-plumbing, Gumroad principles-of-professional-plumbing, $3.99; PDF and EPUB, published Dec 3 on the Chancellor's word). Built on 1.19.8. No other change. Rollback: 1.19.8.
+   1.19.8 (Dec 3 2026, Reading Claude): Science Explorer's Guide added to STORE (/books/science-explorers-guide, Gumroad science-explorers-guide, $3.99; PDF and EPUB, published by the Chancellor Dec 3). Built on 1.19.7. No other change. Rollback: 1.19.7.
+   1.19.7 (Dec 3 2026, Trilogy Claude): The Sovereign Patient Trilogy added to STORE (/books/the-sovereign-patient, /books/the-sovereign-caregiver, /books/the-sovereign-household; Gumroad same slugs, $3.99; PDF and EPUB, published on the Chancellor's word Dec 2). Rollback: 1.19.6.
+   1.19.6 (Dec 2 2026, Rumination/Arguing Claude): Entrepreneurship Basics added to STORE (/books/entrepreneurship-basics, Gumroad entrepreneurship-basics, $3.99; PDF and EPUB, published Dec 2 on the Chancellor's word).
+   1.19.5 (Dec 1 2026, Rumination/Arguing Claude): Arguing Like Free People added to STORE (/books/arguing-like-free-people, Gumroad arguing-like-free-people, $3.99; PDF and EPUB, published on the Chancellor's word Dec 1). Built on 1.19.4. No other change. Rollback 1.19.4 asset 6b0e7f0a1e6432c7d8c66aae.
+   1.19.4 (Dec 1 2026, Reading Claude): Phonemic Awareness: The Sounds Inside the Words added to STORE (/books/phonemic-awareness, Gumroad phonemic-awareness, $3.99; PDF and EPUB, published by the Chancellor Dec 1). Built on 1.19.3. No other change. Rollback 1.19.3 asset 6b0e74dfa36c291cd3ff1531.
+   1.19.3 (Nov 30 2026, Math Claude): The Art and Mechanics of Barter added to STORE (/books/the-art-and-mechanics-of-barter, Gumroad the-art-and-mechanics-of-barter, $3.99; PDF and EPUB, published Nov 30 on the Chancellor's word). Built on 1.19.2. No other change. Rollback 1.19.2 asset 6b0e34a4fe9e390f350f6976.
+   1.19.2 (Nov 30 2026, Math Claude): Applied Trades Geometry added to STORE (/books/applied-trades-geometry, Gumroad applied-trades-geometry, $3.99; PDF and EPUB, published Nov 30 on the Chancellor's word). Built on 1.19.1. No other change. Rollback 1.19.1 asset 6b0dc6a01197b9997d24115b.
+   1.19.1 (Nov 30 2026, Math Claude): Job-Site Math added to STORE (/books/job-site-math, Gumroad job-site-math, $3.99; PDF and EPUB, published Nov 30 on the Chancellor's word). Built on 1.19.0. No other change. Rollback 1.19.0 asset 6b0d25efbb5b9270d53257b5.
+   1.19.0 (Nov 29 2026, Reading Claude): 21 more IngramSpark paperbacks seen on Amazon added to PAPERBACK (26 /books pages, because
+     five books have two pages, mapped the same way as STORE). Source: the Chancellor's three saved Amazon search pages of Nov 29,
+     11:18 PM ('gene constant'), each line bylined Gene A Constant, ASIN read from the page's own product link, price as Amazon shows it.
+     Added: 50 Ways to Master Human Communication, AI + TPM, Anxiety and Fear, Asymmetrical Local Marketing, Creating Tomorrow's
+     Opportunities, Critical Thinking for Kids, ISO 9000, Modern TPM, Predatory Human Behavior, Read the Room, Risk-Based
+     Manufacturing, SHE TPM, TPM 2.0, The Ceiling Tile Installer's Blueprint, The Knowledge Worker's TPM, The Stonemason's
+     Discipline, The Ultimate Guide to Understanding Blueprints, The Unschooling High School Handbook, Thought Soup, TQMain,
+     Translating the Divide. The 23 existing lines were checked against the same pages: ASINs and prices unchanged.
+     Not added (no /books page): 50 Essential Tools to Think for Yourself, 50 Ways to Master the Digital Age; Fractured Words has
+     its own page /fractured-words. FIX: when an older copy (1.9.0) had already drawn the button box, this script added only the
+     ebook button, so a paperback missing from 1.9.0's list never showed; it now adds the paperback button to that box too.
+     No other change. Rollback 1.18.3 asset 6b0d2341d31a924853e13bcd.
+   1.18.3 (Nov 29 2026, Math Claude): Trades Algebra added to STORE (/books/trades-algebra, Gumroad trades-algebra, $3.99; PDF and EPUB, published Nov 29 on the Chancellor's word). No other change. Rollback 1.18.2 asset 6b0d100e30a40ad4d5c01ec9.
+   1.18.2 (Nov 29 2026, Book Builder chat): Dictionary of Equivalence added to STORE (/books/dictionary-of-equivalence, new page; Gumroad dictionary-of-equivalence, $3.99; PDF and EPUB, published Nov 29). No other change. Rollback 1.18.1 asset 6b0d06250fd102e345faba99.
+   1.18.1 (Nov 29 2026, Book Builder chat): Digital Farm note now says PDF and EPUB, like The 12 Freedoms. No other change. Rollback 1.18.0 asset 6b0d05ae1504e27a4e18b79a.
+   1.18.0 (Nov 29 2026, Book Builder chat): Digital Farm added to STORE (/books/digital-farm-7, Gumroad digital-farm, $3.99; PDF and EPUB, published by the Chancellor Nov 29). No other change. Rollback 1.17.0 asset 6b0c588224b77ceac511699c.
+   1.17.0 (Nov 29 2026, Math Claude): seven older TPM /books pages had no Buy button although their books sell on Gumroad. Added: safety-health-and-environment-she-tpm -> she-tpm, autonomous-maintenance-am and autonomous-maintenance-am-2 -> autonomous-maintenance, office-tpm-total-productive-maintenance -> knowledge-workers-tpm, total-productive-maintenance-book-7 -> iso-9000-quality-management, total-productive-maintenance (Book 6, Total Quality Maintenance) -> tqmain-duo-core-model, risk-based-thinking-rbt -> risk-based-manufacturing. $3.99 each. No other change. Rollback 1.16.0 asset 6b0b208118c930623406a803.
+   1.16.0 (Nov 28 2026, website-SEO chat): the five History of the Americans /books pages had no Buy button although all five books are live on Gumroad at $3.99 (checked in a browser Nov 28). Added: /books/history-of-the-americans-vol-1-of-5 -> volume-1, /books/history-of-the-americans-ii -> volume-2, /books/history-of-the-americans (page title says Volume III) -> volume-3, /books/history-of-the-americans-iv -> volume-4, /books/history-of-the-americans-for-kids -> for-kids. No other change. Rollback 1.15.1 asset 6b0a89c9faeb92e84e21f1a7.
+   1.15.1 (Nov 27 2026): fix. The old 1.9.0 copy still applied to the Books template can draw a paperback-only box first; 1.15.0 then saw the box and stopped, so Every Way We Speak and 60 Resources showed no ebook button. Now, if the box exists without a Buy from GSU button, the ebook button and its note are added at the top of that box. No other change. Rollback 1.15.0 asset 6b0a88fc4a16a54c847e5ade.
+   1.15.0 (Nov 27 2026): four /books pages that had a Gumroad listing but no Buy button: The Shellbreaker Protocol (/books/the-shellbreaker-protocol, Gumroad shellbreaker-protocol), Every Way We Speak (/books/every-way-we-speak), Critical Thinking for Kids (/books/critical-thinking-for-kids), 60 Resources to Create or Grow Your Business (/books/60-resources-to-create-or-grow-your-business, Gumroad 60-resources). $3.99 each, all published. Found by a live audit of every Gumroad title. No other change. Rollback 1.14.0 asset 6b0a85cceddb0b21c3bdfb6e.
+   1.14.0 (Nov 27 2026): Resilience and Coping with Failure added to STORE (/books/resilience-and-coping-with-failure, Gumroad resilience-and-coping-with-failure, $3.99; PDF and EPUB, published Nov 27). No other change. Rollback 1.13.0 asset 6b091f8bb158874955f5ba58.
+   1.13.0 (Nov 26 2026): The Reading Climb (rebuilt 160-page edition) added to STORE (/books/the-reading-climb, Gumroad the-reading-climb, $3.99; PDF and EPUB, published by the Chancellor Nov 26) and to PAPERBACK (ASIN B0HST9S6G4, $14.99, read from the Chancellor's Amazon search page of Nov 24). No other change. Rollback 1.12.0 asset 6b0357898d677b5359212cf4.
+   1.12.0 (Nov 22 2026): Envy and the Poison of a Victim Mentality (/books/envy-and-the-poison-of-a-victim-mentality) and The 12 Freedoms (/books/the-12-freedoms) added to STORE, $3.99 each; both ebooks published on Gumroad Nov 22 by the Chancellor. No other change. Rollback 1.11.0 asset 6afe0d3ef9ca47fe5b76e5b5.
+   1.11.0 (Nov 18 2026): TPM Books 6 to 10 added to STORE by their Gumroad slugs (knowledge-workers-tpm, she-tpm, tqmain-duo-core-model, risk-based-manufacturing, iso-9000-quality-management), $3.99 each, so each gets its Buy button the day its /books page is published. Book 6's page published Nov 18. Rollback 1.10.0 asset 6afe0769cd06ebb7491f033d.
+   1.10.0 (Nov 18 2026): The Efficiency Classroom, Book 11 of the TPM series, added to STORE (/books/the-efficiency-classroom, Gumroad the-efficiency-classroom, $3.99); ebook published Nov 18. Rollback 1.9.0 asset 6afccc602db3d3f8e7f9df9f.
+   1.9.0 (Nov 17 2026): Translating the Divide added to STORE (/books/translating-the-divide, Gumroad translating-the-divide, $3.99). Rollback 1.8.0 asset 6afcb6a145c281e5530bfa28.
+   1.8.0 (Nov 17 2026): Thought Soup: Recipes for a Sovereign Life added to STORE (/books/thought-soup, Gumroad thought-soup,
+     $3.99); its /books page was published Nov 17. Paperback accepted by IngramSpark Nov 16; add its PAPERBACK line only after
+     it is seen on Amazon. Rollback: 6af9fe4a73cad3669b0b25d2_gsu-store-buttons-1.7.0.js
+     sha384-IVUibbVWWZ6nEK7RA5tX0IqtjGu0DByZ/ir/ULbL93ruvFZ/XjQSvvnrMTZZNtG/
+   1.7.0 (Nov 15 2026): The Industry 5.0 Field Manual, Book 12 of the TPM series, added to STORE (/books/industry-5-field-manual,
+     Gumroad industry-5-field-manual, $3.99), its ebook published on Gumroad Nov 15 on the Chancellor's word. Paperback
+     accepted by IngramSpark Nov 14; add its PAPERBACK line only after it is seen on Amazon.
+     Rollback: 6af9f201f610cfffbef754d1_gsu-store-buttons-1.6.0.js
+     sha384-36MAU/YhPAi2Lf+7u08RckU5F6apePFLnlkc3thZmiheHP/LRrNB3TxMRNZLMMSY
+   1.6.0 (Nov 15 2026): Autonomous Maintenance, Book 5 of the TPM series, added to STORE (/books/autonomous-maintenance,
+     Gumroad autonomous-maintenance, $3.99), its ebook published on Gumroad Nov 15 on the Chancellor's word. Paperback
+     accepted by IngramSpark Nov 15; add its PAPERBACK line only after it is seen on Amazon.
+     Rollback: 6af89861848599f43feec98d_gsu-store-buttons-1.5.0.js
+     sha384-q8WacBcvvKUnOO6wNR1pIVrLxbuOuCfxKszjlNBPMPWBi5q3Ph1khT29NjTVdAm4
+   1.5.0 (Nov 14 2026): Asymmetrical Local Marketing added to STORE (/books/asymmetrical-local-marketing,
+     Gumroad asymmetrical-local-marketing, $3.99), its ebook published on Gumroad Nov 14. Paperback is at IngramSpark;
+     add its PAPERBACK line only after it is seen on Amazon. Rollback: 6af8811084c793d7549a6116_gsu-store-buttons-1.4.0.js
+     sha384-ZG5bmm1OouxnxrVUPf1zMRVJyuye8LBrhOpPOMpGijX0MDDDC5klXF0AtTGNghkc
+   1.4.0 (Nov 14 2026): seven paperbacks seen on Amazon (the Chancellor's saved search page, Nov 14, 7:27 AM, each line
+     bylined Gene A Constant, ASIN from the page's own links) added to PAPERBACK with Amazon's prices: The Broken Mirror
+     $24.99, Desirable Difficulty $19.99, Surprise Is Constant $27.99, 28 Ways to Learn to Read $13.99, 50 Ways to Learn a
+     Trade $19.99, 60 Resources to Create or Grow Your Business $22.99 (slug reserved for its coming /books page), 50 Ways
+     to Learn Math $17.99. Rollback: 6af8738b167512662b3939c4_gsu-store-buttons-1.3.0.js
+     sha384-klvLNYFcLMWBllZB5jTr0on7i6BJusXu8lr3GIgllmvroqZV/mWZSO+DU7WUxlms
+   1.3.0 (Nov 14 2026): two TPM titles published Nov 14 added to STORE: TPM 2.0 (/books/tpm-2-0,
+     Gumroad tpm-2-0) and AI + TPM (/books/ai-tpm-a-profound-paradox, Gumroad ai-tpm), both $3.99.
+     Paperbacks are at IngramSpark; add PAPERBACK lines only after each is seen on Amazon.
+     Rollback: 6af0c17f47b93021ba3d23a7_gsu-store-buttons-1.2.0.js
+     sha384-uM/nQp5tg5DScpQpeaH4PwgV4saj3rgVrwcPELzRtoNH6B0eijGt4kAeVMXIDyKv
+   Adds a "Buy from GSU" button to /books/{slug} pages for books sold in GSU's own store,
+   and (1.1.0) a "Paperback on Amazon" button for IngramSpark paperbacks that Amazon now sells.
+   1.1.0 (Nov 8 2026): PAPERBACK list added. Chancellor, Nov 8: IngramSpark distributes the paperbacks
+     to Amazon; link each book once it is actually on Amazon (there is a lag after IngramSpark).
+     The link is Amazon's search for the book's ISBN-13 (from the IngramSpark title list), not an ASIN:
+     an ISBN cannot send a buyer to another author's book. ADD A BOOK ONLY AFTER it is seen on Amazon.
+     AMAZON OFF (site footer) removes every Amazon link on the site. This button is created with the
+     element flag __gsuAmz=1 that AMAZON OFF uses to mark links it has already handled, so it skips
+     this one and keeps cleaning every other (dead Kindle) link. If AMAZON OFF is ever rewritten,
+     keep honoring that flag or this button disappears.
+     Works on books with only a paperback, only a store ebook, or both.
+   1.2.0 (Nov 8 2026): 15 paperbacks linked from the Chancellor's saved Amazon search page (Amazon_com___gene_constant.html):
+     each line carries the ASIN read from that page's code (data-asin, every one bylined Gene A Constant), so the button opens
+     the product page directly (amazon.com/dp/ASIN, no tag). Lines without an ASIN fall back to the ISBN search.
+   Source of truth: the "GSU Store link" field (gsu-store-link) on each Books CMS record.
+   This list mirrors that field; refresh it whenever a book joins or leaves the store.
+   Price must always equal the Kindle price.
+   1.0.1: also hides dead 'Read on Kindle' buttons (href="#") that the template draws when a
+   record has no Kindle URL. They lead nowhere, so hiding them is safe on any /books/ page.
+   1.0.2: seven books added Oct 23 2026; optional per-book note (printable editions).
+   1.0.4/1.0.5: Old Glory, Raising a Little Economist, Trades Business Math and the Oct 24 store books added.
+   1.0.19 (Nov 7 2026): 6th Grade Math Workbook added (/books/6th-grade-math-workbook), new 2026 workbook.
+   1.0.22 (Nov 8 2026): 7th Grade Math Workbook added (/books/7th-grade-math-workbook), new 2026 workbook.
+   1.0.23 (Nov 8 2026): 8th Grade Math Workbook added (/books/8th-grade-math-workbook), Revision 2 workbook, Gumroad ebook $3.99.
+   1.0.21 (Nov 7 2026): 5th Grade Math Workbook added (/books/5th-grade-math-workbook).
+   1.0.18 (Nov 5 2026): The Stonemason's Discipline added (/books/the-stonemasons-discipline), rebuilt Revision 2.
+   1.0.17 (Nov 5 2026): hides the template's dead "Buy the ebook from GSU" buttons (href="#", class w-button)
+     on every /books/ page with a CSS rule, so a later script cannot un-hide them. Only links that lead nowhere are hidden.
+   1.0.16 (Nov 5 2026): Read the Room added (/books/read-the-room), rebuilt Revision 2.
+   1.0.15 (Nov 3 2026): Dynamic Stability: The Gyroscope Life added (/books/dynamic-stability).
+   1.0.14 (Nov 3 2026): Math as a Language, Creating Tomorrow's Opportunities and Word of Mouth added.
+   1.0.13 (Nov 3 2026): From Risk to Reward and The Privacy Blueprint added.
+   1.0.12 (Oct 31 2026): Igniting Change and There Can Be a Better Life added.
+   1.0.11 (Oct 30 2026): The Forensic Equalizer added (/books/the-forensic-equalizer).
+   1.0.10 (Oct 27 2026): Anxiety and Fear, Rumination Workbook, Basics of Home Wiring, The Tyranny of Debt
+     (button waits until its book page is published) and The Great Lawgivers, Edition 2 (/books/the-great-lawgivers-2;
+     the 4th & 5th Grade Edition at /books/the-great-lawgivers is a separate youth title and is NOT in the store).
+   1.0.9 (Oct 26 2026): Math Anxiety for Adults added.
+   1.0.8 (Oct 26 2026): The Rumination Book added.
+   1.0.7 (Oct 26 2026): Solar Photovoltaic (PV) Installers and The Unschooling High School Handbook added.
+   1.0.6 (Oct 25 2026): counts every "Buy from GSU" click.
+     - GA4 event gsu_store_click (G-PDCY5W0CQN) with the book and price: live from the day this is published.
+     - Google Ads conversion "Buy from GSU click" (AW-18179257989/VUKXCKii0qkdEIXtxdxD), category Outbound
+       click, value $3.99, count One. Created by Gene Oct 25 2026. Not used for bidding: the Outbound click goal
+       is not an account default and no campaign uses it. If ADS_LABEL is ever emptied, no Ads conversion is sent.
+     Once per book per page view, so a double-click counts once. A click is not a sale: Gumroad's own
+     sales report is the record of what sold. */
+(function(){
+ var STORE={
+  'safety-health-and-environment-she-tpm':{url:'https://constantgene.gumroad.com/l/she-tpm',price:'3.99'},
+  'autonomous-maintenance-am':{url:'https://constantgene.gumroad.com/l/autonomous-maintenance',price:'3.99'},
+  'autonomous-maintenance-am-2':{url:'https://constantgene.gumroad.com/l/autonomous-maintenance',price:'3.99'},
+  'office-tpm-total-productive-maintenance':{url:'https://constantgene.gumroad.com/l/knowledge-workers-tpm',price:'3.99'},
+  'total-productive-maintenance-book-7':{url:'https://constantgene.gumroad.com/l/iso-9000-quality-management',price:'3.99'},
+  'total-productive-maintenance':{url:'https://constantgene.gumroad.com/l/tqmain-duo-core-model',price:'3.99'},
+  'risk-based-thinking-rbt':{url:'https://constantgene.gumroad.com/l/risk-based-manufacturing',price:'3.99'},
+  'tpm-education-and-training':{url:'https://constantgene.gumroad.com/l/tpm-education-and-training',price:'3.99'},
+  'modern-total-productive-maintenance-tpm':{url:'https://constantgene.gumroad.com/l/modern-tpm',price:'3.99'},
+  'catastrophizing-book':{url:'https://constantgene.gumroad.com/l/catastrophizing-workbook',price:'3.99'},
+  'surprise-is-constant':{url:'https://constantgene.gumroad.com/l/surprise-is-constant',price:'3.99'},
+  'the-real-org-chart':{url:'https://constantgene.gumroad.com/l/the-real-org-chart',price:'3.99'},
+  'the-smart-procurement-playbook-for-small-business':{url:'https://constantgene.gumroad.com/l/smart-procurement-playbook',price:'3.99'},
+  'the-dignity-of-the-deal':{url:'https://constantgene.gumroad.com/l/dignity-of-the-deal',price:'3.99'},
+  'make-24-game':{url:'https://constantgene.gumroad.com/l/make-24',price:'3.99',note:'Printable PDF: print the puzzles again and again. Every sale keeps GSU free.'},
+  'basic-appliance-repair':{url:'https://constantgene.gumroad.com/l/basic-appliance-repair',price:'3.99'},
+  'residential-framing':{url:'https://constantgene.gumroad.com/l/residential-framing',price:'3.99'},
+  'old-glory':{url:'https://constantgene.gumroad.com/l/old-glory',price:'3.99'},
+  'raising-a-little-economist':{url:'https://constantgene.gumroad.com/l/raising-a-little-economist',price:'3.99'},
+  'trades-business-math':{url:'https://constantgene.gumroad.com/l/trades-business-math',price:'3.99'},
+  'the-ultimate-guide-to-understanding-blueprints':{url:'https://constantgene.gumroad.com/l/understanding-blueprints',price:'3.99'},
+  'the-ceiling-tile-installers-blueprint':{url:'https://constantgene.gumroad.com/l/ceiling-tile-installers-blueprint',price:'3.99'},
+  'trades-geometry':{url:'https://constantgene.gumroad.com/l/trades-geometry',price:'3.99'},
+  'predatory-human-behavior':{url:'https://constantgene.gumroad.com/l/predatory-human-behavior',price:'3.99'},
+  'carpentry-without-the-crew':{url:'https://constantgene.gumroad.com/l/carpentry-without-the-crew',price:'3.99'},
+ 'solar-photovoltaic-pv-installers':{url:'https://constantgene.gumroad.com/l/solar-pv-installers',price:'3.99'},
+ 'the-unschooling-high-school-handbook':{url:'https://constantgene.gumroad.com/l/unschooling-high-school-handbook',price:'3.99'},
+ 'the-rumination-book':{url:'https://constantgene.gumroad.com/l/the-rumination-book',price:'3.99'},
+ 'math-anxiety-for-adults':{url:'https://constantgene.gumroad.com/l/math-anxiety-for-adults',price:'3.99'},
+  'anxiety-and-fear':{url:'https://constantgene.gumroad.com/l/anxiety-and-fear',price:'3.99'},
+  'rumination-workbook':{url:'https://constantgene.gumroad.com/l/the-rumination-workbook',price:'3.99'},
+  'basics-of-home-wiring':{url:'https://constantgene.gumroad.com/l/basics-of-home-wiring',price:'3.99'},
+  'the-tyranny-of-debt':{url:'https://constantgene.gumroad.com/l/the-tyranny-of-debt',price:'3.99'},
+  'the-great-lawgivers-2':{url:'https://constantgene.gumroad.com/l/the-great-lawgivers',price:'3.99'},
+  'digital-farm-7':{url:'https://constantgene.gumroad.com/l/digital-farm',price:'3.99',note:'Instant download, PDF and EPUB. Every sale keeps GSU free.'},
+  'trades-algebra':{url:'https://constantgene.gumroad.com/l/trades-algebra',price:'3.99',note:'Instant download, PDF and EPUB. Every sale keeps GSU free.'},
+  'job-site-math':{url:'https://constantgene.gumroad.com/l/job-site-math',price:'3.99',note:'Instant download, PDF and EPUB. Every sale keeps GSU free.'},
+  'applied-trades-geometry':{url:'https://constantgene.gumroad.com/l/applied-trades-geometry',price:'3.99',note:'Instant download, PDF and EPUB. Every sale keeps GSU free.'},
+  'the-art-and-mechanics-of-barter':{url:'https://constantgene.gumroad.com/l/the-art-and-mechanics-of-barter',price:'3.99',note:'Instant download, PDF and EPUB. Every sale keeps GSU free.'},
+  'dictionary-of-equivalence':{url:'https://constantgene.gumroad.com/l/dictionary-of-equivalence',price:'3.99',note:'Instant download, PDF and EPUB. Every sale keeps GSU free.'},
+  'phonemic-awareness':{url:'https://constantgene.gumroad.com/l/phonemic-awareness',price:'3.99',note:'Instant download, PDF and EPUB. Every sale keeps GSU free.'},
+  'arguing-like-free-people':{url:'https://constantgene.gumroad.com/l/arguing-like-free-people',price:'3.99',note:'Instant download, PDF and EPUB. Every sale keeps GSU free.'},
+  'entrepreneurship-basics':{url:'https://constantgene.gumroad.com/l/entrepreneurship-basics',price:'3.99',note:'Instant download, PDF and EPUB. Every sale keeps GSU free.'},
+  'the-sovereign-patient':{url:'https://constantgene.gumroad.com/l/the-sovereign-patient',price:'3.99',note:'Instant download, PDF and EPUB. Every sale keeps GSU free.'},
+  'the-sovereign-caregiver':{url:'https://constantgene.gumroad.com/l/the-sovereign-caregiver',price:'3.99',note:'Instant download, PDF and EPUB. Every sale keeps GSU free.'},
+  'the-sovereign-household':{url:'https://constantgene.gumroad.com/l/the-sovereign-household',price:'3.99',note:'Instant download, PDF and EPUB. Every sale keeps GSU free.'},
+  'reading-at-the-speed-of-thought':{url:'https://constantgene.gumroad.com/l/reading-at-the-speed-of-thought',price:'3.99'},
+  'science-explorers-guide':{url:'https://constantgene.gumroad.com/l/science-explorers-guide',price:'3.99'},
+  'beyond-the-sword':{url:'https://constantgene.gumroad.com/l/beyond-the-sword',price:'3.99'},
+  'hvac-apprentices-field-guide':{url:'https://constantgene.gumroad.com/l/hvac-apprentices-field-guide',price:'3.99'},
+  'moral-arithmetic':{url:'https://constantgene.gumroad.com/l/moral-arithmetic',price:'3.99'},
+  'fractured-words-fractured-worlds':{url:'https://constantgene.gumroad.com/l/fractured-words-fractured-worlds',price:'3.99'},
+  'morals-character-values':{url:'https://constantgene.gumroad.com/l/morals-character-values',price:'3.99'},'trivium-rhetoric':{url:'https://constantgene.gumroad.com/l/trivium-rhetoric',price:'3.99'},'self-reliant-issue-1':{url:'https://constantgene.gumroad.com/l/self-reliant-issue-1',price:'3.99'},'genetics-homeschool-edition':{url:'https://constantgene.gumroad.com/l/genetics-homeschool-edition',price:'3.99'},
+  'freedoms-ring-and-light':{url:'https://constantgene.gumroad.com/l/freedoms-ring-and-light',price:'3.99'},'the-little-economy':{url:'https://constantgene.gumroad.com/l/the-little-economy',price:'3.99'},'basic-principles-of-logic':{url:'https://constantgene.gumroad.com/l/basic-principles-of-logic',price:'3.99'},
+  'raising-a-little-communist':{url:'https://constantgene.gumroad.com/l/raising-a-little-communist',price:'3.99'},
+  '50-ways-to-master-the-digital-age':{url:'https://constantgene.gumroad.com/l/50-ways-to-master-the-digital-age',price:'3.99'},
+  '50-essential-tools-to-think-for-yourself':{url:'https://constantgene.gumroad.com/l/think-for-yourself',price:'3.99'},
+  'principles-of-professional-plumbing':{url:'https://constantgene.gumroad.com/l/principles-of-professional-plumbing',price:'3.99'},
+  'reading-to-question':{url:'https://constantgene.gumroad.com/l/reading-to-question',price:'3.99'},
+  'freedom-of-speech-without-apology':{url:'https://constantgene.gumroad.com/l/freedom-of-speech-without-apology',price:'3.99'},
+  'the-suicide-of-the-republic':{url:'https://constantgene.gumroad.com/l/the-suicide-of-the-republic',price:'3.99'},
+  'the-forensic-equalizer':{url:'https://constantgene.gumroad.com/l/the-forensic-equalizer',price:'3.99'},
+  'igniting-change':{url:'https://constantgene.gumroad.com/l/igniting-change',price:'3.99'},
+  'there-can-be-a-better-life':{url:'https://constantgene.gumroad.com/l/there-can-be-a-better-life',price:'3.99'},
+  'from-risk-to-reward':{url:'https://constantgene.gumroad.com/l/from-risk-to-reward',price:'3.99'},
+  'the-privacy-blueprint':{url:'https://constantgene.gumroad.com/l/the-privacy-blueprint',price:'3.99'},
+  'math-as-a-language':{url:'https://constantgene.gumroad.com/l/math-as-a-language',price:'3.99'},
+  'creating-tomorrows-opportunities':{url:'https://constantgene.gumroad.com/l/creating-tomorrows-opportunities',price:'3.99'},
+  'word-of-mouth':{url:'https://constantgene.gumroad.com/l/word-of-mouth',price:'3.99'},
+  'dynamic-stability':{url:'https://constantgene.gumroad.com/l/dynamic-stability',price:'3.99'},
+  'the-stonemasons-discipline':{url:'https://constantgene.gumroad.com/l/the-stonemasons-discipline',price:'3.99'},
+    '8th-grade-math-workbook':{url:'https://constantgene.gumroad.com/l/8th-grade-math-workbook',price:'3.99'},
+    '7th-grade-math-workbook':{url:'https://constantgene.gumroad.com/l/7th-grade-math-workbook',price:'3.99'},
+    '6th-grade-math-workbook':{url:'https://constantgene.gumroad.com/l/6th-grade-math-workbook',price:'3.99'},
+    '5th-grade-math-workbook':{url:'https://constantgene.gumroad.com/l/5th-grade-math-workbook',price:'3.99'},
+    '4th-grade-math-workbook':{url:'https://constantgene.gumroad.com/l/4th-grade-math-workbook',price:'3.99'},
+  'read-the-room':{url:'https://constantgene.gumroad.com/l/read-the-room',price:'3.99'},
+  'tpm-2-0':{url:'https://constantgene.gumroad.com/l/tpm-2-0',price:'3.99'},
+  'ai-tpm-a-profound-paradox':{url:'https://constantgene.gumroad.com/l/ai-tpm',price:'3.99'},
+  'asymmetrical-local-marketing':{url:'https://constantgene.gumroad.com/l/asymmetrical-local-marketing',price:'3.99'},
+  'autonomous-maintenance':{url:'https://constantgene.gumroad.com/l/autonomous-maintenance',price:'3.99'},
+  'industry-5-field-manual':{url:'https://constantgene.gumroad.com/l/industry-5-field-manual',price:'3.99'},
+'thought-soup':{url:'https://constantgene.gumroad.com/l/thought-soup',price:'3.99'},
+'translating-the-divide':{url:'https://constantgene.gumroad.com/l/translating-the-divide',price:'3.99'},
+'the-efficiency-classroom':{url:'https://constantgene.gumroad.com/l/the-efficiency-classroom',price:'3.99'},
+'knowledge-workers-tpm':{url:'https://constantgene.gumroad.com/l/knowledge-workers-tpm',price:'3.99'},
+'she-tpm':{url:'https://constantgene.gumroad.com/l/she-tpm',price:'3.99'},
+'tqmain-duo-core-model':{url:'https://constantgene.gumroad.com/l/tqmain-duo-core-model',price:'3.99'},
+'risk-based-manufacturing':{url:'https://constantgene.gumroad.com/l/risk-based-manufacturing',price:'3.99'},
+'iso-9000-quality-management':{url:'https://constantgene.gumroad.com/l/iso-9000-quality-management',price:'3.99'},
+'envy-and-the-poison-of-a-victim-mentality':{url:'https://constantgene.gumroad.com/l/envy-and-the-poison-of-a-victim-mentality',price:'3.99',note:'Instant download, PDF and EPUB. Every sale keeps GSU free.'},
+'the-12-freedoms':{url:'https://constantgene.gumroad.com/l/the-12-freedoms',price:'3.99',note:'Instant download, PDF and EPUB. Every sale keeps GSU free.'},
+'the-reading-climb':{url:'https://constantgene.gumroad.com/l/the-reading-climb',price:'3.99',note:'$3.99 includes ebook & PDF. Every sale keeps GSU free.'},
+'resilience-and-coping-with-failure':{url:'https://constantgene.gumroad.com/l/resilience-and-coping-with-failure',price:'3.99',note:'Instant download, PDF and EPUB. Every sale keeps GSU free.'},
+'the-shellbreaker-protocol':{url:'https://constantgene.gumroad.com/l/shellbreaker-protocol',price:'3.99'},
+'every-way-we-speak':{url:'https://constantgene.gumroad.com/l/every-way-we-speak',price:'3.99'},
+'critical-thinking-for-kids':{url:'https://constantgene.gumroad.com/l/critical-thinking-for-kids',price:'3.99'},
+'60-resources-to-create-or-grow-your-business':{url:'https://constantgene.gumroad.com/l/60-resources',price:'3.99'},
+'history-of-the-americans-vol-1-of-5':{url:'https://constantgene.gumroad.com/l/history-of-the-americans-volume-1',price:'3.99',note:'Instant download, PDF and EPUB. Every sale keeps GSU free.'},
+'history-of-the-americans-ii':{url:'https://constantgene.gumroad.com/l/history-of-the-americans-volume-2',price:'3.99',note:'Instant download, PDF and EPUB. Every sale keeps GSU free.'},
+'history-of-the-americans':{url:'https://constantgene.gumroad.com/l/history-of-the-americans-volume-3',price:'3.99',note:'Instant download, PDF and EPUB. Every sale keeps GSU free.'},
+'history-of-the-americans-iv':{url:'https://constantgene.gumroad.com/l/history-of-the-americans-volume-4',price:'3.99',note:'Instant download, PDF and EPUB. Every sale keeps GSU free.'},
+'history-of-the-americans-for-kids':{url:'https://constantgene.gumroad.com/l/history-of-the-americans-for-kids',price:'3.99',note:'Instant download, PDF and EPUB. Every sale keeps GSU free.'}
+ };
+ /* Paperbacks on Amazon, by /books/ slug. isbn = ISBN-13 from IngramSpark. price = Amazon's paperback price.
+    Add a line ONLY after the book is seen on Amazon. */
+ var PAPERBACK={
+  'word-of-mouth':{asin:'B0HPQR3Y88',isbn:'9798183002195',price:'13.99'},
+  'every-way-we-speak':{asin:'B0HPF4PK1Q',price:'19.99'},
+  'residential-framing':{asin:'B0HPPWZHNY',price:'19.99'},
+  'basics-of-home-wiring':{asin:'B0HPQ1DXZY',price:'29.99'},
+  'dynamic-stability':{asin:'B0HQBQMSYS',price:'12.99'},
+  'from-risk-to-reward':{asin:'B0HQKCYDCZ',price:'19.99'},
+  'the-privacy-blueprint':{asin:'B0HQG65VZ9',price:'19.99'},
+  'catastrophizing-book':{asin:'B0HQVYYPCR',price:'14.99'},
+  'igniting-change':{asin:'B0HQB8CX99',price:'15.99'},
+  'basic-appliance-repair':{asin:'B0HPDY36JY',price:'19.99'},
+  'the-forensic-equalizer':{asin:'B0HQ643DMZ',price:'19.99'},
+  'solar-photovoltaic-pv-installers':{asin:'B0HPSR63XD',price:'19.99'},
+  'carpentry-without-the-crew':{asin:'B0HPF7PR7F',price:'19.99'},
+  'tpm-education-and-training':{asin:'B0HP7GV97M',price:'29.99'},
+  'trades-geometry':{asin:'B0HPFCKGP6',price:'21.99'},
+  'the-broken-mirror':{asin:'B0HR9Q6VH2',price:'24.99'},
+  'desirable-difficulty':{asin:'B0HR9Z1J48',price:'19.99'},
+  'surprise-is-constant':{asin:'B0HRB1N558',price:'27.99'},
+  '28-ways-to-learn-to-read':{asin:'B0HRHX3NQP',price:'13.99'},
+  '50-ways-to-learn-a-trade':{asin:'B0HRHXQCJX',price:'19.99'},
+  '60-resources-to-create-or-grow-your-business':{asin:'B0HRMVK4F7',price:'22.99'},
+  '50-ways-to-learn-math':{asin:'B0HRHZ58YL',price:'17.99'},
+  'the-reading-climb':{asin:'B0HST9S6G4',price:'14.99'},
+  '50-ways-to-master-human-communication':{asin:'B0HRV18QVY',price:'25.99'},
+  'ai-tpm-a-profound-paradox':{asin:'B0HS37Y81V',price:'27.99'},
+  'anxiety-and-fear':{asin:'B0HPPZLH9S',price:'25.99'},
+  'asymmetrical-local-marketing':{asin:'B0HS5QZ9KP',price:'19.99'},
+  'creating-tomorrows-opportunities':{asin:'B0HPSHM6W5',price:'24.99'},
+  'critical-thinking-for-kids':{asin:'B0HS9BJVQ8',price:'12.99'},
+  'iso-9000-quality-management':{asin:'B0HSHJ1T73',price:'14.99'},
+  'total-productive-maintenance-book-7':{asin:'B0HSHJ1T73',price:'14.99'},
+  'modern-total-productive-maintenance-tpm':{asin:'B0HPDY8XJG',price:'24.99'},
+  'predatory-human-behavior':{asin:'B0HPFFMDGF',price:'17.99'},
+  'read-the-room':{asin:'B0HQNKVM2J',price:'25.99'},
+  'risk-based-manufacturing':{asin:'B0HS7CXZFW',price:'24.99'},
+  'risk-based-thinking-rbt':{asin:'B0HS7CXZFW',price:'24.99'},
+  'she-tpm':{asin:'B0HSGBQ69T',price:'19.99'},
+  'safety-health-and-environment-she-tpm':{asin:'B0HSGBQ69T',price:'19.99'},
+  'tpm-2-0':{asin:'B0HSSQK8MT',price:'22.99'},
+  'the-ceiling-tile-installers-blueprint':{asin:'B0HPF5MGC2',price:'19.99'},
+  'knowledge-workers-tpm':{asin:'B0HSGLP8DJ',price:'39.99'},
+  'office-tpm-total-productive-maintenance':{asin:'B0HSGLP8DJ',price:'39.99'},
+  'the-stonemasons-discipline':{asin:'B0HSM57LWL',price:'19.99'},
+  'the-ultimate-guide-to-understanding-blueprints':{asin:'B0HQGK63VJ',price:'19.99'},
+  'the-unschooling-high-school-handbook':{asin:'B0HPPX2MC2',price:'19.99'},
+  'thought-soup':{asin:'B0HST9DCNV',price:'39.99'},
+  'tqmain-duo-core-model':{asin:'B0HSHPWZP1',price:'14.99'},
+  'total-productive-maintenance':{asin:'B0HSHPWZP1',price:'14.99'},
+  'translating-the-divide':{asin:'B0HSSHS6PG',price:'17.99'},
+  'the-dignity-of-the-deal':{asin:'B0HTGYT42Q',price:'19.99'},
+  'the-efficiency-classroom':{asin:'B0HTGMT6W1',price:'16.99'},
+  'raising-a-little-communist':{asin:'B0HTH868XV',price:'29.99'},
+  '50-ways-to-master-the-digital-age':{asin:'B0HRQNRRN3',price:'17.99'},
+  '50-essential-tools-to-think-for-yourself':{asin:'B0HS8ZHBDT',price:'39.99'},
+  'fractured-words-fractured-worlds':{asin:'B0HPDQN45F',price:'14.99'},
+  'freedoms-ring-and-light':{asin:'B0HTSWRNX4',price:'23.99'}
+ };
+ var ADS_ID='AW-18179257989', ADS_LABEL='VUKXCKii0qkdEIXtxdxD', GA4_ID='G-PDCY5W0CQN';
+ var P=location.pathname.replace(/\/+$/,'');
+ if(P.indexOf('/books/')!==0)return;
+ function hideDead(){
+  if(!document.getElementById('gsu-dead-btn-css')){var z=document.createElement('style');z.id='gsu-dead-btn-css';
+   z.textContent='.bt-cta-row a[href="#"],.bt-cta-row a[href=""],.bt-cta-row a:not([href]),a.bt-btn-kindle[href="#"]{display:none!important}';
+   (document.head||document.documentElement).appendChild(z);}
+  var d=document.querySelectorAll('a.bt-btn-kindle');
+  for(var i=0;i<d.length;i++){var h=(d[i].getAttribute('href')||'').trim();if(h===''||h==='#')d[i].style.display='none';}}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hideDead);else hideDead();
+ var SLUG=P.slice(7);
+ var item=STORE[SLUG], pbk=PAPERBACK[SLUG];
+ if(!item&&!pbk)return;
+ function css(){
+  if(document.getElementById('gsu-store-css'))return;
+  var st=document.createElement('style');st.id='gsu-store-css';
+  st.textContent='.gsu-store-wrap{margin:14px 0 6px;display:block}'+
+   'a.gsu-store-btn{display:inline-block;background:#111;color:#F2C14E;border:2px solid #C9A84C;'+
+   'padding:12px 22px;border-radius:6px;font-weight:700;font-size:1.05rem;text-decoration:none;line-height:1.2}'+
+   'a.gsu-store-btn:hover,a.gsu-store-btn:focus{background:#C9A84C;color:#111}'+
+   '.gsu-store-note{display:block;margin-top:6px;font-size:.85rem;opacity:.8}'+
+   'a.gsu-pb-btn{display:inline-block;margin:10px 0 0;background:#111;color:#F5F1E8;border:2px solid #F5F1E8;'+
+   'padding:11px 20px;border-radius:6px;font-weight:700;font-size:1rem;text-decoration:none;line-height:1.2}'+
+   'a.gsu-pb-btn:hover,a.gsu-pb-btn:focus{background:#F5F1E8;color:#111}';
+  (document.head||document.documentElement).appendChild(st);
+ }
+ function add(){
+  var ex=document.querySelector('.gsu-store-wrap');
+  if(ex){
+   if(item&&!ex.querySelector('a.gsu-store-btn')){
+    css();
+    var a0=document.createElement('a');a0.className='gsu-store-btn';a0.href=item.url;a0.target='_blank';a0.rel='noopener';
+    a0.textContent='Buy from GSU \u2014 $'+item.price;a0.addEventListener('click',track);
+    a0.setAttribute('aria-label','Buy this book from the Global Sovereign University store for $'+item.price+' (opens in a new tab)');
+    var n0=document.createElement('span');n0.className='gsu-store-note';n0.textContent=item.note||'Instant PDF download. Every sale keeps GSU free.';
+    ex.insertBefore(n0,ex.firstChild);ex.insertBefore(a0,n0);
+   }
+   /* 1.19.0: an older copy of this script (1.9.0 on the Books template) may have drawn the box first without this
+      book's paperback; add the paperback button to that box. */
+   if(pbk&&!ex.querySelector('a.gsu-pb-btn')){css();var pb=pbBtn();ex.appendChild(pb[0]);ex.appendChild(pb[1]);}
+   return true;
+  }
+  var row=document.querySelector('.bt-cta-row');
+  var anchor=row||(document.querySelector('h1.bt-book-title')||document.querySelector('h1'));
+  if(!anchor)return false;
+  css();
+  var w=document.createElement('div');w.className='gsu-store-wrap';
+  if(item){
+   var a=document.createElement('a');a.className='gsu-store-btn';a.href=item.url;
+   a.target='_blank';a.rel='noopener';
+   a.textContent='Buy from GSU \u2014 $'+item.price;
+   a.addEventListener('click',track);
+   a.setAttribute('aria-label','Buy this book from the Global Sovereign University store for $'+item.price+' (opens in a new tab)');
+   var n=document.createElement('span');n.className='gsu-store-note';
+   n.textContent=item.note||'Instant PDF download. Every sale keeps GSU free.';
+   w.appendChild(a);w.appendChild(n);
+  }
+  if(pbk){var pb2=pbBtn();w.appendChild(pb2[0]);w.appendChild(pb2[1]);}
+  if(row){row.insertBefore(w,row.firstChild);}
+  else{anchor.parentNode.insertBefore(w,anchor.nextSibling);}
+  return true;
+ }
+ function pbBtn(){
+   var b=document.createElement('a');b.__gsuAmz=1; /* AMAZON OFF: already handled, leave it */
+   b.className='gsu-pb-btn';b.setAttribute('data-gsu-paperback','1');
+   b.href=pbk.asin?('https://www.amazon.com/dp/'+pbk.asin):('https://www.amazon.com/s?k='+pbk.isbn+'&i=stripbooks');
+   b.target='_blank';b.rel='noopener';
+   b.textContent='Paperback on Amazon \u2014 $'+pbk.price;
+   b.setAttribute('aria-label','Buy the paperback on Amazon for $'+pbk.price+' (opens in a new tab)');
+   b.addEventListener('click',trackPb);
+   var m=document.createElement('span');m.className='gsu-store-note';
+   m.textContent='Printed and shipped by Amazon. Every sale keeps GSU free.';
+   return [b,m];
+ }
+ var pbSent=false;
+ function trackPb(){
+  if(pbSent)return;pbSent=true;
+  try{var g=window.gtag;if(typeof g!=='function')return;
+   g('event','gsu_paperback_click',{send_to:GA4_ID,book:SLUG,value:parseFloat(pbk.price)||0,currency:'USD',transport_type:'beacon'});}catch(e){}
+ }
+ var sent=false;
+ function track(){
+  if(sent)return;sent=true;
+  try{
+   var g=window.gtag;if(typeof g!=='function')return;
+   var v=parseFloat(item.price)||0,slug=SLUG;
+   g('event','gsu_store_click',{send_to:GA4_ID,book:slug,value:v,currency:'USD',transport_type:'beacon'});
+   if(ADS_LABEL)g('event','conversion',{send_to:ADS_ID+'/'+ADS_LABEL,value:v,currency:'USD',transport_type:'beacon'});
+  }catch(e){}
+ }
+ function go(){if(!add())setTimeout(add,400);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
