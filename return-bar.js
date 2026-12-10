@@ -1,5 +1,5 @@
 /* ============================================================
-   GSU RETURN BAR v3.0 (Dec 10 2026, the AEO chat) = THE SITE NAVBAR ON EVERY READ-SITE PAGE
+   GSU RETURN BAR v3.0.1 (Dec 10 2026, the AEO chat; 3.0.1: the room at the top is made with an !important rule so pages that set html padding !important still move down) = THE SITE NAVBAR ON EVERY READ-SITE PAGE
    ------------------------------------------------------------
    The Chancellor, 2:21 pm: "Will you find the means of getting a navbar on the header?
    Too many of our pages coming from GitHub cuts the visitor off our website."
@@ -43,7 +43,7 @@
     ['/certification', 'Certificates'],
     ['/campus-tour', 'Campus Tour']
   ];
-  var TRUST = { text: '501(c)(3) Nonprofit · Free Forever · No Logins', href: HOME + '/mission' };
+  var TRUST = { text: '501(c)(3) Nonprofit \u00b7 Free Forever \u00b7 No Logins', href: HOME + '/mission' };
 
   /* Back destination: the referring www page, if there is one. */
   var backUrl = '', backLabel = '';
@@ -53,8 +53,8 @@
       var u = new URL(ref);
       var seg = u.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
       var pretty = seg.length ? decodeURIComponent(seg[seg.length - 1]).replace(/[-_]+/g, ' ').replace(/\.[a-z]{2,4}$/i, '').replace(/\b\w/g, function (c) { return c.toUpperCase(); }) : 'Home';
-      if (pretty.length > 26) pretty = pretty.slice(0, 24).trim() + '…';
-      backUrl = ref; backLabel = '← Back to ' + pretty;
+      if (pretty.length > 26) pretty = pretty.slice(0, 24).trim() + '\u2026';
+      backUrl = ref; backLabel = '\u2190 Back to ' + pretty;
     } catch (e) { backUrl = ''; }
   }
 
@@ -75,7 +75,7 @@
     '#gsu-return-bar .rb-trust:hover{color:#F2C14E}' +
     '@media(max-width:1100px){#gsu-return-bar .rb-trust{display:none}}' +
     '@media(max-width:700px){#gsu-return-bar{gap:8px;padding:0 10px}#gsu-return-bar .rb-home span{display:none}#gsu-return-bar .rb-links a{padding:8px 7px}#gsu-return-bar .rb-back{padding:7px 7px;max-width:40vw;overflow:hidden;text-overflow:ellipsis}}' +
-    '@media print{#gsu-return-bar{display:none!important}html{padding-top:0!important}}';
+    '@media print{#gsu-return-bar{display:none!important}}';
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
 
@@ -96,8 +96,10 @@
     /* make room */
     var de = document.documentElement;
     var pt = parseFloat(getComputedStyle(de).paddingTop) || 0;
-    de.style.paddingTop = (pt + H) + 'px';
-    de.style.scrollPaddingTop = H + 'px';
+    /* a rule with !important, added after the page's own styles, so a page that wrote html{padding:0 !important} still makes room */
+    var room = document.createElement('style'); room.id = 'gsu-return-bar-room';
+    room.appendChild(document.createTextNode('html{padding-top:' + (pt + H) + 'px !important;scroll-padding-top:' + H + 'px}@media print{html{padding-top:' + pt + 'px !important}}'));
+    (document.head || de).appendChild(room);
     shift(bar);
     if (document.readyState !== 'complete') window.addEventListener('load', function () { shift(bar); });
   }
