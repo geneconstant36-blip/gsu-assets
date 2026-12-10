@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>By What Authority? A Free Civics Game for 1 to 6 Players | Global Sovereign University</title>
+<meta name="description" content="Find the clause before you weigh the idea. A free civics game from the book Civics Without Apology: the Constitution as a contract, a republic not a mob, gridlock, duty, property, local power and the information war. 1 to 6 players on one screen, with an endless mode.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/by-what-authority.html">
+<!-- GSU By What Authority? v1.0.0, Dec 10 2026: game for Civics Without Apology (engine from Stay in the Room 1.0.0; fires gsu:tool-used "by-what-authority") -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:22px 18px 60px}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#D4AF37}
+h1{font-family:Georgia,serif;font-size:2.3rem;color:#D4AF37;margin:6px 0}
+h2{font-family:Georgia,serif;color:#D4AF37;font-size:1.4rem;margin-bottom:8px}
+h3{font-family:Georgia,serif;font-size:1.1rem;margin:10px 0 6px}
+p{margin-bottom:8px}.sub{color:rgba(245,241,232,.82);margin-bottom:16px}
+.card{border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.teach{border-left:4px solid #C8102E;padding:10px 14px;background:rgba(200,16,46,.07);border-radius:6px;margin:10px 0;font-size:.95rem}
+.teach b{color:#D4AF37}
+button{font:inherit;font-weight:700;border-radius:10px;border:2px solid #D4AF37;background:#D4AF37;color:#000;padding:11px 18px;cursor:pointer;margin:4px 6px 4px 0}
+button.alt{background:#000;color:#D4AF37}button.red{background:#C8102E;border-color:#C8102E;color:#fff}
+button.on{background:#D4AF37;color:#000}button.small{padding:6px 10px;font-size:.85rem}
+input,select{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid #D4AF37;background:#000;color:#F5F1E8;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pl{border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:12px}
+.pl.bond{border-color:#C8102E;background:rgba(200,16,46,.08)}
+.bar{height:12px;border-radius:6px;background:#222;overflow:hidden;margin:4px 0 8px}.bar i{display:block;height:100%;background:#D4AF37}.bar i.hot{background:#C8102E}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.stat{flex:1;min-width:130px;border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:8px 10px;text-align:center}.stat b{display:block;font-size:1.4rem;color:#D4AF37}
+.log{font-size:.92rem;max-height:260px;overflow:auto;border:1px solid rgba(212,175,55,.2);border-radius:8px;padding:8px 12px}
+.log p{margin-bottom:4px}
+.ok{color:#2E8B57;font-weight:800}.bad{color:#C8102E;font-weight:800}
+.tiers{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.tier{flex:1;min-width:150px;border:1px solid rgba(212,175,55,.35);border-radius:10px;padding:10px;text-align:center}.tier.won{background:#D4AF37;color:#000}
+.endless{display:flex;gap:14px;align-items:center}.endless img{width:96px;border-radius:50%}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{border-bottom:1px solid rgba(212,175,55,.2);padding:6px 4px;text-align:left}th{color:#D4AF37}
+.hide{display:none}a{color:#D4AF37}.rank1{color:#D4AF37;font-weight:800}.speak{float:right;padding:6px 12px;font-size:.85rem}
+.btn-plan{display:inline-block;border:2px solid #D4AF37;border-radius:8px;padding:10px 16px;font-weight:700;text-decoration:none}
+footer{margin-top:24px;font-size:.85rem;color:rgba(245,241,232,.6)}
+@media(max-width:600px){h1{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="eyebrow">From the book Civics Without Apology</div>
+<h1>By What Authority?</h1>
+<p class="sub">Every proposal in public life claims a power. Your team's job is to ask where that power comes from: the clause, the branch, the level of government, or the right that forbids it. Every right answer keeps your standing. Every miss costs some, and the game explains the better answer.</p>
+<div id="setup" class="card">
+<h2>Name your team</h2>
+<div class="grid" style="margin-bottom:10px">
+<div><label>Team name<br><input id="town" value="Our Table"></label></div>
+<div><label>Players<br><select id="np"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
+</div>
+
+<div id="names" class="grid"></div>
+<h3>Choose your session</h3>
+<div class="grid">
+<div class="pl"><h3>The Charter Session</h3><p>Twenty questions about the contract. Climb the Trifurcation Road: <b>Good</b> if you reach question 10, <b>Better</b> at 15, <b>Best</b> if you answer all 20 with your standing intact.</p><button onclick="start('term')">Start The Charter Session</button></div>
+<div class="pl endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros, GSU's never-ending challenge"><div><h3>The Endless Session</h3><p>The session never adjourns, and every miss costs more standing. How many right answers can your team give?</p><button class="red" onclick="start('endless')">Start Endless</button><div id="best" style="font-size:.85rem"></div></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>How to play</h2>
+<p><b>1. Take turns.</b> On each question, one player chooses the best answer. Press <b>Read it to me</b> to hear it.</p>
+<p><b>2. Help is allowed.</b> Teammates may talk it over, but the player whose turn it is chooses.</p>
+<p><b>3. Keep your standing.</b> Your team starts with 10 points of standing. A right answer keeps it, and three in a row adds 1 point. A miss costs 2 points, and the game shows the better answer and why.</p><p><b>4. Talk it over.</b> After each question, ask: where have we seen this happen? The best part of this game is the conversation.</p>
+<p><b>The end.</b> Your standing is gone at 0. In The Charter Session, you finish after 20 questions.</p>
+<p><b>Score:</b> 10 points for each right answer, plus 10 more for finishing.</p></div>
+<div id="world" class="hide"></div>
+<p><a class="btn-plan" href="by-what-authority-lesson-plan.pdf" download>Download the free lesson plan for teachers and families (PDF)</a></p>
+</div>
+<div id="game" class="hide">
+<div class="card"><button class="alt speak" onclick="speak()">Read it to me</button>
+<div class="eyebrow" id="roundLabel">Item 1</div><h2 id="phaseTitle">Question</h2><div id="phase"></div></div>
+<div class="stats" id="stats"></div>
+<div class="grid" id="players"></div>
+<div class="card" style="margin-top:14px"><h3>The session record</h3><div class="log" id="log"></div></div>
+</div>
+<div id="end" class="card hide"></div>
+<footer>
+<p><a href="by-what-authority-lesson-plan.pdf" download>Free lesson plan for teachers and families (PDF)</a></p>
+<p>By What Authority? comes from <b>Civics Without Apology: How the Republic Works and What It Asks of You</b>, by Dr. Gene A Constant. <a href="https://www.globalsovereignuniversity.org/civics">Explore Civics at GSU</a>. This game is civic education. It takes no side and does not tell anyone how to vote.</p>
+<p>Global Sovereign University is a tuition-free 501(c)(3) nonprofit.</p>
+</footer>
+</div>
+<script>
+var NAMES=['Player 1','Player 2','Player 3','Player 4','Player 5','Player 6'],S={};
+var Q=[["Someone proposes a new national program. What is the first question this book trains you to ask?", "Where is the authority for that?", "Will it poll well?", "Who is paying for the ads?", 1, "Chapter 1 makes this the habit of a sovereign mind: find the clause before you weigh the idea."], ["In the book's picture of the Constitution as a contract, who is the principal?", "The people", "Congress", "The President", 1, "Government is the agent. The people hire it, and the citizen is the state's employer, not its child."], ["Where does the Constitution list most of the powers Congress may use?", "Article I, Section 8", "The Preamble", "The Tenth Amendment", 1, "Article I, Section 8 is the agent's list of tasks: coining money, post offices, declaring war and the rest."], ["What does the Tenth Amendment say about powers not given to the national government?", "They are reserved to the states or to the people", "They belong to the President", "They lapse after ten years", 1, "Powers not delegated to the United States are reserved to the states respectively, or to the people."], ["How many electors are in the Electoral College, and how many win the presidency?", "538 electors, 270 to win", "435 electors, 218 to win", "100 electors, 51 to win", 2, "538 equals 435 House seats plus 100 Senate seats plus 3 for the District of Columbia. A majority is 270."], ["A frightened majority votes to allow warrantless searches “for safety.” What is supposed to stop it?", "The Fourth Amendment", "A national poll", "The loudest protest", 2, "A republic puts some rights beyond the reach of a vote. You will not always be in the majority."], ["What does the book mean by mob rule?", "Majority rule with no brakes", "Any election with a close result", "Rule by a king", 2, "Chapter 2 argues that brakes, not ballots alone, keep a majority from crushing a minority."], ["Why does the book say the Electoral College limits the damage of a disputed election?", "A dispute stays inside one state's lines", "It lets Congress pick the winner", "It ends all recounts", 2, "A national popular vote turns every close race into a national recount. State lines bound the argument."], ["Who wrote “Ambition must be made to counteract ambition”?", "James Madison, in Federalist No. 51", "Benjamin Franklin, in a letter", "Thomas Jefferson, in the Declaration", 3, "Madison designed the branches to compete, so no one of them could gather all the power."], ["In this book's words, what is gridlock?", "The republic's refusal to hand over the door", "A failure of the founders", "A modern invention", 3, "Slow power is safer power. Friction protects the side that is losing today."], ["What does it take to override a President's veto?", "Two-thirds of both the House and the Senate", "A simple majority of the House", "A Supreme Court ruling", 3, "Article I, Section 7 asks for broad agreement, not a bare one."], ["Before 1913, who chose United States senators?", "State legislatures", "The President", "The House of Representatives", 3, "The Seventeenth Amendment, ratified in 1913, moved the choice to the voters of each state."], ["The book calls uninformed voting:", "A liability", "A virtue", "A private hobby", 4, "Casting a ballot without understanding the contract is like signing a document you did not read."], ["Which duty puts a citizen directly in the courtroom as a check on power?", "Serving on a jury", "Answering a survey", "Following the news", 4, "Juries are a check only if citizens serve and take the job seriously."], ["Why does the book say rights and duty cannot be separated?", "Rights stay real only while citizens enforce them", "Duty replaces rights", "Rights come from the government's goodwill", 4, "Restraint without duty produces decay. Duty without restraint produces authoritarianism."], ["What does the book say a people who refuse duty end up doing?", "Begging for managers", "Becoming more free", "Abolishing taxes", 4, "Managers do not manage without taking discretion. Discretion becomes control."], ["What does property do, in this book's words?", "It draws the boundary line", "It makes a citizen a subject", "It replaces the courts", 5, "Property draws the boundary. Markets decide whether the boundary is livable."], ["Which amendment guards against unreasonable searches and seizures?", "The Fourth", "The Second", "The Tenth", 5, "If the state can invade your home or your papers at will, your other rights are hollow."], ["Why does the book say a citizen on the edge of financial collapse is easy to govern?", "He cannot afford to say no", "He has more time to vote", "He trusts the press more", 5, "Duty requires capacity. Dependency works on people the way gravity works on bodies."], ["The Fifth Amendment says private property may be taken for public use only with:", "Just compensation", "A majority vote", "The owner's silence", 5, "The Takings Clause. The 2005 Kelo case, in the back of the book, shows how far “public use” was stretched."], ["Where does the book say true power starts?", "At home: councils, boards and commissions", "In Washington only", "On social media", 6, "The federal government can pressure and subsidize, but local institutions implement."], ["Activists win local rooms, the book says, because they:", "Show up, read the packet and learn procedure", "Have more money than everyone", "Are always right", 6, "They become the only voice in the room, then call the result community consensus."], ["How many local governments did the 2022 Census of Governments count?", "About 91,000 (90,837)", "About 3,000", "About 500", 6, "Counties, cities, townships, school districts and special districts: 90,837 of them."], ["What does the Tenth Amendment do for a citizen, in this book's words?", "It relocates your responsibility closer to home", "It excuses you from politics", "It ends local government", 6, "Federalism lets different communities live differently without a winner-take-all war."], ["The book calls the Second Amendment a deterrent mechanism. What does a deterrent do?", "Changes the calculation before a crisis begins", "Wins an election", "Replaces the courts", 7, "It does not rely on winning a vote in the moment of crisis."], ["According to the book, where does liberty survive?", "In time: slower oppression gives people time to resist lawfully", "In speed", "In secrecy", 7, "More complicated means slower. Slower means time."], ["What question does the book use to tell sovereignty from subordination?", "Can the citizen realistically say no?", "Is the citizen popular?", "Does the citizen own a television?", 7, "A citizen who cannot refuse is managed, not free."], ["Which comes first in the book's ordering of restraints on power?", "Law: enumerated powers, separation of powers, gridlock", "Force", "Public opinion polls", 7, "Chapter 7 calls coercion the final language of politics, when law is treated as optional."], ["Which are the book's “crowbar words”?", "Crisis, emergency, act now", "Please, thank you, maybe", "Budget, agenda, minutes", 8, "Propaganda uses urgency to remove the friction the republic was built to have."], ["What does “go upstream” mean?", "Read the primary source, not the summary of it", "Ignore the news", "Follow the most popular account", 8, "Go to the bill, the ruling or the ordinance itself."], ["What must you do before rebutting an argument?", "State its best version (steelman it)", "Mock it", "Repeat your own view louder", 8, "Steelmanning protects you from fighting a cartoon."], ["Before you repeat a claim that would justify punishing someone, you should:", "Verify it", "Share it fast", "Add an opinion", 8, "This is the book's practical oath for the information war."], ["What are the three arts of the classical trivium?", "Grammar, logic and rhetoric", "Reading, writing and arithmetic", "History, science and art", 9, "Know the words, test the argument, speak the truth well."], ["Why does the book say literacy is a political necessity?", "The republic runs on text: laws, rulings, ballots, contracts", "Reading is a hobby", "Only lawyers need to read", 9, "Statutes are text. Ordinances are text. Ballot measures are text."], ["What does the book say the management state fears most?", "Your competence", "Your opinions", "Your anger", 9, "It fears the citizen who reads the packet, cites the statute and refuses to be rushed."], ["What did 2026 Annenberg survey respondents struggle with most?", "Naming all five First Amendment freedoms", "Naming the 50 states", "Naming the months", 9, "Only 12 percent named the right to petition. You cannot protect a right you do not know you have."], ["What does the book say about inheritance and stewardship?", "Inheritance is automatic. Stewardship is chosen.", "Both are automatic", "Neither matters", 10, "You inherited a structure you did not build. Keeping it is a choice."], ["Who reported Franklin's answer “A republic, if you can keep it”?", "James McHenry, a Maryland delegate, in his notes", "George Washington, in his farewell", "Thomas Paine, in Common Sense", 10, "McHenry's notes were first published in full in 1906. The lady who asked was Mrs. Powel of Philadelphia."], ["When was the Constitution signed?", "September 17, 1787", "July 4, 1776", "December 15, 1791", 10, "That is why September 17 is Constitution Day. December 15, 1791 is when the Bill of Rights was ratified."], ["How does the book say the oath of continuity is kept?", "Not spoken once. Practiced daily.", "By one vote every four years", "By leaving it to officials", 10, "Keep it with literacy, local attendance, juries and ballots read like an adult."]];
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function names(){var n=+$('np').value,h='';for(var i=0;i<n;i++)h+='<div><label>Player '+(i+1)+'<br><input id="nm'+i+'" value="'+NAMES[i]+'"></label></div>';$('names').innerHTML=h}
+$('np').onchange=names;names();
+function speak(){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance($('phaseTitle').textContent+'. '+$('phase').innerText.replace(/\s+/g,' '));u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+var LB='https://gsu-leaderboard.geneconstant36.workers.dev',GAME='by-what-authority';
+function worldShow(el,d,mark){if(!d||d.error){el.innerHTML='<p style="font-size:.9rem">The world board is resting right now.</p>';return}
+ var row=function(r,i,v){return '<tr'+(mark&&r.town===mark.town&&r.value===mark.value?' class="rank1"':'')+'><td>'+(i+1)+'</td><td>'+esc(r.town)+'</td><td>'+v+'</td><td>'+r.players+'</td><td>'+esc(r.date)+'</td></tr>'};
+ var t=d.term||[],e=d.endless||[];
+ el.innerHTML='<h3>The Lantern Walk, top scores</h3>'+(t.length?'<table><tr><th>#</th><th>Team</th><th>Score</th><th>Players</th><th>Date</th></tr>'+t.map(function(r,i){return row(r,i,r.value+(r.tier?' ('+esc(r.tier)+')':''))}).join('')+'</table>':'<p style="font-size:.9rem">No teams yet. Be the first.</p>')+'<h3>The Endless Session, most right answers</h3>'+(e.length?'<table><tr><th>#</th><th>Team</th><th>Answers</th><th>Players</th><th>Date</th></tr>'+e.map(function(r,i){return row(r,i,r.value)}).join('')+'</table>':'<p style="font-size:.9rem">No teams yet. Be the first.</p>')}
+function worldGet(el){try{fetch(LB+'/top?game='+GAME).then(function(r){return r.json()}).then(function(d){worldShow(el,d)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function worldPost(rec,el){try{fetch(LB+'/submit?game='+GAME,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).then(function(r){return r.json()}).then(function(d){if(d&&d.board){worldShow(el,d.board,{town:rec.town.replace(/[^A-Za-z0-9 '\-]/g,'').replace(/\s+/g,' ').trim().slice(0,28),value:rec.mode==='endless'?rec.weeks:rec.score});if(d.place){var p=document.createElement('p');p.className='rank1';p.textContent='Your team placed #'+d.place+' on the world board!';el.parentNode.insertBefore(p,el)}}else worldShow(el,null)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function bestGet(){try{return +localStorage.getItem('gsuAuthorityBest')||0}catch(e){return 0}}
+function bestSet(v){try{localStorage.setItem('gsuAuthorityBest',v)}catch(e){}}
+(function(){var b=bestGet();if(b)$('best').textContent='Your best: '+b+' right answers'})();
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function start(mode){
+ var n=+$('np').value;S={mode:mode,town:$('town').value||'Our Table',hour:1,F:10,right:0,streak:0,turn:0,log:[],deck:shuffle(Q.slice()),pl:[]};
+ for(var i=0;i<n;i++)S.pl.push({name:($('nm'+i).value||'Player '+(i+1)).slice(0,20),right:0});
+ $('setup').classList.add('hide');$('end').classList.add('hide');$('game').classList.remove('hide');$('log').innerHTML='';
+ say('Your team opens the Constitution and takes a seat.');ask();
+}
+function say(t){S.log.unshift(t);$('log').innerHTML=S.log.slice(0,60).map(function(x){return '<p>'+x+'</p>'}).join('')}
+function render(){
+ $('roundLabel').textContent=esc(S.town)+' · '+(S.mode==='term'?'Question '+S.hour+' of 20':'The Endless Session · question '+S.hour);
+ var pct=Math.max(0,S.F*10);
+ $('stats').innerHTML='<div class="stat"><b>'+S.F+'</b>standing<div class="bar"><i class="'+(S.F<4?'hot':'')+'" style="width:'+pct+'%"></i></div></div><div class="stat"><b>'+S.right+'</b>right answers</div><div class="stat"><b>'+S.streak+'</b>in a row</div>';
+ $('players').innerHTML=S.pl.map(function(p,i){return '<div class="pl'+(i===S.turn?' bond':'')+'"><h3>'+esc(p.name)+(i===S.turn?' <span style="font-size:.8rem;color:#D4AF37">(your turn)</span>':'')+'</h3><p>'+p.right+' right</p></div>'}).join('')}
+function ask(){
+ if(!S.deck.length)S.deck=shuffle(Q.slice());
+ var q=S.deck.pop(),opts=shuffle([1,2,3]);S.q={q:q,opts:opts};render();
+ $('phaseTitle').textContent=S.pl[S.turn].name+', your answer';
+ $('phase').innerHTML='<p style="font-size:1.15rem">'+esc(q[0])+'</p>'+opts.map(function(k){return '<button class="alt" style="display:block;width:100%;text-align:left" onclick="answer('+k+')">'+esc(q[k])+'</button>'}).join('');
+}
+var _used=false;function answer(k){if(!_used){_used=true;try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'by-what-authority'}}))}catch(e){}}
+ var q=S.q.q,p=S.pl[S.turn],extra=S.mode==='endless'?Math.floor(S.hour/10):0;
+ if(k===1){p.right++;S.right++;S.streak++;var mend=S.streak%3===0&&S.F<10;if(mend)S.F++;
+  say('<span class="ok">Question '+S.hour+': '+esc(p.name)+' found the authority.</span> '+esc(q[1])+'.'+(mend?' Three in a row: your standing grows (+1).':''));
+  $('phase').innerHTML='<p class="ok">Right! '+esc(q[1])+'.</p><div class="teach"><b>Why:</b> '+esc(q[5])+' <span style="font-size:.85rem">(Chapter '+q[4]+' of the book)</span></div><button onclick="next()">Next question</button>'}
+ else{var hit=2+extra;S.F-=hit;S.streak=0;
+  say('<span class="bad">Question '+S.hour+': standing −'+hit+'.</span> The better answer: '+esc(q[1])+'.');
+  $('phase').innerHTML='<p class="bad">Standing −'+hit+'.</p><p>The better answer: <b>'+esc(q[1])+'</b>.</p><div class="teach"><b>Why:</b> '+esc(q[5])+' <span style="font-size:.85rem">(Chapter '+q[4]+' of the book)</span></div><button onclick="next()">Next question</button>'}
+ render();
+}
+function next(){
+ if(S.F<=0)return finish(false);
+ S.hour++;S.turn=(S.turn+1)%S.pl.length;
+ if(S.mode==='term'&&S.hour>20){S.hour=20;return finish(true)}
+ ask();
+}
+function finish(dawn){
+ $('game').classList.add('hide');var e=$('end');e.classList.remove('hide');
+ var hours=dawn?20:S.hour-1,score=Math.min(600,S.right*10+(dawn?10:0));
+ var lesson='<div class="teach"><b>Talk it over:</b> Which answer surprised you? Pick one proposal in the news this week. By what authority would it be done: which clause, which branch, which level of government? The free lesson plan has more questions.</div>';
+ var stats=S.right+' right answer'+(S.right===1?'':'s')+' · '+S.pl.map(function(p){return esc(p.name)+' '+p.right}).join(' · ');
+ if(S.mode==='endless'){var b=bestGet();if(S.right>b)bestSet(S.right);
+  e.innerHTML='<div class="endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros"><div><h2>'+esc(S.town)+' gave '+S.right+' right answer'+(S.right===1?'':'s')+' on the Endless Session</h2><p>'+stats+' · '+(S.right>b?'A new best for this device!':'Your best so far: '+b)+'</p></div></div>'+lesson+'<div id="wend" class="hide"></div><button onclick="again()">Play again</button>';
+  return}
+ var good=hours>=10,better=hours>=15,best=dawn,tier=best?'Best':better?'Better':good?'Good':'';
+ e.innerHTML='<h2>'+esc(S.town)+': '+(dawn?'you finished the session with your standing intact':'your standing ran out at question '+S.hour)+'</h2><p>'+stats+'</p><div class="tiers"><div class="tier'+(good?' won':'')+'"><b>GOOD</b><br>Question 10.</div><div class="tier'+(better?' won':'')+'"><b>BETTER</b><br>Question 15.</div><div class="tier'+(best?' won':'')+'"><b>BEST</b><br>All 20 questions.</div></div><p>Team score: <b>'+score+'</b></p>'+lesson+'<div id="wend" class="hide"></div><button onclick="again()">Play again</button> <button class="alt" onclick="start(\'endless\')">Try the Endless Session</button>';
+}
+function again(){$('end').classList.add('hide');$('setup').classList.remove('hide');0}
+</script>
+</body>
+</html>
