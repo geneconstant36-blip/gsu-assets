@@ -1,4 +1,4 @@
-/* GSU THE OFFICIAL ENVELOPE v1.0.0 \u00b7 Dec 10 2026 \u00b7 Global Sovereign University \u00b7 page /the-official-envelope
+/* GSU THE OFFICIAL ENVELOPE v1.0.1 (Dec 10 2026, Chancellor 9:43 am: added "What the dispute letter does, and what it does not" and the Stop Contact Letter builder, checked on consumerfinance.gov; hash #stop) \u00b7 was v1.0.0 \u00b7 Dec 10 2026 \u00b7 Global Sovereign University \u00b7 page /the-official-envelope
    The Help Me Now hub for "A letter just arrived, and my stomach dropped." Built from the Chancellor's blueprint
    "The Official Envelope - part 3 of 4" (Dec 10 2026) under the approved plan "The Home Page as a Rabbit".
    FRONT DOOR: six situations, each with a first move. READ: the Four Tells (the sender, the deadline line, the specific
@@ -136,6 +136,9 @@ function shell(){
  '<section id="oe-benches"><p class="lab">7 \u00b7 Benches</p><h2>The Validation Letter Builder</h2><p>If a debt collector writes about a debt you do not recognize, ask in writing for proof. Fill in the blanks, print it, sign it, and mail it. Certified mail with a return receipt gives you proof that it arrived. Keep a copy. Nothing you type leaves this device.</p>'+
  '<div class="lb"><div class="calc"><label><span>Your name</span><input type="text" id="oe-f-name"></label><label><span>Your mailing address</span><input type="text" id="oe-f-addr"></label><label><span>Collector\u2019s name</span><input type="text" id="oe-f-col"></label><label><span>Collector\u2019s address</span><input type="text" id="oe-f-caddr"></label><label><span>Account or reference number on their letter</span><input type="text" id="oe-f-acct"></label><label><span>Date on their letter</span><input type="text" id="oe-f-date"></label></div></div>'+
  '<div class="card pr" data-pr="letter" id="oe-letter"></div><div class="row"><button type="button" class="go" data-act="print" data-which="letter">Print my letter</button></div>'+
+ '<div class="side" id="oe-know"><p class="lab">What the dispute letter does, and what it does not</p><ul style="margin:0;padding-left:20px"><li><b>It pauses collection, not the debt.</b> Sent in writing within 30 days of their validation notice, it makes the collector stop collecting until they send you verification. After they send it, collection can start again.</li><li><b>It does not hold anything off until a court decides.</b> A collector can still file a lawsuit. If you are ever handed court papers, answer them by the deadline on the papers; people who ignore them can lose automatically.</li><li><b>Harassment is never allowed.</b> Threats, abusive language and repeated calls meant to wear you down are against the law at any time, dispute or no dispute. Write it in your Phone Log and report it to the Consumer Financial Protection Bureau.</li><li><b>Want the calls to stop?</b> That is a second letter, below. Send the dispute first, then this one.</li></ul></div>'+
+ '<h2 id="oe-stop-h" style="margin-top:34px">The Stop Contact Letter</h2><p>You have the right to tell a debt collector, in writing, to stop contacting you. Once they receive it, they must stop, except to tell you they are stopping or to tell you about a specific step such as a lawsuit. You may still owe the debt, and they can still use other legal ways to collect it. It uses the same blanks you filled in above.</p>'+
+ '<div class="card pr" data-pr="stop" id="oe-stop"></div><div class="row"><button type="button" class="go" data-act="print" data-which="stop">Print my Stop Contact Letter</button></div>'+
  '<h2 id="oe-log" style="margin-top:34px">The Phone Log Sheet</h2><p>Every call about a letter gets one line. If anyone later says \u201cwe never told you that,\u201d your log says otherwise.</p>'+
  '<div class="card pr" data-pr="log"><h3>Phone Log \u00b7 About the letter from: ______________________</h3><table><tr><th>Date</th><th>Time</th><th>Number I called</th><th>Name and ID number</th><th>Reference number</th><th>What they said I must do, and by when</th></tr>'+logrows+'</table><p style="font-size:12px">Global Sovereign University \u00b7 globalsovereignuniversity.org/the-official-envelope</p></div><div class="row"><button type="button" class="go" data-act="print" data-which="log">Print the Phone Log</button></div></section>'+
 
@@ -210,6 +213,11 @@ function letterText(){
  function v(id){var e=$('#'+id);return e&&e.value.trim()?esc(e.value.trim()):'______________'}
  $('#oe-letter').innerHTML='<p>'+v('oe-f-name')+'<br>'+v('oe-f-addr')+'</p><p>'+fmt(new Date())+'</p><p>'+v('oe-f-col')+'<br>'+v('oe-f-caddr')+'</p><p><b>Re: account or reference number '+v('oe-f-acct')+', your letter dated '+v('oe-f-date')+'</b></p><p>I am responding to your letter about the account above. I dispute this debt, and I am asking you to verify it.</p><p>Please send me, in writing: the name and address of the original creditor; the amount you say I owe and how you arrived at it, including any interest and fees; and a copy of any document showing that I owe this debt and that you have the right to collect it.</p><p>Until you send this verification, please stop collection of this debt. Please contact me in writing only.</p><p>Sincerely,</p><p><br>______________________<br>'+v('oe-f-name')+'</p><p style="font-size:12px">Send by certified mail with a return receipt, and keep a copy. A free template from Global Sovereign University. Not legal advice.</p>';
 }
+function stopText(){
+ function v(id){var e=$('#'+id);return e&&e.value.trim()?esc(e.value.trim()):'______________'}
+ var b=$('#oe-stop');if(!b)return;
+ b.innerHTML='<p>'+v('oe-f-name')+'<br>'+v('oe-f-addr')+'</p><p>'+fmt(new Date())+'</p><p>'+v('oe-f-col')+'<br>'+v('oe-f-caddr')+'</p><p><b>Re: account or reference number '+v('oe-f-acct')+', your letter dated '+v('oe-f-date')+'</b></p><p>Under the Fair Debt Collection Practices Act, I am asking you to stop all communication with me about this account, by every method: phone calls, letters, emails, text messages and messages through social media.</p><p>This letter is not an admission that I owe this debt. If I have already sent you a written dispute, that dispute stands.</p><p>Sincerely,</p><p><br>______________________<br>'+v('oe-f-name')+'</p><p style="font-size:12px">Send by certified mail with a return receipt, and keep a copy. A free template from Global Sovereign University. Not legal advice.</p>';
+}
 function printOne(w){
  var c=$('.card.pr[data-pr="'+w+'"]');if(!c)return;
  var f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);
@@ -220,8 +228,8 @@ function go(sel,d){setTimeout(function(){var e=document.querySelector(sel);if(e)
 function copyLink(){var u=location.origin+location.pathname+'#oe='+ex.seed;try{navigator.clipboard.writeText(u).then(function(){$('#oe-copied').textContent='Copied: '+u},function(){$('#oe-copied').textContent=u})}catch(e){$('#oe-copied').textContent=u}}
 shell();
 var hs=location.hash.match(/oe=(\d+)/);if(hs){ex=gen(+hs[1]);incoming=true}
-bench('read');today();letterText();
-m.addEventListener('input',function(e){if(e.target.id&&e.target.id.indexOf('oe-f-')===0)letterText()});
+bench('read');today();letterText();stopText();
+m.addEventListener('input',function(e){if(e.target.id&&e.target.id.indexOf('oe-f-')===0){letterText();stopText()}});
 m.addEventListener('click',function(e){
  var b=e.target.closest('button,a[data-jump]');if(!b)return;
  if(b.hasAttribute('data-jump')){e.preventDefault();go(b.getAttribute('data-jump'));return}
@@ -237,5 +245,5 @@ m.addEventListener('click',function(e){
  else if(a==='print'){touch();printOne(b.getAttribute('data-which'))}
  else if(a==='copy'){copyLink()}
 });
-var H=location.hash;if(/today/.test(H))go('#oe-today',300);else if(/card/.test(H))go('#oe-card',300);else if(/letter/.test(H))go('#oe-benches',300);else if(/log/.test(H))go('#oe-log',300);else if(hs)go('#oe-read',300);
+var H=location.hash;if(/today/.test(H))go('#oe-today',300);else if(/card/.test(H))go('#oe-card',300);else if(/letter/.test(H))go('#oe-benches',300);else if(/stop/.test(H))go('#oe-stop-h',300);else if(/log/.test(H))go('#oe-log',300);else if(hs)go('#oe-read',300);
 })();
