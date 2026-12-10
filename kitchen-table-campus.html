@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Kitchen Table Campus: A Free Homeschooling Game for 1 to 6 Players | Global Sovereign University</title>
+<meta name="description" content="Face the real decisions of a homeschooling year. A free game from the book The Educational Paradigm Shift: why families leave and stay, the rigor myth, socialization, burnout, protocols, college and trades, Oregon rules, co-ops and libraries. 1 to 6 players on one screen, with an endless mode.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/kitchen-table-campus.html">
+<!-- GSU The Kitchen Table Campus v1.0.0, Dec 10 2026: game for The Educational Paradigm Shift (engine from Stay in the Room 1.0.0; fires gsu:tool-used "kitchen-table-campus") -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:22px 18px 60px}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#D4AF37}
+h1{font-family:Georgia,serif;font-size:2.3rem;color:#D4AF37;margin:6px 0}
+h2{font-family:Georgia,serif;color:#D4AF37;font-size:1.4rem;margin-bottom:8px}
+h3{font-family:Georgia,serif;font-size:1.1rem;margin:10px 0 6px}
+p{margin-bottom:8px}.sub{color:rgba(245,241,232,.82);margin-bottom:16px}
+.card{border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.teach{border-left:4px solid #C8102E;padding:10px 14px;background:rgba(200,16,46,.07);border-radius:6px;margin:10px 0;font-size:.95rem}
+.teach b{color:#D4AF37}
+button{font:inherit;font-weight:700;border-radius:10px;border:2px solid #D4AF37;background:#D4AF37;color:#000;padding:11px 18px;cursor:pointer;margin:4px 6px 4px 0}
+button.alt{background:#000;color:#D4AF37}button.red{background:#C8102E;border-color:#C8102E;color:#fff}
+button.on{background:#D4AF37;color:#000}button.small{padding:6px 10px;font-size:.85rem}
+input,select{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid #D4AF37;background:#000;color:#F5F1E8;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pl{border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:12px}
+.pl.bond{border-color:#C8102E;background:rgba(200,16,46,.08)}
+.bar{height:12px;border-radius:6px;background:#222;overflow:hidden;margin:4px 0 8px}.bar i{display:block;height:100%;background:#D4AF37}.bar i.hot{background:#C8102E}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.stat{flex:1;min-width:130px;border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:8px 10px;text-align:center}.stat b{display:block;font-size:1.4rem;color:#D4AF37}
+.log{font-size:.92rem;max-height:260px;overflow:auto;border:1px solid rgba(212,175,55,.2);border-radius:8px;padding:8px 12px}
+.log p{margin-bottom:4px}
+.ok{color:#2E8B57;font-weight:800}.bad{color:#C8102E;font-weight:800}
+.tiers{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.tier{flex:1;min-width:150px;border:1px solid rgba(212,175,55,.35);border-radius:10px;padding:10px;text-align:center}.tier.won{background:#D4AF37;color:#000}
+.endless{display:flex;gap:14px;align-items:center}.endless img{width:96px;border-radius:50%}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{border-bottom:1px solid rgba(212,175,55,.2);padding:6px 4px;text-align:left}th{color:#D4AF37}
+.hide{display:none}a{color:#D4AF37}.rank1{color:#D4AF37;font-weight:800}.speak{float:right;padding:6px 12px;font-size:.85rem}
+.btn-plan{display:inline-block;border:2px solid #D4AF37;border-radius:8px;padding:10px 16px;font-weight:700;text-decoration:none}
+footer{margin-top:24px;font-size:.85rem;color:rgba(245,241,232,.6)}
+@media(max-width:600px){h1{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="eyebrow">From the book The Educational Paradigm Shift</div>
+<h1>The Kitchen Table Campus</h1>
+<p class="sub">Your family runs a homeschool for a year. Every question is a real decision or a real fact that homeschooling families face: why families leave and stay, what the evidence shows, how to avoid burnout, and how to open the doors to college, the trades and the military. Every right answer keeps your family's energy. Every miss costs some, and the game explains the better answer.</p>
+<div id="setup" class="card">
+<h2>Name your family team</h2>
+<div class="grid" style="margin-bottom:10px">
+<div><label>Team name<br><input id="town" value="Our Table"></label></div>
+<div><label>Players<br><select id="np"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
+</div>
+
+<div id="names" class="grid"></div>
+<h3>Choose your year</h3>
+<div class="grid">
+<div class="pl"><h3>The School Year</h3><p>Twenty questions from all twenty chapters. Climb the Trifurcation Road: <b>Good</b> if you reach question 10, <b>Better</b> at 15, <b>Best</b> if you answer all 20 with your energy intact.</p><button onclick="start('term')">Start The School Year</button></div>
+<div class="pl endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros, GSU's never-ending challenge"><div><h3>The Endless Year</h3><p>The year never ends, and every miss costs more energy. How many right answers can your family give?</p><button class="red" onclick="start('endless')">Start Endless</button><div id="best" style="font-size:.85rem"></div></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>How to play</h2>
+<p><b>1. Take turns.</b> On each question, one player chooses the best answer. Press <b>Read it to me</b> to hear it.</p>
+<p><b>2. Help is allowed.</b> Teammates may talk it over, but the player whose turn it is chooses.</p>
+<p><b>3. Keep your energy.</b> Your family starts with 10 points of energy. A right answer keeps it, and three in a row adds 1 point. A miss costs 2 points, and the game shows the better answer and why.</p><p><b>4. Talk it over.</b> After each question, ask: has this happened in our family? The best part of this game is the conversation.</p>
+<p><b>The end.</b> Your energy is gone at 0. In The School Year, you finish after 20 questions.</p>
+<p><b>Score:</b> 10 points for each right answer, plus 10 more for finishing.</p></div>
+<div id="world" class="hide"></div>
+<p><a class="btn-plan" href="kitchen-table-campus-lesson-plan.pdf" download>Download the free lesson plan for teachers and families (PDF)</a></p>
+</div>
+<div id="game" class="hide">
+<div class="card"><button class="alt speak" onclick="speak()">Read it to me</button>
+<div class="eyebrow" id="roundLabel">Question 1</div><h2 id="phaseTitle">Question</h2><div id="phase"></div></div>
+<div class="stats" id="stats"></div>
+<div class="grid" id="players"></div>
+<div class="card" style="margin-top:14px"><h3>The year in review</h3><div class="log" id="log"></div></div>
+</div>
+<div id="end" class="card hide"></div>
+<footer>
+<p><a href="kitchen-table-campus-lesson-plan.pdf" download>Free lesson plan for teachers and families (PDF)</a></p>
+<p>The Kitchen Table Campus comes from <b>The Educational Paradigm Shift: How Homeschooling Moved from the Margins to the Mainstream</b>, by Dr. Gene A Constant. <a href="https://www.globalsovereignuniversity.org/homeschool">Explore Homeschool at GSU</a>. This game is education, not legal advice. Homeschool law differs from state to state.</p>
+<p>Global Sovereign University is a tuition-free 501(c)(3) nonprofit.</p>
+</footer>
+</div>
+<script>
+var NAMES=['Player 1','Player 2','Player 3','Player 4','Player 5','Player 6'],S={};
+var Q=[["Before 2020, about how fast was homeschooling growing each year?", "About 2 percent a year", "About 20 percent a year", "It was shrinking", 1, "Slow, steady growth for decades. The book calls it a sign of stability, not fragility."], ["In 2024-2025, homeschooling grew by an average of 4.9 percent across reporting states. How does that compare with before the pandemic?", "Nearly three times faster", "About the same", "Half as fast", 1, "Johns Hopkins researchers found growth nearly three times the old rate of about 2 percent. The surge did not fall back."], ["What does the book call the jobs a homeschooling parent takes on: teacher, principal, counselor, registrar?", "The extended parent role", "The teaching certificate", "The district contract", 1, "Chapter 1 calls it the human face of the shift. The numbers show movement; the role shows what it costs."], ["Who homeschools in America today?", "Families of every background, belief and income", "Mostly one kind of family", "Only rural families", 2, "Chapter 2 shows a movement of many kinds of families, using homeschooling to solve many different problems."], ["What does the book say a mainstream homeschool world must be built for?", "Many kinds of families, not just tolerate them", "One kind of family", "Families who already have everything", 2, "Curricula in many formats and co-ops with clear, welcoming expectations."], ["Why are national homeschool counts estimates rather than exact numbers?", "States count and define homeschooling differently, and many do not report", "Families refuse every survey", "The numbers are secret", 2, "Only about 30 states and DC report counts each year, and definitions differ. Read the method before you trust the number."], ["In the 2023 federal survey, what reason did the most homeschooling parents give?", "Concern about the school environment", "Lower taxes", "Sports schedules", 3, "83 percent named the school environment: safety, drugs, negative peer pressure."], ["About what share of homeschooling parents named moral instruction as a reason?", "About three in four (75 percent)", "About one in ten", "Almost none", 3, "Moral instruction came second at 75 percent, and academic instruction at 72 percent."], ["The book's short version of why families leave and why they stay:", "They leave because it hurts. They stay because it works.", "They leave for fun. They stay out of habit.", "They leave for money. They stay for money.", 3, "The environment pushes families out; finding that learning fits the child keeps them home."], ["What is the rigor myth?", "The claim that parents cannot provide a demanding education", "The belief that tests are too easy", "A rule about grading", 4, "Chapter 4 sets the claim beside the evidence, and the evidence does not support it."], ["A 2017 review of peer-reviewed studies found how many showed a clearly positive academic effect for homeschoolers?", "11 of 14, or 78 percent", "1 of 14", "None", 4, "Eleven of the 14 studies, 78 percent. Weigh any single review with the rest of the evidence."], ["What does the book say about the learning environment?", "It is an academic variable, not a soft one", "It does not matter", "It only matters for sports", 4, "Safety, dignity and fit change what a child can learn."], ["What question does the book say really matters about socialization?", "What kind of socialization a child is getting", "Whether the child has socialization at all", "How many birthday parties a child attends", 5, "The question is not whether homeschoolers are socialized, but what their environments produce."], ["In a study of 64 primary classrooms, most of the teachers' socializing messages were about:", "Order: quieting students and keeping them on task", "Kindness to classmates", "Respect for differences", 5, "Brint, Contreras and Matthews (2001) found order dominated. Messages about respect for differences were rare."], ["A homeschool can shift the social curriculum from survival in a hierarchy toward:", "Participation in a community", "Total isolation", "Online games only", 5, "Mixed ages, chosen groups, libraries and co-ops: socialization by choice."], ["What does the book say burnout is?", "A structure problem, not a character flaw", "Proof the parent does not care", "A normal hard week", 6, "Burnout is what happens when the extended parent role becomes total."], ["Which is a warning light of homeschool burnout?", "Dreading every morning", "Enjoying a good lesson", "Going to the library", 6, "Constant tiredness, dread, a short temper, and feeling that nothing is enough."], ["In homeschooling, the book says, the parent is:", "The school", "A visitor", "Only the driver", 6, "That is why the parent's health is the school's health."], ["Which loop does the book say brings a homeschool down?", "Panic about gaps, less sleep, less patience, more panic", "More rest, more patience, more learning", "Library, park, home", 7, "Anxiety drives the parent to work more; working more feeds the anxiety."], ["What breaks the collapse loop, according to the book?", "Protocols, not willpower", "A tougher personality", "A more expensive curriculum", 7, "The next chapter gives the protocols: time architecture, a bare-minimum day and resets."], ["Why does the book say rigidity is dangerous?", "It makes every challenge feel catastrophic", "It saves time", "It ends arguments", 7, "A rigid system has no room to bend, so every problem feels like collapse."], ["What is a bare-minimum day?", "A short list of what must happen on a hard day", "A day with no learning at all", "A test day", 8, "It protects the parent's health without abandoning learning."], ["What is block scheduling?", "Teaching one or two subjects in longer blocks", "Locking the schoolroom door", "Scheduling every minute", 8, "Longer blocks make time elastic and reduce the number of transitions."], ["What is an environmental reset?", "Changing the place of learning to lower stress", "Repainting the house", "Starting the year over", 8, "The library, the outdoors or another room can break the dread attached to the kitchen table."], ["In the facilitator model, who does the work?", "The student, with the parent as a guide", "The parent does everything", "A paid tutor only", 9, "The parent becomes the architect of learning, not its only power source."], ["What does the book say the facilitator model produces?", "Students who can steer", "Students who wait to be told", "Parents who teach every subject", 9, "A young person who can plan, attempt, get stuck and recover."], ["Why does a child's resistance often fall when the parent becomes a guide?", "Resistance is often a protest against being managed", "Children stop caring", "The work gets easier", 9, "When students feel the direction is partly theirs, they push back less."], ["About what share of homeschooling parents name special needs the school could not meet?", "About one in five (21 percent)", "About half", "Almost none", 10, "21 percent in the 2023 federal survey. Their days are among the most complex in homeschooling."], ["What does the book say sustains special needs homeschooling?", "Systems: adapted lessons, legal rights and a support network", "Willpower alone", "Luck", 10, "Rights open doors, but networks carry what the law does not reliably deliver."], ["What is an accommodation?", "A change in how a child learns or is tested, not in what is learned", "A lower standard", "A hotel room", 10, "Extra time or a quieter room are accommodations."], ["Which records help a homeschooled student cross the college threshold?", "A transcript with course descriptions, test scores and outside classes", "Only a diploma from a parent", "Nothing; colleges ignore homeschoolers", 11, "Build the bridge before you need to cross it."], ["What is dual enrollment?", "Taking college courses while still in high school", "Enrolling at two high schools", "Repeating a grade", 11, "It gives outside grades and credits that colleges can read."], ["Studies cited in the book found homeschool graduates in college used many study strategies at what rate compared with others?", "96 percent versus 72 percent", "10 percent versus 90 percent", "The same rate", 11, "They also reported less test frustration and fewer struggles with lecture notes."], ["Why does the book say trade programs and the military can be harder doors for homeschoolers?", "Their intake runs through narrower funnels that want a specific piece of paper", "They do not accept anyone under 30", "They test only in Latin", 12, "Colleges have many filters; some other pathways have one gate. Plan the credentials early."], ["What does the book say about non-college pathways?", "They are legitimate futures, not second-best routes", "They are only for students who fail", "They are closed to homeschoolers", 12, "Many homeschool students fit them exceptionally well."], ["When should a family start planning the paperwork a trade or military path will need?", "Years ahead, before it is needed", "The week of the application", "Never; it comes automatically", 12, "Treat credentialing as part of the education, not an afterthought."], ["In Oregon, how soon must a family notify the Education Service District after withdrawing a child to homeschool?", "Within 10 days", "Within one year", "No notice is ever needed", 13, "ORS 339.035: notify the ESD in writing within 10 days."], ["Oregon homeschoolers are tested at the end of which grades?", "3, 5, 8 and 10", "Every grade", "Only grade 12", 13, "Testing is due by August 15. A child withdrawn from school has an 18-month grace period first."], ["An Oregon homeschooler who wants to play school sports must:", "Test every year and score at or above the 23rd percentile", "Pay a fine", "Enroll full time", 13, "ORS 339.460 and OAR 581-021-0033 set the annual test and the 23rd percentile floor."], ["What is a homeschool co-op?", "Families who share teaching, activities and support", "A grocery store", "A state agency", 14, "No parent has to teach everything."], ["What does the book say online groups add for families who do not fit the local co-op?", "Inclusive alternatives and access to outside adults and mentors", "Nothing useful", "More paperwork", 14, "Digital spaces are now infrastructure, not accessories."], ["A co-op works best when its expectations are:", "Stated clearly up front", "Kept secret", "Changed every week", 14, "Clear expectations let more kinds of families join and stay."], ["Homeschooling parents use the public library monthly at about what rate compared with public school families?", "About 60 percent versus 32 percent", "The same rate", "Half as often", 15, "Nearly double. The library is the cornerstone of the homeschool ecosystem."], ["Why does the book call the library neutral ground?", "It assumes families are educating and asks no ideological questions", "It is always empty", "It charges admission", 15, "It adapted to homeschooling without a culture war."], ["What does the library offer besides books?", "Programs, kits and tools, quiet space and librarians", "Nothing else", "Only movies", 15, "And a predictable routine that stabilizes the week."], ["What gap does Chapter 16 work to close?", "The laboratory gap", "The summer gap", "The age gap", 16, "Real science outside a school lab."], ["Which is a step on the book's path to real science at home?", "Kitchen experiment, library kit, maker space", "Watching science only on TV", "Skipping science", 16, "Each step adds equipment and mentors."], ["What is a maker space?", "A shared workshop with tools such as 3D printers and electronics", "A furniture store", "A testing center", 16, "It reminds the parent that homeschooling was never meant to be a solitary performance."], ["What does the book mean by the distributed campus?", "Learning spread across home, library, co-op, online classes and mentors", "A campus in another state", "A school with many buildings", 17, "Expertise becomes less local, and community more interest-driven."], ["How should technology be used, in the book's view?", "As a tool that serves the family", "As a replacement for the parent", "As a reward only", 17, "Use it with intention, with the parent as guide."], ["A virtual co-op is:", "A co-op that meets online", "A video game", "A tax form", 17, "Often a bridge between seasons, not a destination."], ["Which is a hidden cost of homeschooling the book names?", "Lost income", "Free library cards", "Sunshine", 18, "Curriculum, testing, activities and lost income are real costs."], ["A math program costs $150 new and $60 used. How much is saved by buying used?", "$90", "$60", "$210", 18, "Curriculum swaps and used books stretch a budget across several children."], ["What does the book say the real money question is?", "Who carries which costs, and whether that is sustainable", "Whether homeschooling is free", "How to get rich", 18, "Cheaper is not the question. Sustainable is."], ["What did the Romeike family do in 2008 so they could homeschool?", "Moved from Germany to Tennessee", "Moved from Canada to Ohio", "Stopped teaching", 19, "Germany requires school attendance. The U.S. government let the family stay in 2014."], ["What is the book's international lesson?", "Every country chooses an architecture for home education", "Copy another country's law exactly", "Homeschooling is banned everywhere", 19, "The United States should choose its architecture on purpose."], ["Which country in the book requires children to attend a public or approved private school?", "Germany", "The United States", "Canada", 19, "That law is why the Romeike family left."], ["In 1925, what did the Supreme Court decide in Pierce v. Society of Sisters?", "Oregon could not require every child to attend a public school", "Homeschooling was illegal", "Every child must attend a private school", 20, "The Court ruled 9 to 0. A state may regulate schools but not force every child into a public one."], ["In 1972, what did Wisconsin v. Yoder decide?", "Amish families could end formal schooling after eighth grade", "All schooling ends at eighth grade", "Wisconsin must close its schools", 20, "Their free exercise of religion outweighed two more years of compulsory school."], ["What future does the book describe?", "From gates to nodes: one resilient learning ecosystem", "One national school for everyone", "No schools at all", 20, "Homes, libraries, co-ops, colleges and workplaces working as connected nodes."]];
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function names(){var n=+$('np').value,h='';for(var i=0;i<n;i++)h+='<div><label>Player '+(i+1)+'<br><input id="nm'+i+'" value="'+NAMES[i]+'"></label></div>';$('names').innerHTML=h}
+$('np').onchange=names;names();
+function speak(){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance($('phaseTitle').textContent+'. '+$('phase').innerText.replace(/\s+/g,' '));u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+var LB='https://gsu-leaderboard.geneconstant36.workers.dev',GAME='kitchen-table-campus';
+function worldShow(el,d,mark){if(!d||d.error){el.innerHTML='<p style="font-size:.9rem">The world board is resting right now.</p>';return}
+ var row=function(r,i,v){return '<tr'+(mark&&r.town===mark.town&&r.value===mark.value?' class="rank1"':'')+'><td>'+(i+1)+'</td><td>'+esc(r.town)+'</td><td>'+v+'</td><td>'+r.players+'</td><td>'+esc(r.date)+'</td></tr>'};
+ var t=d.term||[],e=d.endless||[];
+ el.innerHTML='<h3>The Lantern Walk, top scores</h3>'+(t.length?'<table><tr><th>#</th><th>Team</th><th>Score</th><th>Players</th><th>Date</th></tr>'+t.map(function(r,i){return row(r,i,r.value+(r.tier?' ('+esc(r.tier)+')':''))}).join('')+'</table>':'<p style="font-size:.9rem">No teams yet. Be the first.</p>')+'<h3>The Endless Year, most right answers</h3>'+(e.length?'<table><tr><th>#</th><th>Team</th><th>Answers</th><th>Players</th><th>Date</th></tr>'+e.map(function(r,i){return row(r,i,r.value)}).join('')+'</table>':'<p style="font-size:.9rem">No teams yet. Be the first.</p>')}
+function worldGet(el){try{fetch(LB+'/top?game='+GAME).then(function(r){return r.json()}).then(function(d){worldShow(el,d)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function worldPost(rec,el){try{fetch(LB+'/submit?game='+GAME,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).then(function(r){return r.json()}).then(function(d){if(d&&d.board){worldShow(el,d.board,{town:rec.town.replace(/[^A-Za-z0-9 '\-]/g,'').replace(/\s+/g,' ').trim().slice(0,28),value:rec.mode==='endless'?rec.weeks:rec.score});if(d.place){var p=document.createElement('p');p.className='rank1';p.textContent='Your team placed #'+d.place+' on the world board!';el.parentNode.insertBefore(p,el)}}else worldShow(el,null)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function bestGet(){try{return +localStorage.getItem('gsuCampusBest')||0}catch(e){return 0}}
+function bestSet(v){try{localStorage.setItem('gsuCampusBest',v)}catch(e){}}
+(function(){var b=bestGet();if(b)$('best').textContent='Your best: '+b+' right answers'})();
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function start(mode){
+ var n=+$('np').value;S={mode:mode,town:$('town').value||'Our Table',hour:1,F:10,right:0,streak:0,turn:0,log:[],deck:shuffle(Q.slice()),pl:[]};
+ for(var i=0;i<n;i++)S.pl.push({name:($('nm'+i).value||'Player '+(i+1)).slice(0,20),right:0});
+ $('setup').classList.add('hide');$('end').classList.add('hide');$('game').classList.remove('hide');$('log').innerHTML='';
+ say('Your family sits down at the kitchen table to plan the year.');ask();
+}
+function say(t){S.log.unshift(t);$('log').innerHTML=S.log.slice(0,60).map(function(x){return '<p>'+x+'</p>'}).join('')}
+function render(){
+ $('roundLabel').textContent=esc(S.town)+' · '+(S.mode==='term'?'Question '+S.hour+' of 20':'The Endless Year · question '+S.hour);
+ var pct=Math.max(0,S.F*10);
+ $('stats').innerHTML='<div class="stat"><b>'+S.F+'</b>energy<div class="bar"><i class="'+(S.F<4?'hot':'')+'" style="width:'+pct+'%"></i></div></div><div class="stat"><b>'+S.right+'</b>right answers</div><div class="stat"><b>'+S.streak+'</b>in a row</div>';
+ $('players').innerHTML=S.pl.map(function(p,i){return '<div class="pl'+(i===S.turn?' bond':'')+'"><h3>'+esc(p.name)+(i===S.turn?' <span style="font-size:.8rem;color:#D4AF37">(your turn)</span>':'')+'</h3><p>'+p.right+' right</p></div>'}).join('')}
+function ask(){
+ if(!S.deck.length)S.deck=shuffle(Q.slice());
+ var q=S.deck.pop(),opts=shuffle([1,2,3]);S.q={q:q,opts:opts};render();
+ $('phaseTitle').textContent=S.pl[S.turn].name+', your answer';
+ $('phase').innerHTML='<p style="font-size:1.15rem">'+esc(q[0])+'</p>'+opts.map(function(k){return '<button class="alt" style="display:block;width:100%;text-align:left" onclick="answer('+k+')">'+esc(q[k])+'</button>'}).join('');
+}
+var _used=false;function answer(k){if(!_used){_used=true;try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'kitchen-table-campus'}}))}catch(e){}}
+ var q=S.q.q,p=S.pl[S.turn],extra=S.mode==='endless'?Math.floor(S.hour/10):0;
+ if(k===1){p.right++;S.right++;S.streak++;var mend=S.streak%3===0&&S.F<10;if(mend)S.F++;
+  say('<span class="ok">Question '+S.hour+': '+esc(p.name)+' made the right call.</span> '+esc(q[1])+'.'+(mend?' Three in a row: your energy grows (+1).':''));
+  $('phase').innerHTML='<p class="ok">Right! '+esc(q[1])+'.</p><div class="teach"><b>Why:</b> '+esc(q[5])+' <span style="font-size:.85rem">(Chapter '+q[4]+' of the book)</span></div><button onclick="next()">Next question</button>'}
+ else{var hit=2+extra;S.F-=hit;S.streak=0;
+  say('<span class="bad">Question '+S.hour+': energy −'+hit+'.</span> The better answer: '+esc(q[1])+'.');
+  $('phase').innerHTML='<p class="bad">Energy −'+hit+'.</p><p>The better answer: <b>'+esc(q[1])+'</b>.</p><div class="teach"><b>Why:</b> '+esc(q[5])+' <span style="font-size:.85rem">(Chapter '+q[4]+' of the book)</span></div><button onclick="next()">Next question</button>'}
+ render();
+}
+function next(){
+ if(S.F<=0)return finish(false);
+ S.hour++;S.turn=(S.turn+1)%S.pl.length;
+ if(S.mode==='term'&&S.hour>20){S.hour=20;return finish(true)}
+ ask();
+}
+function finish(dawn){
+ $('game').classList.add('hide');var e=$('end');e.classList.remove('hide');
+ var hours=dawn?20:S.hour-1,score=Math.min(600,S.right*10+(dawn?10:0));
+ var lesson='<div class="teach"><b>Talk it over:</b> Which answer surprised you? Pick one decision your family faces this month. Which chapter of the book would help you make it? The free lesson plan has more questions.</div>';
+ var stats=S.right+' right answer'+(S.right===1?'':'s')+' · '+S.pl.map(function(p){return esc(p.name)+' '+p.right}).join(' · ');
+ if(S.mode==='endless'){var b=bestGet();if(S.right>b)bestSet(S.right);
+  e.innerHTML='<div class="endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros"><div><h2>'+esc(S.town)+' gave '+S.right+' right answer'+(S.right===1?'':'s')+' on the Endless Year</h2><p>'+stats+' · '+(S.right>b?'A new best for this device!':'Your best so far: '+b)+'</p></div></div>'+lesson+'<div id="wend" class="hide"></div><button onclick="again()">Play again</button>';
+  return}
+ var good=hours>=10,better=hours>=15,best=dawn,tier=best?'Best':better?'Better':good?'Good':'';
+ e.innerHTML='<h2>'+esc(S.town)+': '+(dawn?'you finished the year with your energy intact':'your energy ran out at question '+S.hour)+'</h2><p>'+stats+'</p><div class="tiers"><div class="tier'+(good?' won':'')+'"><b>GOOD</b><br>Question 10.</div><div class="tier'+(better?' won':'')+'"><b>BETTER</b><br>Question 15.</div><div class="tier'+(best?' won':'')+'"><b>BEST</b><br>All 20 questions.</div></div><p>Team score: <b>'+score+'</b></p>'+lesson+'<div id="wend" class="hide"></div><button onclick="again()">Play again</button> <button class="alt" onclick="start(\'endless\')">Try the Endless Year</button>';
+}
+function again(){$('end').classList.add('hide');$('setup').classList.remove('hide');0}
+</script>
+</body>
+</html>
