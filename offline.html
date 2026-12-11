@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>You are offline | Global Sovereign University</title>
 <meta name="robots" content="noindex">
+<meta name="description" content="Offline GSU: every reading page you open is saved on your device so it still opens with no signal.">
 <!-- GSU Offline v1.0.0, Dec 11 2026: shown by sw.js when a page was never saved and there is no signal -->
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -20,13 +21,14 @@ button{font:inherit;font-weight:700;border-radius:10px;border:2px solid #D4AF37;
 </head>
 <body>
 <div class="wrap">
-<h1>No signal right now</h1>
-<p>This page was not saved on your device yet, and there is no internet connection. Every Global Sovereign University page you open while you have a signal is saved on your device, so you can read it again with no signal.</p>
-<button onclick="location.reload()">Try again</button>
+<h1 id="hd">No signal right now</h1>
+<p id="lead">This page was not saved on your device yet, and there is no internet connection. Every Global Sovereign University page you open while you have a signal is saved on your device, so you can read it again with no signal.</p>
+<button id="again" onclick="location.reload()">Try again</button>
 <h2>Pages saved on this device</h2>
 <ul id="saved"><li><a href="#">Looking...</a></li></ul>
 </div>
 <script>
+if(navigator.onLine){document.getElementById("hd").textContent="Offline GSU: read with no signal";document.getElementById("lead").innerHTML="Every Global Sovereign University reading page you open is saved on your phone or computer. Later, when the signal drops, in a storm, a blackout or a dead zone, those pages still open. Nothing to install and nothing to sign up for: just open the chapters, lessons and games you want to keep while you have a signal. The list below shows what this device has saved so far.";document.getElementById("again").style.display="none";document.title="Offline GSU: read with no signal | Global Sovereign University"}
 (async function(){
   var list=document.getElementById('saved'),items=[];
   try{
