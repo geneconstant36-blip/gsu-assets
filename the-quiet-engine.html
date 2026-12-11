@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Quiet Engine: A Free Money Game for 1 to 6 Players | Global Sovereign University</title>
+<meta name="description" content="Keep your freedom points alive. A free money game from the book Money Is a Tool for a Free Life: net pay, skill, paying yourself first, compound interest, budgets, credit, debt, investing and protection. 1 to 6 players on one screen, with an endless mode.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/the-quiet-engine.html">
+<!-- GSU The Quiet Engine v1.0.0, Dec 11 2026: game for Money Is a Tool for a Free Life (engine from Stay in the Room 1.0.0; fires gsu:tool-used "the-quiet-engine") -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:22px 18px 60px}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#D4AF37}
+h1{font-family:Georgia,serif;font-size:2.3rem;color:#D4AF37;margin:6px 0}
+h2{font-family:Georgia,serif;color:#D4AF37;font-size:1.4rem;margin-bottom:8px}
+h3{font-family:Georgia,serif;font-size:1.1rem;margin:10px 0 6px}
+p{margin-bottom:8px}.sub{color:rgba(245,241,232,.82);margin-bottom:16px}
+.card{border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.teach{border-left:4px solid #C8102E;padding:10px 14px;background:rgba(200,16,46,.07);border-radius:6px;margin:10px 0;font-size:.95rem}
+.teach b{color:#D4AF37}
+button{font:inherit;font-weight:700;border-radius:10px;border:2px solid #D4AF37;background:#D4AF37;color:#000;padding:11px 18px;cursor:pointer;margin:4px 6px 4px 0}
+button.alt{background:#000;color:#D4AF37}button.red{background:#C8102E;border-color:#C8102E;color:#fff}
+button.on{background:#D4AF37;color:#000}button.small{padding:6px 10px;font-size:.85rem}
+input,select{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid #D4AF37;background:#000;color:#F5F1E8;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pl{border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:12px}
+.pl.bond{border-color:#C8102E;background:rgba(200,16,46,.08)}
+.bar{height:12px;border-radius:6px;background:#222;overflow:hidden;margin:4px 0 8px}.bar i{display:block;height:100%;background:#D4AF37}.bar i.hot{background:#C8102E}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.stat{flex:1;min-width:130px;border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:8px 10px;text-align:center}.stat b{display:block;font-size:1.4rem;color:#D4AF37}
+.log{font-size:.92rem;max-height:260px;overflow:auto;border:1px solid rgba(212,175,55,.2);border-radius:8px;padding:8px 12px}
+.log p{margin-bottom:4px}
+.ok{color:#2E8B57;font-weight:800}.bad{color:#C8102E;font-weight:800}
+.tiers{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.tier{flex:1;min-width:150px;border:1px solid rgba(212,175,55,.35);border-radius:10px;padding:10px;text-align:center}.tier.won{background:#D4AF37;color:#000}
+.endless{display:flex;gap:14px;align-items:center}.endless img{width:96px;border-radius:50%}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{border-bottom:1px solid rgba(212,175,55,.2);padding:6px 4px;text-align:left}th{color:#D4AF37}
+.hide{display:none}a{color:#D4AF37}.rank1{color:#D4AF37;font-weight:800}.speak{float:right;padding:6px 12px;font-size:.85rem}
+.btn-plan{display:inline-block;border:2px solid #D4AF37;border-radius:8px;padding:10px 16px;font-weight:700;text-decoration:none}
+footer{margin-top:24px;font-size:.85rem;color:rgba(245,241,232,.6)}
+@media(max-width:600px){h1{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="eyebrow">From the book Money Is a Tool for a Free Life</div>
+<h1>The Quiet Engine</h1>
+<p class="sub">Paydays, surprises, offers and temptations: every money decision either builds your options or rents them out. Your household's job is to choose the move that keeps money a tool. Every right answer keeps your freedom points. Every miss costs some, and the game explains the better move.</p>
+<div id="setup" class="card">
+<h2>Name your household</h2>
+<div class="grid" style="margin-bottom:10px">
+<div><label>Household name<br><input id="town" value="Our Table"></label></div>
+<div><label>Players<br><select id="np"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
+</div>
+
+<div id="names" class="grid"></div>
+<h3>Choose your year</h3>
+<div class="grid">
+<div class="pl"><h3>The Money Year</h3><p>Twenty decisions from the book. Climb the Trifurcation Road: <b>Good</b> if you reach decision 10, <b>Better</b> at 15, <b>Best</b> if you make all 20 with your freedom intact.</p><button onclick="start('term')">Start The Money Year</button></div>
+<div class="pl endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros, GSU's never-ending challenge"><div><h3>The Endless Engine</h3><p>The engine never stops, and every miss costs more freedom. How many right moves can your household make?</p><button class="red" onclick="start('endless')">Start Endless</button><div id="best" style="font-size:.85rem"></div></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>How to play</h2>
+<p><b>1. Take turns.</b> On each decision, one player chooses the best move. Press <b>Read it to me</b> to hear it.</p>
+<p><b>2. Help is allowed.</b> Housemates may talk it over, but the player whose turn it is chooses.</p>
+<p><b>3. Keep your freedom.</b> Your household starts with 10 freedom points. A right answer keeps them, and three in a row adds 1 point. A miss costs 2 points, and the game shows the better move and why.</p><p><b>4. Talk it over.</b> After each decision, ask: where has this happened to us? The best part of this game is the conversation.</p>
+<p><b>The end.</b> Your freedom is gone at 0. In The Money Year, you finish after 20 decisions.</p>
+<p><b>Score:</b> 10 points for each right answer, plus 10 more for finishing.</p></div>
+<div id="world" class="hide"></div>
+<p><a class="btn-plan" href="the-quiet-engine-lesson-plan.pdf" download>Download the free lesson plan for teachers and families (PDF)</a></p>
+</div>
+<div id="game" class="hide">
+<div class="card"><button class="alt speak" onclick="speak()">Read it to me</button>
+<div class="eyebrow" id="roundLabel">Item 1</div><h2 id="phaseTitle">Question</h2><div id="phase"></div></div>
+<div class="stats" id="stats"></div>
+<div class="grid" id="players"></div>
+<div class="card" style="margin-top:14px"><h3>The year in review</h3><div class="log" id="log"></div></div>
+</div>
+<div id="end" class="card hide"></div>
+<footer>
+<p><a href="the-quiet-engine-lesson-plan.pdf" download>Free lesson plan for teachers and families (PDF)</a></p>
+<p>The Quiet Engine comes from <b>Money Is a Tool for a Free Life</b>, by Dr. Gene A Constant. <a href="https://www.globalsovereignuniversity.org/make-the-month">Build your month at Make the Month</a>. This game is financial education, not financial advice.</p>
+<p>Global Sovereign University is a tuition-free 501(c)(3) nonprofit.</p>
+</footer>
+</div>
+<script>
+var NAMES=['Player 1','Player 2','Player 3','Player 4','Player 5','Player 6'],S={};
+var Q=[["What is the difference between a tool and a master, in this book?", "You use a tool on purpose; you obey a master", "A tool costs less than a master", "There is no difference", 1, "A tool is something you use deliberately to build what you want. A master is something you obey."], ["The book says freedom is not a number. What is it?", "A set of options", "A million dollars", "Never working again", 1, "Money's job is to buy options: to leave what harms you, rest, help someone, or take a worthy risk."], ["You dread opening the banking app and keep putting off the bills. Which is running your money?", "A master: avoidance is the sign", "A tool", "Good luck", 1, "When money is your tool, you can look at the balance without flinching and make a plan."], ["What does the book say comes between desire and action for a person who uses money as a tool?", "A pause", "A loan", "A sale", 1, "A person mastered by money feels desire and obeys it. The tool user pauses, names it, then chooses."], ["Where does money really come from, for most people?", "An exchange of value", "Luck", "The government printing it for you", 2, "You give the world something it values, and the world gives you dollars in return."], ["Value is built from which three things?", "Time, skill and judgment", "Effort, hope and hours", "Looks, luck and connections", 2, "Skill is what turns time into value, and judgment decides where to aim it."], ["Which pay should your budget be built on?", "Net pay, what actually lands in your account", "Gross pay, the number in the offer letter", "Next year's raise", 2, "When people plan on gross pay and live on net pay, they always feel short."], ["What is a value log?", "A weekly record of what you did, what it saved or produced, and how you know", "A list of things you want to buy", "Your bank statement", 2, "It teaches you to see your own value in the language that gets paid, and backs up a raise request."], ["Why does the book call skill durable wealth?", "It travels with you and no one can repossess it", "It is stored in a bank", "It never needs practice", 3, "You can take a skill with you when the company closes."], ["What are the four steps of real education in this book?", "Learn, practice, prove, earn", "Watch, like, share, buy", "Borrow, enroll, wait, hope", 3, "Learn from a reliable source, practice until it is yours, prove it, then earn from it."], ["A paycheck depends on a schedule, a manager and an employer staying healthy. The book calls it:", "Powerful but fragile", "Guaranteed for life", "Worthless", 3, "That fragility is why a skill, which belongs to you, matters so much."], ["Before an expensive course, which question does the book tell you to ask?", "Does the investment fit my life, or will it break it?", "Is it the most famous school?", "Can I finance it?", 3, "Free and real education breaks the cage. Debt for a credential can build a new one."], ["What does paying yourself first reverse?", "The order money leaves your hands", "Your taxes", "Your rent", 4, "Your future self gets paid before anything else, instead of from whatever is left."], ["What is the first destination for your pay-yourself-first habit?", "An emergency buffer", "A stock tip", "A new car fund", 4, "Your future self needs breathing room before anything else."], ["How does the book suggest you make saving happen without a fight every month?", "Automate it on payday", "Save whatever is left at month's end", "Wait until you earn more", 4, "Automation protects your future self from your present self on a tired Thursday night."], ["What does a small buffer turn emergencies into?", "Inconveniences", "Bigger emergencies", "Loans", 4, "That is how freedom begins: a small pile of money that turns emergencies into inconveniences."], ["What is the quiet engine?", "Compound interest", "A side hustle", "A credit card", 5, "Interest earned on interest: the engine behind nearly every long-term result."], ["By the Rule of 72, about how long does money take to double at 6 percent?", "About 12 years", "About 6 years", "About 72 years", 5, "72 divided by 6 is 12."], ["At 9 percent, the Rule of 72 says money doubles in about:", "8 years", "9 years", "18 years", 5, "72 divided by 9 is 8."], ["The same engine works in reverse. Where?", "On debt that charges interest", "In a savings account", "Nowhere", 5, "Compound interest in reverse is the engine pulling you backward while you walk forward."], ["What is a budget, in this book?", "Direction for money before the month begins", "A punishment", "Being cheap", 6, "Not a punishment, not a personality test. A purposeful spending plan."], ["Your van needs about $1,100 of repairs every year. What does the book recommend?", "A sinking fund: set aside a little each month", "Put it on a card when it happens", "Hope it does not break", 6, "A cost that comes every year is not an emergency. Sinking funds stop surprises."], ["When your categories are funded, the book says you can spend with:", "Permission", "Guilt", "Credit", 6, "The plan already said yes, so you can enjoy what you planned."], ["What does the book call budgeting money for learning, like a certification test?", "Income infrastructure", "Self-indulgence", "A luxury", 6, "If your plan has nothing that increases your future earning power, it may keep you afloat but leave you stuck."], ["What three questions does Chapter 7 ask of a purchase?", "Is it a need, a want, or a story?", "Is it new, big, or shiny?", "Is it on sale, in stock, or free shipping?", 7, "Spending is rarely only about the thing; it is about what the thing promised you."], ["“You deserve it” is a favorite disguise of:", "The master", "Your budget", "Your future self", 7, "Sometimes you do deserve it. The question is what the sentence is trying to get you to do."], ["The book says many people who look successful are:", "Financed", "Rich", "Lucky", 7, "A car in the driveway says nothing about whether it is paid for."], ["What does the book suggest instead of fighting every temptation in the moment?", "Pre-decisions: rules you make ahead of time", "More willpower", "Avoiding all stores forever", 7, "Rules help, not as punishment, but as decisions made before the pull."], ["What does the book call interest?", "The rent you pay for time", "A reward for spending", "A fee for saving", 8, "The longer you take, the more rent you pay."], ["Minimum payments on a credit card often cover:", "Mostly interest and a small slice of principal", "The whole balance", "Nothing", 8, "That is how a minimum keeps you renting for years."], ["What is the largest single factor in a FICO credit score?", "Payment history", "Your income", "How many cards you have", 8, "Payment history is about 35 percent of a FICO score."], ["Before borrowing, what should you translate the offer into?", "The total cost, not the monthly payment", "Your mood", "A bigger limit", 8, "The marketplace trains you to think in monthly payments, not in future hours."], ["What is the first step out of the debt trap?", "List every debt and look at it", "Get a new card", "Ignore the mail", 9, "You cannot direct what you refuse to see."], ["Which payoff method attacks the highest interest rate first?", "The avalanche", "The snowball", "The minimum", 9, "The avalanche saves the most interest. The snowball pays the smallest balance first for quick wins."], ["While you attack one debt, what happens with the others?", "Minimums on time, every time", "Skip them", "Pay them all equally extra", 9, "The foundation is: minimums on time, every time."], ["The book says a free life is built on agreements you can:", "Actually honor", "Renegotiate later", "Forget", 9, "Make promises to yourself and to lenders that fit your real numbers."], ["Is investing a place for your emergency money?", "No. Investments can fall just when you need them", "Yes, it grows faster", "Only in December", 10, "Investing is not for next month's rent. Emergencies belong in the buffer."], ["How does the book suggest ordinary people invest?", "Broad, low-cost diversification, held for the long run", "Pick one hot stock", "Follow the headlines", 10, "Broad exposure means owning many things at once, often through index funds."], ["The market drops sharply. What does the book warn against?", "Selling in a panic at the bottom", "Doing nothing", "Keeping your plan", 10, "Threat leads to panic decisions. That is how people sell at the bottom."], ["Ronald Read, a gas station attendant and janitor, left an estate of nearly:", "$8 million", "$80,000", "$800", 10, "He bought shares he understood and held them for decades."], ["If investing is the work of growth, protection is:", "The work of staying grown", "A waste of money", "Only for the rich", 11, "Protection keeps one storm from ending the game."], ["What is insurance for, in the book's clean definition?", "Rare, ruinous events", "Every small repair", "Making money", 11, "Insurance is for the losses that would break you. The buffer handles the small ones."], ["You used your emergency fund for a real emergency. What is the second step?", "Rebuild it", "Close it", "Celebrate with a purchase", 11, "Use it as intended, then rebuild it. That two-step rule keeps the buffer alive."], ["The book says if you check your portfolio daily, you will:", "Feel daily, and daily feelings create daily mistakes", "Earn more", "Pay less tax", 11, "Looking is leadership, but constant looking turns into constant reacting."], ["The book says a free life has:", "No finish line, only options you keep building", "A fixed number", "An end date", 12, "Freedom is breathing room, mobility and the ability to choose."], ["What is the highest use of a tool, according to the last page?", "To put it in another steady hand", "To keep it locked away", "To show it off", 12, "Freedom compounds, and not only in accounts. It compounds in people."], ["A friend wants to finance a big purchase. What gentle question does the book suggest?", "Did you translate the total cost?", "Can you get a bigger loan?", "Why not two?", 12, "Teaching others reinforces your own habits."], ["The book warns not to confuse generosity with:", "Financing", "Kindness", "Giving", 12, "Planned generosity does not collapse your buffer or restart your debt."]];
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function names(){var n=+$('np').value,h='';for(var i=0;i<n;i++)h+='<div><label>Player '+(i+1)+'<br><input id="nm'+i+'" value="'+NAMES[i]+'"></label></div>';$('names').innerHTML=h}
+$('np').onchange=names;names();
+function speak(){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance($('phaseTitle').textContent+'. '+$('phase').innerText.replace(/\s+/g,' '));u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+var LB='https://gsu-leaderboard.geneconstant36.workers.dev',GAME='the-quiet-engine';
+function worldShow(el,d,mark){if(!d||d.error){el.innerHTML='<p style="font-size:.9rem">The world board is resting right now.</p>';return}
+ var row=function(r,i,v){return '<tr'+(mark&&r.town===mark.town&&r.value===mark.value?' class="rank1"':'')+'><td>'+(i+1)+'</td><td>'+esc(r.town)+'</td><td>'+v+'</td><td>'+r.players+'</td><td>'+esc(r.date)+'</td></tr>'};
+ var t=d.term||[],e=d.endless||[];
+ el.innerHTML='<h3>The Money Year, top scores</h3>'+(t.length?'<table><tr><th>#</th><th>Team</th><th>Score</th><th>Players</th><th>Date</th></tr>'+t.map(function(r,i){return row(r,i,r.value+(r.tier?' ('+esc(r.tier)+')':''))}).join('')+'</table>':'<p style="font-size:.9rem">No teams yet. Be the first.</p>')+'<h3>The Endless Engine, most right answers</h3>'+(e.length?'<table><tr><th>#</th><th>Team</th><th>Answers</th><th>Players</th><th>Date</th></tr>'+e.map(function(r,i){return row(r,i,r.value)}).join('')+'</table>':'<p style="font-size:.9rem">No teams yet. Be the first.</p>')}
+function worldGet(el){try{fetch(LB+'/top?game='+GAME).then(function(r){return r.json()}).then(function(d){worldShow(el,d)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function worldPost(rec,el){try{fetch(LB+'/submit?game='+GAME,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).then(function(r){return r.json()}).then(function(d){if(d&&d.board){worldShow(el,d.board,{town:rec.town.replace(/[^A-Za-z0-9 '\-]/g,'').replace(/\s+/g,' ').trim().slice(0,28),value:rec.mode==='endless'?rec.weeks:rec.score});if(d.place){var p=document.createElement('p');p.className='rank1';p.textContent='Your household placed #'+d.place+' on the world board!';el.parentNode.insertBefore(p,el)}}else worldShow(el,null)}).catch(function(){worldShow(el,null)})}catch(e){worldShow(el,null)}}
+function bestGet(){try{return +localStorage.getItem('gsuQuietEngineBest')||0}catch(e){return 0}}
+function bestSet(v){try{localStorage.setItem('gsuQuietEngineBest',v)}catch(e){}}
+(function(){var b=bestGet();if(b)$('best').textContent='Your best: '+b+' right answers'})();
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function start(mode){
+ var n=+$('np').value;S={mode:mode,town:$('town').value||'Our Table',hour:1,F:10,right:0,streak:0,turn:0,log:[],deck:shuffle(Q.slice()),pl:[]};
+ for(var i=0;i<n;i++)S.pl.push({name:($('nm'+i).value||'Player '+(i+1)).slice(0,20),right:0});
+ $('setup').classList.add('hide');$('end').classList.add('hide');$('game').classList.remove('hide');$('log').innerHTML='';
+ say('Your household sits down at the kitchen table with this month’s paycheck.');ask();
+}
+function say(t){S.log.unshift(t);$('log').innerHTML=S.log.slice(0,60).map(function(x){return '<p>'+x+'</p>'}).join('')}
+function render(){
+ $('roundLabel').textContent=esc(S.town)+' · '+(S.mode==='term'?'Decision '+S.hour+' of 20':'The Endless Engine · decision '+S.hour);
+ var pct=Math.max(0,S.F*10);
+ $('stats').innerHTML='<div class="stat"><b>'+S.F+'</b>freedom<div class="bar"><i class="'+(S.F<4?'hot':'')+'" style="width:'+pct+'%"></i></div></div><div class="stat"><b>'+S.right+'</b>right answers</div><div class="stat"><b>'+S.streak+'</b>in a row</div>';
+ $('players').innerHTML=S.pl.map(function(p,i){return '<div class="pl'+(i===S.turn?' bond':'')+'"><h3>'+esc(p.name)+(i===S.turn?' <span style="font-size:.8rem;color:#D4AF37">(your turn)</span>':'')+'</h3><p>'+p.right+' right</p></div>'}).join('')}
+function ask(){
+ if(!S.deck.length)S.deck=shuffle(Q.slice());
+ var q=S.deck.pop(),opts=shuffle([1,2,3]);S.q={q:q,opts:opts};render();
+ $('phaseTitle').textContent=S.pl[S.turn].name+', your answer';
+ $('phase').innerHTML='<p style="font-size:1.15rem">'+esc(q[0])+'</p>'+opts.map(function(k){return '<button class="alt" style="display:block;width:100%;text-align:left" onclick="answer('+k+')">'+esc(q[k])+'</button>'}).join('');
+}
+var _used=false;function answer(k){if(!_used){_used=true;try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'the-quiet-engine'}}))}catch(e){}}
+ var q=S.q.q,p=S.pl[S.turn],extra=S.mode==='endless'?Math.floor(S.hour/10):0;
+ if(k===1){p.right++;S.right++;S.streak++;var mend=S.streak%3===0&&S.F<10;if(mend)S.F++;
+  say('<span class="ok">Decision '+S.hour+': '+esc(p.name)+' kept money a tool.</span> '+esc(q[1])+'.'+(mend?' Three in a row: your freedom grows (+1).':''));
+  $('phase').innerHTML='<p class="ok">Right! '+esc(q[1])+'.</p><div class="teach"><b>Why:</b> '+esc(q[5])+' <span style="font-size:.85rem">(Chapter '+q[4]+' of the book)</span></div><button onclick="next()">Next decision</button>'}
+ else{var hit=2+extra;S.F-=hit;S.streak=0;
+  say('<span class="bad">Decision '+S.hour+': freedom −'+hit+'.</span> The better answer: '+esc(q[1])+'.');
+  $('phase').innerHTML='<p class="bad">Standing −'+hit+'.</p><p>The better answer: <b>'+esc(q[1])+'</b>.</p><div class="teach"><b>Why:</b> '+esc(q[5])+' <span style="font-size:.85rem">(Chapter '+q[4]+' of the book)</span></div><button onclick="next()">Next decision</button>'}
+ render();
+}
+function next(){
+ if(S.F<=0)return finish(false);
+ S.hour++;S.turn=(S.turn+1)%S.pl.length;
+ if(S.mode==='term'&&S.hour>20){S.hour=20;return finish(true)}
+ ask();
+}
+function finish(dawn){
+ $('game').classList.add('hide');var e=$('end');e.classList.remove('hide');
+ var hours=dawn?20:S.hour-1,score=Math.min(600,S.right*10+(dawn?10:0));
+ var lesson='<div class="teach"><b>Talk it over:</b> Which answer surprised you? Pick one money decision your household will make this month. Does it buy you options, or rent them out? The free lesson plan has more questions.</div>';
+ var stats=S.right+' right answer'+(S.right===1?'':'s')+' · '+S.pl.map(function(p){return esc(p.name)+' '+p.right}).join(' · ');
+ if(S.mode==='endless'){var b=bestGet();if(S.right>b)bestSet(S.right);
+  e.innerHTML='<div class="endless"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros"><div><h2>'+esc(S.town)+' gave '+S.right+' right answer'+(S.right===1?'':'s')+' on the Endless Engine</h2><p>'+stats+' · '+(S.right>b?'A new best for this device!':'Your best so far: '+b)+'</p></div></div>'+lesson+'<div id="wend" class="hide"></div><button onclick="again()">Play again</button>';
+  return}
+ var good=hours>=10,better=hours>=15,best=dawn,tier=best?'Best':better?'Better':good?'Good':'';
+ e.innerHTML='<h2>'+esc(S.town)+': '+(dawn?'you finished the year with your freedom intact':'your freedom ran out at decision '+S.hour)+'</h2><p>'+stats+'</p><div class="tiers"><div class="tier'+(good?' won':'')+'"><b>GOOD</b><br>Decision 10.</div><div class="tier'+(better?' won':'')+'"><b>BETTER</b><br>Decision 15.</div><div class="tier'+(best?' won':'')+'"><b>BEST</b><br>All 20 decisions.</div></div><p>Household score: <b>'+score+'</b></p>'+lesson+'<div id="wend" class="hide"></div><button onclick="again()">Play again</button> <button class="alt" onclick="start(\'endless\')">Try the Endless Engine</button>';
+}
+function again(){$('end').classList.add('hide');$('setup').classList.remove('hide');0}
+</script>
+<!-- GSU site navbar on every read-site page (return-bar.js v3.0, Dec 10 2026). TO UNDO on this page: delete this line. -->
+<script src="/return-bar.js" defer></script>
+</body>
+</html>
