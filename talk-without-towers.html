@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talk Without Towers: How to Text Your Neighbors When the Cell Network Is Down | Global Sovereign University</title>
+<meta name="description" content="When wildfire or an earthquake takes out the cell towers, how do you reach your family? A free GSU lesson on license-free text mesh radios, walkie-talkies and ham radio, with the Relay the Message game.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/talk-without-towers.html">
+<!-- GSU Talk Without Towers v1.0.0, Dec 11 2026: Help Me Now lesson + game "Relay the Message" (fires gsu:tool-used "talk-without-towers"). Facts checked Dec 11 2026: Meshtastic/LoRa 915 MHz license-free in the US, default hop limit 3; Willamette Valley Mesh is a licensed-ham AREDN network (Salem). -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:22px 18px 60px}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#D4AF37}
+h1{font-family:Georgia,serif;font-size:2.3rem;color:#D4AF37;margin:6px 0}
+h2{font-family:Georgia,serif;color:#D4AF37;font-size:1.4rem;margin-bottom:8px}
+h3{font-family:Georgia,serif;font-size:1.1rem;margin:10px 0 6px}
+p{margin-bottom:8px}.sub{color:rgba(245,241,232,.85);margin-bottom:16px}
+.card{border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.teach{border-left:4px solid #C8102E;padding:10px 14px;background:rgba(200,16,46,.07);border-radius:6px;margin:10px 0;font-size:.95rem}
+.teach b{color:#D4AF37}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pl{border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:12px}
+.pl h3{color:#D4AF37;margin-top:0}
+ul{margin:0 0 8px 22px}li{margin-bottom:4px}
+button{font:inherit;font-weight:700;border-radius:10px;border:2px solid #D4AF37;background:#D4AF37;color:#000;padding:11px 18px;cursor:pointer;margin:4px 6px 4px 0}
+button.alt{background:#000;color:#D4AF37}button.small{padding:6px 10px;font-size:.85rem}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.stat{flex:1;min-width:110px;border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:8px 10px;text-align:center;font-size:.85rem}.stat b{display:block;font-size:1.3rem;color:#D4AF37}
+#board{width:100%;max-width:620px;aspect-ratio:1/1;display:block;margin:10px auto;border:1px solid rgba(212,175,55,.4);border-radius:10px;background:#050505;touch-action:manipulation;cursor:pointer}
+.tiers{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.tier{flex:1;min-width:140px;border:1px solid rgba(212,175,55,.35);border-radius:10px;padding:10px;text-align:center;font-size:.9rem}.tier.won{background:#D4AF37;color:#000}
+.endless{display:flex;gap:14px;align-items:center}.endless img{width:96px;height:96px;border-radius:50%;flex:0 0 96px}
+.ok{color:#2E8B57;font-weight:800}.bad{color:#C8102E;font-weight:800}
+.legend{font-size:.85rem;color:rgba(245,241,232,.8);text-align:center}
+.hide{display:none}a{color:#D4AF37}
+.speak{float:right;padding:6px 12px;font-size:.85rem}
+footer{margin-top:24px;font-size:.85rem;color:rgba(245,241,232,.65)}
+@media(max-width:600px){h1{font-size:1.8rem}.endless{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="eyebrow">Help Me Now · Global Sovereign University</div>
+<h1>Talk Without Towers</h1>
+<p class="sub">The power is out. The cell towers are down or jammed. Your phone says "No Service." How do you reach your family across town, or check on the neighbor down the road? This free lesson shows three ways to keep talking when the network fails, and a game that teaches how a message can hop from radio to radio until it gets through.</p>
+
+<div class="card">
+<button class="alt speak" onclick="speakEl('intro')">Listen</button>
+<h2>A word from the Chancellor</h2>
+<div id="intro">
+<p>I became a United States Navy radioman in 1970. The first lesson the Navy taught us was simple: a message that does not get through is worth nothing, so you always have a second way to send it. Most families today have one way to talk, the cell phone, and it depends on towers, power and a company far away.</p>
+<p>When wildfire smoke rolls in or the ground shakes, that one way can disappear in a minute. The good news is that a second way now costs about as much as a family dinner out, needs no license for the simplest kind, and fits in a shirt pocket. Learn it now, while the lights are on.</p>
+<p><b>Dr. Gene A Constant, DBA</b>, Founding Chancellor</p>
+</div>
+</div>
+
+<h2>Three ways to talk when the towers go dark</h2>
+<div class="grid">
+<div class="pl">
+<h3>1. Text by radio, no license</h3>
+<p>A small LoRa ("long range") radio pairs with your phone by Bluetooth. You type a text on your phone as usual, and the radio sends it over the air. No cell tower, no internet, no monthly bill.</p>
+<ul>
+<li>Free, open software: <b>Meshtastic</b> or <b>MeshCore</b>.</li>
+<li>In the United States these radios use the 915 MHz band, which needs no license.</li>
+<li>Every radio can pass a message along to the next one. That is the "mesh."</li>
+<li>Text only. No voice, no photos.</li>
+</ul>
+</div>
+<div class="pl">
+<h3>2. Walkie-talkies</h3>
+<p>Push to talk, voice only, a few miles at best.</p>
+<ul>
+<li><b>FRS</b> radios (the kind sold in pairs at the store) need no license.</li>
+<li><b>GMRS</b> radios reach farther. They need an FCC license, which has no test and covers your whole family.</li>
+<li>Agree on a channel and a check-in time before the emergency.</li>
+</ul>
+</div>
+<div class="pl">
+<h3>3. Ham (amateur) radio</h3>
+<p>The longest reach, and the people who keep communities talking in real disasters.</p>
+<ul>
+<li>Needs an FCC license, earned by passing a multiple-choice test.</li>
+<li>Local volunteers train together and help during emergencies. Around Eugene, see Eugene EmComm. Around Salem, the Willamette Valley Mesh runs a licensed ham data network.</li>
+</ul>
+</div>
+</div>
+
+<div class="teach"><b>The family plan, in four lines:</b> (1) Pick one way above and get it for every adult in the house. (2) Choose a meeting place and an out-of-town contact. (3) Agree on a radio channel and a check-in time, such as the top of every hour. (4) Practice once a month while everything works.</div>
+
+<div class="card">
+<h2>How a message hops</h2>
+<p>A pocket radio reaches a limited distance, and hills, buildings and trees cut that distance down. So the mesh works like a bucket brigade. Your radio sends the text to the nearest radio that can hear it, that radio passes it on, and so on, until it reaches the person you wrote to. Each pass is called a <b>hop</b>.</p>
+<p>Meshtastic allows <b>3 hops</b> by default, and the owner can raise it to 7. That keeps the airwaves from filling up with copies of the same message. A radio placed high, on a hill or a rooftop, can hear far more radios and often replaces two or three radios on the ground.</p>
+</div>
+
+<div class="card" id="game">
+<h2>Game: Relay the Message</h2>
+<p>Your family is at <b style="color:#2E8B57">home (H)</b>. Grandma is at the <b style="color:#D4AF37">farm (F)</b>. The towers are down. Tap empty squares to place relay radios so your text can hop from home to the farm. Each radio reaches only so far, and <b>hills</b> block the signal. Use as few radios as you can, and stay within the hop limit.</p>
+<div class="stats">
+<div class="stat"><b id="sLevel">1</b>Level</div>
+<div class="stat"><b id="sRange">3</b>Radio reach (squares)</div>
+<div class="stat"><b id="sHops">3</b>Hop limit</div>
+<div class="stat"><b id="sUsed">0</b>Radios placed</div>
+</div>
+<canvas id="board" width="620" height="620" aria-label="Relay the Message game board"></canvas>
+<p class="legend">Green H = home · Gold F = farm · Brown = hill · Gold dots = your radios · Lines show radios that can hear each other</p>
+<div style="text-align:center">
+<button onclick="send()">Send the message</button>
+<button class="alt" onclick="clearRadios()">Clear my radios</button>
+<button class="alt" onclick="newBoard()">New board</button>
+</div>
+<div id="result"></div>
+<div class="tiers">
+<div class="tier" id="tGood"><b>GOOD</b><br>The message gets through.</div>
+<div class="tier" id="tBetter"><b>BETTER</b><br>One radio more than the fewest possible.</div>
+<div class="tier" id="tBest"><b>BEST</b><br>The fewest radios possible.</div>
+</div>
+<div class="pl endless" style="margin-top:12px"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros, GSU's never-ending challenge"><div><h3>The Endless Climb</h3><p>Every Best sends you up a level. Boards grow bigger, hills multiply and radio reach shrinks. There is no last level. Your highest level on this device: <b id="sBestLevel">1</b>.</p></div></div>
+</div>
+
+<div class="card">
+<h2>Talk it over</h2>
+<ul>
+<li>Where in your neighborhood would a single radio on a rooftop help the most people? Why?</li>
+<li>If your family had only one way to reach each other tomorrow, what would it be?</li>
+<li>Who is the one neighbor you would check on first in a blackout? How would you reach them?</li>
+</ul>
+</div>
+
+<footer>Global Sovereign University is a tuition-free 501(c)(3) nonprofit. This lesson teaches general knowledge; follow the rules on your radio's label and the FCC's rules for any licensed radio. Free classes, games and the GENO tutor are at <a href="https://www.globalsovereignuniversity.org">globalsovereignuniversity.org</a>.</footer>
+</div>
+
+<script>
+function $(i){return document.getElementById(i)}
+function speakEl(id){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance($(id).innerText.replace(/\s+/g,' '));u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+var _used=false;function used(){if(!_used){_used=true;try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'talk-without-towers'}}))}catch(e){}}}
+function bestGet(){try{return +localStorage.getItem('gsu-twt-best')||1}catch(e){return 1}}
+function bestSet(v){try{localStorage.setItem('gsu-twt-best',v)}catch(e){}}
+
+var G={};
+function rnd(n){return Math.floor(Math.random()*n)}
+function key(x,y){return x+','+y}
+function blocked(a,b){ // hill on the straight line between centers?
+ var steps=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])*4);
+ for(var i=1;i<steps;i++){var t=i/steps,x=Math.round(a[0]+(b[0]-a[0])*t),y=Math.round(a[1]+(b[1]-a[1])*t);
+  if(G.hill[key(x,y)]&&!(x===a[0]&&y===a[1])&&!(x===b[0]&&y===b[1]))return true}
+ return false}
+function hears(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])<=G.range+1e-9&&!blocked(a,b)}
+function shortest(nodes){ // BFS from home to farm over given nodes; returns hops (links) or -1
+ var all=[G.home].concat(nodes,[G.farm]),dist=[0],q=[0];for(var i=1;i<all.length;i++)dist[i]=-1;
+ while(q.length){var c=q.shift();for(var j=0;j<all.length;j++)if(dist[j]<0&&hears(all[c],all[j])){dist[j]=dist[c]+1;q.push(j)}}
+ return dist[all.length-1]}
+function minRadios(){ // fewest relays using any empty square
+ var cells=[];for(var x=0;x<G.n;x++)for(var y=0;y<G.n;y++){var k=key(x,y);if(!G.hill[k]&&k!==key(G.home[0],G.home[1])&&k!==key(G.farm[0],G.farm[1]))cells.push([x,y])}
+ var links=shortest(cells);return links<0?-1:links-1}
+function setupLevel(){
+ var L=G.level;G.n=Math.min(8+Math.ceil(L/2),16);G.range=Math.max(2.4,3.6-L*0.06);G.hopLimit=Math.min(7,3+Math.floor((L-1)/3));
+ for(var tries=0;tries<400;tries++){
+  if(tries&&tries%100===0&&G.n>8)G.n--;
+  G.hill={};var hills=Math.floor(G.n*G.n*Math.min(0.08+L*0.012,0.2));
+  G.home=[rnd(2),rnd(G.n)];G.farm=[G.n-1-rnd(2),rnd(G.n)];
+  for(var h=0;h<hills;h++){var hx=1+rnd(G.n-2),hy=rnd(G.n);G.hill[key(hx,hy)]=1}
+  delete G.hill[key(G.home[0],G.home[1])];delete G.hill[key(G.farm[0],G.farm[1])];
+  G.par=minRadios();
+  if(G.par>=1&&G.par+1<=G.hopLimit)break}
+ G.radios=[];G.done=false;$('result').innerHTML='';
+ ['tGood','tBetter','tBest'].forEach(function(t){$(t).classList.remove('won')});
+ $('sLevel').textContent=L;$('sRange').textContent=G.range.toFixed(1);$('sHops').textContent=G.hopLimit;$('sUsed').textContent=0;$('sBestLevel').textContent=bestGet();
+ draw()}
+function cellPx(){return $('board').width/G.n}
+function draw(){
+ var c=$('board'),x=c.getContext('2d'),s=cellPx();x.clearRect(0,0,c.width,c.height);
+ x.strokeStyle='rgba(212,175,55,.12)';x.lineWidth=1;
+ for(var i=0;i<=G.n;i++){x.beginPath();x.moveTo(i*s,0);x.lineTo(i*s,c.height);x.stroke();x.beginPath();x.moveTo(0,i*s);x.lineTo(c.width,i*s);x.stroke()}
+ for(var k in G.hill){var p=k.split(',');x.fillStyle='#6B4A2B';x.beginPath();x.moveTo(+p[0]*s+s*.1,+p[1]*s+s*.9);x.lineTo(+p[0]*s+s*.5,+p[1]*s+s*.12);x.lineTo(+p[0]*s+s*.9,+p[1]*s+s*.9);x.closePath();x.fill()}
+ var all=[G.home].concat(G.radios,[G.farm]);
+ x.strokeStyle='rgba(212,175,55,.55)';x.lineWidth=2;
+ for(var a=0;a<all.length;a++)for(var b=a+1;b<all.length;b++)if(hears(all[a],all[b])){x.beginPath();x.moveTo(all[a][0]*s+s/2,all[a][1]*s+s/2);x.lineTo(all[b][0]*s+s/2,all[b][1]*s+s/2);x.stroke()}
+ function label(pt,txt,col){x.fillStyle=col;x.beginPath();x.arc(pt[0]*s+s/2,pt[1]*s+s/2,s*.42,0,7);x.fill();x.fillStyle='#000';x.font='bold '+Math.round(s*.5)+'px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,pt[0]*s+s/2,pt[1]*s+s/2+1)}
+ label(G.home,'H','#2E8B57');label(G.farm,'F','#D4AF37');
+ G.radios.forEach(function(r){x.fillStyle='rgba(212,175,55,.12)';x.beginPath();x.arc(r[0]*s+s/2,r[1]*s+s/2,G.range*s,0,7);x.fill();x.fillStyle='#D4AF37';x.beginPath();x.arc(r[0]*s+s/2,r[1]*s+s/2,s*.25,0,7);x.fill()})}
+$('board').addEventListener('click',function(e){
+ if(G.done)return;used();
+ var c=$('board'),r=c.getBoundingClientRect(),s=r.width/G.n,cx=Math.floor((e.clientX-r.left)/s),cy=Math.floor((e.clientY-r.top)/s),k=key(cx,cy);
+ if(cx<0||cy<0||cx>=G.n||cy>=G.n||G.hill[k]||k===key(G.home[0],G.home[1])||k===key(G.farm[0],G.farm[1]))return;
+ var i=G.radios.findIndex(function(p){return key(p[0],p[1])===k});
+ if(i>=0)G.radios.splice(i,1);else G.radios.push([cx,cy]);
+ $('sUsed').textContent=G.radios.length;draw()});
+function send(){
+ used();var links=shortest(G.radios),n=G.radios.length;
+ if(links<0){$('result').innerHTML='<p class="bad">The message did not get through.</p><div class="teach"><b>Why:</b> somewhere between home and the farm, no radio can hear the next one. Look for a gap longer than the radio reach, or a hill in the way, and add a radio there or move one around the hill.</div>';return}
+ var hops=links-1; // relays the message passes through
+ if(hops>G.hopLimit){$('result').innerHTML='<p class="bad">Too many hops: '+hops+' relays, but the limit is '+G.hopLimit+'.</p><div class="teach"><b>Why:</b> each relay is one hop, and the network drops a message after the hop limit so the air does not fill with copies. Spread your radios farther apart, up to the radio reach, so fewer relays carry the message.</div>';return}
+ G.done=true;var good=true,better=n<=G.par+1,best=n<=G.par;
+ $('tGood').classList.add('won');if(better)$('tBetter').classList.add('won');if(best)$('tBest').classList.add('won');
+ var msg='<p class="ok">Message delivered! Grandma knows you are safe.</p><p>You used '+n+' radio'+(n===1?'':'s')+'. The fewest possible on this board: '+G.par+'.</p>';
+ if(best){var nl=G.level+1;if(nl>bestGet())bestSet(nl);msg+='<div class="teach"><b>Best!</b> Every radio was placed where it did the most work, as far apart as the reach allows. On to level '+nl+'.</div><button onclick="G.level++;setupLevel()">Climb to level '+nl+'</button>'}
+ else msg+='<div class="teach"><b>Try for Best:</b> radios placed at the edge of each other\'s reach, and around hills instead of behind them, carry the message with fewer radios. The fewest is '+G.par+'.</div><button onclick="clearRadios()">Try this board again</button><button class="alt" onclick="newBoard()">New board</button>';
+ $('result').innerHTML=msg}
+function clearRadios(){G.radios=[];G.done=false;$('result').innerHTML='';['tGood','tBetter','tBest'].forEach(function(t){$(t).classList.remove('won')});$('sUsed').textContent=0;draw()}
+function newBoard(){setupLevel()}
+G.level=1;setupLevel();
+</script>
+<!-- GSU site navbar on every read-site page (return-bar.js v3.0, Dec 10 2026). TO UNDO on this page: delete this line. -->
+<script src="/return-bar.js" defer></script>
+</body>
+</html>

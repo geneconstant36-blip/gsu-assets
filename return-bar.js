@@ -1,5 +1,5 @@
 /* ============================================================
-   GSU RETURN BAR v3.0.1 (Dec 10 2026, the AEO chat; 3.0.1: the room at the top is made with an !important rule so pages that set html padding !important still move down) = THE SITE NAVBAR ON EVERY READ-SITE PAGE
+   GSU RETURN BAR v3.1.0 (3.1.0 Dec 11 2026: registers /sw.js for Offline GSU; 3.0.1 Dec 10 2026, the AEO chat; 3.0.1: the room at the top is made with an !important rule so pages that set html padding !important still move down) = THE SITE NAVBAR ON EVERY READ-SITE PAGE
    ------------------------------------------------------------
    The Chancellor, 2:21 pm: "Will you find the means of getting a navbar on the header?
    Too many of our pages coming from GitHub cuts the visitor off our website."
@@ -120,4 +120,15 @@
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+})();
+
+/* GSU OFFLINE registration (added Dec 11 2026, return-bar 3.1.0): every read-site page that
+   loads this bar also registers /sw.js, so pages a learner has opened keep working with no
+   signal. TO UNDO: delete this block (and see the TO TURN OFF note in /sw.js). */
+(function () {
+  try {
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+    }
+  } catch (e) {}
 })();

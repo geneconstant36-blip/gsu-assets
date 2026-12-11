@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You are offline | Global Sovereign University</title>
+<meta name="robots" content="noindex">
+<!-- GSU Offline v1.0.0, Dec 11 2026: shown by sw.js when a page was never saved and there is no signal -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1{font-family:Georgia,serif;font-size:2rem;color:#D4AF37;margin-bottom:10px}
+h2{font-family:Georgia,serif;color:#D4AF37;font-size:1.3rem;margin:18px 0 8px}
+p{margin-bottom:10px}a{color:#D4AF37}
+ul{list-style:none}li{border:1px solid rgba(212,175,55,.3);border-radius:10px;margin-bottom:8px}
+li a{display:block;padding:10px 14px;text-decoration:none}
+button{font:inherit;font-weight:700;border-radius:10px;border:2px solid #D4AF37;background:#D4AF37;color:#000;padding:11px 18px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>No signal right now</h1>
+<p>This page was not saved on your device yet, and there is no internet connection. Every Global Sovereign University page you open while you have a signal is saved on your device, so you can read it again with no signal.</p>
+<button onclick="location.reload()">Try again</button>
+<h2>Pages saved on this device</h2>
+<ul id="saved"><li><a href="#">Looking...</a></li></ul>
+</div>
+<script>
+(async function(){
+  var list=document.getElementById('saved'),items=[];
+  try{
+    var names=await caches.keys();
+    for(var n of names){var c=await caches.open(n);var keys=await c.keys();
+      for(var r of keys){var u=new URL(r.url);if(/\.html$|\/$/.test(u.pathname)&&!/offline\.html$/.test(u.pathname))items.push(u.pathname)}}
+  }catch(e){}
+  items=[...new Set(items)].sort();
+  list.innerHTML=items.length?items.map(function(p){var t=p.replace(/^\//,'').replace(/\.html$/,'').replace(/-/g,' ')||'home';return '<li><a href="'+p+'">'+t.charAt(0).toUpperCase()+t.slice(1)+'</a></li>'}).join(''):'<li><a href="#">None yet. Open pages while you have a signal and they will appear here.</a></li>';
+})();
+</script>
+</body>
+</html>
