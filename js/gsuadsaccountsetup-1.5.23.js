@@ -736,13 +736,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 /* GSU Reader pitch 1.0.0 (Dec 11 2026, Chancellor's request): on every /books/ page, a short box under the first visible
-   "Buy the ebook from GSU" button tells a would-be buyer that a GSU ebook opens in GSU's own free reader, Open My Book,
+   "Buy from GSU" button tells a would-be buyer that a GSU ebook opens in GSU's own free reader, Open My Book,
    and comes with the full-color PDF. Runs once per page; does nothing where no buy button is shown. */
 (function(){
   if(!/^\/books\//.test(location.pathname))return;
   function add(){
     if(document.getElementById('gsu-reader-pitch'))return true;
-    var bs=[].slice.call(document.querySelectorAll('a.w-button')).filter(function(a){return /Buy the ebook from GSU/i.test(a.textContent)&&!a.hidden&&a.offsetParent!==null;});
+    var bs=[].slice.call(document.querySelectorAll('a.gsu-store-btn, a.w-button')).filter(function(a){return /Buy (the ebook )?from GSU/i.test(a.textContent)&&!a.hidden&&a.offsetParent!==null;});
     if(!bs.length)return false;
     var d=document.createElement('div');d.id='gsu-reader-pitch';
     d.setAttribute('style','margin:14px 0 6px;padding:14px 16px;border:2px solid #D4AF37;border-radius:8px;background:#000;color:#eee;font:16px/1.5 Georgia,serif;max-width:560px');
@@ -750,7 +750,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       '<p style="margin:0 0 8px">Your GSU ebook opens the minute you buy it, in our own free reader, <b>Open My Book</b>. It reads your book aloud, makes the words bigger, and keeps it on your shelf. No app, no account.</p>'+
       '<p style="margin:0 0 10px">You also get the <b>full-color PDF</b> to keep, print or read on any computer, tablet or phone. And every dollar funds free education.</p>'+
       '<a href="/open-my-book" style="color:#D4AF37;font:700 15px Arial,sans-serif">See how Open My Book works &rarr;</a>';
-    bs[0].parentNode.insertBefore(d,bs[0].nextSibling);
+    var host=bs[0].parentNode,cs=getComputedStyle(host);if(/flex|grid/.test(cs.display)&&host.parentNode){host.parentNode.insertBefore(d,host.nextSibling);}else{host.insertBefore(d,bs[0].nextSibling);}
     return true;
   }
   var n=0,t=setInterval(function(){if(add()||++n>60)clearInterval(t);},250);
