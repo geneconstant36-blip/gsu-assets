@@ -1,0 +1,757 @@
+/* gsuadsaccountsetup 1.5.22 (Dec 11 2026, book chat) = 1.5.21 + GSU RABBIT TOUR LINKS 1.0.0 at the bottom (Talk Without Towers and Offline GSU on the Take the Campus Tour menu; the Chancellor, 12:43 pm: 'add both rabbits to the tour'). Rollback: 1.5.21. */
+/* gsuadsaccountsetup 1.5.21 (Dec 11 2026, book chat) = 1.5.20 + GSU TOUR BALANCE 1.0.0 at the bottom (Campus Tour menu columns 20/20/20/rest; the Chancellor, 11:54 am). Folded in here because the footer block cannot be rewritten from this chat; the standalone copy is js/gsu-tour-balance-1.0.0.js. Rollback: 1.5.20. */
+/* gsuadsaccountsetup 1.5.20 (Dec 10 2026) = 1.5.19 + GSU AI VISIT COUNT 1.0.0 at the bottom. */
+/* v1.5.19 Dec 10 2026: ONE ADDITION at the very bottom, nothing else changed from 1.5.18: GSU BOOK TAP COUNT 1.0.0 (every tap on a /books/<title> link counts as "book: <title>" in GSU Count). Rollback: 1.5.18. */
+/* v1.5.18 Dec 10 2026: ONE ADDITION at the very bottom, nothing else changed from 1.5.17: GSU Help Me Now tour links 1.0.0 (adds the seven Help Me Now hubs built Dec 10 to the Take the Campus Tour menu, before The Community Tool Library / The Class Bank, then numbers every stop in order).
+   v1.5.17 Dec 8 2026 (the Chancellor's single chat): ONE ADDITION at the very bottom of this file, nothing else changed from 1.5.16: GSU Tool Library links 1.0.0 - adds The Community Tool Library to the Take the Campus Tour menu just before The Class Bank (which stays last), and on /connect-trade-thrive only a band linking to the Library, its starter kit and the kids' game. Folded in here because site scripts and the footer block are at their limits. Rollback: 1.5.16. */
+/* GSU Google Ads account setup + GSU COUNT + GSU SITE REPAIRS + GENO DOCK + BOOK RAILS LIGHT + TOUR EXTRAS + 3D READ BUTTON + HOME 3D BAND + BOOK OFFER LOADER + OFFER CLICK COUNT + AMAZON + GIFT CLICK COUNT. v1.5.16 Dec 7 2026 (Ads chat).
+   v1.5.16: AMAZON + GIFT CLICK COUNT (bottom of this file). (a) A click on any link to a GSU paperback on Amazon (amazon.com/dp/...: the gsu-amz-buy / title / cover links, the 'Prefer paperback?' line, the priced Store Buttons) counts the Google Ads conversion 'Buy on Amazon click' (AW-18179257989/9e9QCM2rrscdEIXtxdxD, value 1, the Chancellor's setting) and GA4 gsu_amazon_click with the ASIN. Once per ASIN per page view. (b) A click on a giving link on /give (a[data-gsu-gift]) counts 'Gift click' (AW-18179257989/vn1ICMK2qscdEIXtxdxD, value 1) and nothing else new (the page's own GA4 event stays). Once per link per page view. Both labels created by the Chancellor Dec 7 11:18-11:25 am. Nothing else changed. Rollback: 1.5.15 (asset 6b12787b8bdf7095bf608654).
+   v1.5.15: loader -> gsu-book-offer 1.0.2 (Trades Library bundle on trades pages, email sign-up on every card); /books gold box adds the email sign-up line. Rollback: 1.5.14 (asset 6b124834905c31517f425ba1).
+   v1.5.14: 3D READ BUTTON 1.2.0 - every /books page with a free Chapter 1 gets Read Chapter 1 in 3D (gsuholo 1.4.0) and Open My Book. Rollback: 1.5.13 (asset 6b11566a678d701a5d4f6b41).
+   v1.5.13: the book-offer loader now loads gsu-book-offer-1.0.1.js (plumbing pages offer Principles of Professional Plumbing). Rollback: 1.5.12 (asset 6b113c70effd9457df82604f).
+   v1.5.12: a click on a Buy link inside the new book cards (gsu-book-offer .gsu-bo and the Exam Room Coach .offer) now counts like a store button: Google Ads conversion 'Buy from GSU click' (AW-18179257989/VUKXCKii0qkdEIXtxdxD, value = the price) and GA4 gsu_store_click with book, page and source. Once per book per page view. Rollback: 1.5.11 (asset 6b1133ab192dd34a2e4c2648).
+   v1.5.11: loads gsu-book-offer-1.0.0.js (SRI) on every page; it acts only on the Ad Grants landing pages in its own list (Gene: 'approve', Dec 3 1:13 am). Site scripts are at Webflow's 15 limit, so it rides here. Rollback: 1.5.10 (asset 6b0fc30eb2f99bf969f71b4b).
+   v1.5.10: HOME 3D BAND 1.2.0 - Gene, Dec 1 11:04 pm: "Would you please make the cheapest fix for me? Still picture" - autoplay ended to save Webflow bandwidth (about 2.4 GB a day against a 50 GB month); his picture shows with a Play button and the 1.3 MB video loads only when tapped. Rollback: 1.5.9 (asset 6b0ed1afef2e18e27e426c36). Earlier: morning (checker chat).
+   v1.5.9: Bring a Helper (Gene Dec 1: "Make it a genuine GSU feature. Place it and promote it as you deem most valuable"): TOUR EXTRAS 1.2.0 adds it as the next stop (70), linking to /before-you-sign#helper. Rollback: 1.5.8 (asset 6b0e0b3796387fe52dabd9d0).
+   v1.5.8: Farnsworth Reading (/farnsworth-reading, Gene Nov 30: "Farnsworth Reading -- Go"): TOUR EXTRAS 1.1.0 adds it as the next stop (69); 3D READ BUTTON 1.1.0 adds a second line to the gold box on both book pages, "Practice with Farnsworth Reading". Rollback: 1.5.7 (asset 6b0da9661d92dcce687ba74a).
+   v1.5.7: HOME 3D BAND 1.1.0 - Gene's EXCEPTION to the still-image rule (Nov 30: "Let's make an exception... Please let it autoplay"): the 10-second animation now plays by itself, muted and looping, with a Sound on button. Visitors whose device asks for reduced motion still get the still picture and the Play button. Rollback: 1.5.6 (asset 6b0da7b0fac75a4b12e1e4b3).
+   v1.5.6: HOME 3D BAND 1.0.1 - Gene's own Meta picture (grandmother, boy, roof frame in the pyramid) replaces the old still; a 10-second animation plays ONLY when a visitor taps Play (nothing moves on its own; still-image rule kept; video not loaded until tapped). Rollback: 1.5.5 (asset 6b0d9715a1dcf6845b10f64c).
+   v1.5.5: HOME 3D BAND 1.0.0 (last layer). The Chancellor, Nov 30: "This hologram has earned the top of the front page." On / only, a still-image band just above the "A Hand Up" hero (section.tri3). Rollback: 1.5.4 (asset 6b0d93143d8f687078892007).
+   v1.5.4: 3D READ BUTTON also on /books/the-stonemasons-discipline (its Chapter 1 read-along is in gsuholo 1.3.0). Rollback: 1.5.3 (asset 6b0d909d65dd6431ad0288b5).
+   v1.5.3: 3D READ BUTTON 1.0.0 (last layer). On /books/trades-geometry only, one gold box under the infographic: "Read Chapter 1 in 3D",
+   opening /3d-tabletop?read=trades-geometry (the 3D Read-Along in gsuholo 1.2.0). Add a book to MAP when its read-along is built.
+   Rollback: 1.5.2 (asset 6b0d8cd8542c82652e972874).
+   v1.5.2 header follows.
+   v1.5.2: TOUR EXTRAS 1.0.0 (last layer). The Chancellor, Nov 30: "Yes, the 3D on the Kitchen Table goes on the Campus Tour."
+   Appends "3D on the Kitchen Table" (/3d-tabletop) and "Teach Sam" (/teachable-agents, board F-C1) to the Take the Campus Tour
+   menu with the next free stop numbers, once, after the other tour blocks have run, unless the menu already links them.
+   Same method as the TOUR MENU EXTRAS blocks; edits nobody's embed. Rollback: 1.5.1 (asset 6b0d1e064d56cd8d8fa77753).
+   v1.5.1 header follows.
+   v1.5.1: BANDWIDTH. Webflow counted 58.5 GB for Nov 1-29 (plan includes 50 GB). The two side-rail book covers were among the
+   top files (fw-cover.webp 1.71 GB, every-way-we-speak cover 1.35 GB): full-size covers (232 KB + 184 KB) shown 176 px wide.
+   This file now runs the book rails itself with 352 px copies (53 KB + 34 KB, about 80% less) and stops the old footer copy
+   (gsu-book-rails-1.1.0.js, still in the Site Footer code) by setting window.__gsuRails before it runs (this script is not
+   deferred, the footer's is). Rails behavior unchanged. Rollback: version 1.5.0.
+   v1.5.0 notes follow. */
+
+/* ---- BOOK RAILS LIGHT = gsu-book-rails-1.1.0.js with 352 px covers (see v1.5.1 note above) ---- */
+window.__gsuRails = 1;
+try {
+/* GSU BOOK RAILS v1.1.0 · Oct 26 2026 · site-wide, loaded from the Site Footer custom code.
+   v1.1.0: NO STORE LINKS. Each book opens its own page on globalsovereignuniversity.org (where the Buy from GSU
+   button lives): Fractured Words -> /fractured-words, Every Way We Speak -> /books/every-way-we-speak. Same tab.
+   The class name is now gsbr (was gsr): AMAZON OFF 1.0.0 hides the old gsr rails because they pointed to the old store.
+   These do not, so they show again. Rollback: point the footer back at gsu-book-rails-1.0.2.js.
+   Puts two founder's books in the empty margins beside the content on wide screens:
+   LEFT  Fractured Words, Fractured Worlds   RIGHT Every Way We Speak
+   HOW IT DECIDES: it never assumes a width. As the reader scrolls it measures the real content beside the rail
+   at that moment and shows a rail only while that side has room. Each side is judged separately.
+   It hides itself near the footer, on print, on exam pages, and on each book's own pages.
+   It waits until the reader has scrolled a little. A one-line hook rotates slowly (not under prefers-reduced-motion).
+   A close button hides both rails for the rest of the visit (sessionStorage only). No tracking. */
+(function(){
+ window.__gsuRails=1;
+ var W=176,GAP=22,MINW=1280,MINH=700;
+ var P=location.pathname.replace(/\/+$/,'')||'/';
+ if(/(^|-)exam(\b|$)|\/exam/.test(P)||/[?&]norails/.test(location.search))return;
+ try{if(sessionStorage.getItem('gsuRailsOff'))return}catch(e){}
+ var BOOKS=[
+  {side:'left',id:'fw',skip:/^\/(fractured-words|two-ways-to-read)$/,
+   cover:'https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6b0d1dc236f27de7146b5965_fw-rail-352.webp',
+   title:'Fractured Words, Fractured Worlds',sub:'What Screens Do to the Reading Brain and to Empathy',
+   hooks:['Scrolling is not reading.','Screens are changing how we read, and how we feel for one another.','What is happening to the reading brain, and what you can do about it.'],
+   href:'/fractured-words',cta:'See the book'},
+  {side:'right',id:'ew',skip:/^\/(every-way-we-speak|books\/every-way-we-speak|every-way-class|every-way-\d+|language-lab)$/,
+   cover:'https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6b0d1dc2f4a59d9f5226de3f_ew-rail-352.webp',
+   title:'Every Way We Speak',sub:'Four Doors. One Language. Endless Connection.',
+   hooks:['Words are only one of ten channels.','Tone, face, space, time, silence: every one of them speaks.','Four doors to being understood, in any language.'],
+   href:'/books/every-way-we-speak',cta:'See the book'}
+ ].filter(function(b){return !b.skip.test(P)});
+ if(!BOOKS.length)return;
+ var css='.gsbr{position:fixed;top:50%;width:'+W+'px;z-index:40;box-sizing:border-box;padding:14px 14px 12px;background:rgba(10,10,14,.92);border:1px solid rgba(201,168,76,.45);color:#F5F1E8;font-family:Georgia,"Times New Roman",serif;text-align:center;opacity:0;visibility:hidden;transform:translateY(-50%) translateX(var(--gsbr-x));transition:opacity .5s ease,transform .5s ease,visibility 0s linear .5s;box-shadow:0 10px 30px rgba(0,0,0,.45)}'
+  +'.gsbr.on{opacity:1;visibility:visible;transform:translateY(-50%);transition:opacity .5s ease,transform .5s ease,visibility 0s}'
+  +'.gsbr.left{left:'+GAP+'px;--gsbr-x:-14px}.gsbr.right{right:'+GAP+'px;--gsbr-x:14px}'
+  +'.gsbr .k{font:700 9.5px/1.3 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C9A84C;margin:0 0 9px}'
+  +'.gsbr a.c{display:block;text-decoration:none;color:inherit}'
+  +'.gsbr img{display:block;width:124px;height:auto;margin:0 auto 10px;border:1px solid rgba(201,168,76,.35);transition:transform .35s ease;transform:rotate(-2deg)}'
+  +'.gsbr.right img{transform:rotate(2deg)}.gsbr a.c:hover img,.gsbr a.c:focus img{transform:rotate(0) scale(1.04)}'
+  +'.gsbr .t{font-size:14.5px;line-height:1.25;margin:0 0 4px}.gsbr .s{font-size:11.5px;line-height:1.35;color:rgba(245,241,232,.6);margin:0 0 9px}'
+  +'.gsbr .h{font-style:italic;font-size:13px;line-height:1.4;min-height:3.9em;margin:0 0 10px;color:#F5F1E8;transition:opacity .4s ease}'
+  +'.gsbr a{text-decoration:none!important}.gsbr a.c,.gsbr a.c:hover{color:#F5F1E8!important}.gsbr a.b,.gsbr a.b:hover{color:#000!important}'
+  +'.gsbr .b{display:inline-block;font:700 10.5px/1 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:9px 11px;background:#C9A84C;color:#000}'
+  +'.gsbr .f{font:10px/1.35 Arial,sans-serif;color:rgba(245,241,232,.38);margin:8px 0 0}'
+  +'.gsbr .x{position:absolute;top:3px;right:5px;background:none;border:0;color:rgba(245,241,232,.45);font:16px/1 Arial,sans-serif;cursor:pointer;padding:4px}.gsbr .x:hover{color:#C9A84C}'
+  +'@media print{.gsbr{display:none!important}}'
+  +'@media (prefers-reduced-motion:reduce){.gsbr,.gsbr img,.gsbr .h{transition:none!important}}';
+ var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ var rails=BOOKS.map(function(b){var el=document.createElement('aside');el.className='gsbr '+b.side;el.setAttribute('aria-label','Book from GSU\u2019s founder: '+b.title);
+  var tgt='';
+  el.innerHTML='<button class="x" type="button" aria-label="Hide these book notes">\u00d7</button><p class="k">From our founder</p><a class="c" href="'+b.href+'"'+tgt+'><img src="'+b.cover+'" alt="'+esc(b.title)+', book cover" width="124" height="186" loading="lazy"><p class="t">'+esc(b.title)+'</p><p class="s">'+esc(b.sub)+'</p></a><p class="h" aria-live="off">'+esc(b.hooks[0])+'</p><a class="b" href="'+b.href+'"'+tgt+'>'+b.cta+'</a>'+'<p class="f">Book sales fund GSU.</p>';
+  el.__b=b;el.__i=0;document.body.appendChild(el);
+  el.querySelector('.x').onclick=function(){try{sessionStorage.setItem('gsuRailsOff','1')}catch(e){}rails.forEach(function(r){r.remove()});off=true};
+  return el});
+ var off=false;
+ /* measure: extremes of real content, ignoring nav, footer, fixed layers, our rails and full-bleed boxes */
+ var SEL='h1,h2,h3,h4,p,li,img,figure,table,pre,blockquote,button,input,select,textarea,svg,canvas,iframe,video,label,.w-embed>div';
+ function isChrome(n){for(;n&&n!==document.body;n=n.parentElement){if(n.classList&&n.classList.contains('gsbr'))return true;var t=n.tagName;if(t==='NAV'||t==='HEADER'||t==='FOOTER')return true;var c=(n.className&&n.className.baseVal!==undefined)?n.className.baseVal:(n.className||'');if(/(^|\s)(w-nav|gn-|gsu-nav|navbar|site-footer|footer)/i.test(c))return true;var cs=getComputedStyle(n);if(cs.position==='fixed'||cs.position==='sticky')return true}return false}
+ function extents(top,bot){var vw=document.documentElement.clientWidth,L=vw,R=0,els=document.querySelectorAll(SEL),n=0;if(top==null){top=-1e9;bot=1e9}
+  for(var i=0;i<els.length;i++){var e=els[i],r=e.getBoundingClientRect();if(r.width<2||r.height<2)continue;if(r.width>vw*0.92)continue;if(r.right<0||r.left>vw)continue;if(r.bottom<top||r.top>bot)continue;
+   var cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none'||+cs.opacity===0)continue;if(isChrome(e))continue;
+   if(r.left<L)L=r.left;if(r.right>R)R=r.right;n++}
+  return{L:L,R:R,vw:vw,n:n}}
+ var room={left:false,right:false};
+ /* the rail is fixed, so the only content that matters is what is beside it RIGHT NOW: the band the rail occupies,
+    plus a margin so it fades before anything reaches it. Re-judged as the reader scrolls. */
+ function measure(){var vw=document.documentElement.clientWidth,vh=innerHeight;
+  if(vw<MINW||vh<MINH){room.left=room.right=false;return}
+  var h=0;rails.forEach(function(r){h=Math.max(h,r.offsetHeight)});h=h||340;
+  var top=vh/2-h/2-90,bot=vh/2+h/2+90,x=extents(top,bot),need=W+GAP*2;
+  if(!x.n){room.left=room.right=true;return}
+  room.left=x.L>=need;room.right=(x.vw-x.R)>=need}
+ function footerNear(){var f=document.querySelector('footer,[class*="site-footer"],[class*="footer"]'),vh=innerHeight;
+  if(f){var r=f.getBoundingClientRect();if(r.height>40&&r.top<vh-20)return true}
+  var d=document.documentElement;return d.scrollHeight-(scrollY+vh)<120}
+ function sync(){if(off)return;var engaged=scrollY>Math.min(360,innerHeight*.4),hide=footerNear();
+  rails.forEach(function(r){var ok=room[r.__b.side]&&engaged&&!hide;r.classList.toggle('on',ok);r.setAttribute('aria-hidden',ok?'false':'true')})}
+ var busy=false;function onScroll(){if(busy)return;busy=true;setTimeout(function(){busy=false;measure();sync()},140)}
+ var t;function remeasure(){clearTimeout(t);t=setTimeout(function(){measure();sync()},180)}
+ addEventListener('resize',remeasure,{passive:true});addEventListener('scroll',onScroll,{passive:true});addEventListener('load',remeasure);
+ setTimeout(remeasure,1200);setTimeout(remeasure,4000);
+ if(window.ResizeObserver){try{new ResizeObserver(remeasure).observe(document.body)}catch(e){}}
+ remeasure();
+ if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))setInterval(function(){if(off||document.hidden)return;
+  rails.forEach(function(r){if(!r.classList.contains('on'))return;var h=r.querySelector('.h'),b=r.__b;r.__i=(r.__i+1)%b.hooks.length;h.style.opacity=0;setTimeout(function(){h.textContent=b.hooks[r.__i];h.style.opacity=1},400)})},11000);
+ window.GSU_RAILS={measure:measure,room:room,extents:extents,rails:rails,BOOKS:BOOKS,sync:sync};
+})();
+
+} catch (e) {}
+/* GSU Google Ads account setup + GSU COUNT + GSU SITE REPAIRS + GENO DOCK. v1.5.0 Nov 29 2026 evening (checker chat).
+   v1.5.0: adds GENO DOCK 1.0.0 at the end of this file (full-size GENO at the bottom right, the Chancellor's order).
+   Nothing else changed from 1.4.0. Rollback: 1.4.0.
+   v1.4.0 Nov 29 2026 (checker chat).
+   v1.4.0: TOOL USE EVERYWHERE (upgrade U2). Google Ads' "Free Tool Used" conversion and the named GSU Count only fired
+   on the few tools that report themselves (The 9:47 Race, The Night Call, Read It Back, The Boneyard, the six hubs in the
+   footer's Ad Visitor Bridge). Ad landing pages such as /claim-inspector, /lateral-reader, /critical-thinking, the grade
+   math classes and the TPM classes reported NOTHING, so Google could not see that ad visitors used them. Now, on every
+   page, the THIRD button press inside the page's own tools (the Bridge's rule: one press is a look, three is use) reports
+   the tool as used, named by the page's main heading - once per page load. Site chrome is ignored (menus, footer, stars,
+   Easy Words, the word popup, book notes, Write in your language, the reading bar, open/close toggles, GENO). Inside game
+   frames the third tap counts too. A tool that reports itself first wins; nothing is counted twice. Rollback: 1.3.1.
+   v1.3.1 notes follow.
+   v1.3.1 Nov 29 2026 (checker chat).
+   v1.3.1: GSU COUNT client 1.1.0 - (a) robot and test visits (automated browsers, including every Claude's own checks)
+   are no longer counted, so the report shows real people only; (b) "any tool": the first time a visitor presses a
+   button, types in a box or touches a game on a page, that page gets one "any tool" count - so EVERY tool on the site
+   is measured, even ones that do not yet send their own name. Named tool counts are unchanged. Rollback: version 1.3.0.
+   v1.3.0: adds GSU SITE REPAIRS (bottom of this file): audit verdict items K1 (stars out of the Amazon title link),
+   K2 (no sideways scroll on phones) and K3 (no text under 7 pt). Ads and COUNT parts unchanged from 1.2.0.
+   Rollback: version 1.2.0 (6b0bbfd6b95c09906eb158d0_gsuadsaccountsetup-1.2.0.js). */
+/* GSU Google Ads account setup + GSU COUNT. v1.2.0 Nov 28 2026 (checker chat).
+   v1.2.0: adds GSU COUNT (the Chancellor: "Whatever Gets Measured Gets Done"): every page view and every tool, under its
+   own name, is counted by the Worker gsu-count (no personal data). Placed inside this registered script because the site
+   is at Webflow's 15-site-script limit. The Ads part below is unchanged from 1.1.0. Rollback: version 1.1.0 of this
+   script (6af8d437923db1a45ed99f58_gsuadsaccountsetup-1.1.0.js). */
+/* GSU Google Ads account setup (AW-18179257989). v1.1.0 Nov 14 2026.
+   v1.1.0: FREE TOOL USED tracker (Daily Brief 68, item 1; due before the Monday Nov 16 Ads session). When any GSU tool
+   fires the browser event gsu:tool-used (The 9:47 Race fires it on the first finished round; The Night Call on a finished
+   call; more tools to follow), this sends ONE Google Ads conversion per page load to AW-18179257989/GvyZCKqGyLcdEIXtxdxD
+   and one GA4 event free_tool_used with the tool's name (event.detail.tool, or the page path when the tool gives none).
+   A tool that cannot dispatch events can call window.GSU_TOOL_USED('tool name') instead. Once per page load, like the
+   GENO Tutor Open conversion in the footer, so a learner who plays ten rounds counts once.
+   v1.0.0 Sep 17 2026: replaces GSUAdsGenoConversion, which sent a conversion on every geno:open and double-counted started
+   calls. The site footer sends "GENO Tutor Open" once per page when a GENO call starts. This loads the Google tag if missing
+   and registers the Ads account, which both conversions need. Do not delete. Rollback: version 1.0.0 of this script. */
+(function(){
+  window.dataLayer = window.dataLayer || [];
+  if(typeof window.gtag!=='function'){window.gtag=function(){window.dataLayer.push(arguments);};}
+  if(!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')){
+    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=AW-18179257989';document.head.appendChild(s);
+    gtag('js', new Date());
+  }
+  gtag('config','AW-18179257989');
+
+  /* ---- FREE TOOL USED (v1.1.0) ---- */
+  var LABEL='AW-18179257989/GvyZCKqGyLcdEIXtxdxD';
+  var fired=false;
+  function toolName(d){
+    try{
+      if(d&&typeof d==='string')return d.slice(0,80);
+      if(d&&d.tool)return String(d.tool).slice(0,80);
+      if(d&&d.name)return String(d.name).slice(0,80);
+    }catch(e){}
+    return (location.pathname.replace(/\/+$/,'')||'/');
+  }
+  function used(detail){
+    if(fired)return;fired=true;
+    var name=toolName(detail);
+    try{window.GSU_TOOL_USED_LAST=name;}catch(e){}
+    try{gtag('event','conversion',{'send_to':LABEL,'value':1.0,'currency':'USD'});}catch(e){}
+    try{gtag('event','free_tool_used',{'tool':name,'page_path':location.pathname});}catch(e){}
+  }
+  function onEvt(e){used(e&&e.detail);}
+  document.addEventListener('gsu:tool-used',onEvt);
+  window.addEventListener('gsu:tool-used',onEvt);
+  window.GSU_TOOL_USED=function(name){used(name);};
+})();
+
+
+/* GSU COUNT client 1.1.0 (was 1.0.0 Nov 28) - Nov 29 2026 (checker chat). Site-wide, footer. Sends to the Worker gsu-count:
+   (1) one "view" per page load; (2) one count per TOOL per page load, for every gsu:tool-used event (window or document)
+   and every window.GSU_TOOL_USED('name') call. Each tool is counted under its own name - "Whatever Gets Measured Gets Done."
+   Sends only the tool name and the page path. No cookies, nothing personal. Uses navigator.sendBeacon (never slows a page).
+   Works beside gsuadsaccountsetup (Google Ads Free Tool Used), which it does not change. Rollback: remove this site script. */
+(function () {
+  if (window.GSUCount) return;
+  try { if (navigator.webdriver || /HeadlessChrome|Lighthouse|bot|crawl|spider/i.test(navigator.userAgent) || /[?&]gsucount=off/.test(location.search)) { window.GSUCount = { version: "1.1.0", off: true, tool: function () {} }; return; } } catch (e) {}
+  var URL_HIT = "https://gsu-count.geneconstant36.workers.dev/hit";
+  var page = (location.pathname.replace(/\/+$/, "") || "/");
+  var sent = {};
+  function send(t) {
+    try {
+      var body = JSON.stringify({ t: t, p: page });
+      if (navigator.sendBeacon) { navigator.sendBeacon(URL_HIT, new Blob([body], { type: "text/plain" })); }
+      else { fetch(URL_HIT, { method: "POST", body: body, keepalive: true, mode: "cors" }).catch(function () {}); }
+    } catch (e) {}
+  }
+  function name(d) {
+    try {
+      if (d && typeof d === "string") return d;
+      if (d && d.tool) return String(d.tool);
+      if (d && d.name) return String(d.name);
+    } catch (e) {}
+    return "tool on " + page;
+  }
+  function tool(d) {
+    var n = name(d).toLowerCase().trim().slice(0, 60);
+    if (!n || n === "view" || sent[n]) return;
+    sent[n] = 1; send(n);
+  }
+  var seenEvt = typeof WeakSet === "function" ? new WeakSet() : null;
+  function onEvt(e) { if (seenEvt) { if (seenEvt.has(e)) return; seenEvt.add(e); } tool(e && e.detail); }
+  document.addEventListener("gsu:tool-used", onEvt);
+  window.addEventListener("gsu:tool-used", onEvt);
+  function wrap() {
+    var orig = window.GSU_TOOL_USED;
+    if (orig && orig.__gsuCount) return;
+    var w = function (n) { if (!autoDone) named = true; tool(n); if (typeof orig === "function") { try { orig.apply(this, arguments); } catch (e) {} } };
+    w.__gsuCount = 1; window.GSU_TOOL_USED = w;
+  }
+  wrap();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wrap); else setTimeout(wrap, 0);
+  window.addEventListener("load", wrap);
+  var anyDone = false;
+  function anyTool(e) {
+    if (anyDone) return;
+    try {
+      var el = e.target && e.target.closest ? e.target : null;
+      if (!el) return;
+      if (el.closest(CHROME)) return;
+      var hit = el.closest("button, input, select, textarea, canvas, svg, [role=button], [onclick], label, [tabindex]");
+      if (!hit || (hit.closest("a[href]") && !hit.closest("button"))) return;
+      anyDone = true; send("any tool");
+      document.removeEventListener("pointerdown", anyTool, true); document.removeEventListener("keydown", anyTool, true);
+    } catch (x) {}
+  }
+  document.addEventListener("pointerdown", anyTool, true);
+  document.addEventListener("keydown", anyTool, true);
+  // games that run inside a frame (/play-... pages, the reading climbs): a tap into the frame moves focus to it
+  window.addEventListener("blur", function () {
+    setTimeout(function () {
+      try {
+        var f = document.activeElement;
+        if (!anyDone && f && f.tagName === "IFRAME" && !f.closest("nav, header, footer")) { anyDone = true; send("any tool"); }
+      } catch (x) {}
+    }, 0);
+  });
+  // same-site frames (srcdoc games): listen inside them too
+  function hookFrames() {
+    try {
+      var fr = document.querySelectorAll("iframe");
+      for (var i = 0; i < fr.length; i++) {
+        var d = null; try { d = fr[i].contentDocument; } catch (x) {}
+        if (d && !d.__gsuAny) { d.__gsuAny = 1; d.addEventListener("pointerdown", function () { if (!anyDone) { anyDone = true; send("any tool"); } }, true); d.addEventListener("keydown", function () { if (!anyDone) { anyDone = true; send("any tool"); } }, true); }
+      }
+    } catch (x) {}
+  }
+  window.addEventListener("load", hookFrames); [1500, 4000, 9000].forEach(function (t) { setTimeout(hookFrames, t); });
+  /* U2 auto tool-use: third press = use */
+  var CHROME = "nav, header, footer, .w-nav, .navbar, #gsu-star-strip, .ss-book, .gsu-ambient, #journey-footer, .gsbr, #gsu-dict-popup, #gsurl-panel, button.MC, #gsu-ew-btn, #gsubar, #gsu-ask-line, #gsu-progress-code, #topBtn, .gsu-ot, #gsu-bl, [aria-expanded], [id^=geno], [class*=geno], [role=dialog]";
+  var presses = 0, named = false, autoDone = false;
+  function pageTool() {
+    try {
+      var h = document.querySelector("h1");
+      var t = h ? (h.innerText || h.textContent || "").replace(/\s+/g, " ").trim() : "";
+      if (t) return t.slice(0, 60);
+    } catch (x) {}
+    return "tool on " + page;
+  }
+  function press(el, inFrame) {
+    if (autoDone || named) return;
+    try {
+      if (document.querySelector("#gsu-hh-mount, #gsu-mm-mount, #gsu-bs-mount, #gsu-pl-mount, #gsu-ts-mount, #gsu-ttd-mount")) return; /* the footer's Ad Visitor Bridge reports these six hubs */
+      if (!inFrame) {
+        if (!el || !el.closest) return;
+        var b = el.closest("button, [role=button], input[type=button], input[type=submit], input[type=range], select, canvas, .opt, .chip");
+        if (!b || b.closest(CHROME)) return;
+      }
+      presses++;
+      if (presses >= 3) { autoDone = true; if (typeof window.GSU_TOOL_USED === "function") window.GSU_TOOL_USED(pageTool()); }
+    } catch (x) {}
+  }
+  document.addEventListener("click", function (e) { press(e.target, false); }, true);
+  function noteNamed() { named = true; }
+  document.addEventListener("gsu:tool-used", noteNamed); window.addEventListener("gsu:tool-used", noteNamed);
+  function hookFramePress() {
+    try {
+      var fr = document.querySelectorAll("iframe");
+      for (var i = 0; i < fr.length; i++) {
+        var d = null; try { d = fr[i].contentDocument; } catch (x) {}
+        if (d && !d.__gsuPress) { d.__gsuPress = 1; d.addEventListener("pointerdown", function () { press(null, true); }, true); }
+      }
+    } catch (x) {}
+  }
+  window.addEventListener("load", hookFramePress); [1500, 4000, 9000].forEach(function (t) { setTimeout(hookFramePress, t); });
+  window.GSUCount = { version: "1.2.0", tool: tool };
+  send("view");
+})();
+
+/* ---- GSU SITE REPAIRS 1.0.0 - Nov 29 2026 (checker chat), audit verdict J3 items K1, K2, K3. ----
+   K1: the "Rate This Book" stars sat INSIDE the Amazon paperback link that wraps a book page's title, so a tap on a star
+       could open Amazon instead of saving the rating. The star box is moved out, just above the linked title.
+   K2: phone sideways scroll. The page can no longer be dragged sideways (overflow-x: clip), and the four pages that
+       pushed past a phone's edge now fit: /mission tier cards 2 across, /about steps stacked, /make-24-duel menus fit,
+       game title rows wrap (/concrete-masonry-game and the same title row on other trade games).
+   K3: no text under 7 pt: /writification pillar tags 9 px -> 11 px. (The 9 px menu arrows in the site header are icons, not
+       text, so they stay.)
+   Rollback: version 1.2.0 of this script. */
+(function () {
+  if (window.GSURepairs) return;
+  var path = (location.pathname.replace(/\/+$/, "") || "/").toLowerCase();
+  var css = "html{overflow-x:clip}" +
+    "@media (max-width:700px){" +
+      ".tier-section .tier-path{grid-template-columns:repeat(2,minmax(0,1fr))!important}" +
+      ".pg-ab .flow{flex-direction:column;align-items:center}.pg-ab .flow .step{flex:none;width:100%;min-width:0}.pg-ab .flow .arr{width:auto}" +
+      "#gsum24 .m-form,#gsum24 .m-row{min-width:0;max-width:100%}#gsum24 .m-row{flex-wrap:wrap}#gsum24 .m-row select{min-width:0;width:100%;max-width:100%}" +
+      ".gt{flex-wrap:wrap}.gt>.ss-book{order:3;flex:1 1 100%;min-width:0;max-width:100%}" +
+    "}";
+  if (path === "/writification" || path === "/tradification") css += ".pillar-tag{font-size:11px!important}";
+  try { var st = document.createElement("style"); st.id = "gsu-site-repairs"; st.textContent = css; (document.head || document.documentElement).appendChild(st); } catch (e) {}
+  function stars() {
+    try {
+      var list = document.querySelectorAll("#gsu-star-strip, .ss-book");
+      for (var i = 0; i < list.length; i++) {
+        var a = list[i].parentElement && list[i].parentElement.closest("a[href]");
+        if (a && a.parentNode) a.parentNode.insertBefore(list[i], a);
+      }
+    } catch (e) {}
+  }
+  stars();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", stars);
+  window.addEventListener("load", stars);
+  [800, 2000, 4000, 8000].forEach(function (t) { setTimeout(stars, t); });
+  try {
+    var mo = new MutationObserver(function () { stars(); });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+    setTimeout(function () { mo.disconnect(); }, 15000);
+  } catch (e) {}
+  window.GSURepairs = { version: "1.0.0", stars: stars };
+})();
+
+/* ---- GENO DOCK 1.0.0 - Nov 29 2026 (checker chat). The Chancellor: "REMOVE that round head from the navbar ... Bring back
+   GENO as a full-size AI tutor" who points visitors to the bottom right to talk or chat with him. GENO stands full size just
+   above the talk/chat bubble; tapping him (or his note) opens the same free voice and text chat the old navbar head opened
+   (event geno:open); he stands one layer under the chat, so the open chat covers him. Still picture only (no animation). His note shows on every desktop page; on a phone it shows on the
+   first page of a visit, for 9 seconds, then GENO alone stays. A small x tucks him away for the rest of the visit.
+   Shown only on pages that carry the chat widget. The navbar head is hidden by GENOFavicon 1.1.0 (head script).
+   Rollback: delete this block (or use site script 1.4.0). ---- */
+(function () {
+  if (window.GSUGenoDock) return;
+  window.GSUGenoDock = { version: "1.0.0" };
+  var IMG = "https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6b0ce2a88c643e38a5750d4f_geno-full-240.webp";
+  function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
+  if (ss("gsuGenoTucked") === "1") return;
+  var css = "#geno-dock{position:fixed;right:18px;bottom:104px;z-index:999;display:flex;align-items:flex-end;gap:10px;pointer-events:none;font-family:Georgia,serif}" +
+    "#geno-dock *{box-sizing:border-box}" +
+    "#geno-dock .gd-fig{pointer-events:auto;display:block;width:118px;height:182px;padding:0;border:0;background:transparent;cursor:pointer}" +
+    "#geno-dock .gd-fig img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))}" +
+    "#geno-dock .gd-fig:focus-visible{outline:3px solid #F2C14E;outline-offset:2px;border-radius:12px}" +
+    "#geno-dock .gd-note{pointer-events:auto;position:relative;max-width:230px;margin-bottom:96px;background:#000;color:#F5F1E8;border:2px solid #C9A84C;border-radius:14px;padding:12px 30px 12px 14px;font-size:16px;line-height:1.4;box-shadow:0 6px 22px rgba(0,0,0,.55);cursor:pointer;text-align:left}" +
+    "#geno-dock .gd-note b{color:#F2C14E;display:block;font-family:Arial,sans-serif;font-size:16px;margin-bottom:2px}" +
+    "#geno-dock .gd-note:after{content:'';position:absolute;right:-9px;bottom:22px;border:8px solid transparent;border-left-color:#C9A84C;border-right:0}" +
+    "#geno-dock .gd-x{pointer-events:auto;position:absolute;top:4px;right:6px;width:24px;height:24px;border:0;background:transparent;color:#C9A84C;font:bold 18px Arial,sans-serif;line-height:24px;cursor:pointer;padding:0}" +
+    "#geno-dock.gd-quiet .gd-note{display:none}" +
+    "@media (max-width:700px){#geno-dock{right:8px;bottom:96px}#geno-dock .gd-fig{width:74px;height:114px}#geno-dock .gd-note{max-width:190px;margin-bottom:58px;font-size:15px}#geno-dock .gd-note b{font-size:15px}}" +
+    "@media print{#geno-dock{display:none}}";
+  function open() { try { document.dispatchEvent(new CustomEvent("geno:open")); } catch (e) {} }
+  function build() {
+    if (document.getElementById("geno-dock")) return;
+    var st = document.createElement("style"); st.id = "geno-dock-css"; st.textContent = css; document.head.appendChild(st);
+    var d = document.createElement("div"); d.id = "geno-dock";
+    d.innerHTML = '<div class="gd-note" role="button" tabindex="0" aria-label="Talk or chat with GENO, your free AI tutor"><b>Hi, I’m GENO.</b>Your free AI tutor. Tap me to talk or chat, in your own language.<button type="button" class="gd-x" aria-label="Hide GENO for this visit">×</button></div>' +
+      '<button type="button" class="gd-fig" aria-label="Talk or chat with GENO, your free AI tutor"><img src="' + IMG + '" alt="GENO, GSU’s AI tutor, waving" width="118" height="182"></button>';
+    document.body.appendChild(d);
+    d.querySelector(".gd-fig").addEventListener("click", open);
+    var note = d.querySelector(".gd-note");
+    note.addEventListener("click", function (e) { if (e.target.closest(".gd-x")) return; open(); });
+    note.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    d.querySelector(".gd-x").addEventListener("click", function (e) { e.stopPropagation(); ss("gsuGenoTucked", "1"); d.parentNode.removeChild(d); });
+    var phone = window.matchMedia && window.matchMedia("(max-width:700px)").matches;
+    if (phone) {
+      if (ss("gsuGenoNoteSeen") === "1") d.classList.add("gd-quiet");
+      else { ss("gsuGenoNoteSeen", "1"); setTimeout(function () { d.classList.add("gd-quiet"); }, 9000); }
+    }
+  }
+  var tries = 0;
+  function wait() {
+    if (document.querySelector("elevenlabs-convai")) { build(); return; }
+    if (++tries < 20) setTimeout(wait, 500);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wait); else wait();
+})();
+
+/* ---- TOUR EXTRAS 1.2.0 (Dec 1 2026) ---- */
+(function(){
+  var ADD=[["3D on the Kitchen Table","/3d-tabletop"],["Teach Sam","/teachable-agents"],["Farnsworth Reading","/farnsworth-reading"],["Bring a Helper","/before-you-sign#helper"]];
+  function run(){
+    var li=document.querySelector("nav.gn .gn-bot li.gtm"); if(!li) return false;
+    var cols=li.querySelectorAll(".mega-col"); if(!cols.length) return false;
+    var max=0; li.querySelectorAll(".mega-col a i").forEach(function(i){var n=parseInt(i.textContent,10); if(n>max) max=n;});
+    ADD.forEach(function(x){
+      if(li.querySelector('.mega-col a[href="'+x[1]+'"]')) return; max++;
+      var a=document.createElement("a"); a.href=x[1]; a.setAttribute("role","menuitem"); a.setAttribute("aria-label","Stop "+max+": "+x[0]);
+      var i=document.createElement("i"); i.setAttribute("aria-hidden","true"); i.textContent=max; a.appendChild(i); a.appendChild(document.createTextNode(x[0]));
+      cols[cols.length-1].appendChild(a);
+    });
+    return true;
+  }
+  var n=0; function go(){ if(run()||++n>30) return; setTimeout(go,500); }
+  function start(){ setTimeout(go,2500); }
+  if(document.readyState==="complete") start(); else window.addEventListener("load",start);
+})();
+
+/* ---- 3D READ BUTTON 1.2.0 (Dec 3 2026): EVERY /books page with a free Chapter 1 (#gsu-ch1-text) gets the gold box:
+   Read Chapter 1 in 3D (/3d-tabletop?read=<slug>, gsuholo 1.4.0 reads any book) + Open My Book for buyers' EPUBs.
+   Trades Geometry and The Stonemason's Discipline keep their own wording and the Farnsworth line. Rollback: 1.1.0 in site script 1.5.13. ---- */
+(function(){
+  var MAP={"/books/trades-geometry":["trades-geometry","the spirit level, the water level, the plumb bob and the laser"],"/books/the-stonemasons-discipline":["the-stonemasons-discipline","the job-site zones, the mortar joint, the four mortar types and the retaining wall"]};
+  var p=location.pathname.replace(/\/+$/,""), mm=/^\/books\/([a-z0-9-]{2,90})$/.exec(p); if(!mm) return;
+  var slug=mm[1], m=MAP[p];
+  var B='display:inline-block;font:700 16px Arial,sans-serif;padding:12px 18px;border-radius:8px;text-decoration:none;';
+  var SEP='<p style="margin:16px 0 10px;padding-top:14px;border-top:1px solid #3a3220;font-size:18px;line-height:1.5;color:#F5F1E8">';
+  function add(){
+    if(document.getElementById("gsu-3d-read")) return true;
+    if(!document.getElementById("gsu-ch1-text")) return false;
+    var at=document.getElementById("gsu-infographic")||document.getElementById("gsu-ch1"); if(!at||!at.parentNode) return false;
+    var d=document.createElement("div"); d.id="gsu-3d-read";
+    d.style.cssText="max-width:900px;margin:18px auto;padding:16px 18px;border:1.5px solid #C9A84C;border-radius:10px;background:#000;color:#F5F1E8;font-family:Georgia,serif;text-align:center;box-sizing:border-box";
+    var h='<p style="margin:0 0 6px;color:#C9A84C;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase">New &middot; 3D Read-Along</p>'+
+      '<p style="margin:0 0 12px;font-size:18px;line-height:1.5;color:#F5F1E8">'+(m?'Hear Chapter 1 read aloud, every word lit as it is spoken, while the tools it teaches float in 3D: '+m[1]+'.':'Hear Chapter 1 read aloud, free, every word lit as it is spoken, while an open book floats in 3D.')+' Works on any phone; a clear plastic pyramid makes it float.</p>'+
+      '<a href="/3d-tabletop?read='+slug+'" style="'+B+'background:#C9A84C;color:#000">Read Chapter 1 in 3D</a>';
+    if(m) h+=SEP+'Or practice reading it yourself: hear each phrase at natural speed, say it back, and watch the pauses shrink until you read at full speed.</p>'+
+      '<a href="/farnsworth-reading?book='+m[0]+'" style="'+B+'background:#000;color:#F2C14E;border:2px solid #C9A84C">Practice with Farnsworth Reading</a>';
+    h+=SEP+'Bought the ebook? Open the EPUB file in Open My Book, free: it reads the whole book to you, lights each word, makes the letters bigger, and keeps the book on your own phone.</p>'+
+      '<a href="/open-my-book" style="'+B+'background:#000;color:#F2C14E;border:2px solid #C9A84C">Open My Book</a>'+
+      '<p style="margin:14px 0 0;font-size:15px;line-height:1.5;color:#F5F1E8"><a href="https://constantgene.gumroad.com/subscribe" target="_blank" rel="noopener" style="color:#F2C14E;text-decoration:underline">Get each new GSU book and free chapter by email</a> (free; leave any time).</p>';
+    d.innerHTML=h; at.parentNode.insertBefore(d,at.nextSibling); return true;
+  }
+  var n=0; (function go(){ if(add()||++n>20) return; setTimeout(go,300); })();
+})();
+
+/* ---- HOME 3D BAND 1.2.0 (Dec 1 2026) ---- */
+(function(){
+  var p=location.pathname.replace(/\/+$/,""); if(p!=="") return;
+  var C="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/";
+  function add(){
+    if(document.getElementById("gsu-home-3d")) return true;
+    var hero=document.querySelector("section.tri3"); if(!hero) return false;
+    var host=hero.closest(".w-embed")||hero; if(!host.parentNode) return false;
+    var d=document.createElement("section"); d.id="gsu-home-3d"; d.setAttribute("aria-label","New: 3D on the Kitchen Table");
+    d.innerHTML='<style>#gsu-home-3d{background:#000;color:#F5F1E8;border-bottom:2px solid #C9A84C;box-sizing:border-box}#gsu-home-3d *{box-sizing:border-box}'+
+      '#gsu-home-3d .w{max-width:1180px;margin:0 auto;padding:28px 20px;display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center}'+
+      '#gsu-home-3d .m{position:relative}#gsu-home-3d img,#gsu-home-3d video{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;border:1px solid #3a3220;display:block}'+
+      '#gsu-home-3d .p{position:absolute;left:12px;bottom:12px;background:#000;color:#F5F1E8;border:1.5px solid #C9A84C;border-radius:8px;padding:10px 14px;font:700 15px Arial,sans-serif;cursor:pointer}#gsu-home-3d .p span{color:#C9A84C}'+
+      '#gsu-home-3d .k{margin:0 0 8px;color:#C9A84C;font:700 13px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}'+
+      '#gsu-home-3d h2{margin:0 0 10px;font:700 clamp(30px,4vw,46px)/1.08 Georgia,serif;color:#F5F1E8}'+
+      '#gsu-home-3d p.t{margin:0 0 16px;font:400 18px/1.55 Georgia,serif;color:#F5F1E8}'+
+      '#gsu-home-3d .b{display:flex;flex-wrap:wrap;gap:10px}'+
+      '#gsu-home-3d .b a{display:inline-block;padding:13px 18px;border-radius:8px;font:700 16px Arial,sans-serif;text-decoration:none}'+
+      '#gsu-home-3d .b a.g{background:#C9A84C;color:#000}#gsu-home-3d .b a.o{border:1.5px solid #C9A84C;color:#F5F1E8}'+
+      '#gsu-home-3d .s{margin:14px 0 0;font:400 15px/1.5 Arial,sans-serif;color:#d8d2c2}#gsu-home-3d .s a{color:#C9A84C}'+
+      '@media(max-width:820px){#gsu-home-3d .w{grid-template-columns:1fr;gap:18px;padding:22px 16px}#gsu-home-3d p.t{font-size:17px}}</style>'+
+      '<div class="w"><div class="m"><img src="'+C+'6b0da762aae5d8359c413c1f_gsu-3d-kitchen-table-800.webp" srcset="'+C+'6b0da762aae5d8359c413c1f_gsu-3d-kitchen-table-800.webp 800w, '+C+'6b0da762fc81273821612f41_gsu-3d-kitchen-table-1600.webp 1600w" sizes="(max-width:820px) 100vw, 580px" width="800" height="533" alt="A grandmother and a boy watching a glowing gold roof frame float inside a clear plastic pyramid on a phone" fetchpriority="high">'+
+      '<button type="button" class="p" aria-label="Play the 10-second video"><span aria-hidden="true">&#9654;</span> Watch it work &middot; 10 sec</button></div>'+
+      '<div><p class="k">New &middot; A GSU Rabbit</p><h2>3D on the Kitchen Table</h2>'+
+      '<p class="t">Turn any phone into a floating 3D lesson with a piece of clear plastic and a strip of tape. Stairs, wall framing, the Great Pyramid and the Earth itself hang in the air, and you see a new side as you walk around the table. Free, no app, no account.</p>'+
+      '<div class="b"><a class="g" href="/3d-tabletop">Try it free</a><a class="o" href="'+C+'6b0d3816ecd5b5fbd5fe72a0_GSU-3D-Tabletop-Pyramid-Template.pdf">Print the pyramid</a></div>'+
+      '<p class="s">New: hear Chapter 1 of <a href="/3d-tabletop?read=trades-geometry">Trades Geometry</a> or <a href="/3d-tabletop?read=the-stonemasons-discipline">The Stonemason&rsquo;s Discipline</a> read aloud while the tools float in 3D.</p></div></div>';
+    host.parentNode.insertBefore(d,host);
+    var VID=C+"6b0da762fc81273821612f4f_gsu-3d-kitchen-table-10s.mp4", POS=C+"6b0da762aae5d8359c413c1f_gsu-3d-kitchen-table-800.webp";
+    function mk(auto){
+      var m=d.querySelector(".m"), v=document.createElement("video");
+      v.src=VID; v.poster=POS; v.playsInline=true; v.setAttribute("playsinline","");
+      v.setAttribute("aria-label","Video: a roof frame floats in 3D inside a clear pyramid on a phone");
+      if(auto){ v.muted=true; v.defaultMuted=true; v.setAttribute("muted",""); v.loop=true; v.autoplay=true; }
+      else { v.controls=true; }
+      m.innerHTML=""; m.appendChild(v);
+      if(auto){
+        var sb=document.createElement("button"); sb.type="button"; sb.className="p"; sb.innerHTML='<span aria-hidden="true">&#128264;</span> Sound on';
+        sb.addEventListener("click",function(){ v.muted=!v.muted; if(!v.muted){ v.currentTime=0; v.controls=true; } sb.innerHTML=v.muted?'<span aria-hidden="true">&#128264;</span> Sound on':'<span aria-hidden="true">&#128263;</span> Sound off'; var q=v.play(); if(q&&q.catch) q.catch(function(){}); });
+        m.appendChild(sb);
+      }
+      var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){ v.controls=true; });
+    }
+    var reduce=false; try{ reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+    /* 1.2.0 (Dec 1): still picture + Play for everyone; the video loads only when tapped (bandwidth). */
+    var pb=d.querySelector(".p"); if(pb) pb.addEventListener("click",function(){ mk(false); });
+    return true;
+  }
+  var n=0; (function go(){ if(add()||++n>30) return; setTimeout(go,200); })();
+})();
+
+/* ---- BOOK OFFER LOADER (1.5.11) ---- */
+(function(){try{if(document.querySelector('script[data-gsu-bo]'))return;var s=document.createElement('script');s.src='https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6b127847aec022d52d0dfbf6_gsu-book-offer-1.0.2.js';s.integrity='sha384-hIX9xLNYW7gjBSPOoD4DtSYZcTK+FWw64ryQOP/XzsL2TnC5EcoDo/diDdv+5ZPS';s.crossOrigin='anonymous';s.defer=true;s.setAttribute('data-gsu-bo','1');(document.head||document.documentElement).appendChild(s)}catch(e){}})();
+
+/* ---- OFFER CLICK COUNT (1.5.12): Buy links in .gsu-bo and #erc .offer count as 'Buy from GSU click' ---- */
+(function(){var done={};document.addEventListener('click',function(e){try{var a=e.target&&e.target.closest&&e.target.closest('.gsu-bo a[href*="gumroad.com/l/"],#erc .offer a[href*="gumroad.com/l/"]');if(!a)return;
+ var m=/\/l\/([a-z0-9-]+)/.exec(a.href);var b=m?m[1]:'unknown';if(done[b])return;done[b]=1;
+ var v=/\$(\d+\.\d\d)/.exec(a.textContent||'');v=v?parseFloat(v[1]):3.99;var src=a.closest('.gsu-bo')?'book-offer':'exam-room-coach';
+ if(typeof gtag==='function'){gtag('event','conversion',{'send_to':'AW-18179257989/VUKXCKii0qkdEIXtxdxD','value':v,'currency':'USD','transport_type':'beacon'});
+ gtag('event','gsu_store_click',{'send_to':'G-PDCY5W0CQN','book':b,'value':v,'currency':'USD','source':src,'page_path':location.pathname,'transport_type':'beacon'})}}catch(x){}},true)})();
+
+/* ---- AMAZON + GIFT CLICK COUNT (1.5.16) ---- */
+(function(){var doneA={},doneG={};document.addEventListener('click',function(e){try{var t=e.target;if(!t||!t.closest)return;
+ var g=t.closest('a[data-gsu-gift]');if(g){var k=g.getAttribute('data-gsu-gift')||'gift';if(doneG[k])return;doneG[k]=1;
+  if(typeof gtag==='function'){gtag('event','conversion',{'send_to':'AW-18179257989/vn1ICMK2qscdEIXtxdxD','value':1.0,'currency':'USD','transport_type':'beacon'});}return;}
+ var a=t.closest('a[href*="amazon.com/dp/"],a[href*="amazon.com/gp/product/"]');if(!a)return;
+ var m=/\/(?:dp|gp\/product)\/([A-Z0-9]{10})/i.exec(a.href||'');var asin=m?m[1].toUpperCase():'unknown';if(doneA[asin])return;doneA[asin]=1;
+ var src=/gsu-amz-buy/.test(a.className)?'amz-button':/gsu-amz-(title|cover)/.test(a.className)?'amz-title-cover':a.hasAttribute('data-gsu-pb')?'prefer-paperback':'other';
+ if(typeof gtag==='function'){gtag('event','conversion',{'send_to':'AW-18179257989/9e9QCM2rrscdEIXtxdxD','value':1.0,'currency':'USD','transport_type':'beacon'});
+  gtag('event','gsu_amazon_click',{'send_to':'G-PDCY5W0CQN','asin':asin,'source':src,'page_path':location.pathname,'transport_type':'beacon'});}}catch(x){}},true)})();
+
+/* GSU Tool Library links 1.0.0 (Dec 8 2026). The Chancellor, Dec 8: the Library is a Rabbit, equal to Barter;
+   put it on the Campus Tour and link it from the Barter page.
+   (1) Site-wide: adds The Community Tool Library to the "Take the Campus Tour" menu, just before The Class Bank
+       (which keeps the last place), with the next number. The Class Bank script renumbers after it.
+   (2) On /connect-trade-thrive only: a band that links to the Library, its starter kit and the kids' game.
+   Each part checks for its own output and never draws twice. No tracking, nothing stored. */
+(function(){
+var R='https://read.globalsovereignuniversity.org/';
+function addStop(){
+ var li=document.querySelector('nav.gn li.gtm');if(!li)return false;
+ var cols=li.querySelectorAll('.mega-col');if(!cols.length)return false;
+ var a=li.querySelector('a[data-gtm-tl]'),cb=li.querySelector('a[data-gtm-cb]');
+ if(!a){var nums=[].slice.call(li.querySelectorAll('.mega-col a i')).map(function(i){return parseInt(i.textContent,10)}).filter(function(v){return !isNaN(v)});
+  if(!nums.length)return false;var n=Math.max.apply(null,nums)+(cb?0:1);
+  a=document.createElement('a');a.href=R+'tool-library.html';a.setAttribute('data-gtm-tl','1');a.setAttribute('role','menuitem');
+  a.setAttribute('aria-label','Stop '+n+': The Community Tool Library');a.innerHTML='<i aria-hidden="true">'+n+'</i>The Community Tool Library'}
+ // keep it directly before The Class Bank (which stays last); with no Class Bank, keep it last
+ if(cb){if(a.nextElementSibling!==cb)cb.parentNode.insertBefore(a,cb)}
+ else{var last=cols[cols.length-1];if(last.lastElementChild!==a)last.appendChild(a)}
+ // number in menu order when another layer has not already done so
+ var stops=[].slice.call(li.querySelectorAll('.mega-col a')).filter(function(x){var i=x.querySelector('i');return i&&/^\d+$/.test(i.textContent.trim())});
+ if(stops.length){var f=parseInt(stops[0].querySelector('i').textContent,10)||1;stops.forEach(function(x,k){var i=x.querySelector('i'),v=String(f+k);if(i.textContent!==v){i.textContent=v;if(x.getAttribute('aria-label')!==null)x.setAttribute('aria-label','Stop '+v+': '+x.textContent.replace(/^\d+/,'').trim())}})}
+ return true;
+}
+function addBand(){
+ if(location.pathname.replace(/\/+$/,'')!=='/connect-trade-thrive')return true;
+ if(document.getElementById('gsu-tl-band'))return true;
+ var before=document.querySelector('section.gsu-fb')||document.querySelector('footer');if(!before)return false;
+ var css='#gsu-tl-band{background:#000;color:#F5F1E8;border-top:1px solid rgba(212,175,55,.35);border-bottom:1px solid rgba(212,175,55,.35);padding:44px 20px;font-family:Georgia,serif}'+
+ '#gsu-tl-band .w{max-width:900px;margin:0 auto;text-align:center}'+
+ '#gsu-tl-band .k{font-family:Arial,sans-serif;font-size:.74rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#D4AF37;margin:0 0 8px}'+
+ '#gsu-tl-band h2{font-size:2rem;color:#D4AF37;margin:0 0 6px;line-height:1.15}#gsu-tl-band .s{font-style:italic;font-size:1.15rem;margin:0 0 14px}'+
+ '#gsu-tl-band p{font-size:1.05rem;line-height:1.6;margin:0 auto 12px;max-width:720px}#gsu-tl-band .b{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;justify-content:center}'+
+ '#gsu-tl-band a.x{font-family:Arial,sans-serif;font-weight:800;text-decoration:none;border-radius:10px;padding:12px 16px;border:2px solid #D4AF37;color:#D4AF37}'+
+ '#gsu-tl-band a.x.g{background:#D4AF37;color:#000}#gsu-tl-band a.x.r{background:#C8102E;border-color:#C8102E;color:#fff}';
+ var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+ var d=document.createElement('section');d.id='gsu-tl-band';d.setAttribute('aria-label','The Community Tool Library');
+ d.innerHTML='<div class="w"><p class="k">Barter’s cousin · a GSU self-reliance program</p><h2>The Community Tool Library</h2><p class="s">Give one tool. Borrow many. Bring each one back better.</p>'+
+ '<p>Barter trades what you have for what you need. A tool library shares it. Your church, club, co-op or homeschool group can open one in four weeks: members join with one working tool or four hours of help, borrow for a few days, and pay no fines. The hours go in the same ledger as your barter hours. Everything you need is free.</p>'+
+ '<div class="b"><a class="x g" href="'+R+'tool-library.html">Start a Tool Library</a><a class="x" href="'+R+'tool-library-kit.html">The printable Starter Kit</a><a class="x r" href="'+R+'borrow-it.html">Kids: Borrow It, Bring It Back Better</a></div></div>';
+ before.parentNode.insertBefore(d,before);return true;
+}
+function run(){var n=0,t=setInterval(function(){addStop();addBand();if(++n>150)clearInterval(t)},200)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+
+
+/* GSU Help Me Now tour links 1.0.0 (Dec 10 2026). The Chancellor (Nov 18): new hubs go on the Campus Tour menu.
+   Adds The Official Envelope, The First 48 Hours, The Fender Bender, The Knock at the Door, The Dispute Bench,
+   The Glitch and The Medicine Cabinet just before The Community Tool Library (or The Class Bank, or last),
+   then numbers every stop in the menu in order so no number repeats. Adds each link once (data-gtm-hmn). */
+(function(){
+'use strict';
+var L=[['The Official Envelope','/the-official-envelope'],['The First 48 Hours','/the-first-48-hours'],['The Fender Bender','/the-fender-bender'],['The Knock at the Door','/the-knock-at-the-door'],['The Dispute Bench','/the-dispute-bench'],['The Glitch','/the-glitch'],['The Medicine Cabinet','/the-medicine-cabinet']];
+function tick(){
+ var li=document.querySelector('li.gtm');if(!li)return;
+ var cols=li.querySelectorAll('.mega-col');if(!cols.length)return;
+ var anchor=li.querySelector('a[data-gtm-tl]')||li.querySelector('a[data-gtm-cb]');
+ L.forEach(function(x,k){
+  var a=li.querySelector('a[data-gtm-hmn="'+k+'"]');
+  if(!a){a=document.createElement('a');a.href=x[1];a.setAttribute('data-gtm-hmn',String(k));a.setAttribute('role','menuitem');a.innerHTML='<i aria-hidden="true"></i>'+x[0]}
+  var target=anchor;
+  if(target){if(a.nextElementSibling!==(k<L.length-1?li.querySelector('a[data-gtm-hmn="'+(k+1)+'"]')||target:target))target.parentNode.insertBefore(a,target)}
+  else{var last=cols[cols.length-1];if(!a.parentNode)last.appendChild(a)}
+ });
+ var links=[].slice.call(li.querySelectorAll('.mega-col a')).filter(function(a){return a.querySelector('i')});
+ if(!links.length)return;var first=parseInt(links[0].querySelector('i').textContent,10);if(isNaN(first))first=2;
+ links.forEach(function(a,i){var n=first+i,ic=a.querySelector('i');if(ic.textContent!==String(n))ic.textContent=String(n);var t=a.textContent.replace(/^\d+/,'').trim();var lab='Stop '+n+': '+t;if(a.getAttribute('aria-label')!==lab)a.setAttribute('aria-label',lab)});
+}
+function run(){var n=0,t=setInterval(function(){try{tick()}catch(e){}if(++n>160)clearInterval(t)},200)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+
+/* ---- GSU BOOK TAP COUNT 1.0.0 - Dec 10 2026 (Chancellor 11:56 am: "Yes, make it happen.") ----
+   Every tap on a link to a GSU book page (/books/<title>) anywhere on the site is counted under that title's own name,
+   "book: <title>", with the page the visitor was on (GSU Count keeps the page). Once per title per page load.
+   New titles need no setup: the name comes from the link itself. Count only, never a Google Ads conversion.
+   Goes to GSU's own counter (Worker gsu-count, D1 gsu-counts). Rollback: site script gsuadsaccountsetup 1.5.18. */
+(function(){
+  if (window.GSU_BOOK_TAPS) return; window.GSU_BOOK_TAPS = 1;
+  function slugOf(a){
+    try{
+      var u = new URL(a.getAttribute('href'), location.href);
+      if (!/(^|\.)globalsovereignuniversity\.org$/.test(u.hostname) && u.hostname !== location.hostname) return '';
+      var m = u.pathname.match(/^\/books\/([a-z0-9-]+)\/?$/i);
+      return m ? m[1].toLowerCase() : '';
+    }catch(e){ return ''; }
+  }
+  document.addEventListener('click', function(e){
+    try{
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var s = slugOf(a); if (!s) return;
+      if (window.GSUCount && typeof GSUCount.tool === 'function') GSUCount.tool('book: ' + s);
+    }catch(x){}
+  }, true);
+})();
+
+/* ---- GSU AI VISIT COUNT 1.0.0 - Dec 10 2026 (AEO Rabbit "The Answer Ledger", Part 1: measure first) ----
+   When a visitor arrives from an AI answer engine, count "ai visit: <engine>" once, with the page they landed on.
+   How we know: (1) the landing address carries utm_source naming the engine (ChatGPT tags its citation links
+   utm_source=chatgpt.com); or (2) document.referrer is the engine's own site. Checked Dec 10 2026 against current
+   reports: chatgpt.com (older chat.openai.com), perplexity.ai, claude.ai, gemini.google.com (older bard.google.com),
+   copilot.microsoft.com (older bing.com/chat), grok.com, chat.deepseek.com, meta.ai, chat.mistral.ai, you.com, poe.com.
+   Not counted, on purpose: Google AI Overviews and AI Mode arrive as plain google.com, the same as a search click,
+   so they cannot be told apart honestly; the engines' phone apps usually send no referrer at all (those land as
+   direct visits). The count is a floor, never a ceiling.
+   Count only (GSU Count: Worker gsu-count, D1 gsu-counts), never a Google Ads conversion. No cookies, nothing
+   personal: the engine's name and the page path, that is all. Rollback: site script gsuadsaccountsetup 1.5.19. */
+(function(){
+  if (window.GSU_AI_VISIT) return; window.GSU_AI_VISIT = 1;
+  // [engine name, referrer hosts (the host or any subdomain of it), utm_source words]
+  var E = [
+    ['chatgpt',       ['chatgpt.com', 'openai.com'],                                              ['chatgpt', 'openai']],
+    ['perplexity',    ['perplexity.ai'],                                                          ['perplexity']],
+    ['claude',        ['claude.ai', 'claude.com'],                                                ['claude', 'anthropic']],
+    ['gemini',        ['gemini.google.com', 'bard.google.com'],                                   ['gemini', 'bard']],
+    ['copilot',       ['copilot.microsoft.com', 'copilot.cloud.microsoft', 'edgeservices.bing.com'], ['copilot', 'bingchat', 'bing_chat', 'bing-chat']],
+    ['grok',          ['grok.com', 'grok.x.ai'],                                                  ['grok', 'xai']],
+    ['deepseek',      ['deepseek.com'],                                                           ['deepseek']],
+    ['meta ai',       ['meta.ai'],                                                                ['meta.ai', 'metaai', 'meta_ai', 'meta-ai']],
+    ['mistral',       ['chat.mistral.ai'],                                                        ['mistral']],
+    ['you.com',       ['you.com'],                                                                ['you.com']],
+    ['poe',           ['poe.com'],                                                                ['poe.com']],
+    ['duckduckgo ai', ['duck.ai'],                                                                ['duck.ai', 'duckai']]
+  ];
+  function hostIs(h, base){ return h === base || h.slice(-(base.length + 1)) === '.' + base; }
+  function byUtm(){
+    try{
+      var v = new URLSearchParams(location.search).get('utm_source');
+      if (!v) return '';
+      v = String(v).toLowerCase();
+      for (var i = 0; i < E.length; i++) for (var j = 0; j < E[i][2].length; j++) if (v.indexOf(E[i][2][j]) !== -1) return E[i][0];
+    }catch(e){}
+    return '';
+  }
+  function byReferrer(){
+    try{
+      var r = document.referrer || '';
+      if (!r) return '';
+      if (/^android-app:\/\/com\.openai\./i.test(r)) return 'chatgpt';
+      if (/^android-app:\/\/ai\.perplexity\./i.test(r)) return 'perplexity';
+      if (/^android-app:\/\/com\.anthropic\./i.test(r)) return 'claude';
+      if (/^android-app:\/\/com\.google\.android\.apps\.bard/i.test(r)) return 'gemini';
+      if (/^android-app:\/\/com\.microsoft\.copilot/i.test(r)) return 'copilot';
+      var u = new URL(r), h = u.hostname.toLowerCase();
+      if (hostIs(h, location.hostname.toLowerCase()) || /(^|\.)globalsovereignuniversity\.org$/.test(h)) return '';
+      if (hostIs(h, 'bing.com')) return /^\/(chat|copilot)(\/|$|\?)/i.test(u.pathname) ? 'copilot' : '';
+      for (var i = 0; i < E.length; i++) for (var j = 0; j < E[i][1].length; j++) if (hostIs(h, E[i][1][j])) return E[i][0];
+    }catch(e){}
+    return '';
+  }
+  try{
+    var eng = byUtm() || byReferrer();
+    if (eng && window.GSUCount && typeof GSUCount.tool === 'function') GSUCount.tool('ai visit: ' + eng);
+  }catch(x){}
+})();
+
+/* GSU Tour Balance 1.0.0 (Dec 11 2026, the book chat). The Chancellor, 11:54 am: "Spread the numbers to be a column of 20
+   for the first three columns and the remaining buttons on the 4th column."
+   Evens out the site-wide "Take the Campus Tour" menu: columns 1, 2 and 3 hold 20 stops each, column 4 holds the rest.
+   It only MOVES the existing links between the four columns and never changes their order, so every number stays the same
+   and The Class Bank stays last. Runs after the other tour scripts add their stops (tour menu, Help Me Now links, tour stops,
+   Tool Library, Class Bank) and re-checks for 40 seconds; it does nothing when the columns are already right, so it never
+   fights them. Reads nothing, stores nothing. Loaded from the site footer code. TO UNDO: delete its script tag. */
+(function(){
+'use strict';
+var PER=20;
+function balance(){
+ var li=document.querySelector('nav.gn li.gtm');if(!li)return;
+ var cols=li.querySelectorAll('.mega-col');if(cols.length!==4)return;
+ var links=[].slice.call(li.querySelectorAll('.mega-col > a'));if(!links.length)return;
+ var want=[PER,PER,PER,Math.max(0,links.length-3*PER)],ok=true;
+ for(var c=0;c<4;c++){if(cols[c].querySelectorAll(':scope > a').length!==want[c]){ok=false;break}}
+ if(ok)return;
+ var k=0;
+ for(c=0;c<4;c++){var n=c<3?PER:links.length;for(var j=0;j<n&&k<links.length;j++,k++)cols[c].appendChild(links[k])}
+}
+function run(){var n=0,t=setInterval(function(){try{balance()}catch(e){}if(++n>200)clearInterval(t)},200)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+
+/* GSU Rabbit tour links 1.0.0 (Dec 11 2026). Adds Talk Without Towers and Offline GSU to the Take the Campus Tour menu,
+   placed just before the first Help Me Now stop in the menu, or before The Community Tool Library / The Class Bank,
+   so they never fight the Help Me Now, Tool Library or Class Bank scripts for their places. Numbers every stop in order.
+   Each link is added once (data-gtm-rab). Tour Balance (above) keeps the columns at 20/20/20/rest. */
+(function(){
+'use strict';
+var R='https://read.globalsovereignuniversity.org/';
+var L=[['Talk Without Towers',R+'talk-without-towers.html'],['Offline GSU',R+'offline.html']];
+function tick(){
+ var li=document.querySelector('li.gtm');if(!li)return;
+ if(!li.querySelectorAll('.mega-col').length)return;
+ var target=li.querySelector('a[data-gtm-hmn]')||li.querySelector('a[data-gtm-tl]')||li.querySelector('a[data-gtm-cb]');
+ var as=L.map(function(x,k){var a=li.querySelector('a[data-gtm-rab="'+k+'"]');
+  if(!a){a=document.createElement('a');a.href=x[1];a.setAttribute('data-gtm-rab',String(k));a.setAttribute('role','menuitem');a.innerHTML='<i aria-hidden="true"></i>'+x[0]}return a});
+ var ok=as.every(function(a,k){return a.parentNode&&a.nextElementSibling===(k<as.length-1?as[k+1]:target)});
+ if(!ok){if(target)as.forEach(function(a){target.parentNode.insertBefore(a,target)});else{var cols=li.querySelectorAll('.mega-col'),last=cols[cols.length-1];as.forEach(function(a){if(!a.parentNode)last.appendChild(a)})}}
+ var links=[].slice.call(li.querySelectorAll('.mega-col a')).filter(function(a){return a.querySelector('i')});
+ if(!links.length)return;var first=parseInt(links[0].querySelector('i').textContent,10);if(isNaN(first))first=2;
+ links.forEach(function(a,i){var n=first+i,ic=a.querySelector('i');if(ic.textContent!==String(n))ic.textContent=String(n);var t=a.textContent.replace(/^\d+/,'').trim();var lab='Stop '+n+': '+t;if(a.getAttribute('aria-label')!==lab)a.setAttribute('aria-label',lab)});
+}
+function run(){var n=0,t=setInterval(function(){try{tick()}catch(e){}if(++n>200)clearInterval(t)},200)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+
+/* GSU Reader pitch 1.0.1: eyebrow no longer says "Kindle" (the site Kindle scrubber hid it). 1.0.0 (Dec 11 2026, Chancellor's request): on every /books/ page, a short box under the first visible
+   "Buy from GSU" button tells a would-be buyer that a GSU ebook opens in GSU's own free reader, Open My Book,
+   and comes with the full-color PDF. Runs once per page; does nothing where no buy button is shown. */
+(function(){
+  if(!/^\/books\//.test(location.pathname))return;
+  function add(){
+    if(document.getElementById('gsu-reader-pitch'))return true;
+    var bs=[].slice.call(document.querySelectorAll('a.gsu-store-btn, a.w-button')).filter(function(a){return /Buy (the ebook )?from GSU/i.test(a.textContent)&&!a.hidden&&a.offsetParent!==null;});
+    if(!bs.length)return false;
+    var d=document.createElement('div');d.id='gsu-reader-pitch';
+    d.setAttribute('style','margin:14px 0 6px;padding:14px 16px;border:2px solid #D4AF37;border-radius:8px;background:#000;color:#eee;font:16px/1.5 Georgia,serif;max-width:560px');
+    d.innerHTML='<div style="color:#D4AF37;font:700 13px/1.3 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">Read it the minute you buy</div>'+
+      '<p style="margin:0 0 8px">Your GSU ebook opens the minute you buy it, in our own free reader, <b>Open My Book</b>. It reads your book aloud, makes the words bigger, and keeps it on your shelf. No app, no account.</p>'+
+      '<p style="margin:0 0 10px">You also get the <b>full-color PDF</b> to keep, print or read on any computer, tablet or phone. And every dollar funds free education.</p>'+
+      '<a href="/open-my-book" style="color:#D4AF37;font:700 15px Arial,sans-serif">See how Open My Book works &rarr;</a>';
+    var host=bs[0].parentNode,cs=getComputedStyle(host);if(/flex|grid/.test(cs.display)&&host.parentNode){host.parentNode.insertBefore(d,host.nextSibling);}else{host.insertBefore(d,bs[0].nextSibling);}
+    return true;
+  }
+  var n=0,t=setInterval(function(){if(add()||++n>60)clearInterval(t);},250);
+})();
