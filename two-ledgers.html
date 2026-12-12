@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- GSU Two Ledgers v1.0.0, Dec 12 2026: a legacy Rabbit by Dr. Gene A Constant. Built from the Two Ledgers Build Brief (Dec 11 2026). Fires gsu:tool-used "two-ledgers". Data stays on the learner's device (localStorage keys gsuTwoLedgers*). -->
+<title>Two Ledgers: What Counts and What Matters | Global Sovereign University</title>
+<meta name="description" content="Keep two books: one for what counts, one for what matters. A free Global Sovereign University Rabbit by Dr. Gene A Constant, with the Chaos Game.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/two-ledgers.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#eee;font:18px/1.6 Georgia,serif}
+main{max-width:820px;margin:0 auto;padding:22px 16px 60px}
+section{border-top:1px solid #D4AF37;padding:26px 0 8px}
+section:first-child{border-top:0}
+h1,h2,h3{color:#D4AF37;line-height:1.2;margin:.2em 0 .4em}
+h1{font-size:2.6rem}
+h2{font-size:1.7rem}
+h3{font-size:1.2rem}
+.eyebrow{color:#D4AF37;font:700 14px/1.4 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.sub{font-style:italic;color:#ccc;font-size:1.25rem;margin:0 0 6px}
+.by{font:15px Arial,sans-serif;color:#bbb;margin:0 0 14px}
+.small{font-size:15px;color:#aaa}
+.motto{border-left:4px solid #D4AF37;padding:6px 0 6px 14px;margin:14px 0;font-size:1.15rem}
+.motto b{color:#D4AF37}
+button,select,input{font:16px Arial,sans-serif}
+button{min-height:44px;padding:10px 16px;margin:4px 6px 4px 0;background:#D4AF37;color:#000;border:0;border-radius:6px;font-weight:700;cursor:pointer}
+button.alt{background:#000;color:#D4AF37;border:2px solid #D4AF37}
+button.red{background:#C8102E;color:#fff}
+button:disabled{opacity:.45;cursor:default}
+select,input[type=text],input[type=number],input[type=date]{min-height:44px;padding:8px 10px;background:#000;color:#eee;border:1px solid #D4AF37;border-radius:6px;max-width:100%}
+label{display:inline-block;margin:6px 10px 6px 0;font:15px Arial,sans-serif;color:#ccc}
+.row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.fact{border:1px solid #D4AF37;border-radius:8px;padding:8px 14px;min-width:130px}
+.fact b{display:block;color:#D4AF37;font:700 24px Arial,sans-serif}
+.fact span{font:14px Arial,sans-serif;color:#bbb}
+#chart{width:100%;height:auto;display:block;margin:10px 0}
+.note{border:1px solid #D4AF37;border-radius:8px;padding:10px 14px;margin:10px 0}
+.note.moment{border-color:#C8102E;box-shadow:inset 4px 0 0 #C8102E}
+table{width:100%;border-collapse:collapse;margin:10px 0}
+td:first-child{white-space:nowrap}
+th,td{border-bottom:1px solid #333;padding:8px 6px;text-align:left;vertical-align:top;font-size:16px}
+th{color:#D4AF37;font:700 14px Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+td input[type=text]{width:100%}
+tr.moment td{background:#000;box-shadow:inset 0 -2px 0 #C8102E}
+.mtxt{display:block;color:#f0c674;font-size:15px;margin-top:4px}
+canvas#chaos{width:100%;max-width:560px;aspect-ratio:1;display:block;border:1px solid #D4AF37;border-radius:8px;background:#000;margin:10px 0}
+.lvl{border:1px solid #D4AF37;border-radius:8px;padding:12px 14px;margin:12px 0}
+.lvl h3{margin:0 0 6px}
+.done{color:#D4AF37;font:700 15px Arial,sans-serif}
+.endless{display:flex;gap:14px;align-items:flex-start}
+.endless img{width:72px;height:72px;border-radius:50%;flex:none}
+.grace{display:inline-block;width:20px;height:20px;border-radius:50%;background:#D4AF37;vertical-align:middle;margin-left:6px}
+.grace.used{background:#333;border:1px solid #D4AF37}
+.choice{display:flex;flex-wrap:wrap;gap:6px}
+#card{border:3px solid #D4AF37;border-radius:10px;padding:16px;margin:14px 0}
+#card h3{margin-top:0}
+#card label{display:block;color:#D4AF37;font:700 14px Arial,sans-serif;margin:10px 0 4px}
+#card textarea{width:100%;min-height:52px;background:#000;color:#eee;border:1px solid #555;border-radius:6px;font:16px Georgia,serif;padding:8px}
+.threads{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}
+.thread{border:1px solid #D4AF37;border-radius:8px;padding:12px 14px}
+.thread h3{margin:0 0 6px}
+.thread p{margin:6px 0;font-size:16px}
+.thread .src{font-size:14px;color:#aaa}
+footer{border-top:1px solid #D4AF37;margin-top:30px;padding-top:14px;font-size:15px;color:#aaa}
+a{color:#D4AF37}
+.say{}
+@media (max-width:600px){h1{font-size:2.1rem} table.two thead{display:none} table.two tr{display:block;border:1px solid #333;border-radius:8px;margin:8px 0;padding:6px} table.two td{display:block;border:0;padding:4px 6px}}
+@media print{
+ body{background:#fff;color:#000}
+ main>*:not(#sec-card){display:none!important}
+ #sec-card>*:not(#card){display:none!important}
+ #sec-card{border:0;padding:0}
+ #card{width:4.25in;border:2px solid #b8962e;color:#000;padding:.18in;font-size:10pt}
+ #card h3{color:#000;font-size:12pt}
+ #card label{color:#000;font-size:8pt}
+ #card textarea{border:0;color:#000;background:#fff;font-size:10pt;min-height:0;resize:none;padding:0}
+ #card .noprint{display:none}
+}
+</style></head><body><main>
+
+<section id="sec-open">
+<div class="eyebrow">A GSU Rabbit</div>
+<h1>Two Ledgers</h1>
+<p class="sub">What Counts and What Matters</p>
+<p class="by">By Dr. Gene A Constant, Founding Chancellor, Global Sovereign University</p>
+<div class="say">
+<p>Some things can be counted: steps, pages, dollars, minutes.</p>
+<p>Some things matter: a kind word, a hard day you got through, a skill that finally clicked.</p>
+<p>Keep both books, and you will see your life more clearly.</p>
+</div>
+<button class="alt rd" data-sec="sec-open">Read it to me</button>
+<p class="small">"Not everything that can be counted counts, and not everything that counts can be counted." William Bruce Cameron, 1963.</p>
+</section>
+
+<section id="sec-num">
+<div class="eyebrow">The first book</div>
+<h2>The Number Ledger</h2>
+<div class="motto"><b>"Whatever Gets Measured Gets Done."</b><br><span class="small">Dr. Gene A Constant, a saying he has lived by for about fifty years.</span></div>
+<div class="say">
+<p>Pick one small thing to count. Write down one number each day. One day is a number. Many days make a pattern. Patterns tell you where you are going.</p>
+</div>
+<button class="alt rd" data-sec="sec-num">Read it to me</button>
+<div class="row">
+ <label>What I count<br><select id="thingSel">
+  <option>Pages read</option><option>Minutes practiced</option><option>Steps walked</option><option>Dollars saved</option><option>Glasses of water</option><option value="other">Something else...</option>
+ </select></label>
+ <label id="otherWrap" hidden>My own<br><input type="text" id="thingOther" maxlength="40" placeholder="What will you count?"></label>
+</div>
+<div class="row">
+ <label>Day<br><input type="date" id="dateIn"></label>
+ <label>Number<br><input type="number" id="numIn" min="0" step="any" inputmode="decimal" style="width:130px"></label>
+ <button id="addBtn">Add to my ledger</button>
+</div>
+<p id="numMsg" class="small" aria-live="polite"></p>
+<svg id="chart" viewBox="0 0 600 220" role="img" aria-label="Bar chart of your numbers by day"></svg>
+<div class="facts">
+ <div class="fact"><b id="fTotal">0</b><span>Total so far</span></div>
+ <div class="fact"><b id="fAvg">0</b><span>Average per day</span></div>
+ <div class="fact"><b id="fBest">-</b><span>Best day</span></div>
+</div>
+<p class="small">The average is the total shared out evenly across the days.</p>
+<p id="trend" class="note" hidden></p>
+<p class="small" id="storeNote">Your ledgers are kept only on this device. Nothing is sent anywhere.</p>
+<div id="resetWrap"><button class="alt" id="resetBtn">Start over</button></div>
+<div id="resetAsk" class="note" hidden>Erase both ledgers on this device? This cannot be undone. <br><button class="red" id="resetYes">Yes, erase them</button><button class="alt" id="resetNo">No, keep them</button></div>
+</section>
+
+<section id="sec-mean">
+<div class="eyebrow">The second book</div>
+<h2>The Meaning Ledger</h2>
+<div class="motto"><b>"Not everything that counts can be counted."</b><br><span class="small">William Bruce Cameron, 1963.</span></div>
+<div class="say">
+<p>For each day you counted, write one sentence: what mattered today? Then choose how much it mattered.</p>
+<p>Mathematics describes the world so well that scientists call it unreasonable. But no number can hold what it felt like to live a day. That part is yours.</p>
+</div>
+<button class="alt rd" data-sec="sec-mean">Read it to me</button>
+<p class="small">Physicist Eugene Wigner, 1960: "The Unreasonable Effectiveness of Mathematics in the Natural Sciences."</p>
+<table class="two" id="twoTable"><thead><tr><th>Day</th><th>The number</th><th>What mattered</th><th>How much</th><th></th></tr></thead><tbody></tbody></table>
+<p id="noRows" class="small">Add a number in the first book, and its day will appear here.</p>
+</section>
+
+<section id="sec-chaos">
+<div class="eyebrow">Chaos and structure</div>
+<h2>The Chaos Game</h2>
+<div class="say">
+<p>Three corners. One dot. Roll the dice and pick a corner at random. Move the dot halfway toward it, and mark the spot. Do it again, and again.</p>
+<p>Every single move is random. Yet a pattern appears: triangles inside triangles. Chaos is not the opposite of order. Order can grow out of it.</p>
+<p>A radioman learns the same lesson. In 1970, as a young Navy radioman, Dr. Constant learned to pull a clear message out of a crackle of static. The signal was there all along. You only had to learn to hear it.</p>
+</div>
+<button class="alt rd" data-sec="sec-chaos">Read it to me</button>
+<canvas id="chaos" width="560" height="560" aria-label="The Chaos Game drawing: gold dots placed by random rolls, forming a pattern or an even cloud"></canvas>
+<div class="row">
+ <button id="r1">Roll once</button><button id="r10">Roll 10</button><button id="r1000">Roll 1,000</button><button class="alt" id="rClear">Clear</button>
+</div>
+<p class="small">Rolls so far: <b id="rolls">0</b>. Rule: <span id="ruleTxt"></span></p>
+
+<h3>The rule lab</h3>
+<p class="small">Change the rule and run it. Some rules make a pattern. Some make an even cloud of noise.</p>
+<div class="row">
+ <label>Shape<br><select id="shapeSel"><option value="3">Triangle (3 corners)</option><option value="4">Square (4 corners)</option><option value="5">Pentagon (5 corners)</option></select></label>
+ <label>Jump<br><select id="jumpSel"><option value="0.5">Halfway</option><option value="0.3333333">One third of the way</option><option value="0.6666667">Two thirds of the way</option><option value="0.618">About 62% (the golden ratio)</option></select></label>
+ <label>Restriction<br><select id="restSel"><option value="0">None</option><option value="1">Never the same corner twice in a row</option></select></label>
+ <button id="runRule">Run this rule</button>
+</div>
+<p id="labMsg" class="note" hidden aria-live="polite"></p>
+
+<h3>The Trifurcation Road</h3>
+<div class="lvl" id="lvGood"><h3>Good</h3>
+ <p>Use the classic rule (triangle, halfway, no restriction). Roll at least 500 times, then answer: what shape keeps appearing inside?</p>
+ <div class="choice" id="goodQ"><button class="alt" data-a="tri" disabled>Triangles</button><button class="alt" data-a="circ" disabled>Circles</button><button class="alt" data-a="none" disabled>Nothing</button></div>
+ <p class="small" id="goodMsg" aria-live="polite">Roll 500 times on the classic rule to unlock the question.</p>
+</div>
+<div class="lvl" id="lvBetter"><h3>Better</h3>
+ <p>A square with a halfway jump makes only noise. Change ONE setting in the rule lab to bring a pattern back, then run it.</p>
+ <button id="betterStart">Set up the square</button>
+ <p class="small" id="betterMsg" aria-live="polite"></p>
+</div>
+<div class="lvl" id="lvBest"><h3>Best</h3>
+ <p>Predict before you run. For each rule, choose Pattern or Noise. Then run all three.</p>
+ <div id="bestRules"></div>
+ <button id="bestRun">Run all three</button>
+ <p class="small" id="bestMsg" aria-live="polite"></p>
+</div>
+<div class="lvl" id="lvEndless">
+ <div class="endless"><img src="https://read.globalsovereignuniversity.org/img/ouroboros-ring.jpg" width="72" height="72" alt="The Ouroboros, GSU's never-ending challenge">
+ <div><h3>The Endless Roll</h3>
+ <p class="small">The snake that eats its own tail: what goes out comes back. The road never ends.</p></div></div>
+ <p>A new rule appears. Will it make a pattern or noise? Predict, then watch. You have one grace: the first miss does not break your streak.</p>
+ <p id="endRule" style="font-weight:700;color:#D4AF37"></p>
+ <div class="choice"><button class="red" id="endP">Pattern</button><button class="red" id="endN">Noise</button><button class="alt" id="endNext" hidden>Next rule</button></div>
+ <p>Streak: <b id="streak">0</b> &nbsp; Best streak: <b id="bestStreak">0</b> &nbsp; Grace <span class="grace" id="graceDot" title="Grace"></span></p>
+ <p id="endMsg" class="note" hidden aria-live="polite"></p>
+</div>
+<div class="say" hidden><p>Failing gracefully is the one rule here. A miss never ends anything. It shows you something the hits could not.</p></div>
+</section>
+
+<section id="sec-card">
+<div class="eyebrow">Change is constant</div>
+<h2>The Change Card</h2>
+<div class="say">
+<p>Turn a week of both books into one small card you can keep. Change is constant. The card you write next week will be different. That is how you know you are growing.</p>
+</div>
+<button class="alt rd" data-sec="sec-card">Read it to me</button>
+<div id="card">
+ <h3>My Change Card</h3>
+ <label for="c1">This week I counted</label><textarea id="c1" rows="2"></textarea>
+ <label for="c2">What mattered most</label><textarea id="c2" rows="2"></textarea>
+ <label for="c3">What changed</label><textarea id="c3" rows="2"></textarea>
+ <label for="c4">What I will keep doing</label><textarea id="c4" rows="2"></textarea>
+ <p class="small">Two Ledgers, Global Sovereign University</p>
+ <div class="noprint"><button id="fillCard">Fill from my ledgers</button><button id="printCard">Print my card</button></div>
+</div>
+</section>
+
+<section id="sec-threads">
+<div class="eyebrow">Where these ideas come from</div>
+<h2>The Chancellor's Seven Threads</h2>
+<div class="say"><p>Two Ledgers grew from seven words Dr. Constant put on the table: chaos, unreasonable effectiveness, experience, meaningful, quantity and pattern, structure, and change is constant. Each one has a history. Here it is, in plain words.</p></div>
+<button class="alt rd" data-sec="sec-threads">Read it to me</button>
+<div class="threads">
+ <div class="thread"><h3>1. Quantity and Pattern</h3><p>Count one thing, day after day, and a pattern shows that no single day can show.</p><p>Dr. Constant began as a temporary clerk at JCPenney and built his camera department into one of the top ten of about 400. He counted everything. His saying: "Whatever Gets Measured Gets Done."</p></div>
+ <div class="thread"><h3>2. Unreasonable Effectiveness</h3><p>Numbers describe the world so well that it surprised even scientists. A physicist named it "unreasonable" in 1960.</p><p class="src">Eugene Wigner, "The Unreasonable Effectiveness of Mathematics in the Natural Sciences," 1960.</p></div>
+ <div class="thread"><h3>3. Experience</h3><p>A number can say you read 3 pages. It cannot say what it felt like to read them with someone you love. Your own experience is a record only you can keep.</p></div>
+ <div class="thread"><h3>4. Meaningful</h3><p>Some things that count cannot be counted. A day can have small numbers and great meaning. Only you can say what a day was worth.</p><p class="src">William Bruce Cameron, Informal Sociology, 1963.</p></div>
+ <div class="thread"><h3>5. Chaos</h3><p>In 1961, weather scientist Edward Lorenz rounded one number from .506127 to .506, and his forecast changed completely. Tiny changes can grow into big ones. Yet chaos is not the same as randomness: it has rules.</p><p class="src">Lorenz, "Deterministic Nonperiodic Flow," 1963. The "butterfly effect" came from his 1972 talk.</p></div>
+ <div class="thread"><h3>6. Structure</h3><p>The pattern in the Chaos Game is the Sierpinski triangle, named for the Polish mathematician who described it in 1915. Structure can hide inside chance, the way a message hides inside radio static.</p></div>
+ <div class="thread"><h3>7. Change Is Constant</h3><p>About 2,500 years ago the Greek thinker Heraclitus taught that everything flows: you cannot step into the same river twice. In 1942, economist Joseph Schumpeter named "creative destruction": the old is torn down so the new can be built.</p><p>Dr. Constant calls it a universe that feeds upon itself in constructive destruction. The Ouroboros, the snake that eats its own tail, is its picture.</p></div>
+ <div class="thread"><h3>The Warning Inside the Count</h3><p>Counting has a trap. In 1956, V. F. Ridgway warned that measuring can push people the wrong way. In 1975, economist Charles Goodhart made the same point, later put simply: when a measure becomes a target, it stops being a good measure.</p><p>That is why there are two books. The second one keeps the first one honest.</p><p class="src">Ridgway, "Dysfunctional Consequences of Performance Measurements," 1956. Goodhart, 1975; Marilyn Strathern, 1997.</p></div>
+ <div class="thread"><h3>The One Rule: Fail Gracefully</h3><p>Engineers build machines and networks that keep working, at least in part, even when pieces break. They call it graceful degradation. A person can do the same: bend, learn, and keep going.</p><p>"What some consider impossible, I treat as a realistic opportunity in disguise." Dr. Gene A Constant.</p></div>
+</div>
+</section>
+
+<section id="sec-close">
+<div class="say">
+<p>You kept two books today. One counted. One remembered what counted. Come back tomorrow, add one line to each, and watch both grow.</p>
+</div>
+<button class="alt rd" data-sec="sec-close">Read it to me</button>
+</section>
+
+<footer>Two Ledgers is a free Rabbit from Global Sovereign University, a tuition-free 501(c)(3) nonprofit. <a href="https://www.globalsovereignuniversity.org">globalsovereignuniversity.org</a></footer>
+</main>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var KEY='gsuTwoLedgers', store=true, S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){store=false;S=null}
+ if(!S||typeof S!=='object')S={thing:'Pages read',entries:[],bestStreak:0};
+ if(!Array.isArray(S.entries))S.entries=[];}
+function save(){if(!store)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){store=false;note()}}
+function note(){if(!store)$('storeNote').textContent='Your entries will not be saved on this device. They last only for this visit.'}
+load();
+try{localStorage.setItem(KEY+'Test','1');localStorage.removeItem(KEY+'Test')}catch(e){store=false}
+note();
+
+/* tool-used, once */
+var used=false;function toolUsed(){if(used)return;used=true;try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'two-ledgers'}}))}catch(e){}}
+
+/* ---------- read aloud ---------- */
+var synth=window.speechSynthesis, speaking=null;
+document.querySelectorAll('.rd').forEach(function(b){
+ if(!synth){b.hidden=true;return}
+ b.addEventListener('click',function(){
+  if(speaking===b){synth.cancel();speaking=null;b.textContent='Read it to me';return}
+  synth.cancel();document.querySelectorAll('.rd').forEach(function(x){x.textContent='Read it to me'});
+  var sec=$(b.dataset.sec),t='';
+  sec.querySelectorAll('h2,.say').forEach(function(n){t+=n.textContent+' '});
+  var u=new SpeechSynthesisUtterance(t.replace(/\s+/g,' ').trim());u.rate=.95;
+  u.onend=function(){speaking=null;b.textContent='Read it to me'};
+  speaking=b;b.textContent='Stop reading';synth.speak(u);
+ });
+});
+
+/* ---------- Number Ledger ---------- */
+var THINGS=['Pages read','Minutes practiced','Steps walked','Dollars saved','Glasses of water'];
+function fmt(n){return (Math.round(n*100)/100).toLocaleString()}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function niceDate(s){var p=s.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);return d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}
+function sorted(){return S.entries.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0})}
+function avg(){var e=S.entries;if(!e.length)return 0;return e.reduce(function(s,x){return s+x.n},0)/e.length}
+$('dateIn').value=today();
+if(THINGS.indexOf(S.thing)>=0){$('thingSel').value=S.thing}else{$('thingSel').value='other';$('otherWrap').hidden=false;$('thingOther').value=S.thing}
+$('thingSel').addEventListener('change',function(){
+ if(this.value==='other'){$('otherWrap').hidden=false;$('thingOther').focus();S.thing=$('thingOther').value.trim()||'My own count'}
+ else{$('otherWrap').hidden=true;S.thing=this.value}
+ save();render();});
+$('thingOther').addEventListener('input',function(){S.thing=this.value.trim()||'My own count';save();render()});
+$('addBtn').addEventListener('click',function(){
+ var d=$('dateIn').value,v=parseFloat($('numIn').value);
+ if(!d){$('numMsg').textContent='Choose a day first.';return}
+ if(isNaN(v)||v<0){$('numMsg').textContent='Type a number of zero or more.';return}
+ var ex=S.entries.find(function(x){return x.date===d});
+ if(ex){ex.n=v;$('numMsg').textContent='Updated '+niceDate(d)+'.'}
+ else{S.entries.push({date:d,n:v,m:'',w:''});$('numMsg').textContent='Added '+niceDate(d)+'.'}
+ $('numIn').value='';toolUsed();save();render();});
+$('resetBtn').addEventListener('click',function(){$('resetAsk').hidden=false;$('resetWrap').hidden=true});
+$('resetNo').addEventListener('click',function(){$('resetAsk').hidden=true;$('resetWrap').hidden=false});
+$('resetYes').addEventListener('click',function(){S.entries=[];save();$('resetAsk').hidden=true;$('resetWrap').hidden=false;render()});
+
+function trendText(){
+ var e=sorted();if(e.length<7)return null;
+ var a=(e[0].n+e[1].n+e[2].n)/3,b=(e[e.length-3].n+e[e.length-2].n+e[e.length-1].n)/3;
+ var base=Math.max(Math.abs(a),1e-9);
+ if(Math.abs(b-a)/base<=0.05)return 'Your last 3 days average about the same as your first 3: steady.';
+ if(b>a)return 'Your last 3 days average more than your first 3: you are climbing.';
+ return 'Your last 3 days average less than your first 3: a dip is part of the road.';
+}
+function drawChart(){
+ var svg=$('chart'),e=sorted().slice(-14),W=600,H=220,pad=30,ns='http://www.w3.org/2000/svg';
+ while(svg.firstChild)svg.removeChild(svg.firstChild);
+ function el(t,a,txt){var n=document.createElementNS(ns,t);for(var k in a)n.setAttribute(k,a[k]);if(txt!=null)n.textContent=txt;svg.appendChild(n);return n}
+ el('line',{x1:pad,y1:H-pad,x2:W-6,y2:H-pad,stroke:'#D4AF37','stroke-width':1});
+ if(!e.length){el('text',{x:W/2,y:H/2,fill:'#aaa','text-anchor':'middle','font-family':'Arial','font-size':16},'Your bars will appear here.');return}
+ var mx=Math.max.apply(null,e.map(function(x){return x.n}))||1,bw=(W-pad-10)/e.length;
+ e.forEach(function(x,i){var h=(H-pad-28)*x.n/mx,X=pad+i*bw+bw*.15;
+  el('rect',{x:X,y:H-pad-h,width:bw*.7,height:Math.max(h,1),fill:'#D4AF37',rx:2});
+  el('text',{x:X+bw*.35,y:H-pad-h-6,fill:'#eee','text-anchor':'middle','font-family':'Arial','font-size':14},fmt(x.n));
+  el('text',{x:X+bw*.35,y:H-10,fill:'#bbb','text-anchor':'middle','font-family':'Arial','font-size':14},e.length>8?niceDate(x.date).replace(/^\D+\s/,''):niceDate(x.date));
+ });
+ svg.setAttribute('aria-label','Bar chart of '+S.thing+': '+e.map(function(x){return niceDate(x.date)+' '+fmt(x.n)}).join(', '));
+}
+function renderTable(){
+ var tb=$('twoTable').querySelector('tbody'),e=sorted(),A=avg();tb.innerHTML='';
+ $('noRows').hidden=e.length>0;
+ e.forEach(function(x){
+  var tr=document.createElement('tr'),low=e.length>1&&x.n<A&&x.w==='a lot',high=e.length>1&&x.n>A&&x.w==='a little';
+  if(low||high)tr.className='moment';
+  var td=function(){var c=document.createElement('td');tr.appendChild(c);return c};
+  td().textContent=niceDate(x.date);
+  var c2=td();c2.textContent=fmt(x.n)+' '+S.thing.toLowerCase();
+  var c3=td(),inp=document.createElement('input');inp.type='text';inp.maxLength=160;inp.placeholder='What mattered today?';inp.value=x.m||'';inp.setAttribute('aria-label','What mattered on '+niceDate(x.date));
+  inp.addEventListener('change',function(){x.m=inp.value.trim();toolUsed();save();renderTable();});c3.appendChild(inp);
+  if(low){var s=document.createElement('span');s.className='mtxt';s.textContent='Your numbers were low that day, but it mattered a lot. Both are true. That is why we keep two books.';c3.appendChild(s)}
+  if(high){var s2=document.createElement('span');s2.className='mtxt';s2.textContent='A big number, but it did not matter much. Numbers cannot tell you what a day was worth. Only you can.';c3.appendChild(s2)}
+  var c4=td(),sel=document.createElement('select');sel.setAttribute('aria-label','How much it mattered on '+niceDate(x.date));
+  [['','Choose'],['a little','A little'],['some','Some'],['a lot','A lot']].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];sel.appendChild(op)});
+  sel.value=x.w||'';sel.addEventListener('change',function(){x.w=sel.value;toolUsed();save();renderTable()});c4.appendChild(sel);
+  var c5=td(),del=document.createElement('button');del.className='alt';del.textContent='Delete';del.setAttribute('aria-label','Delete '+niceDate(x.date));
+  del.addEventListener('click',function(){S.entries=S.entries.filter(function(y){return y!==x});save();render()});c5.appendChild(del);
+  tb.appendChild(tr);
+ });
+}
+function render(){
+ var e=S.entries,tot=e.reduce(function(s,x){return s+x.n},0);
+ $('fTotal').textContent=fmt(tot);$('fAvg').textContent=e.length?fmt(tot/e.length):'0';
+ if(e.length){var b=e.reduce(function(p,x){return x.n>p.n?x:p});$('fBest').textContent=niceDate(b.date)+': '+fmt(b.n)}else $('fBest').textContent='-';
+ var t=trendText();$('trend').hidden=!t;if(t)$('trend').textContent=t;
+ drawChart();renderTable();
+}
+render();
+
+/* ---------- Chaos Game ---------- */
+var cv=$('chaos'),cx=cv.getContext('2d'),CW=cv.width;
+var rule={n:3,j:0.5,r:0},pt=[0,0],last=-1,rolls=0;
+function corners(n){var a=[];for(var i=0;i<n;i++){var t=Math.PI/2+2*Math.PI*i/n;a.push([Math.cos(t),Math.sin(t)])}return a}
+function toPx(p){return[(p[0]+1)/2*(CW-20)+10,(1-(p[1]+1)/2)*(CW-20)+10]}
+function jumpName(j){return j===0.5?'halfway':Math.abs(j-1/3)<.01?'one third of the way':Math.abs(j-2/3)<.01?'two thirds of the way':'about 62% of the way'}
+function shapeName(n){return n===3?'triangle':n===4?'square':'pentagon'}
+function ruleName(R){return shapeName(R.n)+', jump '+jumpName(R.j)+(R.r?', never the same corner twice':', no restriction')}
+function clearCanvas(){cx.fillStyle='#000';cx.fillRect(0,0,CW,CW);var c=corners(rule.n);cx.fillStyle='#C8102E';c.forEach(function(p){var q=toPx(p);cx.beginPath();cx.arc(q[0],q[1],5,0,7);cx.fill()});pt=[0,0];last=-1;rolls=0;$('rolls').textContent='0';$('ruleTxt').textContent=ruleName(rule)}
+function pick(n,r,lastK,rnd){var k=Math.floor(rnd()*n);if(r)while(k===lastK)k=Math.floor(rnd()*n);return k}
+function roll(count){var c=corners(rule.n);cx.fillStyle='#D4AF37';
+ for(var i=0;i<count;i++){var k=pick(rule.n,rule.r,last,Math.random);last=k;pt=[pt[0]+rule.j*(c[k][0]-pt[0]),pt[1]+rule.j*(c[k][1]-pt[1])];var q=toPx(pt);cx.fillRect(q[0],q[1],count>50?1.4:3,count>50?1.4:3)}
+ rolls+=count;$('rolls').textContent=rolls.toLocaleString();toolUsed();checkGood();}
+$('r1').onclick=function(){roll(1)};$('r10').onclick=function(){roll(10)};$('r1000').onclick=function(){roll(1000)};$('rClear').onclick=clearCanvas;
+
+/* pattern or noise: run the rule, count empty cells inside the shape */
+function inPoly(x,y,P){var ins=false;for(var i=0,j=P.length-1;i<P.length;j=i++){var xi=P[i][0],yi=P[i][1],xj=P[j][0],yj=P[j][1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))ins=!ins}return ins}
+var G=64,THRESH=0.25;
+function testRule(R){var c=corners(R.n),p=[0,0],lk=-1,hit=new Uint8Array(G*G);
+ for(var i=0;i<20100;i++){var k=pick(R.n,R.r,lk,Math.random);lk=k;p=[p[0]+R.j*(c[k][0]-p[0]),p[1]+R.j*(c[k][1]-p[1])];
+  if(i>=100){var gx=Math.round((p[0]+1)/2*(G-1)),gy=Math.round((p[1]+1)/2*(G-1));gx=Math.max(0,Math.min(G-1,gx));gy=Math.max(0,Math.min(G-1,gy));hit[gy*G+gx]=1}}
+ var inside=0,empty=0;for(var y=0;y<G;y++)for(var x=0;x<G;x++){var X=-1+2*x/(G-1),Y=-1+2*y/(G-1);if(inPoly(X,Y,c)){inside++;if(!hit[y*G+x])empty++}}
+ var share=empty/inside;return{pattern:share>THRESH,share:share};}
+function drawRule(R){rule={n:R.n,j:R.j,r:R.r};clearCanvas();roll(20000)}
+function why(R,pat){return pat?'With this rule the dots jump in a way that leaves some spaces forever empty, so a pattern shows.':'With this rule the jumps overlap so much that the dots fill every space evenly, so no pattern can form.'}
+function readLab(){return{n:+$('shapeSel').value,j:+$('jumpSel').value,r:+$('restSel').value}}
+function sameRule(a,b){return a.n===b.n&&Math.abs(a.j-b.j)<.001&&a.r===b.r}
+$('runRule').onclick=function(){var R=readLab(),t=testRule(R);drawRule(R);var m=$('labMsg');m.hidden=false;
+ m.textContent=(t.pattern?'PATTERN. ':'NOISE. ')+why(R,t.pattern);checkBetter(R,t.pattern)};
+
+/* Good */
+var CLASSIC={n:3,j:0.5,r:0};
+function checkGood(){if(sameRule(rule,CLASSIC)&&rolls>=500&&!S.good){document.querySelectorAll('#goodQ button').forEach(function(b){b.disabled=false});$('goodMsg').textContent='Now answer: what shape keeps appearing inside?'}}
+document.querySelectorAll('#goodQ button').forEach(function(b){b.onclick=function(){
+ if(b.dataset.a==='tri'){S.good=1;save();$('goodMsg').innerHTML='<span class="done">GOOD reached.</span> Triangles inside triangles: the Sierpinski triangle. Every move was random, yet the shape repeats at every size.';document.querySelectorAll('#goodQ button').forEach(function(x){x.disabled=true})}
+ else $('goodMsg').textContent='Not quite, and that is fine. Look again at the drawing: what shape do the empty spaces make? Try once more.';}});
+/* Better */
+var SQUARE={n:4,j:0.5,r:0},betterOn=false;
+$('betterStart').onclick=function(){$('shapeSel').value='4';$('jumpSel').value='0.5';$('restSel').value='0';drawRule(SQUARE);betterOn=true;$('betterMsg').textContent='See the even cloud? That is noise. Now change ONE setting above and press Run this rule.';};
+function checkBetter(R,pat){if(!betterOn||S.better)return;var diff=(R.n!==4)+(Math.abs(R.j-.5)>.001)+(R.r!==0);
+ if(diff===0)return;
+ if(diff>1){$('betterMsg').textContent='You changed more than one setting. Put the others back and change just one.';return}
+ if(pat){S.better=1;save();$('betterMsg').innerHTML='<span class="done">BETTER reached.</span> One small change, and order came back. Small changes can have big results.'}
+ else $('betterMsg').textContent='Still noise. That miss tells you something: this setting is not the one. Try a different single change.';}
+/* Best */
+var BEST=[{n:5,j:0.5,r:0},{n:3,j:0.6666667,r:0},{n:3,j:0.3333333,r:0}];
+(function(){var w=$('bestRules');BEST.forEach(function(R,i){var d=document.createElement('div');d.style.margin='8px 0';
+ d.innerHTML='<b>Rule '+(i+1)+':</b> '+ruleName(R)+'<br><label><input type="radio" name="b'+i+'" value="p"> Pattern</label> <label><input type="radio" name="b'+i+'" value="n"> Noise</label>';w.appendChild(d)})})();
+$('bestRun').onclick=function(){var right=0,lines=[],missing=false;
+ BEST.forEach(function(R,i){var ch=document.querySelector('input[name=b'+i+']:checked');if(!ch){missing=true;return}
+  var t=testRule(R),ok=(ch.value==='p')===t.pattern;if(ok)right++;lines.push('Rule '+(i+1)+': '+(t.pattern?'pattern':'noise')+(ok?' (you were right).':' (a miss: '+why(R,t.pattern)+')'))});
+ if(missing){$('bestMsg').textContent='Choose Pattern or Noise for all three rules first.';return}
+ drawRule(BEST[2]);toolUsed();
+ if(right===3&&!S.best){S.best=1;save()}
+ $('bestMsg').innerHTML=(right===3?'<span class="done">BEST reached.</span> ':'You got '+right+' of 3. Fail gracefully: read why, then predict again. ')+lines.join(' ');};
+
+/* Endless Roll */
+var cur=null,streak=0,grace=true;$('bestStreak').textContent=S.bestStreak||0;
+var JUMPS=[0.5,0.3333333,0.6666667,0.618];
+function newRule(){cur={n:3+Math.floor(Math.random()*3),j:JUMPS[Math.floor(Math.random()*JUMPS.length)],r:Math.random()<.4?1:0};
+ $('endRule').textContent='Rule: '+ruleName(cur);$('endP').disabled=false;$('endN').disabled=false;$('endNext').hidden=true;$('endMsg').hidden=true}
+function answer(saidP){var t=testRule(cur),ok=saidP===t.pattern,m=$('endMsg');drawRule(cur);toolUsed();
+ $('endP').disabled=true;$('endN').disabled=true;$('endNext').hidden=false;m.hidden=false;
+ if(ok){streak++;m.textContent='Right: '+(t.pattern?'a pattern. ':'noise. ')+why(cur,t.pattern)}
+ else if(grace){grace=false;m.textContent='A miss, but your grace holds the streak. '+why(cur,t.pattern)}
+ else{m.textContent='You failed gracefully. Each miss showed you something the hits could not. Roll again. ('+why(cur,t.pattern)+')';streak=0;grace=true}
+ if(streak>(S.bestStreak||0)){S.bestStreak=streak;save()}
+ $('streak').textContent=streak;$('bestStreak').textContent=S.bestStreak||0;$('graceDot').className='grace'+(grace?'':' used');}
+$('endP').onclick=function(){answer(true)};$('endN').onclick=function(){answer(false)};$('endNext').onclick=newRule;
+clearCanvas();newRule();
+if(S.good){$('goodMsg').innerHTML='<span class="done">GOOD reached.</span>'}
+if(S.better){$('betterMsg').innerHTML='<span class="done">BETTER reached.</span>'}
+if(S.best){$('bestMsg').innerHTML='<span class="done">BEST reached.</span> Try again any time.'}
+
+/* ---------- Change Card ---------- */
+['c1','c2','c3','c4'].forEach(function(id){var v=(S.card||{})[id];if(v)$(id).value=v;$(id).addEventListener('input',function(){S.card=S.card||{};S.card[id]=$(id).value;save()})});
+$('fillCard').onclick=function(){var e=sorted(),tot=e.reduce(function(s,x){return s+x.n},0);
+ if(!e.length){$('c1').value='Nothing yet. Add a number in the first book.';return}
+ $('c1').value=S.thing+': '+fmt(tot)+' in all, over '+e.length+' day'+(e.length>1?'s':'')+'.';
+ var best=e.filter(function(x){return x.m}).sort(function(a,b){var r={'a lot':3,'some':2,'a little':1,'':0};return (r[b.w]-r[a.w])||(a.date<b.date?1:-1)})[0];
+ $('c2').value=best?best.m:'';
+ $('c3').value=trendText()||'Keep counting for 7 days to see your trend.';
+ S.card={c1:$('c1').value,c2:$('c2').value,c3:$('c3').value,c4:$('c4').value};save();toolUsed();};
+$('printCard').onclick=function(){toolUsed();window.print()};
+})();
+</script>
+</body></html>
