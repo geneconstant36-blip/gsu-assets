@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Wet Edge: A Free Interior Painting Game for 1 to 6 Players | Global Sovereign University</title>
+<meta name="description" content="Cut in the edges, then roll the wall before the wet edge dries. A free painting game from the book Interior Painting and Wall Refreshes: lap marks, the W method, sheen and prep. Good, Better and an endless Best.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/the-wet-edge.html">
+<!-- GSU game v1.0.0, Dec 12 2026. Fires gsu:tool-used "the-wet-edge") -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:22px 18px 60px}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#D4AF37}
+h1{font-family:Georgia,serif;font-size:2.3rem;color:#D4AF37;margin:6px 0}
+h2{font-family:Georgia,serif;color:#D4AF37;font-size:1.4rem;margin-bottom:8px}
+p{margin-bottom:8px}.sub{color:rgba(245,241,232,.82);margin-bottom:16px}
+.card{border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.teach{border-left:4px solid #C8102E;padding:10px 14px;background:rgba(200,16,46,.07);border-radius:6px;margin:10px 0;font-size:.95rem}
+.teach b{color:#D4AF37}
+button{font:inherit;font-weight:700;border-radius:10px;border:2px solid #D4AF37;background:#D4AF37;color:#000;padding:11px 18px;cursor:pointer;margin:4px 6px 4px 0}
+button.alt{background:#000;color:#D4AF37}button.on{outline:3px solid #F5F1E8}
+input{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid #D4AF37;background:#000;color:#F5F1E8;width:100%;margin:3px 0}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;font-weight:700}
+.stats span{color:#D4AF37}
+#wall{display:grid;gap:4px;margin:12px 0;user-select:none;touch-action:manipulation}
+.c{aspect-ratio:1/1;border-radius:6px;background:#3a3328;border:2px solid #5a4a14;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#000;font-weight:800}
+.c.edge{border-style:dashed;border-color:#D4AF37}
+.c.wet{background:#E8C77A}.c.dry{background:#C9A24C}.c.lap{background:#8a6a1f;box-shadow:inset 0 0 0 3px #C8102E}
+.c.next{outline:3px solid #F5F1E8}
+.road{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.road button{flex:1;min-width:150px}
+.ouro{display:flex;align-items:center;gap:12px;margin-top:8px}.ouro img{width:64px;height:64px;border-radius:50%}
+table{width:100%;border-collapse:collapse;margin-top:8px}td,th{border-bottom:1px solid rgba(212,175,55,.25);padding:6px;text-align:left}th{color:#D4AF37}
+a{color:#D4AF37}
+.hide{display:none}
+</style>
+</head>
+<body><div class="wrap">
+<div class="eyebrow">Free game · Interior Painting and Wall Refreshes</div>
+<h1>The Wet Edge</h1>
+<p class="sub">Cut in the edges, then roll the wall before your wet edge dries. Paint next to a dry patch and you leave a lap mark, just like on a real wall.</p>
+
+<div class="card" id="setup">
+<h2>Who is painting?</h2>
+<p>One to six painters take turns. Each painter gets one wall per round.</p>
+<div id="names"></div>
+<button class="alt" onclick="addName()">Add a painter</button>
+<h2 style="margin-top:14px">Choose your road</h2>
+<div class="road">
+<button id="rGood" onclick="pick('good')">Good<br><small>Small wall, slow drying</small></button>
+<button id="rBetter" onclick="pick('better')">Better<br><small>Bigger wall, faster drying</small></button>
+<button id="rBest" onclick="pick('best')">Best<br><small>Never ends</small></button>
+</div>
+<div class="ouro"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros, GSU's never-ending challenge"><p style="margin:0">Best is endless. Each wall dries a little faster. Three lap marks in one wall and your run ends.</p></div>
+<button onclick="start()" style="margin-top:12px">Start painting</button>
+<p id="bestline" class="sub" style="margin-top:8px"></p>
+</div>
+
+<div class="card hide" id="play">
+<div class="stats">Painter: <span id="who"></span> Wall: <span id="wallno"></span> Score: <span id="score"></span> Lap marks: <span id="laps"></span></div>
+<div class="teach" id="step"></div>
+<div id="wall"></div>
+<div class="teach" id="tip"></div>
+</div>
+
+<div class="card hide" id="over">
+<h2 id="overh">Round done</h2>
+<div id="board"></div>
+<button onclick="next()" id="nextbtn">Next painter</button>
+<button class="alt" onclick="location.reload()">New game</button>
+</div>
+
+<div class="card">
+<h2>What the game teaches</h2>
+<p><b>Cut in first.</b> The dashed squares are the edges. In the book, the brush goes along ceilings, corners and trim before the roller touches the wall.</p>
+<p><b>Keep a wet edge.</b> Every square you roll must touch a square that is still wet. Most lap marks happen because one section starts to dry before the next section is rolled into it.</p>
+<p><b>Work in a steady pattern.</b> Rolling with the W method and finishing one wall at a time keeps the edge wet from top to bottom.</p>
+<p>From <a href="https://www.globalsovereignuniversity.org/books/interior-painting-and-wall-refreshes">Interior Painting and Wall Refreshes: From Planning to a Flawless Finish</a> by Dr. Gene A Constant. More trades: <a href="https://www.globalsovereignuniversity.org/ways-to-learn-a-trade">50 Ways to Learn a Trade</a> · <a href="karaoke-trades">KARAOKE Trades</a></p>
+</div>
+</div>
+<script>
+var TIPS=['Preparation is 70 percent of success.','Cut in one wall, then roll it right away while the cut-in band is wet.','Two thin coats beat one thick coat.','Pull tape at a 45-degree angle once the paint is dry to the touch.','Higher sheens show every flaw. Prep harder for satin and semi-gloss.','Spot-prime patches so they do not flash through the finish.','Test a color in the room, morning, noon and night.','Built before 1978? Test for lead before you sand.'];
+var road='good',players=[],cur=0,round=1,state=null,timer=null,used=false;
+function el(i){return document.getElementById(i)}
+function best(){try{return +localStorage.getItem('gsuWetEdgeBest')||0}catch(e){return 0}}
+function setBest(v){try{localStorage.setItem('gsuWetEdgeBest',v)}catch(e){}}
+function addName(){var n=el('names').children.length;if(n>=6)return;var i=document.createElement('input');i.placeholder='Painter '+(n+1);i.setAttribute('aria-label','Painter '+(n+1)+' name');el('names').appendChild(i)}
+addName();
+function pick(r){road=r;['Good','Better','Best'].forEach(function(k){el('r'+k).className=(k.toLowerCase()==r?'on':'')})}
+pick('good');el('bestline').textContent=best()?('Best endless score on this device: '+best()):'';
+function cfg(){var w=round;if(road=='good')return{cols:5,rows:4,dry:7000};if(road=='better')return{cols:6,rows:5,dry:4500};return{cols:6,rows:5,dry:Math.max(1800,5000-(w-1)*350)}}
+function start(){players=[].map.call(el('names').children,function(i,k){return{name:i.value.trim()||('Painter '+(k+1)),score:0,laps:0,walls:0,alive:true}});cur=0;round=1;el('setup').classList.add('hide');begin()}
+function begin(){var c=cfg();state={c:c,cells:[],edgeLeft:0,painted:0,laps:0,score:0};el('over').classList.add('hide');el('play').classList.remove('hide');var w=el('wall');w.innerHTML='';w.style.gridTemplateColumns='repeat('+c.cols+',1fr)';
+for(var r=0;r<c.rows;r++)for(var q=0;q<c.cols;q++){var edge=(r==0||q==0||q==c.cols-1);var d=document.createElement('div');d.className='c'+(edge?' edge':'');d.setAttribute('role','button');d.setAttribute('aria-label',(edge?'edge ':'wall ')+(r+1)+','+(q+1));(function(k){d.onclick=function(){hit(k)}})(state.cells.length);w.appendChild(d);state.cells.push({r:r,q:q,edge:edge,t:0,el:d});if(edge)state.edgeLeft++}
+el('who').textContent=players[cur].name;el('wallno').textContent=round;el('tip').innerHTML='<b>Tip:</b> '+TIPS[(round+cur)%TIPS.length];show();clearInterval(timer);timer=setInterval(tick,200)}
+function now(){return Date.now()}
+function wet(x){return x.t&&now()-x.t<state.c.dry}
+function nbrs(x){return state.cells.filter(function(y){return Math.abs(y.r-x.r)+Math.abs(y.q-x.q)==1})}
+function hit(k){var x=state.cells[k];if(x.t)return;if(!used){used=true;try{document.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'the-wet-edge'}}))}catch(e){}}
+if(!x.edge&&state.edgeLeft>0){el('step').innerHTML='<b>Cut in first.</b> Brush the dashed edge squares before you roll the open wall.';return}
+var ns=nbrs(x),painted=ns.filter(function(y){return y.t}),anyWet=painted.some(wet);
+x.t=now();state.painted++;if(x.edge)state.edgeLeft--;
+if(painted.length&&!anyWet){state.laps++;x.el.classList.add('lap');state.score-=5;el('step').innerHTML='<b>Lap mark!</b> You rolled into paint that had already dried.'}else{state.score+=10}
+show();if(state.painted==state.cells.length||(road=='best'&&state.laps>=3))finish()}
+function tick(){state.cells.forEach(function(x){if(x.t){x.el.classList.toggle('wet',wet(x));x.el.classList.toggle('dry',!wet(x))}})}
+function show(){el('score').textContent=state.score;el('laps').textContent=state.laps;if(state.edgeLeft>0&&!state.laps)el('step').innerHTML='<b>Step 1: cut in.</b> Brush the '+state.edgeLeft+' dashed edge squares.';else if(state.edgeLeft==0&&state.painted<state.cells.length&&!/Lap/.test(el('step').innerHTML))el('step').innerHTML='<b>Step 2: roll.</b> Every new square must touch a wet one.'}
+function finish(){clearInterval(timer);var p=players[cur],clean=state.laps==0;if(clean)state.score+=25;p.score+=state.score;p.laps+=state.laps;p.walls++;
+if(road=='best'&&state.laps>=3)p.alive=false;if(road=='best'&&p.score>best())setBest(p.score);
+el('play').classList.add('hide');el('over').classList.remove('hide');el('overh').textContent=p.name+(clean?': a clean wall! +25':': wall done, '+state.laps+' lap mark'+(state.laps==1?'':'s'));
+var rows=players.map(function(z){return '<tr><td>'+z.name.replace(/</g,'&lt;')+'</td><td>'+z.score+'</td><td>'+z.walls+'</td><td>'+z.laps+'</td><td>'+(z.alive?'':'out')+'</td></tr>'}).join('');
+el('board').innerHTML='<table><tr><th>Painter</th><th>Score</th><th>Walls</th><th>Lap marks</th><th></th></tr>'+rows+'</table>';
+var more=road=='best'?players.some(function(z){return z.alive}):!(cur==players.length-1&&round>=(road=='good'?2:3));el('nextbtn').classList.toggle('hide',!more)}
+function next(){do{cur++;if(cur>=players.length){cur=0;round++}}while(!players[cur].alive);begin()}
+</script>
+</body>
+</html>
