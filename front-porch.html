@@ -91,7 +91,7 @@ document.addEventListener('gsu:tool-used',function(e){if(window.__gsuTU)return;w
  <button class="small" onclick="size('')" aria-label="Normal letters">A</button>
  <button class="small" onclick="size('t2')" aria-label="Bigger letters" style="font-size:1.1rem">A+</button>
  <button class="small" onclick="size('t3')" aria-label="Biggest letters" style="font-size:1.3rem">A++</button>
- <span style="margin-left:10px">Every section has a <b>Read it to me</b> button. Your own device does the reading, in the voice it already has.</span>
+ <span style="margin-left:10px">Every section has a <b>Read it to me</b> button. You will hear Dr. Constant read it to you in his own voice. Press it again to stop.</span>
 </div>
 
 <h2>What brings you to the porch today?</h2>
@@ -341,7 +341,10 @@ function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localSto
 function size(c){document.documentElement.className=c;store('gsuPorchSize',c)}
 (function(){var c=store('gsuPorchSize');if(c)document.documentElement.className=c})();
 var used=false;function track(){if(!used){used=true;try{document.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'front-porch'}}))}catch(e){}}}
-function say(id){try{var s=window.speechSynthesis;if(s.speaking){s.cancel();return}var u=new SpeechSynthesisUtterance(el(id).innerText);u.rate=.9;s.speak(u);track()}catch(e){alert('Your device does not offer read-aloud in this browser.')}}
+var SAY_REC=['t-safe','t-sharp','t-close','t-doctor','t-learn','t-purpose','t-library','poem1','poem2','poem3','poem4','poem5','t-host'],sayA=null,sayId=null;
+function bestVoice(){try{var v=speechSynthesis.getVoices().filter(function(x){return /^en/i.test(x.lang)});var pref=[/natural/i,/neural/i,/premium|enhanced/i,/google us english/i,/samantha|alex|daniel/i];for(var i=0;i<pref.length;i++){for(var j=0;j<v.length;j++)if(pref[i].test(v[j].name))return v[j]}return v[0]||null}catch(e){return null}}
+function sayDevice(id){var s=window.speechSynthesis;var u=new SpeechSynthesisUtterance(el(id).innerText);u.rate=.9;var bv=bestVoice();if(bv)u.voice=bv;s.speak(u)}
+function say(id){try{if(sayA){var same=(sayId===id);sayA.pause();sayA=null;sayId=null;if(same)return}if(window.speechSynthesis&&speechSynthesis.speaking){speechSynthesis.cancel();return}track();if(SAY_REC.indexOf(id)>-1){var gc=document.getElementById('gsu-choir-player');document.querySelectorAll('audio').forEach(function(a){a.pause()});sayA=new Audio('audio/porch/say/porch-'+id+'.mp3');sayId=id;sayA.onended=function(){sayA=null;sayId=null};sayA.play().catch(function(){sayA=null;sayId=null;sayDevice(id)});return}sayDevice(id)}catch(e){alert('Your device does not offer read-aloud in this browser.')}}
 function esc(t){return String(t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 
 /* ---------- quiz engine: Scam or Real? and Porch Trivia ---------- */
