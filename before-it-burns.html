@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Before It Burns: a free game for The Burning Library | Global Sovereign University</title>
+<meta name="description" content="Before It Burns, a free game for one to six players from The Burning Library: choose the question that saves the most of an elder's library, and keep it safe, before the fire spreads.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/before-it-burns.html">
+<!-- GSU game v1.0.0, Dec 13 2026. Book: The Burning Library. Fires gsu:tool-used "before-it-burns". -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18179257989"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-18179257989');
+document.addEventListener('gsu:tool-used',function(){if(window.__gsuTU)return;window.__gsuTU=1;try{gtag('event','conversion',{send_to:'AW-18179257989/GvyZCKqGyLcdEIXtxdxD'})}catch(x){}});</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 60px}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#D4AF37}
+h1{font-family:Georgia,serif;color:#D4AF37;font-size:2.2rem;line-height:1.2;margin:6px 0 8px}
+h2{font-family:Georgia,serif;color:#D4AF37;font-size:1.35rem;margin:14px 0 8px}
+p{margin-bottom:10px}.sub{color:rgba(245,241,232,.85)}a{color:#D4AF37}
+button{font:inherit;font-weight:700;border-radius:12px;border:2px solid #D4AF37;background:#111;color:#F5F1E8;padding:11px 16px;cursor:pointer;min-height:50px}
+button:hover,button:focus{background:#2a2310;outline:3px solid #C8102E;outline-offset:2px}
+button.gold{background:#D4AF37;color:#000}button.sel{background:#D4AF37;color:#000}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;align-items:center}
+.ouro{width:40px;height:40px;border-radius:50%;vertical-align:middle}
+.box{border:2px solid #D4AF37;border-radius:16px;padding:18px;margin:14px 0}
+.req{background:#111;border-left:6px solid #C8102E;border-radius:10px;padding:14px 16px;font-size:1.1rem}
+.req b{color:#D4AF37}
+.elders{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}
+.elder{text-align:left;border:2px solid rgba(212,175,55,.5);border-radius:12px;padding:12px;background:#0b0b0b;min-height:0;font-weight:400}
+.elder b{display:block;font-family:Georgia,serif;color:#D4AF37;font-size:1.1rem}
+.elder.sel{border-color:#D4AF37;background:#2a2310;color:#F5F1E8}
+.tag{display:inline-block;font-size:.8rem;border:1px solid #D4AF37;border-radius:20px;padding:1px 8px;margin:3px 4px 0 0}
+.places{display:flex;flex-wrap:wrap;gap:8px}
+.score{color:#D4AF37;font-weight:700}
+.fb{border-radius:10px;padding:12px 14px;margin-top:12px}.fb.ok{border:2px solid #2E8B57}.fb.no{border:2px solid #C8102E}
+.players input{font:inherit;padding:8px;border-radius:8px;border:1px solid #D4AF37;background:#0e0e0e;color:#F5F1E8;width:150px;margin:4px}
+table{border-collapse:collapse;width:100%;margin-top:8px}td,th{border-bottom:1px solid #333;padding:6px;text-align:left}
+.lib{font-size:1.4rem;letter-spacing:4px}.fire{color:#C8102E;font-weight:700}.q{display:block;width:100%;text-align:left;font-weight:400;margin:6px 0}.q.sel{background:#D4AF37;color:#000}
+.small{font-size:.85rem;color:rgba(245,241,232,.75)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="eyebrow">The game for The Burning Library</p>
+<h1>Before It Burns</h1>
+<p>When an old man dies, a library burns to the ground. In this game each elder is a library, and you get one visit. Choose the question that opens the most shelves, then choose how to keep what you hear. A good visit saves a library. A wasted one lets the fire spread.</p>
+<p class="sub">One to six players take turns on one screen. Nothing is timed. No account.</p>
+
+<div class="box" id="setup">
+ <h2>1. Who is playing?</h2>
+ <div class="players" id="names"></div>
+ <div class="row"><button onclick="addP()">Add a player</button><button onclick="remP()">Remove a player</button></div>
+ <h2>2. Choose your road</h2>
+ <div class="row">
+  <button onclick="G.start('good')">Good: 8 visits</button>
+  <button onclick="G.start('better')">Better: 12 harder visits</button>
+  <button onclick="G.start('best')"><img class="ouro" src="img/ouroboros-ring.jpg" alt=""> Best: never ends</button>
+ </div>
+ <p class="small">How you score: an open question only this elder can answer, +3. An open question anyone could answer, +1. A yes-or-no question, a leading question or "let's do this later," +0 and the fire spreads. Keeping it: record with permission or write it down and read it back, +1. Recording without asking breaks trust: -3 and the fire spreads. In Best, three fires end the game.</p>
+</div>
+
+<div class="box hide" id="play"></div>
+
+<div class="box">
+ <h2>The rules behind the game</h2>
+ <p>These come from the book. <b>Ask now:</b> the most common way a library burns is "later" (Chapter 5). <b>Ask what only they know:</b> the unwritten library is memory, skill and family lore, not facts you could search (Chapter 2). <b>Record with permission:</b> trust is the door to every shelf (Chapter 5). <b>Documentation helps but cannot replace a life:</b> so ask the follow-up while you can (Chapter 4).</p>
+ <p>Read about <a href="https://www.globalsovereignuniversity.org/books/the-burning-library">The Burning Library</a>, read Chapter 1 of its companion <a href="the-living-library.html">The Living Library</a> free, or write your own memories in the Story Box at <a href="front-porch.html">The Front Porch</a>.</p>
+</div>
+</div>
+
+<script>
+function el(i){return document.getElementById(i)}
+function rnd(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var used=false;function track(){if(!used){used=true;try{document.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'before-it-burns'}}))}catch(e){}}}
+var P=['Player 1'];
+// [name, who, best (open, only they can answer), good (open, generic), poor, poor, near-best for Better]
+var ELDERS=[
+ ['Grandma Rosa, 88','Made tamales for the whole family every Christmas for forty years. Nobody ever saw her measure.','Show me with your hands how you know the masa is ready, and tell me who taught you.','What was Christmas like when you were young?','Do you use the same recipe every year?','Can you write the recipe down for me sometime?','What is the secret ingredient in your tamales?'],
+ ['Mr. Okafor, 91','Came to America alone at nineteen with one suitcase and an address on a scrap of paper.','What was in that one suitcase, and why did you choose each thing?','What was it like coming to a new country?','Were you scared when you came here?','We should talk about your trip someday.','Who was waiting at that address when you arrived?'],
+ ['Aunt Helen, 86','The only person left who can name the faces in the family shoebox of photographs.','Will you sit with me and tell me the name and story of each face, while I write them on the back?','What do you remember about our family?','Is this Grandpa in this picture?','I will bring the photos over after the holidays.','Who is the woman holding the baby on the porch?'],
+ ['Walt, 79','Ran a lathe for thirty-eight years and can hear when a machine is about to fail.','What does a machine sound like right before it breaks, and how did you learn to hear it?','What was your job like?','Did you like working in the factory?','You should make a video about that someday.','What was the hardest repair you ever made?'],
+ ['Mrs. Begay, 84','Speaks a language her grandchildren never learned. Her last friend who spoke it died this year.','Will you teach me the words for ten things on this table, and tell me a story in your language?','What was school like for you?','Do you still speak your language?','Maybe someday I will take a class in it.','What is a word in your language that has no English word?'],
+ ['Sergeant Hayes, 97','Served in World War II. He has never told his family what happened in the winter of 1944.','Tell me about one ordinary day that winter: what you ate, where you slept, who was beside you.','What was the war like?','Were you a hero?','I know it is hard. We can skip it.','Who was the friend you think about most from that winter?'],
+ ['Miss Pearl, 89','Sat at a whites-only lunch counter in 1960 knowing she might be beaten or arrested.','What did you say to yourself while you sat there, and who trained you to stay calm?','What was the civil rights movement like?','Were you scared?','I read about that in school already.','How did you decide to go back the second day?'],
+ ['Grandpa Lars, 82','Farmed the same land for sixty years and knows when to plant by the smell of the soil.','Walk the field with me and show me how you know the soil is ready.','What was farming like back then?','Is farming harder now?','You should write a book about farming.','What did your father teach you about this field?'],
+ ['Doña Lupe, 93','Raised nine children through the Depression and knows a home remedy for nearly everything.','When the money ran out, what did you do on the worst week, and what did it teach you?','What was the Depression like?','Was it hard to raise nine children?','Let me look that up online instead.','How did you make one chicken feed eleven people?'],
+ ['Mr. Tanaka, 90','Was a boy in an internment camp. He kept one drawing from those years.','Tell me about the day you made that drawing and what you saw out the window.','What was your childhood like?','Was the camp bad?','That is too sad. Let us talk about something happier.','Who taught you to draw in the camp?'],
+ ['Nana June, 85','Sang in the church choir for seventy years and knows songs that were never written down.','Will you sing me the song your mother sang, and tell me when she sang it?','What music did you like when you were young?','Do you still like to sing?','I can find that song on the internet.','Which song do you sing when you are afraid?'],
+ ['Uncle Ray, 80','Built the family cabin by hand in 1968 with his brothers, without plans.','Show me the part of the cabin you are proudest of and tell me how you solved it.','What was it like building the cabin?','Did it take a long time?','Someday I will ask the others about it.','What went wrong first, and how did you fix it?'],
+ ['Grandma Ada, 92','Was a telephone operator who connected calls by hand on the night of a great storm.','What happened on your switchboard the night of the storm, call by call?','What jobs did women have back then?','Did you like being an operator?','That job does not exist anymore anyway.','Which call that night do you still remember?'],
+ ['Elder Mamadou, 87','A storyteller who can recite his family back eleven generations.','Will you tell me the names of our ancestors in order, and one thing each of them is remembered for?','What was your village like?','Do you remember a lot of stories?','I will record you next time I visit.','Who taught you the names, and how did you practice them?'],
+ ['Mrs. Novak, 94','Escaped her country at fourteen with her mother, on foot, at night.','What did your mother tell you that night to keep you walking?','What was your country like?','Was it dangerous?','We do not have to talk about sad things.','What did you carry, and what did you have to leave behind?'],
+ ['Pop Wilson, 83','Coached Little League for forty years and remembers every team.','Which boy or girl surprised you the most, and what did you do to help them?','What did you love about coaching?','Did your teams win a lot?','The league has records of all that.','What did you tell a team after a terrible loss?']]
+var KEEP=[['Record it with permission, and keep two copies',1,0],['Write it down tonight and read it back to them next visit',1,0],['Record secretly so they act natural',-3,1],['Trust my memory',0,0]];
+function drawNames(){el('names').innerHTML=P.map(function(n,i){return '<input aria-label="Player '+(i+1)+' name" value="'+esc(n)+'" oninput="P['+i+']=this.value">'}).join('')}
+function addP(){if(P.length<6){P.push('Player '+(P.length+1));drawNames()}}
+function remP(){if(P.length>1){P.pop();drawNames()}}
+drawNames();
+var G={road:null,deck:[],i:0,turn:0,scores:[],fires:0,saved:0,cur:null,pq:-1,pk:-1,
+ start:function(road){track();this.road=road;this.deck=rnd(ELDERS);this.i=0;this.turn=0;this.fires=0;this.saved=0;this.scores=P.map(function(){return 0});el('setup').classList.add('hide');el('play').classList.remove('hide');this.next()},
+ total:function(){return this.road=='good'?8:this.road=='better'?12:Infinity},
+ next:function(){if(this.i>=this.total())return this.end();if(this.i>=this.deck.length)this.deck=this.deck.concat(rnd(ELDERS));
+  var e=this.deck[this.i],hard=this.road!='good';
+  var qs=[[e[2],3],[e[3],1],[e[4],0],[e[5],0]];
+  if(hard)qs=[[e[2],3],[e[6],1],[e[4],0],[e[5],0]];  // Better and Best: the near-best question is the trap
+  this.cur={e:e,qs:rnd(qs),ks:rnd(KEEP)};this.pq=-1;this.pk=-1;this.draw()},
+ draw:function(){var s=this,e=this.cur.e,who=P[this.turn%P.length];
+  var h='<p class="score">'+(this.road=='best'?'Visit '+(this.i+1)+' | Fires: '+this.fires+' of 3 | Libraries saved: '+this.saved+' | Best: '+(store('gsuBurnBest')||0):'Visit '+(this.i+1)+' of '+this.total()+' | Libraries saved: '+this.saved+' | Fires: '+this.fires)+'</p>';
+  h+='<p class="lib" aria-hidden="true">'+'&#x1F4DA;'.repeat(Math.min(this.saved,30))+'</p>';
+  h+='<h2>'+esc(who)+', you have one visit.</h2><div class="req"><b>'+esc(e[0])+'</b> '+esc(e[1])+'</div>';
+  h+='<h2>What will you ask?</h2>';
+  this.cur.qs.forEach(function(q,i){h+='<button class="q'+(s.pq==i?' sel':'')+'" onclick="G.pq='+i+';G.draw()">"'+esc(q[0])+'"</button>'});
+  h+='<h2>How will you keep it?</h2><div class="places">';
+  this.cur.ks.forEach(function(k,i){h+='<button class="'+(s.pk==i?'sel':'')+'" onclick="G.pk='+i+';G.draw()">'+esc(k[0])+'</button>'});
+  h+='</div><div class="row"><button class="gold" onclick="G.go()"'+(this.pq<0||this.pk<0?' disabled':'')+'>Make the visit</button><button onclick="G.quit()">Stop and see scores</button></div><div id="fb"></div>';
+  el('play').innerHTML=h},
+ go:function(){var e=this.cur.e,q=this.cur.qs[this.pq],k=this.cur.ks[this.pk],pts=0,notes=[],fire=false;
+  if(q[1]==3){pts+=3;notes.push('Only '+e[0].split(',')[0]+' could answer that. It opens a shelf no book holds. +3')}
+  else if(q[1]==1){pts+=1;notes.push('A fair question, but it '+(q[0]==e[6]?'is narrower than it could be. Ask for the story, the how and the who. +1':'is one anyone could answer. Ask what only this elder knows. +1'))}
+  else{fire=true;notes.push('That question closes the door: a yes or no, a guess for them, or "later." The fire spreads. +0')}
+  if(k[2]){pts+=k[1];fire=true;notes.push('Recording without asking breaks trust, and trust is the door to every shelf. -3')}
+  else if(k[1]>0){pts+=k[1];notes.push(k[0]+'. Now it will outlive the visit. +1')}
+  else notes.push('Memory fades fast. Write it down or record it, with permission. +0');
+  this.scores[this.turn%P.length]+=pts;if(pts==4)this.saved++;if(fire)this.fires++;
+  var msg=pts==4?'A library saved.':pts>=2?'Some shelves saved.':'The fire spreads.';
+  var over=(this.road=='best'&&this.fires>=3)||(this.road!='best'&&this.i+1>=this.total());
+  el('fb').innerHTML='<div class="fb '+(pts>=3?'ok':'no')+'"><p><b>'+msg+' ('+(pts>0?'+':'')+pts+')</b>'+(fire?' <span class="fire">Fire!</span>':'')+'</p><ul style="margin-left:1.2em">'+notes.map(function(n){return '<li>'+esc(n)+'</li>'}).join('')+'</ul><p class="small">The best question was: "'+esc(e[2])+'"</p><div class="row"><button class="gold" onclick="'+(over?'G.end()':'G.i++;G.turn++;G.next()')+'">'+(over?'See the scores':'Next visit')+'</button></div></div>';
+  el('play').querySelectorAll('.q,.places button,.row button:not(.gold)').forEach(function(b){b.disabled=true});
+  var mk=el('play').querySelector('.row .gold');if(mk&&mk.textContent=='Make the visit')mk.disabled=true},
+ quit:function(){this.end()},
+ end:function(){var s=this;if(this.road=='best'){var b=+(store('gsuBurnBest')||0);if(this.saved>b)store('gsuBurnBest',this.saved)}
+  var rows=P.map(function(n,i){return [n,s.scores[i]]}).sort(function(a,b){return b[1]-a[1]});
+  el('play').innerHTML='<h2>'+this.saved+' libraries saved</h2><table><tr><th>Player</th><th>Points</th></tr>'+rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+r[1]+'</td></tr>'}).join('')+'</table><p style="margin-top:12px">'+(this.road=='best'?'Your best run on this device: '+(store('gsuBurnBest')||0)+' libraries.':'Try the next road when you are ready.')+'</p><p>Now save one in real life: whose library near you will burn next, and what will you ask this week?</p><div class="row"><button class="gold" onclick="G.start(\''+this.road+'\')">Play again</button><button onclick="el(\'play\').classList.add(\'hide\');el(\'setup\').classList.remove(\'hide\')">Change road or players</button></div>'}};
+</script>
+<script src="/return-bar.js" defer></script>
+</body>
+</html>
