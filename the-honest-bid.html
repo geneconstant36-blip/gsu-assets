@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Honest Bid: A Free Trade Business Game for 1 to 6 Players | Global Sovereign University</title>
+<meta name="description" content="Run your own trade shop. Price real jobs, take deposits, put it in writing and keep cash in the bank. A free game from the book Business of the Trade, with Good, Better and an endless Best.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/the-honest-bid.html">
+<!-- GSU game v1.0.0, Dec 12 2026. Fires gsu:tool-used "the-honest-bid" -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#F5F1E8;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:22px 18px 60px}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#D4AF37}
+h1{font-family:Georgia,serif;font-size:2.3rem;color:#D4AF37;margin:6px 0}
+h2{font-family:Georgia,serif;color:#D4AF37;font-size:1.4rem;margin-bottom:8px}
+p{margin-bottom:8px}.sub{color:rgba(245,241,232,.82);margin-bottom:16px}
+.card{border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.teach{border-left:4px solid #C8102E;padding:10px 14px;background:rgba(200,16,46,.07);border-radius:6px;margin:10px 0;font-size:.95rem}
+.teach b{color:#D4AF37}
+button{font:inherit;font-weight:700;border-radius:10px;border:2px solid #D4AF37;background:#D4AF37;color:#000;padding:11px 18px;cursor:pointer;margin:4px 6px 4px 0}
+button.alt{background:#000;color:#D4AF37}button.on{outline:3px solid #F5F1E8}
+input{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid #D4AF37;background:#000;color:#F5F1E8;width:100%;margin:3px 0}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;font-weight:700}.stats span{color:#D4AF37}
+.job{font-size:1.1rem;border:2px solid #D4AF37;border-radius:10px;padding:12px 14px;margin:8px 0}
+.bids{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:8px 0}
+.bids button{margin:0;text-align:left;background:#000;color:#F5F1E8;border-color:rgba(212,175,55,.5)}
+.bids button.on{background:#D4AF37;color:#000}
+.bids small{display:block;font-weight:400;opacity:.85}
+label.opt{display:flex;gap:10px;align-items:center;margin:6px 0;cursor:pointer}
+label.opt input{width:auto;transform:scale(1.4)}
+.road{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.road button{flex:1;min-width:150px}
+.ouro{display:flex;align-items:center;gap:12px;margin-top:8px}.ouro img{width:64px;height:64px;border-radius:50%}
+table{width:100%;border-collapse:collapse;margin-top:8px}td,th{border-bottom:1px solid rgba(212,175,55,.25);padding:6px;text-align:left}th{color:#D4AF37}
+a{color:#D4AF37}.hide{display:none}.neg{color:#ff6b6b}
+</style>
+</head>
+<body><div class="wrap">
+<div class="eyebrow">Free game · Business of the Trade</div>
+<h1>The Honest Bid</h1>
+<p class="sub">You just opened your own shop with a $2,000 runway. Every week a job comes in. Price it, decide on a deposit and a written contract, and keep enough cash to pay the shop's bills. Busy is not the same as profitable.</p>
+
+<div class="card" id="setup">
+<h2>Who owns a shop?</h2>
+<p>One to six players. Each player runs a separate shop, and you take turns week by week.</p>
+<div id="names"></div>
+<button class="alt" onclick="addName()">Add an owner</button>
+<h2 style="margin-top:14px">Choose your road</h2>
+<div class="road">
+<button id="rGood" onclick="pick('good')">Good<br><small>Survive 8 weeks</small></button>
+<button id="rBetter" onclick="pick('better')">Better<br><small>12 weeks, end with $2,500</small></button>
+<button id="rBest" onclick="pick('best')">Best<br><small>Never ends</small></button>
+</div>
+<div class="ouro"><img src="img/ouroboros-ring.jpg" alt="The Ouroboros, GSU's never-ending challenge"><p style="margin:0">Best is endless. Overhead rises every week and the jobs get tougher. Your shop closes when the cash runs out.</p></div>
+<button onclick="start()" style="margin-top:12px">Open the shop</button>
+<p id="bestline" class="sub" style="margin-top:8px"></p>
+</div>
+
+<div class="card hide" id="play">
+<div class="stats">Owner: <span id="who"></span> Week: <span id="wk"></span> Cash: <span id="cash"></span> Overhead this week: <span id="oh"></span></div>
+<div class="job" id="job"></div>
+<p><b>1. Your bid</b></p>
+<div class="bids" id="bids"></div>
+<p><b>2. Your terms</b></p>
+<label class="opt"><input type="checkbox" id="dep"> Take a deposit before the work starts</label>
+<label class="opt"><input type="checkbox" id="wri"> Put the scope and change orders in writing</label>
+<button onclick="send()" id="sendbtn">Send the bid</button>
+<div class="teach" id="out"></div>
+</div>
+
+<div class="card hide" id="over">
+<h2 id="overh"></h2>
+<div id="board"></div>
+<button onclick="next()" id="nextbtn">Next owner</button>
+<button class="alt" onclick="location.reload()">New game</button>
+</div>
+
+<div class="card">
+<h2>What the game teaches</h2>
+<p><b>A wage is not a rate.</b> Bidding your old hourly wage loses money once the shop's own bills arrive. Chapter 1 gives the 1.6x rule; Chapter 4 shows how to price labor, materials, overhead and risk.</p>
+<p><b>Get paid as the work is seen.</b> A deposit holds your spot and covers the materials. Without one, a slow payer can leave you short when the bills come due (Chapters 6 and 7).</p>
+<p><b>Put it in writing.</b> "Just one more outlet" is free work unless a written change order says otherwise (Chapter 5).</p>
+<p>From <a href="https://www.globalsovereignuniversity.org/books/business-of-the-trade">Business of the Trade: How to Start, Price, Run and Grow Your Own Trade Business</a> by Dr. Gene A Constant. More: <a href="https://www.globalsovereignuniversity.org/entrepreneurship">Entrepreneurship</a> · <a href="karaoke-business">KARAOKE Business</a></p>
+</div>
+</div>
+<script>
+var JOBS=[['Replace a water heater',6,780],['Install a ceiling fan and switch',3,160],['Rewire a kitchen circuit',8,320],['Fix a leaking shower valve',4,140],['Frame and hang a closet door',7,260],['Replace a furnace igniter',2,90],['Run a new 240-volt line for a dryer',5,210],['Patch and paint a water-stained ceiling',6,120],['Install a garbage disposal',3,190],['Build a set of deck stairs',12,640],['Replace a panel breaker and two outlets',4,150],['Re-pipe a bathroom vanity',5,230]];
+var TIPS=['A wage is not a rate: charge at least 1.6 times what you were paid.','Count billable hours, not 2,080. Driving and estimates are not paid work.','Deposits are the first line of defense.','Change orders in writing or walk away.','Move 25 to 30 percent of every deposit into the tax account the day it arrives.','Busy is not the same as profitable.','Fire the customer who pays poorly and is difficult.','Invoice the day you finish, not when you remember.'];
+var road='good',P=[],cur=0,wk=1,job=null,sel=-1,used=false;
+function el(i){return document.getElementById(i)}
+function $(n){return (n<0?'-$':'$')+Math.abs(Math.round(n)).toLocaleString()}
+function best(){try{return +localStorage.getItem('gsuHonestBidBest')||0}catch(e){return 0}}
+function setBest(v){try{localStorage.setItem('gsuHonestBidBest',v)}catch(e){}}
+function addName(){var n=el('names').children.length;if(n>=6)return;var i=document.createElement('input');i.placeholder='Owner '+(n+1);i.setAttribute('aria-label','Owner '+(n+1)+' name');el('names').appendChild(i)}
+addName();
+function pick(r){road=r;['Good','Better','Best'].forEach(function(k){el('r'+k).className=(k.toLowerCase()==r?'on':'')})}
+pick('good');el('bestline').textContent=best()?('Longest Best run on this device: '+best()+' weeks'):'';
+function start(){P=[].map.call(el('names').children,function(i,k){return{name:i.value.trim()||('Owner '+(k+1)),cash:2000,owed:0,weeks:0,open:true,profit:0}});cur=0;wk=1;el('setup').classList.add('hide');turn()}
+function overhead(){return road=='best'?180+(wk-1)*15:180}
+function turn(){var p=P[cur];var j=JOBS[Math.floor(Math.random()*JOBS.length)];var tough=road=='best'?1+Math.min(.6,(wk-1)*.04):1;
+ job={t:j[0],h:Math.round(j[1]*tough),m:Math.round(j[2]*tough)};sel=-1;el('dep').checked=false;el('wri').checked=false;
+ var H=job.h,M=job.m;job.bids=[['Your old wage',H*35+M,'$35 an hour, materials at cost',.95],['Covers the bills',H*63+M,'$63 an hour, materials at cost',.9],['The honest bid',Math.round(H*95+M*1.3),'$95 an hour, materials plus 30%',.78],['Swing for the fences',Math.round(H*135+M*1.5),'$135 an hour, materials plus 50%',.3]];
+ el('bids').innerHTML=job.bids.map(function(b,k){return '<button onclick="choose('+k+')" id="b'+k+'">'+b[0]+': '+$(b[1])+'<small>'+b[2]+'</small></button>'}).join('');
+ el('job').innerHTML='<b>New job:</b> '+job.t+'. About <b>'+H+' hours</b> of work and <b>'+$(M)+'</b> in materials.';
+ el('who').textContent=p.name;el('wk').textContent=wk;el('cash').innerHTML='<span class="'+(p.cash<0?'neg':'')+'">'+$(p.cash)+'</span>';el('oh').textContent=$(overhead());
+ el('out').innerHTML='<b>Tip:</b> '+TIPS[(wk+cur)%TIPS.length];el('sendbtn').disabled=false;
+ el('play').classList.remove('hide');el('over').classList.add('hide')}
+function choose(k){sel=k;for(var i=0;i<4;i++)el('b'+i).className=(i==k?'on':'')}
+function send(){if(sel<0){el('out').innerHTML='<b>Pick a bid first.</b>';return}
+ if(!used){used=true;try{document.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'the-honest-bid'}}))}catch(e){}}
+ el('sendbtn').disabled=true;var p=P[cur],b=job.bids[sel],dep=el('dep').checked,wri=el('wri').checked,msg=[],oh=overhead();
+ var acc=b[3]-(dep?.04:0);var paidLate=p.owed;p.cash+=paidLate;if(paidLate)msg.push('Last week\'s late payment of '+$(paidLate)+' finally arrived.');p.owed=0;
+ if(Math.random()<acc){var cost=job.m+job.h*45,price=b[1],extra=0;
+  if(!wri&&Math.random()<.35){extra=Math.round(job.h*.25*45);msg.push('The customer asked for "just one more thing." With nothing in writing, '+$(extra)+' of extra work went unpaid.')}
+  var profit=price-cost-extra;
+  if(!dep&&Math.random()<.35){p.owed=price;p.cash-=cost+extra;msg.unshift('They said yes at '+$(price)+'. With no deposit, they paid late: the money arrives next week, but you paid for materials and labor now.')}
+  else{p.cash+=profit;msg.unshift('They said yes at '+$(price)+'. After materials and your pay, the job '+(profit>=0?'earned '+$(profit):'lost '+$(-profit))+'.')}
+  p.profit+=profit;
+ }else{msg.unshift('They said no to '+$(b[1])+'. No job this week.')}
+ p.cash-=oh;msg.push('The shop\'s overhead took '+$(oh)+'. Cash now '+$(p.cash)+'.');p.weeks++;
+ el('cash').innerHTML='<span class="'+(p.cash<0?'neg':'')+'">'+$(p.cash)+'</span>';
+ var broke=p.cash+p.owed<0;if(broke)p.open=false;
+ el('out').innerHTML=msg.map(function(x){return '<p>'+x+'</p>'}).join('')+(broke?'<p><b>The shop is out of cash and closes.</b> Most new shops that close do it in the first year (Chapter 1).</p>':'');
+ if(road=='best'&&p.weeks>best())setBest(p.weeks);
+ setTimeout(endTurn,1800)}
+function endTurn(){var done=allDone();var rows=P.map(function(z){return '<tr><td>'+z.name.replace(/</g,'&lt;')+'</td><td class="'+(z.cash<0?'neg':'')+'">'+$(z.cash)+'</td><td>'+z.weeks+'</td><td>'+(z.open?'open':'closed')+'</td></tr>'}).join('');
+ el('board').innerHTML='<table><tr><th>Owner</th><th>Cash</th><th>Weeks</th><th>Shop</th></tr>'+rows+'</table>'+(done?verdict():'');
+ el('overh').textContent=done?'Season over':'Week '+wk+' results';el('nextbtn').classList.toggle('hide',done);el('over').classList.remove('hide')}
+function goal(){return road=='good'?8:road=='better'?12:1e9}
+function allDone(){return P.every(function(z){return !z.open||z.weeks>=goal()})}
+function verdict(){return '<div class="teach">'+P.map(function(z){var ok=z.open&&(road!='better'||z.cash>=2500);return '<p><b>'+z.name.replace(/</g,'&lt;')+':</b> '+(road=='best'?'ran '+z.weeks+' weeks.':ok?'made it. The shop is still standing.':'did not make the goal this time.')+'</p>'}).join('')+'<p>Try again with the honest bid, a deposit and everything in writing. Then try it without, and watch the cash.</p></div>'}
+function next(){var n=0;do{cur++;if(cur>=P.length){cur=0;wk++}n++}while(n<20&&(!P[cur].open||P[cur].weeks>=goal()));turn()}
+</script>
+</body>
+</html>
