@@ -64,6 +64,7 @@ ol,ul{margin:6px 0 10px 1.4em}li{margin-bottom:6px}
 .hide{display:none}
 .src{font-size:.82rem;color:rgba(245,241,232,.7)}
 @media print{body{background:#fff;color:#000}.noprint,.tools,nav{display:none}}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px}.checks label{display:flex;gap:8px;align-items:center;margin:0}.checks input{width:22px;height:22px}#g-card label{display:block;margin:10px 0}#g-card input:not([type]),#g-card select{display:block;width:100%;font:inherit;padding:10px;margin-top:4px;box-sizing:border-box}
 </style>
 <!-- Google Ads: counts ONE "Free Tool Used" conversion (AW-18179257989/GvyZCKqGyLcdEIXtxdxD) per page load, the first time a visitor plays, writes or presses Read it to me. Same conversion as the main site tracker. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18179257989"></script>
@@ -101,6 +102,7 @@ document.addEventListener('gsu:tool-used',function(e){if(window.__gsuTU)return;w
  <a class="door" href="#doctor"><span class="n">4</span><b>Be ready for the doctor</b>A checklist for a video visit and help at the exam room.</a>
  <a class="door" href="#learn"><span class="n">5</span><b>Keep learning</b>Free chapters, read along out loud, and computer basics.</a>
  <a class="door" href="#purpose"><span class="n">6</span><b>Put my experience to work</b>Start something, teach a grandchild, pass it on.</a>
+ <a class="door" href="#library"><span class="n">7</span><b>Be a living library</b>Make a Library Card that tells families what you know and when you are free.</a>
 </div>
 
 <!-- 1 SAFE -->
@@ -262,6 +264,37 @@ document.addEventListener('gsu:tool-used',function(e){if(window.__gsuTU)return;w
  <div class="row noprint"><button class="small" onclick="say('t-purpose')">Read it to me</button></div>
 </section>
 
+<section id="library">
+ <h2>7. Be a living library</h2>
+ <div id="t-library">
+ <p>There is an old saying from West Africa: "When an old man dies, a library burns to the ground." The things you know how to do, fix, cook, grow, sew, build, count and calm are a library. A library matters only when someone opens it.</p>
+ <p>Many children have busy homes but few unhurried grown-ups. Many families have a form they cannot read, a bike they cannot fix or a recipe nobody wrote down. One hour a week, at the same time, in the same public place, is enough to change that for a child and for you.</p>
+ <h3>Keep it safe for everyone</h3>
+ <ul>
+  <li>Meet only in public, visible places: a library table, a school office, a senior center, a place of worship's hall.</li>
+  <li>A parent or guardian always knows, and children never meet alone behind a closed door.</li>
+  <li>Many schools and programs ask volunteers for a background check. Saying yes protects you as well as the child.</li>
+  <li>Share how to reach you through the place you meet, not your home address.</li>
+ </ul>
+ </div>
+ <div class="row noprint"><button class="small" onclick="say('t-library')">Read it to me</button></div>
+
+ <div class="game" id="g-card">
+  <h3>My Library Card</h3>
+  <p>Fill in what you know and when you are free, then print your card. Take it to your library, school office, senior center or place of worship and ask them to post it or keep it at the desk. What you type stays on this device only.</p>
+  <label>First name (or how children should call you)<input id="lc-name" placeholder="For example: Mr. Walt, Grandma Jean"></label>
+  <p style="margin:12px 0 4px"><b>I know how to:</b></p>
+  <div id="lc-skills" class="checks"></div>
+  <label>Something else I know<input id="lc-more" placeholder="For example: fishing knots, sign language, Spanish"></label>
+  <label>When I am free<input id="lc-when" placeholder="For example: Thursdays, 3:30 to 5:00"></label>
+  <label>Where I will meet (a public place)<select id="lc-where"><option>At the public library</option><option>At the school office</option><option>At the senior center</option><option>At my place of worship</option><option>At the community center</option></select></label>
+  <div class="row noprint"><button class="gold" onclick="LC.print()">Print my Library Card</button></div>
+  <p class="score" id="lc-s"></p>
+ </div>
+ <p>Want the whole idea? <a href="the-living-library.html">Read Chapter 1 of <i>The Living Library</i> free</a>, play <a href="the-introduction.html">The Introduction</a> (match the right elder to the right family) or see <a href="https://www.globalsovereignuniversity.org/books/the-living-library">the book</a>.</p>
+ <p class="src">Real programs that do this: the Foster Grandparent Program (AmeriCorps Seniors, since 1965) and Experience Corps reading tutors over 55.</p>
+</section>
+
 <section id="host">
  <h2>Meet your host</h2>
  <div class="host">
@@ -414,6 +447,15 @@ var S={i:-1,
  copy:function(){var a=el('story-a');a.select();try{navigator.clipboard.writeText(a.value);el('story-s').textContent='Copied. You can paste it into a text message or an email.'}catch(e){document.execCommand('copy')}},
  print:function(){var w=window.open('','_blank');if(!w){window.print();return}w.document.write('<html><head><title>My Story</title><style>body{font:18px/1.7 Georgia,serif;margin:40px;white-space:pre-wrap}</style></head><body><h1>My Story</h1>'+esc(el('story-a').value)+'<p style="margin-top:40px;font-size:13px">Written with the Story Box at The Front Porch, Global Sovereign University</p></body></html>');w.document.close();w.focus();w.print()}};
 (function(){var s=store('gsuPorchStory');if(s)el('story-a').value=s;el('story-a').addEventListener('input',function(){S.save()})})();
+var LC={SK:['Fix a bike','Read a hard form','Cook or bake','Garden','Sew or mend','Build with wood','Fix things around the house','Do math and money','Tell stories and history','Play an instrument','Fish or hunt safely','Help with homework'],
+ init:function(){var h='';this.SK.forEach(function(k,n){h+='<label><input type="checkbox" id="lc'+n+'"> '+esc(k)+'</label>'});el('lc-skills').innerHTML=h},
+ print:function(){track();var nm=el('lc-name').value.trim(),k=[];this.SK.forEach(function(x,n){if(el('lc'+n).checked)k.push(x)});var m=el('lc-more').value.trim();if(m)k.push(m);
+  if(!nm||!k.length){el('lc-s').textContent='Please add your name and at least one thing you know.';return}
+  var when=el('lc-when').value.trim()||'Ask at the desk',where=el('lc-where').value;
+  var b='<div style="border:6px double #8a6d1a;padding:28px;max-width:620px;margin:auto"><p style="letter-spacing:.2em;font-size:14px;margin:0">A LIVING LIBRARY CARD</p><h1 style="margin:8px 0 4px">'+esc(nm)+'</h1><p style="margin:0 0 14px">is a living library. Ask about:</p><ul>'+k.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p><b>When:</b> '+esc(when)+'<br><b>Where:</b> '+esc(where)+'</p><p style="font-size:14px">To set up a visit, ask at the desk where this card is posted. A parent or guardian always knows, and we always meet in a public place.</p></div><p style="text-align:center;font-size:13px;margin-top:24px">Made at The Front Porch, Global Sovereign University &middot; read.globalsovereignuniversity.org/front-porch.html</p>';
+  el('lc-s').textContent='Your card is ready. Take it to the desk where you will meet.';
+  var w=window.open('','_blank');if(!w){window.print();return}w.document.write('<html><head><title>Living Library Card</title><style>body{font:18px/1.6 Georgia,serif;margin:40px;color:#000}</style></head><body>'+b+'</body></html>');w.document.close();w.focus();w.print()}};
+LC.init();
 </script>
 <script src="/return-bar.js" defer></script>
 </body>
