@@ -413,7 +413,7 @@ var HALL={LB:'https://gsu-leaderboard.geneconstant36.workers.dev',ID:{scam:'porc
   box.innerHTML='<p>Sending...</p>';
   fetch(this.LB+'/submit?game='+this.ID[k],{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'endless',town:t,weeks:v,players:1})}).then(function(r){return r.json()}).then(function(d){
    box.innerHTML=d&&d.ok?'<p><b>Done.</b> '+(d.place?'You are number '+d.place+' on the board.':'')+'</p>':'<p>The Hall of Fame is resting right now. Your best is still saved on this device.</p>';HALL.load()}).catch(function(){box.innerHTML='<p>The Hall of Fame is resting right now. Your best is still saved on this device.</p>'})},
- load:function(){var self=this,wrap=el('hall-boards');if(!wrap)return;Object.keys(this.ID).forEach(function(k){
+ load:function(){var self=this;if(!el('g-hall'))return;Object.keys(this.ID).forEach(function(k){
   fetch(self.LB+'/top?game='+self.ID[k]).then(function(r){return r.json()}).then(function(d){self.show(k,d)}).catch(function(){self.show(k,null)})})},
  show:function(k,d){var c=el('hall-'+k);if(!c)return;var e=d&&!d.error?(d.endless||[]):null;
   c.innerHTML='<h4>'+this.NAME[k]+'</h4>'+(e===null?'<p>Resting right now.</p>':e.length?'<table><tr><th>#</th><th>Town</th><th>Score</th><th>Date</th></tr>'+e.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(r.town)+'</td><td>'+r.value+'</td><td>'+esc(r.date)+'</td></tr>'}).join('')+'</table>':'<p>No one yet. Be the first.</p>')}};
