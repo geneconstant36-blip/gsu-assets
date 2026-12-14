@@ -382,15 +382,19 @@ footer{text-align:center;font-size:14px;color:var(--dim);margin-top:20px}
   <footer>Global Sovereign University · free, no login, no ads · <a href="https://www.globalsovereignuniversity.org">globalsovereignuniversity.org</a></footer>
 </main>
 <script>
-(function(){var ps=[].slice.call(document.querySelectorAll('#ch h2,#ch h3,#ch p,#ch li')),i=0,on=false,v=null;
-function pv(){var a=speechSynthesis.getVoices();v=a.filter(function(x){return /^en[-_]US/i.test(x.lang)})[0]||null}
-if(!window.speechSynthesis){document.getElementById('listen').querySelector('span').textContent='This browser cannot read aloud. Try Chrome, Edge or Safari.';return}
-pv();speechSynthesis.onvoiceschanged=pv;
-function mark(){ps.forEach(function(p,k){p.classList.toggle('now',k===i&&on)})}
+(function(){var ps=[].slice.call(document.querySelectorAll('#ch h2,#ch h3,#ch p,#ch li')),V={"b":"audio/voice/genetics-homeschool-edition/ch1-","c":[[[25,80,374,256,60,109,87,74,157,18,14,5,21,110,17,76,46,46,39,83,101,110,150,17,273,47,31,40,64,17,57,319,66,80,49,59,42,27,118,208,72,55,51,74,31,188],275.75],[[273,59,79,53,13,362,49,37,49,96,24,21,306,232,35,183,38,37,59,49,49,108,110,29,358,282,25,280,50,128,84,49,85,381],269.84],[[157,139,151,51,102,142,75,64,66,207,188,45,188,49,66,52,305,176,50,87,258,36,30,70,189,75,73,113,90,48,46,78,21,135,83,67,68,132,115],294.37],[[75,45,45,32,76,73,44,39,133,37,91,48,86,49,180,201,101,50,203,28,32,175,113,40,33,119,34,58,64,52,58,34,83,97,95,50,67,71,41,85,94,51,71,162,69,27,63,25,47,43,58,129,118,52,45],288.52],[[45,50,190,54,142,50,109,56,227,200,63,58,23,79,98,39,51,31,225,71,70,35,100,142,41,162,93,100,133,146,96,38,157,69,180,130,187,61,220,35,58],281.29],[[12,164,94,32,289,58,268,78,48,23,117,41,49,97,105,41,35,125,168,106,77,61,96,40,28,186,39,90,142,90,281,94,52,22,26,21,31,45,71,115,187,59,50,78,98,53],276.58],[[75,211,70,111,91,54,24,65,72,103,123,143,11,37,30,24,42,354,61,131,103,182,105,127,47,93,50,46,100,66,43,39,145,246,150,54,187,103,65,55,124,49],284.47],[[167,54,131,88,191,108,72,148,163,55,43,43,51],87.2]]},i=-1,on=false,c=0,au=null,v=null;
+var map=[];V.c.forEach(function(ch,ci){var tot=ch[0].reduce(function(a,b){return a+b},0)||1,t=0;ch[0].forEach(function(n){map.push([ci,t/tot*ch[1]]);t+=n})});
+function mark(){ps.forEach(function(p,x){p.classList.toggle('now',x===i&&on)})}
+function setI(n){if(n!==i){i=n;mark();if(ps[i])ps[i].scrollIntoView({block:'center',behavior:'smooth'})}}
+function tick(){if(!au)return;var t=au.currentTime,n=i<0?0:i;for(var x=0;x<map.length;x++){if(map[x][0]===c&&map[x][1]<=t)n=x}setI(n)}
+function play(ci){c=ci;if(ci>=V.c.length){stop();return}au.src=V.b+('0'+(ci+1)).slice(-2)+'.mp3';au.play().catch(function(){if(c===0){au=null;device()}})}
+function pv(){try{var a=speechSynthesis.getVoices().filter(function(x){return /^en/i.test(x.lang)}),pr=[/natural/i,/neural/i,/premium|enhanced/i,/google us english/i,/samantha|daniel/i];for(var q=0;q<pr.length;q++)for(var j=0;j<a.length;j++)if(pr[q].test(a[j].name)){v=a[j];return}v=a[0]||null}catch(e){}}
+function device(){if(!window.speechSynthesis)return;pv();i=0;go()}
 function go(){if(!on||i>=ps.length){stop();return}mark();ps[i].scrollIntoView({block:'center',behavior:'smooth'});var u=new SpeechSynthesisUtterance(ps[i].textContent);u.rate=.95;if(v)u.voice=v;u.onend=function(){if(on){i++;go()}};speechSynthesis.speak(u)}
-function stop(){on=false;speechSynthesis.cancel();i=0;mark();document.getElementById('bar').style.display='none'}
-document.getElementById('listen').onclick=function(){try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'genetics-listen'}}))}catch(e){}speechSynthesis.cancel();on=true;i=0;document.getElementById('bar').style.display='flex';go()};
-document.getElementById('pause').onclick=function(){if(speechSynthesis.paused){speechSynthesis.resume();this.textContent='Pause'}else{speechSynthesis.pause();this.textContent='Resume'}};
+function stop(){on=false;if(au){au.pause();au=null}if(window.speechSynthesis)speechSynthesis.cancel();i=-1;mark();document.getElementById('bar').style.display='none';document.getElementById('pause').textContent='Pause'}
+document.getElementById('listen').querySelector('span').textContent='Hear Chapter 1 read aloud by Dr. Gene A Constant in his own voice.';
+document.getElementById('listen').onclick=function(){try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'genetics-listen'}}))}catch(e){}stop();on=true;document.getElementById('bar').style.display='flex';au=new Audio();au.addEventListener('timeupdate',tick);au.addEventListener('ended',function(){play(c+1)});i=-1;play(0)};
+document.getElementById('pause').onclick=function(){if(au){if(au.paused){au.play();this.textContent='Pause'}else{au.pause();this.textContent='Resume'}}else if(speechSynthesis.paused){speechSynthesis.resume();this.textContent='Pause'}else{speechSynthesis.pause();this.textContent='Resume'}};
 document.getElementById('stop').onclick=stop})();
 </script>
 <!-- GSU site navbar on every read-site page (return-bar.js v3.0, Dec 10 2026). TO UNDO on this page: delete this line. -->

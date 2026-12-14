@@ -145,15 +145,19 @@ footer{text-align:center;font-size:14px;color:var(--dim);margin-top:20px}
   <footer>Global Sovereign University · free, no login, no ads · <a href="https://www.globalsovereignuniversity.org">globalsovereignuniversity.org</a></footer>
 </main>
 <script>
-(function(){var ps=[].slice.call(document.querySelectorAll('#ch h2,#ch h3,#ch p,#ch li')),i=0,on=false,v=null;
-function pv(){var a=speechSynthesis.getVoices();v=a.filter(function(x){return /^en[-_]US/i.test(x.lang)})[0]||null}
-if(!window.speechSynthesis){document.getElementById('listen').querySelector('span').textContent='This browser cannot read aloud. Try Chrome, Edge or Safari.';return}
-pv();speechSynthesis.onvoiceschanged=pv;
-function mark(){ps.forEach(function(p,k){p.classList.toggle('now',k===i&&on)})}
+(function(){var ps=[].slice.call(document.querySelectorAll('#ch h2,#ch h3,#ch p,#ch li')),V={"b":"audio/voice/money-is-a-tool/ch1-","c":[[[23,578,468,388,642,517,323,151,626,459],273.11],[[481,58,705,301,539,31,264,538,630,417],262.3],[[330,258,257,50,328,551,267,475,531,399,396,330],276.04],[[546,511,573,355,187,480,84,282,408,85,501],253.05],[[350,280,614,416,372,379,277,216,265,521],237.43],[[607,360,31,293,165,99,491,323,489,61,439,512],247.98],[[449,162,492,213,318,152,300,535,309,311,403,383,136],264.39],[[71,452,176,253],63.19]]},i=-1,on=false,c=0,au=null,v=null;
+var map=[];V.c.forEach(function(ch,ci){var tot=ch[0].reduce(function(a,b){return a+b},0)||1,t=0;ch[0].forEach(function(n){map.push([ci,t/tot*ch[1]]);t+=n})});
+function mark(){ps.forEach(function(p,x){p.classList.toggle('now',x===i&&on)})}
+function setI(n){if(n!==i){i=n;mark();if(ps[i])ps[i].scrollIntoView({block:'center',behavior:'smooth'})}}
+function tick(){if(!au)return;var t=au.currentTime,n=i<0?0:i;for(var x=0;x<map.length;x++){if(map[x][0]===c&&map[x][1]<=t)n=x}setI(n)}
+function play(ci){c=ci;if(ci>=V.c.length){stop();return}au.src=V.b+('0'+(ci+1)).slice(-2)+'.mp3';au.play().catch(function(){if(c===0){au=null;device()}})}
+function pv(){try{var a=speechSynthesis.getVoices().filter(function(x){return /^en/i.test(x.lang)}),pr=[/natural/i,/neural/i,/premium|enhanced/i,/google us english/i,/samantha|daniel/i];for(var q=0;q<pr.length;q++)for(var j=0;j<a.length;j++)if(pr[q].test(a[j].name)){v=a[j];return}v=a[0]||null}catch(e){}}
+function device(){if(!window.speechSynthesis)return;pv();i=0;go()}
 function go(){if(!on||i>=ps.length){stop();return}mark();ps[i].scrollIntoView({block:'center',behavior:'smooth'});var u=new SpeechSynthesisUtterance(ps[i].textContent);u.rate=.95;if(v)u.voice=v;u.onend=function(){if(on){i++;go()}};speechSynthesis.speak(u)}
-function stop(){on=false;speechSynthesis.cancel();i=0;mark();document.getElementById('bar').style.display='none'}
-document.getElementById('listen').onclick=function(){try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'money-is-a-tool-listen'}}))}catch(e){}speechSynthesis.cancel();on=true;i=0;document.getElementById('bar').style.display='flex';go()};
-document.getElementById('pause').onclick=function(){if(speechSynthesis.paused){speechSynthesis.resume();this.textContent='Pause'}else{speechSynthesis.pause();this.textContent='Resume'}};
+function stop(){on=false;if(au){au.pause();au=null}if(window.speechSynthesis)speechSynthesis.cancel();i=-1;mark();document.getElementById('bar').style.display='none';document.getElementById('pause').textContent='Pause'}
+document.getElementById('listen').querySelector('span').textContent='Hear Chapter 1 read aloud by Dr. Gene A Constant in his own voice.';
+document.getElementById('listen').onclick=function(){try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'money-is-a-tool-listen'}}))}catch(e){}stop();on=true;document.getElementById('bar').style.display='flex';au=new Audio();au.addEventListener('timeupdate',tick);au.addEventListener('ended',function(){play(c+1)});i=-1;play(0)};
+document.getElementById('pause').onclick=function(){if(au){if(au.paused){au.play();this.textContent='Pause'}else{au.pause();this.textContent='Resume'}}else if(speechSynthesis.paused){speechSynthesis.resume();this.textContent='Pause'}else{speechSynthesis.pause();this.textContent='Resume'}};
 document.getElementById('stop').onclick=stop})();
 </script>
 <!-- GSU site navbar on every read-site page (return-bar.js v3.0, Dec 10 2026). TO UNDO on this page: delete this line. -->

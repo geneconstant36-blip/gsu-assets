@@ -211,15 +211,19 @@ footer{text-align:center;font-size:14px;color:var(--dim);margin-top:20px}
   <footer>Global Sovereign University · free, no login, no ads · <a href="https://www.globalsovereignuniversity.org">globalsovereignuniversity.org</a></footer>
 </main>
 <script>
-(function(){var ps=[].slice.call(document.querySelectorAll('#ch h2,#ch h3,#ch p')),i=0,on=false,v=null;
-function pv(){var a=speechSynthesis.getVoices();v=a.filter(function(x){return /^en[-_]US/i.test(x.lang)})[0]||null}
-if(!window.speechSynthesis){document.getElementById('listen').querySelector('span').textContent='This browser cannot read aloud. Try Chrome, Edge or Safari.';return}
-pv();speechSynthesis.onvoiceschanged=pv;
-function mark(){ps.forEach(function(p,k){p.classList.toggle('now',k===i&&on)})}
+(function(){var ps=[].slice.call(document.querySelectorAll('#ch h2,#ch h3,#ch p')),V={"b":"audio/voice/basic-principles-of-logic/ch1-","c":[[[33,23,492,38,70,564,35,88,365,455,628,456,23,350,133],248.71],[[650,475,230,21,524,42,438,461,200,34,326,465],267.81],[[439,394,429,384,24,242,317,24,170,240,46,39,51,41,58,396,49,207,552],277.66],[[261,118,642,165,46,214,461,39,46,27,66,30,76,41,52,222,208,102,173,43,118,196,15,176,137,65,99,105,115],270.5],[[168,162,82,323,377,28,37,6,106,499,77,146,456,22,85,42,42,79,12,82,523,488,38],258.48],[[337,427,63,97,60,51,72,113,24,73,275,425,307,373,36,67,189,30,164,417,369,43,34],253.6],[[430,208,118,132,288,65,239,243,314,411,390,26,30,202,402,379,134,24],266.48],[[419,172,202,214,412,16,194,112,123,161,595,193,467],208.56]]},i=-1,on=false,c=0,au=null,v=null;
+var map=[];V.c.forEach(function(ch,ci){var tot=ch[0].reduce(function(a,b){return a+b},0)||1,t=0;ch[0].forEach(function(n){map.push([ci,t/tot*ch[1]]);t+=n})});
+function mark(){ps.forEach(function(p,x){p.classList.toggle('now',x===i&&on)})}
+function setI(n){if(n!==i){i=n;mark();if(ps[i])ps[i].scrollIntoView({block:'center',behavior:'smooth'})}}
+function tick(){if(!au)return;var t=au.currentTime,n=i<0?0:i;for(var x=0;x<map.length;x++){if(map[x][0]===c&&map[x][1]<=t)n=x}setI(n)}
+function play(ci){c=ci;if(ci>=V.c.length){stop();return}au.src=V.b+('0'+(ci+1)).slice(-2)+'.mp3';au.play().catch(function(){if(c===0){au=null;device()}})}
+function pv(){try{var a=speechSynthesis.getVoices().filter(function(x){return /^en/i.test(x.lang)}),pr=[/natural/i,/neural/i,/premium|enhanced/i,/google us english/i,/samantha|daniel/i];for(var q=0;q<pr.length;q++)for(var j=0;j<a.length;j++)if(pr[q].test(a[j].name)){v=a[j];return}v=a[0]||null}catch(e){}}
+function device(){if(!window.speechSynthesis)return;pv();i=0;go()}
 function go(){if(!on||i>=ps.length){stop();return}mark();ps[i].scrollIntoView({block:'center',behavior:'smooth'});var u=new SpeechSynthesisUtterance(ps[i].textContent);u.rate=.95;if(v)u.voice=v;u.onend=function(){if(on){i++;go()}};speechSynthesis.speak(u)}
-function stop(){on=false;speechSynthesis.cancel();i=0;mark();document.getElementById('bar').style.display='none'}
-document.getElementById('listen').onclick=function(){try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'basic-principles-of-logic-listen'}}))}catch(e){}speechSynthesis.cancel();on=true;i=0;document.getElementById('bar').style.display='flex';go()};
-document.getElementById('pause').onclick=function(){if(speechSynthesis.paused){speechSynthesis.resume();this.textContent='Pause'}else{speechSynthesis.pause();this.textContent='Resume'}};
+function stop(){on=false;if(au){au.pause();au=null}if(window.speechSynthesis)speechSynthesis.cancel();i=-1;mark();document.getElementById('bar').style.display='none';document.getElementById('pause').textContent='Pause'}
+document.getElementById('listen').querySelector('span').textContent='Hear Chapter 1 read aloud by Dr. Gene A Constant in his own voice.';
+document.getElementById('listen').onclick=function(){try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'basic-principles-of-logic-listen'}}))}catch(e){}stop();on=true;document.getElementById('bar').style.display='flex';au=new Audio();au.addEventListener('timeupdate',tick);au.addEventListener('ended',function(){play(c+1)});i=-1;play(0)};
+document.getElementById('pause').onclick=function(){if(au){if(au.paused){au.play();this.textContent='Pause'}else{au.pause();this.textContent='Resume'}}else if(speechSynthesis.paused){speechSynthesis.resume();this.textContent='Pause'}else{speechSynthesis.pause();this.textContent='Resume'}};
 document.getElementById('stop').onclick=stop})();
 </script>
 <!-- GSU site navbar on every read-site page (return-bar.js v3.0, Dec 10 2026). TO UNDO on this page: delete this line. -->
