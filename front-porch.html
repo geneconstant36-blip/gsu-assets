@@ -48,6 +48,7 @@ section{border-top:2px solid rgba(212,175,55,.35);padding-top:24px;margin-top:30
 .from{font-size:.85rem;color:#D4AF37;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
 .fb{margin-top:10px;padding:12px 14px;border-radius:10px}
 .fb.ok{border:2px solid #2E8B57}.fb.no{border:2px solid #C8102E}
+.hallgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.hallgrid table{width:100%;border-collapse:collapse;font-size:1rem}.hallgrid th,.hallgrid td{border-bottom:1px solid #333;padding:4px 6px;text-align:left}.hallgrid h4{color:#D4AF37;margin:.4em 0}
 .score{font-size:.95rem;color:#D4AF37;font-weight:700;margin:6px 0}
 .tiles{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
 .tile{width:62px;height:62px;font-size:1.6rem;padding:0;min-height:0;text-transform:uppercase}
@@ -179,6 +180,11 @@ document.addEventListener('gsu:tool-used',function(e){if(window.__gsuTU)return;w
    <button onclick="Q.start('triv','best')"><img class="ouro" src="img/ouroboros-ring.jpg" alt=""> Best: never ends</button>
   </div>
   <div id="triv-play"></div>
+ </div>
+ <div class="game" id="g-hall">
+  <h3><img class="ouro" src="img/ouroboros-ring.jpg" alt="" style="width:28px;vertical-align:middle"> The Porch Hall of Fame</h3>
+  <p>The longest runs on the Best road of each porch game, from porches everywhere. Only a town is shown, never a name. Finish a Best run and add your town.</p>
+  <div class="hallgrid"><div id="hall-scam"></div><div id="hall-word"></div><div id="hall-pairs"></div><div id="hall-triv"></div></div>
  </div>
 </section>
 
@@ -399,6 +405,19 @@ triv:[
 ['Now and then','Your phone today has more computing power than the computers that guided which mission?',['The first airplane flight','Apollo 11 to the Moon','The first car','The first radio'],1,'The Apollo guidance computer had far less memory than any phone today.'],
 ['Now and then','A "text" today is a short written message sent by phone. In the 1950s, the fastest way to send a short written message across the country was a...',['Postcard','Telegram','Fax','Email'],1,'A telegram, delivered by a messenger. People paid by the word, so they kept it short.']
 ]};
+
+var HALL={LB:'https://gsu-leaderboard.geneconstant36.workers.dev',ID:{scam:'porch-scam',triv:'porch-trivia',word:'porch-word',pairs:'porch-pairs'},
+ NAME:{scam:'Scam or Real? longest run',triv:'Porch Trivia longest run',word:'Word Garden words grown',pairs:'Porch Pairs boards cleared'},
+ offer:function(k,v){if(!(v>0))return'';var id='hall-'+k+'-'+Date.now();return '<div class="hallform" id="'+id+'"><p style="margin:.6em 0 .3em"><b>Put your score on the Porch Hall of Fame?</b> Only your town is shown, never your name.</p><input aria-label="Your town" placeholder="Your town, for example Eugene OR" maxlength="28" style="font-size:1.1rem;padding:8px;max-width:100%"> <button class="gold" onclick="HALL.send(\''+k+'\','+v+',\''+id+'\')">Add my town</button></div>'},
+ send:function(k,v,id){var box=el(id),t=box.querySelector('input').value.trim();if(!t){box.querySelector('input').focus();return}
+  box.innerHTML='<p>Sending...</p>';
+  fetch(this.LB+'/submit?game='+this.ID[k],{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'endless',town:t,weeks:v,players:1})}).then(function(r){return r.json()}).then(function(d){
+   box.innerHTML=d&&d.ok?'<p><b>Done.</b> '+(d.place?'You are number '+d.place+' on the board.':'')+'</p>':'<p>The Hall of Fame is resting right now. Your best is still saved on this device.</p>';HALL.load()}).catch(function(){box.innerHTML='<p>The Hall of Fame is resting right now. Your best is still saved on this device.</p>'})},
+ load:function(){var self=this,wrap=el('hall-boards');if(!wrap)return;Object.keys(this.ID).forEach(function(k){
+  fetch(self.LB+'/top?game='+self.ID[k]).then(function(r){return r.json()}).then(function(d){self.show(k,d)}).catch(function(){self.show(k,null)})})},
+ show:function(k,d){var c=el('hall-'+k);if(!c)return;var e=d&&!d.error?(d.endless||[]):null;
+  c.innerHTML='<h4>'+this.NAME[k]+'</h4>'+(e===null?'<p>Resting right now.</p>':e.length?'<table><tr><th>#</th><th>Town</th><th>Score</th><th>Date</th></tr>'+e.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(r.town)+'</td><td>'+r.value+'</td><td>'+esc(r.date)+'</td></tr>'}).join('')+'</table>':'<p>No one yet. Be the first.</p>')}};
+document.addEventListener('DOMContentLoaded',function(){HALL.load()});if(document.readyState!='loading')setTimeout(function(){HALL.load()},0);
 var Q={kind:null,road:null,list:[],i:0,score:0,miss:0,
  start:function(kind,road){track();this.kind=kind;this.road=road;var b=BANK[kind];
   this.list=rnd(b);if(road=='good')this.list=this.list.slice(0,kind=='scam'?10:8);if(road=='better')this.list=this.list.slice(0,kind=='scam'?20:16);
@@ -414,7 +433,7 @@ var Q={kind:null,road:null,list:[],i:0,score:0,miss:0,
   if(ok)this.score++;else this.miss++;
   this.box().querySelectorAll('.row button').forEach(function(b){b.disabled=true});
   var end=(this.road=='best'&&this.miss>=3)||(this.road!='best'&&this.i+1>=this.list.length),txt='';
-  if(end){if(this.road=='best'){var b=+(store('gsuPorch_'+k)||0);if(this.score>b){store('gsuPorch_'+k,this.score);txt='<p><b>A new personal best: '+this.score+' in a row!</b></p>'}else txt='<p><b>Your run: '+this.score+'.</b> Your best is '+b+'.</p>'}
+  if(end){if(this.road=='best'){var b=+(store('gsuPorch_'+k)||0);if(this.score>b){store('gsuPorch_'+k,this.score);txt='<p><b>A new personal best: '+this.score+' in a row!</b></p>'}else txt='<p><b>Your run: '+this.score+'.</b> Your best is '+b+'.</p>';txt+=HALL.offer(k,this.score)}
    else txt='<p><b>You got '+this.score+' of '+this.list.length+'.</b> '+(this.score==this.list.length?'Perfect. Try the next road.':'Play again and they will come in a new order.')+'</p>'}
   el(k+'-fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><p><b>'+(ok?'Right.':'Not this time.')+'</b> '+esc(why)+'</p>'+txt+(end?'<button class="gold" onclick="Q.start(\''+k+'\',\''+this.road+'\')">Play again</button>':'<button class="gold" onclick="Q.next()">Next</button>')+'</div>'},
  next:function(){this.i++;this.show()}};
@@ -438,7 +457,7 @@ var W={road:null,word:'',picked:[],tiles:[],count:0,list:[],
   if(this.word.indexOf(cur)!==0){this.picked=[];cur=''}var need=this.word[cur.length];
   for(var i=0;i<this.tiles.length;i++)if(this.picked.indexOf(i)<0&&this.tiles[i]==need){this.picked.push(i);break}this.draw();this.check()},
  skip:function(){el('word-fb').innerHTML='<div class="fb no"><p>The word was <b>'+this.word.toUpperCase()+'</b>.</p><button class="gold" onclick="W.count++;W.next()">Next word</button></div>'},
- stop:function(){var b=+(store('gsuPorch_word')||0);if(this.count>b)store('gsuPorch_word',this.count);el('word-play').innerHTML='<div class="fb ok"><p><b>You grew '+this.count+' words.</b> '+(this.count>b?'A new personal best!':'Your best is '+b+'.')+'</p><button class="gold" onclick="W.start(\'best\')">Play again</button></div>'},
+ stop:function(){var b=+(store('gsuPorch_word')||0);if(this.count>b)store('gsuPorch_word',this.count);el('word-play').innerHTML='<div class="fb ok"><p><b>You grew '+this.count+' words.</b> '+(this.count>b?'A new personal best!':'Your best is '+b+'.')+'</p>'+HALL.offer('word',this.count)+'<button class="gold" onclick="W.start(\'best\')">Play again</button></div>'},
  check:function(){var self=this;if(this.picked.length<this.word.length)return;var g=this.picked.map(function(i){return self.tiles[i]}).join('');
   if(g==this.word){this.count++;if(this.road=='best'){var b=+(store('gsuPorch_word')||0);if(this.count>b)store('gsuPorch_word',this.count)}
    el('word-fb').innerHTML='<div class="fb ok"><p><b>'+this.word.toUpperCase()+'.</b> Lovely.</p><button class="gold" onclick="W.next()">Next word</button></div>'}
@@ -458,7 +477,7 @@ var M={road:null,n:6,cards:[],up:[],done:0,turns:0,board:0,lock:false,
    else{this.lock=true;this.draw();setTimeout(function(){a.up=b.up=false;self.up=[];self.lock=false;self.draw()},1300)}}
   else this.draw()},
  win:function(){if(this.road=='best'){this.board++;var b=+(store('gsuPorch_pairs')||0);if(this.board>b)store('gsuPorch_pairs',this.board);
-   el('mem-fb').innerHTML='<div class="fb ok"><p><b>Board cleared in '+this.turns+' turns.</b> The next board has one more pair.</p><button class="gold" onclick="M.n=Math.min(M.n+1,18);M.deal()">Next board</button> <button class="red" onclick="M.start(\'best\')">Start over</button></div>'}
+   el('mem-fb').innerHTML='<div class="fb ok"><p><b>Board cleared in '+this.turns+' turns.</b> The next board has one more pair.</p><button class="gold" onclick="M.n=Math.min(M.n+1,18);M.deal()">Next board</button> <button class="red" onclick="M.start(\'best\')">Start over</button>'+HALL.offer('pairs',this.board)+'</div>'}
   else el('mem-fb').innerHTML='<div class="fb ok"><p><b>All pairs found in '+this.turns+' turns.</b> A perfect game is '+this.n+' turns.</p><button class="gold" onclick="M.start(\''+this.road+'\')">Play again</button></div>'}};
 
 /* ---------- Story Box ---------- */
