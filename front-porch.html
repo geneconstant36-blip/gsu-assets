@@ -9,7 +9,7 @@
 <meta property="og:title" content="The Front Porch at Global Sovereign University">
 <meta property="og:description" content="Free games, scam help and learning for seasoned learners. Big print. No login. No cost.">
 <meta property="og:image" content="https://read.globalsovereignuniversity.org/img/gene-porch-wave.webp">
-<!-- GSU hub v1.0.0, Dec 13 2026. Host: Gene (not GENO). Fires gsu:tool-used "front-porch". -->
+<!-- GSU hub v1.1.0, Dec 15 2026. Host: Gene (not GENO). Fires gsu:tool-used "front-porch". 1.1.0 (the What If chat, approved by the Chancellor Dec 15 2026): PORCH LIGHTS - each of the 8 rooms has a lamp that lights after one minute spent in that room (stored on this device, localStorage gsuPorchLights); all 8 earn the Keeper of the Porch Light certificate and open two invitations: Living Library Elder (one life story sent to the Chancellor by e-mail) and volunteer tutor (Civilization Builder). Room 6 links Office Hours with the Chancellor. -->
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:19px}html.t2{font-size:23px}html.t3{font-size:27px}
@@ -67,6 +67,17 @@ ol,ul{margin:6px 0 10px 1.4em}li{margin-bottom:6px}
 @media print{body{background:#fff;color:#000}.noprint,.tools,nav{display:none}}
 .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px}.checks label{display:flex;gap:8px;align-items:center;margin:0}.checks input{width:22px;height:22px}#g-card label{display:block;margin:10px 0}#g-card input:not([type]),#g-card select{display:block;width:100%;font:inherit;padding:10px;margin-top:4px;box-sizing:border-box}
 .poem{border-left:4px solid #D4AF37;padding:6px 0 6px 18px;margin:22px 0}.poem h3{margin:0 0 6px}.pv{font-family:Georgia,serif;font-size:1.15em;line-height:1.75;margin:8px 0}
+
+.lampbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:.9rem;color:#CFC6B4}
+.lampbar a{color:#FFE7A8}
+.lamps{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0}
+.lamp{width:78px;text-align:center;font-size:.75rem;line-height:1.25}
+.lamp i{display:block;width:44px;height:44px;margin:0 auto 6px;border-radius:50%;background:#222;border:3px solid #555}
+.lamp.on i{background:radial-gradient(circle at 40% 35%,#fff7d6,#FFD24D 45%,#D4AF37 70%,#8a6d1d);border-color:#D4AF37;box-shadow:0 0 22px 6px rgba(255,210,77,.55)}
+.lamp.on{color:#FFE7A8}
+.invite{border:2px solid #C8102E;border-radius:12px;padding:14px 16px;margin:14px 0}
+.invite label{display:block;margin:12px 0 4px}.invite input:not([type=checkbox]){display:block;width:100%;font:inherit;padding:10px;border-radius:10px;background:#111;color:#F5F1E8;border:2px solid #555;margin-top:4px}.invite textarea{display:block;margin-top:4px;min-height:9em}
+[hidden]{display:none!important}
 </style>
 <!-- Google Ads: counts ONE "Free Tool Used" conversion (AW-18179257989/GvyZCKqGyLcdEIXtxdxD) per page load, the first time a visitor plays, writes or presses Read it to me. Same conversion as the main site tracker. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18179257989"></script>
@@ -283,6 +294,7 @@ document.addEventListener('gsu:tool-used',function(e){if(window.__gsuTU)return;w
  <ul>
   <li><b>Start a small business.</b> <a href="https://www.globalsovereignuniversity.org/books/business-of-the-trade">Business of the Trade</a> shows how to price, get paid and keep the books, and its free game, <a href="the-honest-bid.html">The Honest Bid</a>, lets you practice first.</li>
   <li><b>Watch your money month to month.</b> <a href="https://www.globalsovereignuniversity.org/make-the-month">Make the Month</a> has free budget tools.</li>
+  <li><b>Ask the Chancellor.</b> Starting something and want advice on selling it? Apply for free <a href="office-hours.html">Office Hours with the Chancellor</a>: thirty minutes with Dr. Constant on sales, distribution and marketing.</li>
   <li><b>Teach a grandchild.</b> GSU's free math, reading and history lessons come with lesson plans written for families. A grandparent at the kitchen table is the oldest school there is.</li>
   <li><b>Write it down.</b> Use the Story Box above. Your stories are the history your family will want most someday.</li>
  </ul>
@@ -349,6 +361,31 @@ document.addEventListener('gsu:tool-used',function(e){if(window.__gsuTU)return;w
  <div id="gsu-choir-player"></div>
 </section>
 
+
+<section id="porch-lights">
+ <h2>Porch Lights</h2>
+ <div id="t-lights">
+ <p>Every room on this porch has a lamp. Spend one good minute in a room, reading, listening or playing, and its lamp lights. Light all eight and you become a <b>Keeper of the Porch Light</b>, with a certificate to print and frame.</p>
+ </div>
+ <div class="lamps" id="pl-lamps" aria-live="polite"></div>
+ <p class="score" id="pl-score"></p>
+ <div class="row noprint"><button class="small" onclick="say('t-lights')">Read it to me</button> <button class="gold" id="pl-cert" onclick="PL.cert()" hidden>Print my Keeper certificate</button></div>
+ <div class="invite" id="pl-elder" hidden>
+  <h3>An invitation: become a Living Library Elder</h3>
+  <p>You carry a library no one else has. Write down one story from your life: a lesson learned the hard way, a job you were proud of, a person who changed you. Send it to Dr. Constant. Every Elder who sends a story receives a letter of thanks from the Chancellor, and the best stories each year are printed, with the writer's permission, in a GSU book.</p>
+  <label>Your name<input id="el-name"></label>
+  <label>A title for your story<input id="el-title" placeholder="For example: The Winter the Mill Closed"></label>
+  <label>Your story<textarea id="el-story" rows="8" style="width:100%;font:inherit;padding:10px;border-radius:10px;background:#111;color:#F5F1E8;border:2px solid #555"></textarea></label>
+  <label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="el-ok" style="width:auto;margin-top:6px"> GSU may print my story and my name in a GSU book. (Leave this box empty if you would rather keep it private.)</label>
+  <div class="row noprint"><button class="gold" onclick="PL.send()">Send my story to the Chancellor</button></div>
+  <p class="src">Pressing Send opens your e-mail with your story written out to gene@globalsovereignuniversity.org. Press Send in your e-mail to deliver it. Long story? Send it in two e-mails.</p>
+ </div>
+ <div class="invite" id="pl-tutor" hidden>
+  <h3>An invitation: be a tutor, two hours a month</h3>
+  <p>Children and adults are waiting for someone patient who knows how to read, count, fix or build. GSU's volunteer tutors are called Civilization Builders. Two hours a month is enough. Fill in your <a href="#g-card">Library Card</a> in room 7, then <a href="https://www.globalsovereignuniversity.org/volunteer-application">apply to be a Civilization Builder</a>. GSU matches each tutor with a learner by skill and language.</p>
+ </div>
+ <p class="src">Your lamps are kept on this device only. More rewards for every kind of learner are on the <a href="rewards.html">GSU Rewards</a> page.</p>
+</section>
 
 <section>
  <h2>Why these six, and in this order</h2>
@@ -517,6 +554,40 @@ var LC={SK:['Fix a bike','Read a hard form','Cook or bake','Garden','Sew or mend
 LC.init();
 </script>
 <script src="js/gsu-choir-player-1.0.1.js"></script>
+<script>
+var PL=(function(){
+ var ROOMS=[['safe','Money safe'],['sharp','Mind sharp'],['close','My people'],['doctor','The doctor'],['learn','Keep learning'],['purpose','My experience'],['library','Living library'],['poems','A poem']];
+ var NEED=60,lit={},seen={},vis={};
+ try{lit=JSON.parse(localStorage.getItem('gsuPorchLights'))||{}}catch(e){}
+ function saveLit(){try{localStorage.setItem('gsuPorchLights',JSON.stringify(lit))}catch(e){}}
+ function count(){return ROOMS.filter(function(r){return lit[r[0]]}).length}
+ function x(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function draw(){var box=document.getElementById('pl-lamps');if(!box)return;
+  box.innerHTML=ROOMS.map(function(r,i){return '<div class="lamp'+(lit[r[0]]?' on':'')+'"><i></i>'+(i+1)+'. '+r[1]+'</div>'}).join('');
+  var n=count();document.getElementById('pl-score').textContent=n===8?'All eight lamps are lit. You are a Keeper of the Porch Light.':n+' of 8 lamps lit.';
+  ['pl-cert','pl-elder','pl-tutor'].forEach(function(id){document.getElementById(id).hidden=n<8});
+  ROOMS.forEach(function(r){var b=document.getElementById('lb-'+r[0]);if(!b)return;var t=b.querySelector('span');
+   t.textContent=lit[r[0]]?'This room\'s lamp is lit.':'Spend a minute here to light this room\'s lamp ('+Math.max(0,NEED-Math.floor(seen[r[0]]||0))+' seconds to go).'})}
+ function light(id){if(lit[id])return;lit[id]=new Date().toISOString().slice(0,10);saveLit();try{track()}catch(e){}}
+ function setup(){ROOMS.forEach(function(r){var sec=document.getElementById(r[0]);if(!sec||document.getElementById('lb-'+r[0]))return;
+   var d=document.createElement('div');d.className='lampbar noprint';d.id='lb-'+r[0];d.innerHTML='<span></span> <a href="#porch-lights">See my lamps</a>';sec.appendChild(d)});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting})},{threshold:[0,.2]});
+   ROOMS.forEach(function(r){var sec=document.getElementById(r[0]);if(sec)io.observe(sec)})}
+  setInterval(function(){if(document.hidden)return;ROOMS.forEach(function(r){if(vis[r[0]]&&!lit[r[0]]){seen[r[0]]=(seen[r[0]]||0)+1;if(seen[r[0]]>=NEED)light(r[0])}});draw()},1000);
+  draw()}
+ function v(id){return (document.getElementById(id).value||'').trim()}
+ return {
+  cert:function(){var nm=prompt('Your name for the certificate:','')||'';var w=window.open('','_blank');
+   if(!w){alert('Your browser blocked the certificate window. Allow pop-ups for this page and press the button again.');return}
+   w.document.write('<html><head><title>Keeper of the Porch Light</title></head><body style="font-family:Georgia,serif;margin:0"><div style="border:10px double #000;margin:30px;padding:50px;text-align:center"><p style="letter-spacing:.2em;font:700 14px Arial">GLOBAL SOVEREIGN UNIVERSITY &middot; THE FRONT PORCH</p><h1 style="font-size:40px;margin:14px 0">Keeper of the Porch Light</h1><p style="font-size:18px">This honors</p><p style="font-size:36px;margin:12px 0">'+x(nm||'______________________')+'</p><p style="font-size:18px">who spent time in all eight rooms of the Front Porch:<br>money, mind, family, health, learning, work, the living library and poetry.</p><p style="font-style:italic;font-size:18px;margin-top:24px">The porch light is always on.</p><p style="margin-top:26px">'+new Date().toISOString().slice(0,10)+'</p><p style="margin-top:20px">Dr. Gene A. Constant, Founding Chancellor</p></div></body></html>');
+   w.document.close();setTimeout(function(){w.print()},400)},
+  send:function(){if(!v('el-story')){alert('Write your story first.');return}
+   var body='LIVING LIBRARY ELDER STORY\n\nName: '+v('el-name')+'\nTitle: '+v('el-title')+'\nMay GSU print my story and name in a GSU book? '+(document.getElementById('el-ok').checked?'Yes':'No, keep it private')+'\n\n'+v('el-story')+'\n\nSent from the Front Porch, read.globalsovereignuniversity.org/front-porch.html';
+   if(body.length>1800)body=body.slice(0,1800)+'\n[continued in my next e-mail]';
+   location.href='mailto:gene@globalsovereignuniversity.org?subject='+encodeURIComponent('Living Library Elder story: '+(v('el-title')||v('el-name')))+'&body='+encodeURIComponent(body);try{track()}catch(e){}},
+  setup:setup}})();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',PL.setup);else PL.setup();
+</script>
 <script src="/return-bar.js" defer></script>
 </body>
 </html>
