@@ -1,5 +1,5 @@
 /* ============================================================
-   GSU 5-STAR RATING v1.0.0 (Dec 15 2026, the What If chat)
+   GSU 5-STAR RATING v1.1.0 (Dec 15 2026, the What If chat; 1.1.0: a rating also marks the Learner's Passport, /gsu-passport.js)
    The Chancellor, Dec 15 2026: "Add the 5-star rating system of ours to our What If page and any
    other page that does not have one."
 
@@ -73,7 +73,7 @@
     'function showAvg(sum,count){if(!count){avgEl.textContent="Be the first to rate it";paint(hover||myVote);return;}const a=sum/count;paint(hover||myVote||Math.round(a));avgEl.innerHTML=\'<span style="color:#C9A84C;font-weight:600;">\'+a.toFixed(1)+\' &#9733;</span> &middot; \'+count+\' rating\'+(count==1?"":"s");}',
     'stars.forEach(s=>{s.addEventListener("mouseenter",()=>{hover=+s.dataset.v;paint(hover);});s.addEventListener("mouseleave",()=>{hover=0;paint(myVote);});s.addEventListener("click",()=>vote(+s.dataset.v));s.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();vote(+s.dataset.v);}});});',
     'async function load(){try{const snap=await getDoc(aRef);const d=snap.exists()?snap.data():{sum:0,count:0};showAvg(d.sum||0,d.count||0);}catch(e){avgEl.textContent="Ratings unavailable right now";}}',
-    'async function vote(n){if(!uid){msgEl.textContent="Connecting\\u2026 tap again in a moment";return;}msgEl.textContent="Saving\\u2026";try{await runTransaction(db,async(tx)=>{const vRef=doc(db,"lesson_ratings",KEY,"voters",uid);const aS=await tx.get(aRef);const vS=await tx.get(vRef);let sum=(aS.exists()&&aS.data().sum)||0,count=(aS.exists()&&aS.data().count)||0;const prev=vS.exists()?(vS.data().stars||0):0;if(prev){sum=sum-prev+n;}else{sum+=n;count+=1;}tx.set(aRef,{sum,count},{merge:true});tx.set(vRef,{stars:n});});myVote=n;msgEl.textContent="Thank you \\u2014 your rating is saved!";await load();}catch(e){msgEl.textContent="Could not save your rating";}}',
+    'async function vote(n){if(!uid){msgEl.textContent="Connecting\\u2026 tap again in a moment";return;}msgEl.textContent="Saving\\u2026";try{await runTransaction(db,async(tx)=>{const vRef=doc(db,"lesson_ratings",KEY,"voters",uid);const aS=await tx.get(aRef);const vS=await tx.get(vRef);let sum=(aS.exists()&&aS.data().sum)||0,count=(aS.exists()&&aS.data().count)||0;const prev=vS.exists()?(vS.data().stars||0):0;if(prev){sum=sum-prev+n;}else{sum+=n;count+=1;}tx.set(aRef,{sum,count},{merge:true});tx.set(vRef,{stars:n});});myVote=n;try{window.GSU_PASSPORT&&window.GSU_PASSPORT.rate(KEY,n)}catch(x){}msgEl.textContent="Thank you \\u2014 your rating is saved!";await load();}catch(e){msgEl.textContent="Could not save your rating";}}',
     'onAuthStateChanged(auth,(u)=>{if(u){uid=u.uid;getDoc(doc(db,"lesson_ratings",KEY,"voters",u.uid)).then(s=>{if(s.exists()){myVote=s.data().stars||0;paint(myVote);msgEl.textContent="You rated this \\u2014 tap a star to change it";}}).catch(()=>{});}else{signInAnonymously(auth).catch(()=>{msgEl.textContent="Ratings unavailable right now";});}});',
     'load();'
   ].join('\n');

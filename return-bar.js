@@ -136,7 +136,7 @@
   } catch (e) {}
 })();
 
-/* GSU 5-STAR RATING loader (added Dec 15 2026, return-bar 3.3.0): loads /gsu-rate.js, which draws the
+/* GSU 5-STAR RATING and PASSPORT STAMPS loader (added Dec 15 2026, return-bar 3.3.0; also loads /gsu-passport.js, the on-device Learner's Passport stamps): loads /gsu-rate.js, which draws the
    site's 5-star rating box on any read-site page that has no #gsu-rate of its own. Same Firebase store
    as the pasted widgets. A page can opt out with <body data-gsu-norate>. TO UNDO: delete this block. */
 (function () {
@@ -145,5 +145,9 @@
     if (document.querySelector('script[src="/gsu-rate.js"]')) return;
     var s = document.createElement('script'); s.src = '/gsu-rate.js'; s.defer = true;
     (document.head || document.documentElement).appendChild(s);
+    if (!document.querySelector('script[src="/gsu-passport.js"]')) {
+      var p = document.createElement('script'); p.src = '/gsu-passport.js'; p.defer = true;
+      (document.head || document.documentElement).appendChild(p);
+    }
   } catch (e) {}
 })();

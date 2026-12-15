@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- GSU Rewards v1.0.0, Dec 15 2026 (the What If chat). The Chancellor approved rewards that recognize effort (Dec 15 2026):
+     the Learner's Passport (homeschool families and every learner), the Journeyman's Card (tradespeople), Open for Business
+     ribbons (entrepreneurs), Porch Lights (seasoned learners, on /front-porch.html) and Office Hours with the Chancellor.
+     Everything is kept on the learner's own device (localStorage gsuPassport, gsuRewardName, gsuJCard, gsuRibbons); nothing is
+     sent unless the learner presses a Send button, which opens an e-mail to the Chancellor. Passport stamps come from
+     /gsu-passport.js (3 minutes in view on a read-site page). -->
+<title>GSU Rewards: Recognition for Effort | Global Sovereign University</title>
+<meta name="description" content="Free rewards that recognize effort: the Learner's Passport for homeschool families, the Journeyman's Card for tradespeople, Open for Business ribbons for entrepreneurs, Porch Lights for seasoned learners, and Office Hours with the Chancellor.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/rewards.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#F5F1E8;font:18px/1.6 Georgia,serif}
+main{max-width:900px;margin:0 auto;padding:22px 16px 50px}
+.eyebrow{font:800 13px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#D4AF37}
+h1{color:#FFE7A8;font:800 2.3rem/1.15 Arial,sans-serif;margin:6px 0 10px}
+h2{color:#D4AF37;font:800 1.5rem/1.25 Arial,sans-serif;margin:0 0 8px}
+h3{color:#FFE7A8;font:800 1.1rem Arial,sans-serif;margin:16px 0 6px}
+.doors{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 8px}
+.doors a{border:2px solid #D4AF37;border-radius:12px;padding:12px;text-decoration:none;color:#F5F1E8;font:15px/1.35 Arial,sans-serif}
+.doors b{display:block;color:#FFE7A8;font-size:17px;margin-bottom:4px}
+@media(max-width:760px){.doors{grid-template-columns:1fr 1fr}h1{font-size:1.9rem}}
+section{border:2px solid #D4AF37;border-radius:16px;padding:20px;margin:22px 0}
+.who{font:800 13px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#C8102E;margin-bottom:4px}
+label{display:block;font:700 15px Arial,sans-serif;margin:10px 0 4px}
+input,select,textarea{width:100%;font:17px Arial,sans-serif;padding:10px 12px;border-radius:10px;border:2px solid #555;background:#111;color:#F5F1E8}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+button{font:800 16px Arial,sans-serif;border-radius:10px;padding:12px 16px;border:2px solid #D4AF37;background:#D4AF37;color:#000;cursor:pointer;margin:10px 8px 0 0;min-height:48px}
+button.alt{background:#000;color:#FFE7A8}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stats div{border:1px solid #D4AF37;border-radius:10px;padding:8px 14px;font:15px Arial,sans-serif}
+.stats b{display:block;color:#FFE7A8;font-size:24px}
+.ladder{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ladder span{font:700 14px Arial,sans-serif;border-radius:20px;padding:6px 12px;border:1px solid #555;color:#888}
+.ladder span.on{border-color:#D4AF37;background:#D4AF37;color:#000}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.stamp{border:2px dashed #D4AF37;border-radius:50%/40%;aspect-ratio:1.3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;font:13px/1.25 Arial,sans-serif;transform:rotate(-3deg)}
+.stamp:nth-child(2n){transform:rotate(2deg)}
+.stamp b{color:#FFE7A8;font-size:13px}
+.stamp i{color:#D4AF37;font-style:normal;margin-top:4px}
+table{width:100%;border-collapse:collapse;font:15px Arial,sans-serif;margin-top:10px}
+td,th{border-bottom:1px solid #333;padding:6px;text-align:left;vertical-align:top}
+th{color:#D4AF37}
+td button{margin:0;padding:4px 10px;min-height:0;font-size:13px}
+.ribbons{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}
+.rib{border:1px solid #555;border-radius:12px;padding:10px 12px;font:15px/1.4 Arial,sans-serif}
+.rib.on{border-color:#D4AF37;box-shadow:0 0 0 1px #D4AF37 inset}
+.rib b{color:#FFE7A8}
+.rib .badge{float:right;width:34px;height:34px;border-radius:50%;background:#222;border:2px solid #555}
+.rib.on .badge{background:radial-gradient(circle at 35% 35%,#FFE7A8,#D4AF37 55%,#8a6d1d);border-color:#C8102E}
+.rib input{margin-top:6px;font-size:14px;padding:6px 8px}
+.note{font:14px/1.5 Arial,sans-serif;color:#CFC6B4}
+.empty{font:15px Arial,sans-serif;color:#CFC6B4;border:1px dashed #555;border-radius:10px;padding:12px}
+#printout{display:none}
+@media print{
+ body{background:#fff;color:#000}
+ main,#gsu-return-bar,#gsu-site-footer,#gsu-rate{display:none!important}
+ #printout{display:block}
+ .cert{border:8px double #000;padding:40px;text-align:center;font-family:Georgia,serif;page-break-after:always}
+ .wallet{width:3.5in;height:2in;border:2px solid #000;border-radius:10px;padding:10px 12px;font:10px/1.35 Arial,sans-serif;display:inline-block;margin:8px}
+ table{font-size:11px}td,th{border-bottom:1px solid #999}
+}
+</style></head><body data-rate-label="Rate GSU Rewards"><main>
+<div class="eyebrow">Recognition for effort · free, always</div>
+<h1>GSU Rewards</h1>
+<p>Learning is work. Here the work gets counted, and the people who do it get recognized. Pick your road. Everything below is kept on this device, so nobody else sees it unless you choose to send it.</p>
+<div class="doors">
+<a href="#passport"><b>Learner's Passport</b>Homeschool families and every learner</a>
+<a href="#card"><b>Journeyman's Card</b>Tradespeople and apprentices</a>
+<a href="#ribbons"><b>Open for Business</b>Entrepreneurs and builders</a>
+<a href="front-porch.html#porch-lights"><b>Porch Lights</b>Seasoned learners, 60 and up</a>
+</div>
+<label for="who">Your name, as it should appear on your certificates and card</label>
+<input id="who" placeholder="First and last name" oninput="R.setName(this.value)">
+<p class="note">If you are under 18, use your first name and last initial.</p>
+
+<section id="passport">
+<div class="who">Homeschool families · every learner</div>
+<h2>The Learner's Passport</h2>
+<p>Every GSU page you study for three minutes or more earns a stamp. Rate the page with the stars at the bottom and your stamp shows the stars you gave. Climb the ladder and print a certificate at each step.</p>
+<div class="stats" id="pp-stats"></div>
+<div class="ladder" id="pp-ladder"></div>
+<div id="pp-stamps"></div>
+<button onclick="R.printPassport()">Print my Passport</button>
+<button class="alt" onclick="R.printCert('passport')">Print my certificate</button>
+<button class="alt" id="pp-send" onclick="R.sendRoll()">Send to the Chancellor for the Honor Roll</button>
+<p class="note">At 40 stamps, a family may send its Passport to the Chancellor. Families he approves are listed on the GSU Honor Roll, which opens with its first names. A homeschool family keeps one Passport per learner on that learner's device or browser.</p>
+</section>
+
+<section id="card">
+<div class="who">Tradespeople · apprentices · DIY learners</div>
+<h2>The Journeyman's Card</h2>
+<p>Every trade is learned by doing, and every serious apprentice keeps a log. Write down each stretch of practice: the skill, the hours, what you did, and who saw the work. Your hours climb the ladder, and your card prints to fit a wallet.</p>
+<div class="row"><div><label for="jc-trade">Your trade</label><input id="jc-trade" placeholder="Carpentry, HVAC, painting..." oninput="R.jc.trade=this.value;R.saveJC()"></div>
+<div><label for="jc-date">Date</label><input id="jc-date" type="date"></div>
+<div><label for="jc-hours">Hours</label><input id="jc-hours" type="number" min="0.25" max="24" step="0.25" value="1"></div></div>
+<label for="jc-skill">Skill practiced</label><input id="jc-skill" placeholder="Framed a stud wall, sweated copper joints...">
+<label for="jc-what">What you did, in one or two sentences</label><input id="jc-what">
+<label for="jc-by">Who saw the work (a mentor, teacher, boss or customer), if anyone</label><input id="jc-by">
+<button onclick="R.addLog()">Add to my log</button>
+<div class="stats" id="jc-stats"></div>
+<div class="ladder" id="jc-ladder"></div>
+<div id="jc-log"></div>
+<button onclick="R.printCard()">Print my wallet card</button>
+<button class="alt" onclick="R.printLog()">Print my logbook</button>
+<button class="alt" onclick="R.csv()">Download my log (spreadsheet)</button>
+<p class="note">The Journeyman's Card is your own honest record of practice. It is not a license or a trade certification, and it does not replace one. A licensing board or an employer may still ask to see a log like this one.</p>
+</section>
+
+<section id="ribbons">
+<div class="who">Entrepreneurs · side businesses · family businesses</div>
+<h2>Open for Business ribbons</h2>
+<p>Ten ribbons, one for each real step from idea to repeat customer. Earn a ribbon by writing the proof: one line saying what you did. Six ribbons make a strong application for <a href="office-hours.html" style="color:#FFE7A8">Office Hours with the Chancellor</a>.</p>
+<div class="stats" id="rb-stats"></div>
+<div class="ribbons" id="rb-list"></div>
+<button onclick="R.printCert('ribbons')">Print my ribbon certificate</button>
+<button class="alt" onclick="location.href='office-hours.html#apply'">Apply for Office Hours</button>
+</section>
+
+<section>
+<div class="who">Everyone</div>
+<h2>The bigger honors</h2>
+<p>Some honors are given by the Chancellor himself, for merit, at no cost:</p>
+<p><b style="color:#FFE7A8">Office Hours with the Chancellor.</b> Thirty free minutes on selling, distribution and marketing. <a href="office-hours.html" style="color:#FFE7A8">Apply here</a>.</p>
+<p><b style="color:#FFE7A8">Your name in a GSU book.</b> For approved branches from the <a href="what-if-machine.html#honors" style="color:#FFE7A8">What If Machine</a>.</p>
+<p><b style="color:#FFE7A8">Living Library Elder.</b> For seasoned learners who pass on a life story. See <a href="front-porch.html#porch-lights" style="color:#FFE7A8">Porch Lights</a>.</p>
+</section>
+</main>
+<div id="printout"></div>
+<script>
+var R=(function(){
+ function get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+ function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function $(id){return document.getElementById(id)}
+ var name=get('gsuRewardName','')||'';
+ var jc=get('gsuJCard',{trade:'',log:[]});if(!jc.log)jc.log=[];
+ var rb=get('gsuRibbons',{});
+ var PP_STEPS=[[5,'Explorer'],[15,'Scholar'],[40,'Honor Scholar'],[100,"Chancellor's Scholar"]];
+ var JC_STEPS=[[10,'Starter'],[50,'Hand'],[200,'Apprentice'],[1000,'Skilled Hand'],[2000,'Journeyman-Ready Log']];
+ var RIBBONS=[['name','Named it','My business has a name.'],['promise','The promise','I wrote one sentence: who I help and how.'],['ask','Asked ten people','I asked ten possible customers what they need.'],['branch','Stitched an idea','I finished a What If Machine branch for my business.'],['price','Set a price','I set a price and can explain it.'],['sale','First sale','Someone paid me.'],['repeat','Came back','A customer bought a second time.'],['profit','First $100 profit','I made $100 more than I spent.'],['told','Told fifty','I told fifty people what I do.'],['office','Asked for help','I applied for Office Hours with the Chancellor.']];
+ function stamps(){var d=get('gsuPassport',{pages:{}}),p=d.pages||{},out=[];for(var k in p){if((p[k].s||0)>=180)out.push({k:k,t:p[k].t||k,s:p[k].s,r:p[k].r||0,f:p[k].f||'',l:p[k].l||''})}out.sort(function(a,b){return (a.f<b.f)?-1:1});return out}
+ function totalSecs(){var d=get('gsuPassport',{pages:{}}),p=d.pages||{},t=0;for(var k in p)t+=p[k].s||0;return t}
+ function rank(n,steps){var r='';steps.forEach(function(s){if(n>=s[0])r=s[1]});return r}
+ function ladder(el,n,steps,unit){$(el).innerHTML=steps.map(function(s){return '<span class="'+(n>=s[0]?'on':'')+'">'+s[1]+' · '+s[0]+' '+unit+'</span>'}).join('')}
+ function hrs(s){return (s/3600).toFixed(1)}
+ function renderPP(){var st=stamps();
+  $('pp-stats').innerHTML='<div><b>'+st.length+'</b>stamps</div><div><b>'+hrs(totalSecs())+'</b>hours of study on GSU pages</div><div><b>'+(rank(st.length,PP_STEPS)||'Not yet')+'</b>rank</div>';
+  ladder('pp-ladder',st.length,PP_STEPS,'stamps');
+  $('pp-stamps').innerHTML=st.length?'<div class="stamps">'+st.map(function(x){return '<div class="stamp"><b>'+esc(x.t)+'</b><i>'+(x.r?'&#9733;'.repeat(x.r):'')+'</i><span>'+esc(x.f)+'</span></div>'}).join('')+'</div>':'<div class="empty">No stamps yet. Open any lesson, game or chapter on GSU and study it for three minutes. Your first stamp will be waiting here.</div>';
+  $('pp-send').style.display=st.length>=40?'':'none'}
+ function renderJC(){$('jc-trade').value=jc.trade||'';var h=jc.log.reduce(function(a,x){return a+(+x.h||0)},0),seen=jc.log.filter(function(x){return x.by}).length;
+  $('jc-stats').innerHTML='<div><b>'+h.toFixed(1)+'</b>hours logged</div><div><b>'+jc.log.length+'</b>entries</div><div><b>'+seen+'</b>seen by someone</div><div><b>'+(rank(h,JC_STEPS)||'Not yet')+'</b>rank</div>';
+  ladder('jc-ladder',h,JC_STEPS,'hours');
+  $('jc-log').innerHTML=jc.log.length?'<table><tr><th>Date</th><th>Skill</th><th>Hours</th><th>What I did</th><th>Seen by</th><th></th></tr>'+jc.log.map(function(x,i){return '<tr><td>'+esc(x.d)+'</td><td>'+esc(x.k)+'</td><td>'+esc(x.h)+'</td><td>'+esc(x.w)+'</td><td>'+esc(x.by)+'</td><td><button class="alt" onclick="R.delLog('+i+')" aria-label="Remove this entry">Remove</button></td></tr>'}).reverse().join('')+'</table>':'<div class="empty">Your log is empty. Add your first stretch of practice above.</div>'}
+ function renderRB(){var n=0;$('rb-list').innerHTML=RIBBONS.map(function(r){var v=rb[r[0]]||'';if(v)n++;return '<div class="rib'+(v?' on':'')+'"><span class="badge" aria-hidden="true"></span><b>'+r[1]+'</b><br>'+r[2]+'<input aria-label="Proof for '+r[1]+'" placeholder="Write the proof to earn it" value="'+esc(v)+'" onchange="R.rib(\''+r[0]+'\',this.value)"></div>'}).join('');
+  $('rb-stats').innerHTML='<div><b>'+n+' of 10</b>ribbons</div><div><b>'+(n>=6?'Ready':'Keep going')+'</b>for Office Hours</div>'}
+ function render(){$('who').value=name;renderPP();renderJC();renderRB()}
+ function today(){return new Date().toISOString().slice(0,10)}
+ function doPrint(html){$('printout').innerHTML=html;window.print()}
+ function nm(){return esc(name||'__________________________')}
+ var api={jc:jc,
+  setName:function(v){name=v;put('gsuRewardName',v)},
+  saveJC:function(){put('gsuJCard',jc)},
+  addLog:function(){var k=$('jc-skill').value.trim(),h=parseFloat($('jc-hours').value);if(!k||!(h>0)){alert('Write the skill and the hours first.');return}
+   jc.log.push({d:$('jc-date').value||today(),k:k,h:h,w:$('jc-what').value.trim(),by:$('jc-by').value.trim()});put('gsuJCard',jc);$('jc-skill').value='';$('jc-what').value='';$('jc-by').value='';renderJC();
+   try{document.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:'rewards'}))}catch(e){}},
+  delLog:function(i){if(confirm('Remove this entry from your log?')){jc.log.splice(i,1);put('gsuJCard',jc);renderJC()}},
+  rib:function(id,v){v=v.trim();if(v)rb[id]=v;else delete rb[id];put('gsuRibbons',rb);renderRB()},
+  printPassport:function(){var st=stamps();doPrint('<h1 style="font-family:Georgia,serif">Learner\'s Passport</h1><p><b>'+nm()+'</b> · Global Sovereign University · printed '+today()+'</p><p>'+st.length+' stamps · '+hrs(totalSecs())+' hours of study · rank: '+(rank(st.length,PP_STEPS)||'not yet')+'</p><table><tr><th>First visit</th><th>Page</th><th>Minutes</th><th>Stars given</th></tr>'+st.map(function(x){return '<tr><td>'+esc(x.f)+'</td><td>'+esc(x.t)+'</td><td>'+Math.round(x.s/60)+'</td><td>'+(x.r||'')+'</td></tr>'}).join('')+'</table>')},
+  printCert:function(kind){var st=stamps().length,n=0;for(var k in rb)n++;
+   var line=kind==='passport'?('earned '+st+' Passport stamps and the rank of <b>'+(rank(st,PP_STEPS)||'Explorer in training')+'</b>'):('earned '+n+' of 10 Open for Business ribbons on the road from idea to repeat customer');
+   doPrint('<div class="cert"><p style="letter-spacing:.2em;font:700 13px Arial">GLOBAL SOVEREIGN UNIVERSITY</p><h1 style="font-size:32px;margin:8px 0">'+(kind==='passport'?'Learner\'s Passport':'Open for Business')+'</h1><p>This recognizes that</p><p style="font-size:32px;margin:10px 0">'+nm()+'</p><p style="font-size:18px">'+line+'.</p><p style="margin-top:30px">'+today()+'</p><p style="font-size:12px;margin-top:24px">Recognition for effort, recorded by the learner at read.globalsovereignuniversity.org/rewards.html. Global Sovereign University is a tuition-free 501(c)(3) nonprofit.</p></div>')},
+  printCard:function(){var h=jc.log.reduce(function(a,x){return a+(+x.h||0)},0),seen=jc.log.filter(function(x){return x.by}).length,sk={};jc.log.forEach(function(x){sk[x.k]=(sk[x.k]||0)+(+x.h||0)});var top=Object.keys(sk).sort(function(a,b){return sk[b]-sk[a]}).slice(0,3);
+   var card='<div class="wallet"><b style="font-size:12px">GSU JOURNEYMAN\'S CARD</b><br><b style="font-size:13px">'+nm()+'</b><br>Trade: '+esc(jc.trade||'')+'<br>Logged: '+h.toFixed(1)+' hours · '+jc.log.length+' entries · '+seen+' seen<br>Rank: '+(rank(h,JC_STEPS)||'Starter in training')+'<br>Top skills: '+esc(top.join(', '))+'<br>Printed '+today()+' · Checked by: ______________</div>';
+   doPrint(card+card+'<p style="font:11px Arial">Cut along the border. A personal practice log, not a license or trade certification.</p>')},
+  printLog:function(){doPrint('<h1 style="font-family:Georgia,serif">Journeyman\'s Logbook</h1><p><b>'+nm()+'</b> · '+esc(jc.trade||'')+' · printed '+today()+'</p><table><tr><th>Date</th><th>Skill</th><th>Hours</th><th>What I did</th><th>Seen by</th></tr>'+jc.log.map(function(x){return '<tr><td>'+esc(x.d)+'</td><td>'+esc(x.k)+'</td><td>'+esc(x.h)+'</td><td>'+esc(x.w)+'</td><td>'+esc(x.by)+'</td></tr>'}).join('')+'</table>')},
+  csv:function(){var q=function(s){return '"'+String(s==null?'':s).replace(/"/g,'""')+'"'};var t='Date,Skill,Hours,What I did,Seen by\n'+jc.log.map(function(x){return [x.d,x.k,x.h,x.w,x.by].map(q).join(',')}).join('\n');
+   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='journeymans-log.csv';document.body.appendChild(a);a.click();a.remove()},
+  sendRoll:function(){var st=stamps();var body='HONOR ROLL REQUEST\n\nLearner: '+(name||'(name)')+'\nStamps: '+st.length+'\nHours of study: '+hrs(totalSecs())+'\nRank: '+rank(st.length,PP_STEPS)+'\n\nPages studied:\n'+st.slice(0,60).map(function(x){return '- '+x.t+' ('+Math.round(x.s/60)+' min)'}).join('\n')+'\n\nSent from read.globalsovereignuniversity.org/rewards.html';
+   location.href='mailto:gene@globalsovereignuniversity.org?subject='+encodeURIComponent('Honor Roll: '+(name||'Learner\'s Passport'))+'&body='+encodeURIComponent(body.slice(0,1800))}};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render);else render();
+ return api})();
+</script>
+<script src="/return-bar.js" defer></script>
+<script src="/gsu-footer.js" defer></script>
+</body></html>
