@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- GSU Handshake Room v1.0.0, Dec 15 2026 (the What If chat; approved by the Chancellor Dec 15 2026). A private page for one
+     matched volunteer tutor (Civilization Builder) and one learner. Each opens their own private link
+     (handshake-room.html?r=ROOM&t=TOKEN), writes or speaks in their own language, and reads the other's words translated.
+     Talks to the gsu-what-if Worker (v2.2+): GET /room, POST /room/say. Rooms and tokens are created by Claude in the D1
+     database gsu-ledger. noindex: these links are private. -->
+<meta name="robots" content="noindex,nofollow">
+<title>The Handshake Room | Global Sovereign University</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#000;color:#F5F1E8;font:19px/1.55 Arial,Helvetica,sans-serif}
+main{max-width:820px;margin:0 auto;padding:18px 14px 30px;display:flex;flex-direction:column;min-height:calc(100vh - 44px)}
+h1{color:#FFE7A8;font:800 1.7rem/1.2 Arial,sans-serif;margin:4px 0}
+.sub{color:#CFC6B4;font-size:.95rem;margin:0 0 10px}
+#log{flex:1;border:2px solid #D4AF37;border-radius:14px;padding:12px;overflow-y:auto;min-height:320px;max-height:60vh;background:#050505}
+.m{max-width:85%;margin:8px 0;padding:10px 14px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}
+.m.me{margin-left:auto;background:#D4AF37;color:#000;border-bottom-right-radius:4px}
+.m.them{background:#1a1a1a;border:1px solid #555;border-bottom-left-radius:4px}
+.m .who{display:block;font-size:.75rem;font-weight:800;opacity:.75;margin-bottom:2px}
+.m .orig{display:block;font-size:.8rem;color:#CFC6B4;margin-top:6px;font-style:italic}
+.m button{font-size:.75rem;padding:2px 8px;min-height:0;margin:6px 6px 0 0}
+#form{display:flex;gap:8px;margin-top:10px;align-items:flex-end;flex-wrap:wrap}
+textarea{flex:1;min-width:220px;font:19px Arial,sans-serif;padding:12px;border-radius:12px;border:2px solid #555;background:#111;color:#F5F1E8;min-height:70px}
+button{font:800 17px Arial,sans-serif;border-radius:12px;padding:12px 16px;border:2px solid #D4AF37;background:#D4AF37;color:#000;cursor:pointer;min-height:54px}
+button.alt{background:#000;color:#FFE7A8}
+#status{font-size:.9rem;color:#FFE7A8;min-height:1.3em;margin-top:6px}
+.rules{font-size:.85rem;color:#CFC6B4;border-left:4px solid #C8102E;padding:6px 12px;margin:12px 0 0}
+.err{border:2px solid #C8102E;border-radius:12px;padding:16px;margin-top:12px}
+[hidden]{display:none!important}
+</style></head><body data-gsu-norate data-gsu-nostamp><main>
+<h1>The Handshake Room</h1>
+<p class="sub" id="who">Opening your room&hellip;</p>
+<div id="log" aria-live="polite"></div>
+<div id="form">
+<textarea id="t" placeholder="Write your message in your own language" aria-label="Your message"></textarea>
+<button class="alt" id="mic" type="button" onclick="HR.mic()" hidden>Speak</button>
+<button id="send" type="button" onclick="HR.send()">Send</button>
+</div>
+<div id="status" role="status"></div>
+<p class="rules">Be kind and patient. Keep addresses, phone numbers and money out of this room. A learner under 18 has a parent or guardian nearby. Messages are kept by Global Sovereign University so the room works and stays safe; the translation is made by an AI model and can be imperfect, so ask again if something reads oddly.</p>
+</main>
+<script>
+var HR=(function(){
+ var API='https://gsu-what-if.geneconstant36.workers.dev';
+ var q=new URLSearchParams(location.search),R=q.get('r'),T=q.get('t'),last=0,me=null,them=null,busy=false,timer=null;
+ var CODES={english:'en-US',spanish:'es-ES',french:'fr-FR',german:'de-DE',portuguese:'pt-BR',italian:'it-IT',arabic:'ar-SA',chinese:'zh-CN',mandarin:'zh-CN',japanese:'ja-JP',korean:'ko-KR',hindi:'hi-IN',russian:'ru-RU',vietnamese:'vi-VN',tagalog:'fil-PH',filipino:'fil-PH',ukrainian:'uk-UA',polish:'pl-PL',dutch:'nl-NL',turkish:'tr-TR',swahili:'sw-KE',somali:'so-SO',haitian:'ht-HT',urdu:'ur-PK',bengali:'bn-IN',punjabi:'pa-IN',farsi:'fa-IR',persian:'fa-IR',hebrew:'he-IL',greek:'el-GR'};
+ function code(l){l=String(l||'').toLowerCase();for(var k in CODES)if(l.indexOf(k)>-1)return CODES[k];return 'en-US'}
+ function $(i){return document.getElementById(i)}
+ function st(t){$('status').textContent=t||''}
+ function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+ function speak(text){try{var u=new SpeechSynthesisUtterance(text);u.lang=code(me&&me.lang);u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+ function add(m){var d=document.createElement('div');d.className='m '+(m.mine?'me':'them');
+  d.innerHTML='<span class="who">'+esc(m.mine?(me?me.name:'Me'):(them?them.name:''))+'</span>'+esc(m.text)+(m.original?'<span class="orig" hidden>'+esc(m.original)+'</span>':'');
+  if(!m.mine){var b=document.createElement('button');b.className='alt';b.type='button';b.textContent='Read aloud';b.onclick=function(){speak(m.text)};d.appendChild(b);
+   if(m.original){var o=document.createElement('button');o.className='alt';o.type='button';o.textContent='Show original';o.onclick=function(){var x=d.querySelector('.orig');x.hidden=!x.hidden};d.appendChild(o)}}
+  $('log').appendChild(d);$('log').scrollTop=$('log').scrollHeight}
+ function fail(msg){$('who').textContent='';$('log').outerHTML='<div class="err">'+esc(msg)+' If you were given this link by Global Sovereign University, write to gene@globalsovereignuniversity.org.</div>';$('form').hidden=true}
+ function poll(){fetch(API+'/room?r='+encodeURIComponent(R)+'&t='+encodeURIComponent(T)+'&after='+last).then(function(r){return r.json().then(function(j){return [r.status,j]})}).then(function(x){var s=x[0],j=x[1];
+   if(s!==200){if(!me)fail(j.error||'This room could not be opened.');return}
+   if(!me){me=j.me;them=j.them;$('who').textContent='You are '+me.name+', writing in '+me.lang+'. '+them.name+' reads your words in '+them.lang+'.';$('t').placeholder='Write in '+me.lang;
+    if(window.SpeechRecognition||window.webkitSpeechRecognition)$('mic').hidden=false}
+   (j.msgs||[]).forEach(function(m){if(m.id>last){add(m);last=m.id}})}).catch(function(){if(!me)st('Connecting…')})}
+ function send(){var t=$('t').value.trim();if(!t||busy)return;busy=true;st('Sending and translating…');$('send').disabled=true;
+  fetch(API+'/room/say',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({r:R,t:T,text:t})}).then(function(r){return r.json()}).then(function(j){
+   busy=false;$('send').disabled=false;if(j.error){st(j.error);return}$('t').value='';st('');poll();try{document.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:'handshake-room'}))}catch(e){}}).catch(function(){busy=false;$('send').disabled=false;st('The message did not go through. Check your connection and press Send again.')})}
+ function mic(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;var r=new SR();r.lang=code(me&&me.lang);r.interimResults=false;
+  st('Listening… speak now.');r.onresult=function(e){var t=e.results[0][0].transcript;$('t').value=($('t').value+' '+t).trim();st('Press Send when it reads right.')};r.onerror=function(){st('I could not hear that. Try again, or type it.')};r.start()}
+ $('t').addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))send()});
+ if(!R||!T)fail('This page needs your private room link.');else{poll();timer=setInterval(function(){if(!document.hidden)poll()},4000)}
+ return {send:send,mic:mic}})();
+</script>
+<script src="/return-bar.js" defer></script>
+</body></html>
