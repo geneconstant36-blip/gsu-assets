@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- GSU The What If Machine v1.0.0 (Stage 1), Dec 14 2026. Runs on BIGG: Borrow, Imagine, Graft, Guard. Three dials (Back, Across, Forward), Trifurcation Road, Guard gate, Table mode for 2-4 players, branches saved on the learner's own device. Stage 2 (AI partner in Guard) and Stage 3 (the Orchard) come next. -->
+<!-- GSU The What If Machine v1.1.0 (Stages 1 and 2), Dec 14 2026. Runs on BIGG: Borrow, Imagine, Graft, Guard. Three dials (Back, Across, Forward), Trifurcation Road, Guard gate, Table mode for 2-4 players, branches saved on the learner's own device. Stage 2 (the machine argues the other side, via the gsu-what-if Worker, capped daily) is in; Stage 3 (the Orchard) comes next. -->
 <title>The What If Machine: Borrow, Imagine, Graft, Guard | Global Sovereign University</title>
 <meta name="description" content="A free thinking machine from Global Sovereign University. Name what is stuck, borrow an idea that already works somewhere else, graft it on, run it Good, Better, Best, and prove it wrong before you trust it. Travel back to real turning points in history or forward twenty years. Alone or with up to four players. No login.">
 <link rel="canonical" href="https://read.globalsovereignuniversity.org/what-if-machine.html">
@@ -38,6 +38,8 @@ textarea{min-height:74px}
 .road label{font:800 15px Arial,sans-serif;color:var(--g)}
 .obj{background:#140606;border:1px solid var(--r);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:16px}
 .small{font-size:14px;color:var(--m)}
+.ai{background:#0b0904;border:1px solid var(--g);border-radius:10px;padding:12px 14px;margin:8px 0;font-size:16px;white-space:pre-wrap}
+.ai b{color:var(--gl)}
 .rings{display:flex;align-items:center;gap:12px;margin:10px 0}
 .rings img{width:64px;height:64px;border-radius:50%}
 .branch{border:1px solid #6b5a2a;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:16px}
@@ -65,7 +67,7 @@ footer a{color:var(--gl)}
 <div class="step"><h3>2. Borrow a part that already works</h3><p>Deal a card. Each one is an idea that already works somewhere else, from a Global Sovereign University book or program.</p><button class="btn" onclick="W.deal()">Deal a card</button><div id="a-card"></div></div>
 <div class="step"><h3>3. Imagine and Graft</h3><p>Write the what-if in one sentence, then say how it would actually work on your problem.</p><input type="text" id="a-whatif"><textarea id="a-graft" placeholder="How would it work here?"></textarea></div>
 <div class="step"><h3>4. Run the Trifurcation Road</h3><div class="road"><label>GOOD: the smallest version you could try this week</label><textarea id="a-good"></textarea><label>BETTER: the version that pays for itself</label><textarea id="a-better"></textarea><label>BEST: the version that keeps growing</label><textarea id="a-best"></textarea></div></div>
-<div class="step"><h3>5. Guard: prove it wrong</h3><p>Here are hard questions a fair critic would ask. Write the strongest objection, in words its author would sign, then your answer.</p><div id="a-obj"></div><textarea id="a-objection" placeholder="The strongest objection to my idea is..."></textarea><textarea id="a-answer" placeholder="My answer is..."></textarea><input type="text" id="a-change" placeholder="What would change my mind?"></div>
+<div class="step"><h3>5. Guard: prove it wrong</h3><p>Here are hard questions a fair critic would ask. Write the strongest objection, in words its author would sign, then your answer.</p><div id="a-obj"></div><button class="btn alt" onclick="W.ask('a')">Ask the machine to argue the other side</button><div id="a-ai"></div><textarea id="a-objection" placeholder="The strongest objection to my idea is..."></textarea><textarea id="a-answer" placeholder="My answer is..."></textarea><input type="text" id="a-change" placeholder="What would change my mind?"></div>
 <div class="step"><h3>6. One first step</h3><input type="text" id="a-first" placeholder="This week I will..."></div>
 <button class="btn" onclick="W.save('across')">Save my branch</button><button class="btn alt" onclick="W.clear('across')">Start over</button>
 </section>
@@ -74,7 +76,7 @@ footer a{color:var(--gl)}
 <section id="p-back" class="panel hide">
 <div class="step"><h3>1. Set the dial to a turning point</h3><p>Every card is a real moment when real people made a choice. The machine tells you what they chose.</p><button class="btn" onclick="W.hinge()">Set the dial</button><div id="b-card"></div></div>
 <div class="step"><h3>2. Imagine: what if they had chosen differently?</h3><textarea id="b-whatif" placeholder="What if..."></textarea></div>
-<div class="step"><h3>3. Follow the ripples</h3><div class="road"><label>GOOD: what changes in the first year?</label><textarea id="b-good"></textarea><label>BETTER: what changes in ten years?</label><textarea id="b-better"></textarea><label>BEST: what is different today, because of it?</label><textarea id="b-best"></textarea></div></div>
+<div class="step"><h3>3. Follow the ripples</h3><button class="btn alt" onclick="W.ask('b')">Let the machine trace the ripples</button><div id="b-ai"></div><div class="road"><label>GOOD: what changes in the first year?</label><textarea id="b-good"></textarea><label>BETTER: what changes in ten years?</label><textarea id="b-better"></textarea><label>BEST: what is different today, because of it?</label><textarea id="b-best"></textarea></div></div>
 <div class="step"><h3>4. Guard: prove it wrong</h3><p>History is stubborn. What would have pushed events back toward what really happened?</p><textarea id="b-objection" placeholder="The strongest reason my version might not have happened..."></textarea></div>
 <div class="step"><h3>5. Carry it home</h3><input type="text" id="b-first" placeholder="What this teaches me for a choice I face today..."></div>
 <button class="btn" onclick="W.save('back')">Save my branch</button><button class="btn alt" onclick="W.clear('back')">Start over</button>
@@ -84,7 +86,7 @@ footer a{color:var(--gl)}
 <section id="p-forward" class="panel hide">
 <div class="step"><h3>1. Your idea</h3><p>Type an idea, or load one of your saved branches.</p><textarea id="f-idea" placeholder="My idea..."></textarea><div id="f-load"></div></div>
 <div class="step"><h3>2. Run it forward</h3><div class="road"><label>GOOD: one year from now, if I keep at it</label><textarea id="f-good"></textarea><label>BETTER: five years from now</label><textarea id="f-better"></textarea><label>BEST: twenty years from now</label><textarea id="f-best"></textarea></div></div>
-<div class="step"><h3>3. Guard: what breaks first?</h3><div id="f-obj"></div><textarea id="f-objection" placeholder="The first thing likely to break is..."></textarea><textarea id="f-answer" placeholder="How I would see it coming and fix it..."></textarea></div>
+<div class="step"><h3>3. Guard: what breaks first?</h3><div id="f-obj"></div><button class="btn alt" onclick="W.ask('f')">Ask the machine what breaks first</button><div id="f-ai"></div><textarea id="f-objection" placeholder="The first thing likely to break is..."></textarea><textarea id="f-answer" placeholder="How I would see it coming and fix it..."></textarea></div>
 <div class="step"><h3>4. One first step</h3><input type="text" id="f-first" placeholder="This week I will..."></div>
 <button class="btn" onclick="W.save('forward')">Save my branch</button><button class="btn alt" onclick="W.clear('forward')">Start over</button>
 </section>
@@ -101,7 +103,7 @@ footer a{color:var(--gl)}
 <div id="t-results"></div></div>
 
 <h2>Coming next</h2>
-<p><b>The Guard partner:</b> a thinking partner that argues the other side of your branch, so even when you play alone you meet a real objection. <b>The Orchard:</b> a shared tree where the strongest branches from learners everywhere grow side by side, challenged and improved, and once a year the best become a Global Sovereign University book.</p>
+<p><b>The Orchard:</b> a shared tree where the strongest branches from learners everywhere grow side by side, challenged and improved, and once a year the best become a Global Sovereign University book.</p>
 <a class="btn alt" href="steelman.html">Learn the Guard step: STEELMAN</a><a class="btn alt" href="prove-me-wrong.html">Prove Me Wrong, Chapter 1 free</a><a class="btn alt" href="https://www.globalsovereignuniversity.org/fork-in-the-road">History through decisions</a>
 
 <div id="printout" class="hide"></div>
@@ -194,7 +196,13 @@ var W={
  table:function(){var n=$('t-names').value.split(',').map(function(s){return s.trim()}).filter(Boolean).slice(0,4);var s=$('t-stuck').value.trim();if(n.length<2||!s){alert0('Enter two to four names and the stuck thing.');return}TB={names:n,i:0,stuck:s,start:load().length};W.dial('across');$('a-stuck').value=s;W.turn();location.hash='turn'},
  turn:function(){$('turn').style.display='block';$('turn').textContent=TB.names[TB.i]+'’s turn: deal a card, graft it, guard it, save it. Then pass the phone.'},
  next:function(){TB.i++;if(TB.i<TB.names.length){W.turn();$('a-stuck').value=TB.stuck;window.scrollTo(0,$('turn').offsetTop-10)}else{var m=load().slice(TB.start);$('turn').style.display='none';$('t-results').innerHTML='<h3 style="color:var(--gl)">Read them out loud. Which graft best survived the Guard?</h3>'+m.map(function(b){return '<div class="branch"><b>'+esc(b.player)+':</b> '+esc(b.title)+'<div class="small">Objection faced: '+esc(b.objection)+'</div><button class="btn alt" onclick="this.outerHTML=\'<b style=&quot;color:#D4AF37&quot;>Strongest graft at the table</b>\'">This one held up</button></div>'}).join('')+'<button class="btn" onclick="W.endt()">New round</button>';TB=null;location.hash='table'}},
- endt:function(){$('t-results').innerHTML=''}
+ endt:function(){$('t-results').innerHTML=''},
+ ask:function(k){var v=function(i){return $(i)?$(i).value.trim():''},q='';
+  if(k=='a'){if(!v('a-whatif')){alert0('Deal a card and write your what-if first.');return}q=v('a-whatif')+(v('a-graft')?' How it would work: '+v('a-graft'):'')+' Give the strongest objection a fair critic would raise, and what would break first.'}
+  if(k=='b'){if(!hinge||!v('b-whatif')){alert0('Set the dial and write your what-if first.');return}q=v('b-whatif')+' Trace what would have changed in the first year, in ten years, and today. The real history: at '+hinge[0]+', '+hinge[1]+' They chose: '+hinge[2]}
+  if(k=='f'){if(!v('f-idea')){alert0('Write your idea first.');return}q='What if someone kept doing this for twenty years: '+v('f-idea')+' What breaks first, and what grows?'}
+  q=q.slice(0,500);var box=$(k+'-ai');box.innerHTML='<div class="ai">The machine is thinking\u2026</div>';used();
+  fetch('https://gsu-what-if.geneconstant36.workers.dev/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})}).then(function(r){return r.json()}).then(function(j){var t=j.answer||j.error||'The machine is resting. Try again later.';box.innerHTML='<div class="ai">'+esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')+'</div><p class="small">The machine argues one side to make you think. It can be wrong. Now write the objection in your own words.</p>'}).catch(function(){box.innerHTML='<div class="ai">The machine is resting. Try again later, or ask a friend to play the critic.</div>'})}
 };
 function alert0(t){var o=document.getElementById('wtoast');if(o)o.remove();var d=document.createElement('div');d.id='wtoast';d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#D4AF37;color:#000;font:700 16px Arial,sans-serif;padding:12px 16px;border-radius:10px;z-index:9;max-width:90%';document.body.appendChild(d);setTimeout(function(){d.remove()},3200)}
 window.W=W;W.list();
