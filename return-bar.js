@@ -1,5 +1,5 @@
 /* ============================================================
-   GSU RETURN BAR v3.1.0 (3.1.0 Dec 11 2026: registers /sw.js for Offline GSU; 3.0.1 Dec 10 2026, the AEO chat; 3.0.1: the room at the top is made with an !important rule so pages that set html padding !important still move down) = THE SITE NAVBAR ON EVERY READ-SITE PAGE
+   GSU RETURN BAR v3.2.0 (3.2.0 Dec 14 2026, the What If chat: a gold "What If Machine" link, first in the link row - the Chancellor: "give our What IF the strongest position throughout the Navbar"; nothing else changed. 3.1.0 Dec 11 2026: registers /sw.js for Offline GSU; 3.0.1 Dec 10 2026, the AEO chat; 3.0.1: the room at the top is made with an !important rule so pages that set html padding !important still move down) = THE SITE NAVBAR ON EVERY READ-SITE PAGE
    ------------------------------------------------------------
    The Chancellor, 2:21 pm: "Will you find the means of getting a navbar on the header?
    Too many of our pages coming from GitHub cuts the visitor off our website."
@@ -70,6 +70,8 @@
     '#gsu-return-bar .rb-links a{color:#F5F1E8;text-decoration:none;padding:8px 9px;border-radius:5px;flex:0 0 auto;font-weight:400}' +
     '#gsu-return-bar .rb-links a:hover,#gsu-return-bar .rb-links a:focus{color:#F2C14E;background:rgba(201,168,76,.12);outline:none;text-decoration:none}' +
     '#gsu-return-bar .rb-donate{color:#000!important;background:#C9A84C;font-weight:700!important;margin-left:4px}' +
+    '#gsu-return-bar .rb-links a.rb-wif{color:#000;background:linear-gradient(180deg,#FFE7A8,#D4AF37);font-weight:700;border-radius:999px;padding:6px 13px;margin-right:4px}' +
+    '#gsu-return-bar .rb-links a.rb-wif:hover,#gsu-return-bar .rb-links a.rb-wif:focus{color:#000;background:linear-gradient(180deg,#fff,#FFE7A8)}' +
     '#gsu-return-bar .rb-donate:hover,#gsu-return-bar .rb-donate:focus{background:#F2C14E!important;color:#000!important}' +
     '#gsu-return-bar .rb-trust{color:#D9D2C5;text-decoration:none;white-space:nowrap;font-size:12px;flex:0 0 auto;margin-left:auto}' +
     '#gsu-return-bar .rb-trust:hover{color:#F2C14E}' +
@@ -87,6 +89,7 @@
     var h = '<a class="rb-home" href="' + HOME + '/">GSU<span>Global Sovereign University</span></a>';
     if (backUrl) h += '<a class="rb-back" href="' + esc(backUrl) + '">' + esc(backLabel) + '</a>';
     h += '<div class="rb-links">';
+    h += '<a class="rb-wif" href="https://read.globalsovereignuniversity.org/what-if-machine.html">What If Machine</a>';
     for (var i = 0; i < LINKS.length; i++) h += '<a href="' + HOME + LINKS[i][0] + '">' + LINKS[i][1] + '</a>';
     h += '<a class="rb-donate" href="' + HOME + '/quid-pro-quo">Donate</a></div>';
     h += '<a class="rb-trust" href="' + TRUST.href + '">' + TRUST.text + '</a>';
