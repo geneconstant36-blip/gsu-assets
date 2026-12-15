@@ -1,5 +1,5 @@
 /* ============================================================
-   GSU RETURN BAR v3.2.0 (3.2.0 Dec 14 2026, the What If chat: a gold "What If Machine" link, first in the link row - the Chancellor: "give our What IF the strongest position throughout the Navbar"; nothing else changed. 3.1.0 Dec 11 2026: registers /sw.js for Offline GSU; 3.0.1 Dec 10 2026, the AEO chat; 3.0.1: the room at the top is made with an !important rule so pages that set html padding !important still move down) = THE SITE NAVBAR ON EVERY READ-SITE PAGE
+   GSU RETURN BAR v3.3.0 (3.3.0 Dec 15 2026, the What If chat: also loads /gsu-rate.js, the shared 5-star rating box, on every page that does not already have one - the Chancellor: "Add the 5-star rating system ... to any other page that does not have one". 3.2.0 Dec 14 2026, the What If chat: a gold "What If Machine" link, first in the link row - the Chancellor: "give our What IF the strongest position throughout the Navbar"; nothing else changed. 3.1.0 Dec 11 2026: registers /sw.js for Offline GSU; 3.0.1 Dec 10 2026, the AEO chat; 3.0.1: the room at the top is made with an !important rule so pages that set html padding !important still move down) = THE SITE NAVBAR ON EVERY READ-SITE PAGE
    ------------------------------------------------------------
    The Chancellor, 2:21 pm: "Will you find the means of getting a navbar on the header?
    Too many of our pages coming from GitHub cuts the visitor off our website."
@@ -133,5 +133,17 @@
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
     }
+  } catch (e) {}
+})();
+
+/* GSU 5-STAR RATING loader (added Dec 15 2026, return-bar 3.3.0): loads /gsu-rate.js, which draws the
+   site's 5-star rating box on any read-site page that has no #gsu-rate of its own. Same Firebase store
+   as the pasted widgets. A page can opt out with <body data-gsu-norate>. TO UNDO: delete this block. */
+(function () {
+  try {
+    if (window.self !== window.top) return;
+    if (document.querySelector('script[src="/gsu-rate.js"]')) return;
+    var s = document.createElement('script'); s.src = '/gsu-rate.js'; s.defer = true;
+    (document.head || document.documentElement).appendChild(s);
   } catch (e) {}
 })();
