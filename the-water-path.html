@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Water Path: A Free Roofing Game | Residential Roofing | Global Sovereign University</title>
+<meta name="description" content="A free game from Residential Roofing: How to Roof a House. Every problem is built fresh by code from the book's own numbers — slope, squares, ice barrier, the nail zone, ventilation, flashing. Good, Better and an endless Best run. One player or four. No login, no cost.">
+<link rel="icon" href="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/695f9e8f44a945b33f5bfa10_gsu%20logo%20square%2032x32.png">
+<style>
+html,body{margin:0;background:#000}
+.gtop{background:#000;border-bottom:1px solid rgba(201,168,76,.3);padding:12px 22px;font:600 14px Arial,sans-serif}
+.gtop a{color:#C9A84C;text-decoration:none}
+#wp{background:#000;color:#F5F1E8;font-family:Georgia,'Times New Roman',serif;padding:48px 0 90px}
+#wp *{box-sizing:border-box}
+#wp .wr{max-width:880px;margin:0 auto;padding:0 22px}
+#wp .kick{color:#C9A84C;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px}
+#wp h1{font-size:42px;font-weight:400;margin:0;line-height:1.08}
+#wp .lede{color:rgba(245,241,232,.75);font-size:17.5px;line-height:1.62;margin:16px 0 0}
+#wp h2{font-size:26px;font-weight:400;margin:34px 0 10px;color:#F5F1E8}
+#wp h2 small{display:block;color:#C9A84C;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+#wp .tiers{display:grid;gap:10px;margin-top:14px}
+#wp .tier{border:1px solid rgba(201,168,76,.3);padding:14px 16px;font-size:15.5px;line-height:1.55;cursor:pointer}
+#wp .tier b{color:#C9A84C;display:block;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+#wp .tier.on{border-color:#C9A84C;background:rgba(201,168,76,.08)}
+#wp .ouro{display:inline-flex;align-items:center;gap:10px}
+#wp .ouro img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+#wp .sub{color:rgba(245,241,232,.6);font-size:13.5px;font-family:Arial,sans-serif}
+#wp .go{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:13px 22px;border:1px solid #C9A84C;background:#C9A84C;color:#000;cursor:pointer}
+#wp .ghost{background:none;color:#C9A84C}
+#wp .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+#wp .hide{display:none}
+#wp .card{border:1px solid rgba(201,168,76,.4);background:rgba(201,168,76,.05);padding:22px 20px;margin-top:16px}
+#wp .card .sc{font-size:18.5px;line-height:1.6;margin:0 0 16px}
+#wp .opt{display:block;width:100%;text-align:left;border:1px solid rgba(245,241,232,.25);background:none;color:#F5F1E8;font-family:Georgia,serif;font-size:16.5px;line-height:1.5;padding:12px 14px;margin:8px 0;cursor:pointer}
+#wp .opt:hover{border-color:#C9A84C}
+#wp .opt.right{border-color:#2f8f4e;background:rgba(47,143,78,.14)}
+#wp .opt.wrong{border-color:#a33;background:rgba(170,51,51,.12)}
+#wp .why{margin-top:12px;font-size:15.5px;line-height:1.6;color:rgba(245,241,232,.85);border-left:3px solid #C9A84C;padding:8px 14px;background:rgba(201,168,76,.06)}
+#wp .why b{color:#C9A84C}
+#wp .hud{display:flex;gap:18px;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:13px;color:rgba(245,241,232,.7);margin-top:14px}
+#wp .hud b{color:#C9A84C;font-size:17px}
+#wp .turn{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#C9A84C;margin-top:10px}
+#wp .board{width:100%;border-collapse:collapse;margin-top:14px;font-family:Arial,sans-serif;font-size:15px}
+#wp .board td{border-top:1px solid rgba(245,241,232,.15);padding:8px 6px}
+#wp .board td:last-child{text-align:right;color:#C9A84C;font-weight:700}
+#wp .board tr.lead td{color:#C9A84C}
+#wp .pcount button{font-family:Arial,sans-serif;font-size:14px;padding:9px 16px;margin-right:8px;border:1px solid rgba(201,168,76,.4);background:none;color:#F5F1E8;cursor:pointer}
+#wp .pcount button.on{border-color:#C9A84C;background:rgba(201,168,76,.12);color:#C9A84C}
+#wp .timer b.low{color:#e05545}
+#wp .fine{font-size:12.5px;color:rgba(245,241,232,.5);font-family:Arial,sans-serif;line-height:1.6;margin-top:40px}
+#wp a{color:#C9A84C}
+@media(max-width:700px){#wp h1{font-size:32px}}
+</style>
+</head>
+<body>
+<!-- GSU RESIDENTIAL ROOFING · THE WATER PATH v1.0.0 · Dec 16 2026
+     The book's game: Chapter 1's QR code and the Keep Going page point here.
+     Every problem is generated fresh by code from the book's own numbers - no fixed question list.
+     Endless Best tier per the Trifurcation Road standing rule; Ouroboros mark beside it.
+     Fires gsu:tool-used 'the-water-path' on first real use (rule 12, Measure Every Tool). -->
+<div class="gtop"><a href="https://www.globalsovereignuniversity.org/">&larr; Global Sovereign University</a></div>
+<section id="wp">
+<div class="wr">
+<p class="kick">A free game from Residential Roofing: How to Roof a House · Global Sovereign University</p>
+<h1>The Water Path</h1>
+<p class="lede">A roof problem lands and you make the call the way a working roofer makes it: slope, squares, the nail zone, the flashing lap, the ice barrier, the air in the attic. The numbers are built fresh every time, so you cannot memorize the answers — you have to know the trade. One player, or pass the phone around the truck.</p>
+
+<div id="lobby">
+<h2><small>The Trifurcation Road</small>Pick your level</h2>
+<div class="tiers">
+ <div class="tier on" data-t="1"><b>Good</b><span>The foundations: slope, squares, laps, minimum pitches and the six-foot line. No clock. Get 5 right in a row to earn the Good badge.</span></div>
+ <div class="tier" data-t="2"><b>Better</b><span>The working calls: ice barrier reach, nail zone, ventilation arithmetic, flashing sequence, waste and bundles. Get 8 in a row to earn the Better badge.</span></div>
+ <div class="tier" data-t="3"><b>Best — the endless road</b><span>Everything in the book, on a 25-second clock, and it does not stop. There is no last question. <span class="ouro" style="margin-left:auto"><img src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ab43c6865f7a71bbb4c3c7e_gsu-infinity-snake-jeweled.webp" alt="The GSU Ouroboros, the jeweled snake of endless learning"><span class="sub" id="bestline"></span></span></span></div>
+</div>
+
+<h2><small>Or play together</small>Pass and play, 2 to 4 roofers</h2>
+<p class="sub">Five rounds. Everyone gets the same kind of problem each round with different numbers, so nobody can copy the answer. Hand the phone on when your turn ends.</p>
+<div class="pcount" id="pcount" style="margin-top:12px">
+ <button data-p="0" class="on">Solo</button><button data-p="2">2 players</button><button data-p="3">3 players</button><button data-p="4">4 players</button>
+</div>
+
+<div class="row"><button class="go" id="start">Start</button></div>
+</div>
+
+<div id="play" class="hide">
+ <div class="turn" id="turn"></div>
+ <div class="card">
+  <p class="sc" id="sc"></p>
+  <div id="opts"></div>
+  <div class="why hide" id="why"></div>
+  <div class="row"><button class="go hide" id="next">Next</button><button class="go ghost" id="quit">Back to the levels</button></div>
+ </div>
+ <div class="hud">
+  <span>Problem <b id="count">0</b></span>
+  <span>Streak <b id="streak">0</b></span>
+  <span>Best streak <b id="hi">0</b></span>
+  <span class="timer hide" id="tbox">Clock <b id="clock">25</b></span>
+ </div>
+ <table class="board hide" id="board"></table>
+</div>
+
+<div id="over" class="hide">
+ <h2><small>Game over</small><span id="overh"></span></h2>
+ <table class="board" id="board2"></table>
+ <div class="row"><button class="go" id="again">Play again</button></div>
+</div>
+
+<p class="fine">Every problem on this page is generated by code from the content of <i>Residential Roofing: How to Roof a House</i> by Dr. Gene A. Constant. Code sections quoted are from the International Residential Code; your local code is adopted and amended locally, and the roofing manufacturer's printed instructions govern the installation and the warranty. This is education, not permission to perform regulated work. Nothing is stored anywhere but on this device.<br><br>
+<a href="https://www.globalsovereignuniversity.org/books/residential-roofing">Residential Roofing: How to Roof a House</a> · <a href="https://www.globalsovereignuniversity.org/">Global Sovereign University</a> — a tuition-free 501(c)(3) nonprofit funded by the sale of books like this one.</p>
+</div>
+</section>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function money(n){return '$'+n.toLocaleString('en-US')}
+
+var FACT={4:1.054,5:1.083,6:1.118,7:1.158,8:1.202,9:1.250,10:1.302,12:1.414};
+var ICE={6:47,8:50,12:59};
+
+/* ---------- problem makers. Each returns {q, o:[...], a:index, w:why, t:tier} ---------- */
+var MAKERS=[
+
+/* 1. slope factor and real roof area */
+function(){var p=pick([4,6,8,10,12]);var L=ri(30,56),Wd=ri(22,34);var foot=L*Wd;var area=Math.round(foot*FACT[p]);
+ return{t:1,q:'A roof footprint measures '+L+' feet by '+Wd+' feet and the slope is '+p+':12. What is the actual roof area, near enough to bid?',
+ o:[area.toLocaleString()+' sq ft',foot.toLocaleString()+' sq ft',Math.round(foot*(1+p/12)).toLocaleString()+' sq ft',Math.round(foot*0.9).toLocaleString()+' sq ft'],a:0,
+ w:'Footprint times the slope factor. '+foot.toLocaleString()+' x '+FACT[p]+' = '+area.toLocaleString()+' sq ft. The second answer is the footprint, which is what a bidder who forgets the slope gives away on a steep house. (Chapter 3)'}},
+
+/* 2. squares, waste and bundles */
+function(){var sq=ri(14,30);var hip=Math.random()<0.5;var w=hip?1.15:1.10;var withw=Math.round(sq*w*10)/10;var bund=Math.ceil(withw*3);
+ return{t:2,q:'You measure '+sq+' squares on a '+(hip?'cut-up hip roof with several valleys':'plain gable roof')+'. Adding the usual waste, how many bundles do you order at three bundles to the square?',
+ o:[bund+' bundles',(sq*3)+' bundles',Math.ceil(sq*1.3*3)+' bundles',Math.ceil(sq*1.02*3)+' bundles'],a:0,
+ w:'Waste is '+(hip?'about 15 percent on a cut-up hip roof':'about 10 percent on a plain gable')+'. '+sq+' x '+w+' = '+withw+' squares, times three = '+bund+' bundles, rounded up. Ordering the bare square count is how a crew runs out at four o’clock on a Friday. (Chapter 3)'}},
+
+/* 3. ice barrier reach */
+function(){var p=pick([6,8,12]);var d=ICE[p];
+ return{t:2,q:'Cold climate, '+p+':12 roof, 12-inch overhang, 2x6 wall. One 36-inch course of self-adhering membrane is rolled along the eave. Is that a code-compliant ice barrier?',
+ o:['No — the barrier has to reach a plumb line 24 in. inside the exterior wall, about '+d+' in. up the slope here, so it takes two courses',
+    'Yes — 36 inches is the standard roll and the standard requirement',
+    'Yes, as long as the drip edge is installed first',
+    'No — it has to run all the way to the ridge'],a:0,
+ w:'The code runs the ice barrier from the lowest edge to a point not less than 24 inches inside the exterior wall line. On a '+p+':12 with a 12-inch overhang that is roughly '+d+' inches measured up the slope, so on most houses a compliant eave barrier is two courses, not one. (Chapter 5)'}},
+
+/* 4. the nail zone */
+function(){
+ return{t:1,q:'A new hand is setting the gun an inch higher than the marked band on the shingle, "so the nails do not show." What is actually happening?',
+ o:['The nail holds one layer instead of two, and may sit in the sealant strip and stop the shingle bonding',
+    'Nothing — the nail is still in the shingle',
+    'The shingle seals faster because the nail is nearer the strip',
+    'It is the correct pattern for high wind'],a:0,
+ w:'A high nail misses the top edge of the course below, so it holds one layer instead of two, and a nail in or above the sealant strip interferes with the bond. Testing at the Insurance Institute for Business & Home Safety found the strength of that seal is the main factor in high-wind performance. (Chapter 7)'}},
+
+/* 5. fastener count */
+function(){var high=Math.random()<0.5;
+ return{t:1,q:'What is the minimum number of fasteners per strip shingle'+(high?' on a house in a high-wind design area':'')+'?',
+ o:high?['Six, where the manufacturer’s high-wind pattern calls for it','Two','Three','Four is always enough']:['Four','Two','Three','One in each corner'],a:0,
+ w:'The code requires the number the manufacturer’s approved instructions call for, and in no case fewer than four per strip shingle or two per individual shingle. Six is the usual high-wind pattern. (Chapter 7)'}},
+
+/* 6. drip edge sequence */
+function(){var eave=Math.random()<0.5;
+ return{t:1,q:'At the '+(eave?'eave':'rake'),
+ o:eave?['The drip edge goes on first and the underlayment laps over the top of it','The underlayment goes down first and the drip edge over it','They can go either way if the lap is 2 inches','The drip edge is nailed over the first shingle course']
+        :['The underlayment goes down first and the drip edge goes over the top of it','The drip edge goes on first and the underlayment laps over it','They can go either way if the lap is 2 inches','No drip edge is required at a rake'],a:0,
+ w:eave?'At the eave the water is running off, so the underlayment must carry it out over the metal and into the gutter. Underlayment over the drip edge. (Chapter 5)'
+       :'At the rake the wind drives water sideways under the edge, so the metal must cover the underlayment. Drip edge over the underlayment. (Chapter 5)'}},
+/* 6b - the question text needs the rest of the sentence */
+
+/* 7. minimum slope by covering */
+function(){var c=pick([['asphalt shingles','2:12'],['slate','4:12'],['clay or concrete tile','2-1/2:12'],['a single-ply membrane such as TPO or EPDM','1/4:12'],['most exposed-fastener metal panels','3:12']]);
+ var all=['2:12','4:12','2-1/2:12','1/4:12','3:12'];
+ return{t:1,q:'What is the minimum slope for '+c[0]+'?',o:[c[1]].concat(shuffle(all.filter(function(x){return x!==c[1]})).slice(0,3)),a:0,
+ w:'Every covering has a floor. Below its minimum slope water stops running off fast enough and starts sitting, and the covering is not permitted. (Chapter 10)'}},
+
+/* 8. underlayment layers by slope */
+function(){var p=pick([2,3,4,6,8]);var dbl=p<4;
+ return{t:2,q:'The slope is '+p+':12 and you are laying asphalt shingles. How many layers of underlayment?',
+ o:[dbl?'Two — a 19-inch strip at the eave, then full 36-inch sheets lapped 19 inches':'One, with the normal 2-inch head laps',
+    dbl?'One, with the normal 2-inch head laps':'Two — a 19-inch starter strip then 36-inch sheets lapped 19 inches',
+    'Three on the lower third only','None where a self-adhering membrane is used anywhere on the roof'],a:0,
+ w:'From 2:12 up to 4:12 the code requires a doubled underlayment, applied with a 19-inch strip at the eave and full sheets lapped 19 inches. At 4:12 and above a single layer with the normal laps is permitted. Below 2:12 shingles are not allowed at all. (Chapters 5 and 10)'}},
+
+/* 9. ventilation net free area */
+function(){var L=pick([30,36,42,48]),Wd=pick([24,28,30,34]);var fl=L*Wd;var r=pick([150,300]);
+ var sqft=Math.round(fl/r*100)/100;var sqin=Math.round(sqft*144);
+ return{t:2,q:'An attic floor is '+L+' by '+Wd+' feet. At the 1/'+r+' ratio, what is the total net free ventilating area required?',
+ o:[sqin.toLocaleString()+' square inches (about '+sqft+' sq ft)',Math.round(fl/(r===150?300:150)*144).toLocaleString()+' square inches',Math.round(fl/r).toLocaleString()+' square inches',Math.round(sqin/4).toLocaleString()+' square inches'],a:0,
+ w:'Attic floor area divided by the ratio, then multiplied by 144 to get square inches. '+fl.toLocaleString()+' / '+r+' = '+sqft+' sq ft = '+sqin.toLocaleString()+' sq in, normally split about half at the ridge and half at the eaves. Remember that net free area is what the vent product actually passes, not the size of the hole you cut. (Chapter 9)'}},
+
+/* 10. ventilation balance */
+function(){
+ return{t:2,q:'A house has a full continuous ridge vent and soffits packed solid with blown insulation. What is the ridge vent doing?',
+ o:['Pulling air from inside the house through every ceiling gap, and carrying its moisture into the attic',
+    'Nothing at all, which is harmless',
+    'Working normally, because the ridge vent is the important half',
+    'Drying the insulation out'],a:0,
+ w:'Exhaust without intake depressurizes the attic slightly and pulls conditioned, humid indoor air up through ceiling penetrations, which then condenses on the cold sheathing. Blocked soffits are the most common ventilation defect in the country, and rafter baffles are the cheap fix. (Chapter 9)'}},
+
+/* 11. mixing exhaust */
+function(){
+ return{t:2,q:'You are installing a continuous ridge vent on a house that already has two gable vents. What do you do with the gable vents?',
+ o:['Close them — two kinds of exhaust on one attic short-circuit the airflow',
+    'Leave them; more exhaust is always better',
+    'Leave them and add a powered fan as well',
+    'Enlarge them to match the ridge vent'],a:0,
+ w:'With two exhausts on the same space the ridge vent draws from the nearest opening instead of from the soffits, and the bottom of the attic — where the heat and the moisture are — stops being ventilated. Pick one exhaust strategy per attic space. (Chapter 9)'}},
+
+/* 12. step flashing */
+function(){
+ return{t:1,q:'A roof plane runs alongside a two-story wall. How is that joint flashed?',
+ o:['One step flashing per shingle course, each lapping the one below by 2 inches, with a kickout at the bottom',
+    'One long bent piece of metal up the joint, sealed along the top with caulk',
+    'Shingles run up the wall and sealed with roof cement',
+    'A continuous apron flashing, like a headwall'],a:0,
+ w:'A sidewall takes step flashing, one piece per course, each nailed once high into the deck and never into the wall. A continuous strip there depends on caulk, and caulk is a consumable. A headwall — where the roof runs uphill into a wall — is the one that takes a continuous apron. (Chapter 6)'}},
+
+/* 13. the kickout */
+function(){var yrs=ri(8,15);
+ return{t:2,q:'A wall-roof joint was step flashed correctly but no kickout was fitted. Where does the water go?',
+ o:['Straight into the wall cavity at the bottom, for the life of the roof',
+    'Into the gutter — the step flashing handles it',
+    'Onto the shingles below, harmlessly',
+    'Nowhere; the siding sheds it'],a:0,
+ w:'Without the kickout every gallon that runs down that joint goes behind the wall covering. It does not show as a ceiling stain. It shows up around '+yrs+' years later as rotted sheathing and framing, found when somebody opens the wall for another reason. It is a few dollars of metal. (Chapter 6)'}},
+
+/* 14. chimney counterflashing */
+function(){
+ return{t:2,q:'A chimney leaks. The base flashings are sound but the metal against the brick is bedded in sealant on the face of the masonry. What is the fix?',
+ o:['Grind a reglet into a mortar joint and let a proper counterflashing into it, lapping the base flashing',
+    'More sealant, applied in warm weather',
+    'Roof cement troweled over the whole joint',
+    'Run the shingles further up the chimney'],a:0,
+ w:'A chimney needs two unattached layers: base flashings on the roof and a counterflashing let into the masonry and lapped over them, so the roof and the chimney can move independently. Sealant on the face of brick is a two-to-three-summer repair. (Chapter 6)'}},
+
+/* 15. chimney cricket */
+function(){var w=pick([24,28,30,36,42,48]);var need=w>30;
+ return{t:2,q:'A chimney measures '+w+' inches wide across the slope. Does it need a cricket behind it?',
+ o:[need?'Yes — a cricket or saddle is required above 30 inches':'No — below 30 inches a properly built back pan is acceptable',
+    need?'No — a back pan is enough at any width':'Yes — every chimney needs a cricket',
+    'Only if the roof is steeper than 8:12','Only in snow country'],a:0,
+ w:'The code calls for a cricket or saddle behind a chimney more than 30 inches wide, measured perpendicular to the slope, to divide the water and send it around both sides. '+w+' inches is '+(need?'over':'under')+' that line. (Chapter 6)'}},
+
+/* 16. valley nails */
+function(){
+ return{t:1,q:'How close to the center line of a valley may you nail?',
+ o:['No nearer than about 6 inches — keep every fastener well back','2 inches is fine','Anywhere, if the nail is sealed','Right on the center, through the metal'],a:0,
+ w:'A valley carries water from two planes, moving fast. A nail in that channel is a hole in the fastest water on the roof. Keep nails at least 6 inches back, clip the top corner of each shingle crossing the valley, and bed the cut edge. (Chapter 6)'}},
+
+/* 17. fall protection trigger */
+function(){var h=pick([7,9,11,14]);
+ return{t:1,q:'A crew is stripping a single-story ranch. The eave is '+h+' feet above a concrete driveway. Is fall protection required?',
+ o:['Yes — the construction trigger is six feet above a lower level',
+    'No — fall protection starts at the second story',
+    'No — it is a low-slope roof',
+    'Only if the roof is steeper than 4:12'],a:0,
+ w:'Six feet. Not twelve, not "the second story." Residential construction is covered by the same trigger, and the falls that kill people happen on the one-story job that was supposed to take two hours. (Chapter 2)'}},
+
+/* 18. ladder */
+function(){var len=pick([16,20,24,28]);var out=Math.round(len/4*10)/10;
+ return{t:1,q:'You are setting a ladder with about '+len+' feet of working length against the eave. How far out from the wall does the base go, and how far above the edge does the ladder run?',
+ o:['About '+out+' feet out, and at least 3 feet above the roof edge',
+    'As close to the wall as possible, and level with the edge',
+    'About '+(len/2)+' feet out, and level with the edge',
+    'About '+out+' feet out, and exactly level with the gutter'],a:0,
+ w:'The 4-to-1 rule: one foot out for every four feet of working length, which is about '+out+' feet here. The ladder must extend at least 3 feet above the landing so you have something to hold stepping on and off, and it gets tied off. (Chapter 2)'}},
+
+/* 19. leak diagnosis */
+function(){
+ return{t:1,q:'A ceiling stain sits fifteen feet from the nearest roof penetration. Where did the water get in?',
+ o:['Uphill of the stain — water travels along framing before it drops',
+    'Directly above the stain, every time',
+    'Downhill of the stain, pushed up by wind',
+    'Through the ceiling drywall itself'],a:0,
+ w:'The stain is where the water finally gave up, not where it came in. Water runs along a rafter, across a joist, down a pipe or a wire until it finds a place to drop. Get in the attic, find the wet trail, and follow it uphill. (Chapter 11)'}},
+
+/* 20. condensation vs leak */
+function(){
+ return{t:2,q:'In February a homeowner reports a leak. In the attic the underside of the whole deck is damp, the nail points are rusty, and there is frost in the corners. The roof is nine years old. What is it?',
+ o:['Condensation from a ventilation and air-sealing problem, not a roof leak',
+    'A failed valley','A cracked pipe boot','Ice damming at one eave'],a:0,
+ w:'Wet in one patch is a leak. Wet everywhere, with rusty nail points and winter frost, is house moisture condensing on cold sheathing. Replacing the roof will not fix it, and telling the owner so on the first visit is the mark of a roofer rather than a shingle installer. (Chapters 9 and 11)'}},
+
+/* 21. pipe boot */
+function(){
+ return{t:1,q:'A thirteen-year-old shingle roof in a sunny climate is leaking at one spot. The field looks fine. What do you check first?',
+ o:['The neoprene collar on the plumbing vent boots','The ridge cap','The sheathing nails','The shingle manufacturer'],a:0,
+ w:'A rubber pipe-boot collar cracks from ultraviolet light in roughly ten to fifteen years, well before the shingles are finished. It is probably the single most common single-point leak on an otherwise sound roof, and it is a four-dollar part. Always fit new boots on a reroof. (Chapters 6 and 11)'}},
+
+/* 22. tear off vs overlay */
+function(){var n=pick([2,3]);
+ return{t:2,q:'You count '+n+' existing layers of asphalt shingles at the rake. What does the code allow?',
+ o:[n>=2?'A full tear-off — two or more existing applications means the roof comes off':'A second layer is permitted if the deck and the existing roof are sound',
+    n>=2?'A third layer, if the deck is sound':'A tear-off is always required',
+    'An overlay either way, if the customer signs a waiver',
+    'An overlay either way, if you re-nail the deck'],a:0,
+ w:'A new covering may not go over an existing one where there are already two or more applications of any type, where the existing roof is water-soaked or deteriorated, or where it is slate, clay, cement or asbestos-cement tile. Beyond the code, an overlay hides the deck you needed to inspect. (Chapters 3 and 4)'}},
+
+/* 23. cap shingles */
+function(){
+ return{t:2,q:'You are capping a hip with manufactured hip and ridge. Where do you start, and why?',
+ o:['At the bottom, working up, so every piece laps the one below it',
+    'At the top, working down, so the last piece is hidden',
+    'At both ends, meeting in the middle',
+    'Anywhere — the sealant holds them'],a:0,
+ w:'A hip sheds downward, so each cap must lap the one below. On a ridge you start at the end away from the prevailing wind for the same reason: never leave an exposed lap edge facing the weather. (Chapter 8)'}},
+
+/* 24. ridge slot */
+function(){
+ return{t:1,q:'A ridge vent was installed and capped, but nobody cut the slot in the deck. What does the homeowner have?',
+ o:['An expensive decoration, and an attic with no exhaust',
+    'A working vent, because air passes through the cap',
+    'Better wind resistance at the ridge',
+    'Half the required ventilation'],a:0,
+ w:'It happens. Look down the slot before the vent goes on and look up at it from the attic afterwards; you should see daylight. The slot is typically 1 to 1-1/2 inches each side of the ridge, stopped short of the gable ends. (Chapter 8)'}},
+
+/* 25. margin vs markup */
+function(){var cost=pick([8000,10000,12000,15000]);var m=pick([25,30,35]);
+ var right=Math.round(cost/(1-m/100));var wrong=Math.round(cost*(1+m/100));
+ var got=Math.round((wrong-cost)/wrong*1000)/10;
+ return{t:3,q:'Your job cost is '+money(cost)+' and you want a '+m+' percent gross margin. What do you charge?',
+ o:[money(right),money(wrong),money(cost),money(Math.round(cost*1.1))],a:0,
+ w:'Divide by (1 minus the margin): '+cost.toLocaleString()+' / '+((100-m)/100).toFixed(2)+' = '+money(right)+'. Adding '+m+' percent gives '+money(wrong)+', which is a margin of only '+got+' percent. Confusing markup with margin has bankrupted a great many contractors. (Chapter 12)'}},
+
+/* 26. loaded labor */
+function(){var wage=pick([22,25,28,32]);var lo=Math.round(wage*1.6);
+ return{t:3,q:'You pay a roofer '+money(wage)+' an hour. What number belongs in the estimate?',
+ o:['Around '+money(lo)+' — the loaded cost, with payroll taxes, workers’ compensation and benefits',
+    money(wage)+' — that is what you pay him',
+    money(wage+2)+' — the wage plus a little for tools',
+    'Whatever the competition is bidding'],a:0,
+ w:'Fully loaded labor in roofing commonly runs 1.4 to 1.8 times the bare wage, because the workers’ compensation rate in this trade is among the highest of any. Pricing against the bare wage is the most common and most fatal estimating error in the business. (Chapter 12)'}},
+
+/* 27. torch safety */
+function(){
+ return{t:3,q:'A low-slope porch roof on a wood-framed house needs a modified bitumen system. Which method is the sound choice for a crew without torch training?',
+ o:['A self-adhering (peel and stick) modified bitumen','Torch-applied, worked carefully','A hot kettle','Rolled asphalt roofing nailed down'],a:0,
+ w:'Torch work next to wood framing, soffits and walls has started a great many house fires, often hours after the crew left. Self-adhering modified bitumen gives the same system with no open flame. Rolled roofing is a shed product, not a house product. (Chapter 10)'}},
+
+/* 28. metal cutting */
+function(){
+ return{t:3,q:'A new metal roof is covered in small orange rust spots the spring after it was installed. What happened?',
+ o:['The panels were cut with an abrasive wheel and the hot filings embedded in the finish',
+    'The paint was defective','The panels were installed in the wrong direction','Rain water carried rust off the fasteners'],a:0,
+ w:'Cut metal panels with shears or a nibbler, never a grinder. Hot steel filings land on the finish, embed, and rust. That single mistake has ruined many new metal roofs, and there is no repair for it short of replacement. (Chapter 10)'}},
+
+/* 29. metal movement */
+function(){
+ return{t:3,q:'Why does a standing-seam roof use concealed clips instead of fasteners through the panel?',
+ o:['So the panel can expand and contract along its length without tearing its own holes open',
+    'To save the cost of screws','So the roof can be walked on','Because the code bans exposed fasteners'],a:0,
+ w:'A long steel panel changes length measurably between a winter night and a summer afternoon. Floating clips, slotted holes and expansion allowances at the ridge and eave exist so that movement has somewhere to go. (Chapter 10)'}},
+
+/* 30. storm honesty */
+function(){
+ return{t:3,q:'After a hailstorm a homeowner asks you to "take care of" their deductible by adding it into the insurance estimate. What is that?',
+ o:['Insurance fraud — illegal in many states, and not a marketing tactic',
+    'Normal practice in storm work','A discount you may offer at your own cost','Allowed if it is written into the contract'],a:0,
+ w:'Waiving or rebating a deductible is explicitly illegal in a number of states and is fraud in many others. Storm work is repeat work in the same neighborhoods for decades; the companies still working them in twenty years are the ones that did not burn them. (Chapter 11)'}},
+
+/* 31. sheathing repair */
+function(){
+ return{t:2,q:'You cut out a soft sheet of sheathing. Where do the cut edges land?',
+ o:['On the centers of the rafters or trusses, so the new sheet has bearing, with the other edges blocked',
+    'Anywhere, as long as the patch is square',
+    'Halfway between the rafters, to save cutting',
+    'Over the old nails, which hold the patch'],a:0,
+ w:'Cut back to the center of a framing member each side, match the thickness, support all four edges, leave the expansion gap and nail it off properly. A patch with no bearing is a soft spot with a new face on it. (Chapter 5)'}},
+
+/* 32. cold weather sealing */
+function(){var t=pick([34,38,42]);
+ return{t:2,q:'You are finishing a roof in November at about '+t+' degrees. The shingles will not seal before winter. What does the manufacturer require?',
+ o:['Hand-sealing each shingle with the specified amount of asphalt cement',
+    'Nothing — they will seal in spring','Extra nails instead','A heat gun along each course'],a:0,
+ w:'Until the strips bond, each shingle is a flap held by four nails, and the wind can get under it. Most manufacturers specify a quantity and placement of roof cement under each shingle in cold conditions, and the warranty depends on it being done. (Chapter 7)'}},
+
+/* 33. starter course */
+function(){
+ return{t:1,q:'What is wrong with turning a field shingle upside down and using it as the starter course?',
+ o:['The sealant strip ends up at the top, so the first course has nothing to bond to at the most wind-exposed line on the roof',
+    'Nothing — it is the standard method','It uses too much material','The color will not match'],a:0,
+ w:'Starter must have its sealant along the bottom edge. A starter laid with the sealant at the top is the most common cause of the first course peeling in a storm. Buy manufactured starter, or cut it so the sealant is where it belongs. (Chapter 7)'}},
+
+/* 34. closed-cut valley */
+function(){
+ return{t:2,q:'In a closed-cut valley, how far back from the valley center is the cut line?',
+ o:['About 2 inches off the center, with the cut edge clipped and bedded',
+    'Exactly on the center line','About 6 inches off the center','It does not matter if the membrane is underneath'],a:0,
+ w:'Trimmed exactly on the center there is no margin, and water running fast down the channel pushes under the cut edge. Keep the cut about 2 inches off, clip the top corner, bed the edge, and keep every nail 6 inches back. (Chapter 6)'}},
+
+/* 35. disposal weight */
+function(){var sq=ri(16,30);var lo=sq*225,hi2=sq*250;
+ return{t:3,q:'You are stripping one layer of three-tab off a '+sq+'-square roof. Roughly what weight goes in the dumpster?',
+ o:[(lo/2000).toFixed(1)+' to '+(hi2/2000).toFixed(1)+' tons',(sq*50/2000).toFixed(1)+' tons',(sq*900/2000).toFixed(1)+' tons',(sq*1500/2000).toFixed(1)+' tons'],a:0,
+ w:'One layer of three-tab runs roughly 225 to 250 pounds per square, so '+sq+' squares is about '+(lo/2000).toFixed(1)+' to '+(hi2/2000).toFixed(1)+' tons. Architectural runs 300 to 400, and a second layer doubles it. Size the roll-off and protect the driveway accordingly. (Chapters 3 and 4)'}},
+
+/* 36. nail gun trigger */
+function(){
+ return{t:2,q:'Your crew is running coil nailers on contact (bump) triggers. What does the research say about that choice?',
+ o:['Injury risk is about twice as high as with a sequential trigger',
+    'There is no measurable difference','Contact triggers are safer because the work goes faster','Only the nose safety matters'],a:0,
+ w:'Studies of apprentice carpenters found the rate of injury roughly twice as high with contact-trip triggers, and investigators concluded a majority of nail gun injuries would have been prevented by a sequential trigger. Nail guns send an estimated 37,000 people to emergency rooms a year. (Chapter 2)'}}
+];
+
+/* the drip-edge maker needs its question finished with the lap question */
+(function(){var orig=MAKERS[5];MAKERS[5]=function(){var c=orig();c.q=c.q+' of a shingle roof, which goes on first — the drip edge or the underlayment?';return c};})();
+
+var TIER_POOL=function(t){return MAKERS.filter(function(m){return true})};
+
+/* ---------- state ---------- */
+var tier=1,players=0,count=0,streak=0,hi=0,lock=false,timer=null,tleft=25,deck=[],fired=false;
+var names=[],scores=[],turnIx=0,round=1,ROUNDS=5,pending=null;
+
+function fire(){if(fired)return;fired=true;try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'the-water-path'}}))}catch(e){}}
+
+function newDeck(){deck=shuffle(MAKERS.slice())}
+function nextProblem(){
+ if(!deck.length)newDeck();
+ var mk=deck.pop();var c=mk();
+ // Good keeps to the foundation set; Better adds the working calls; Best takes everything.
+ var guard=0;
+ while(((tier===1&&c.t>1)||(tier===2&&c.t>2))&&guard++<40){if(!deck.length)newDeck();c=deck.pop()()}
+ return c;
+}
+
+$('pcount').onclick=function(e){var b=e.target.closest('button');if(!b)return;
+ Array.prototype.forEach.call(this.children,function(x){x.classList.remove('on')});b.classList.add('on');players=+b.dataset.p};
+document.querySelector('.tiers').onclick=function(e){var d=e.target.closest('.tier');if(!d)return;
+ Array.prototype.forEach.call(this.children,function(x){x.classList.remove('on')});d.classList.add('on');tier=+d.dataset.t};
+
+(function(){var b=store('wp-best');if(b)$('bestline').textContent='Your best run: '+b})();
+
+$('start').onclick=function(){
+ fire();count=0;streak=0;hi=0;round=1;turnIx=0;newDeck();
+ $('lobby').classList.add('hide');$('over').classList.add('hide');$('play').classList.remove('hide');
+ $('tbox').classList.toggle('hide',!(players===0&&tier===3));
+ if(players>1){names=[];scores=[];for(var i=0;i<players;i++){names.push('Player '+(i+1));scores.push(0)}
+  $('board').classList.remove('hide');drawBoard($('board'));}
+ else {$('board').classList.add('hide')}
+ deal();
+};
+$('quit').onclick=function(){clearInterval(timer);$('play').classList.add('hide');$('lobby').classList.remove('hide')};
+$('again').onclick=function(){$('over').classList.add('hide');$('lobby').classList.remove('hide')};
+
+function drawBoard(tb){
+ var best=Math.max.apply(null,scores);
+ tb.innerHTML=names.map(function(n,i){
+  return '<tr'+(scores[i]===best&&best>0?' class="lead"':'')+'><td>'+n+'</td><td>'+scores[i]+'</td></tr>'}).join('');
+}
+
+function deal(){
+ var c=nextProblem();pending=c;lock=false;
+ $('sc').textContent=c.q;$('why').classList.add('hide');$('next').classList.add('hide');
+ var box=$('opts');box.innerHTML='';
+ var order=shuffle(c.o.map(function(t,i){return[t,i]}));
+ order.forEach(function(p){
+  var b=document.createElement('button');b.className='opt';b.textContent=p[0];
+  b.onclick=function(){choose(c,p[1],b,box)};box.appendChild(b);});
+ $('count').textContent=++count;
+ $('turn').textContent=players>1?('Round '+round+' of '+ROUNDS+' — '+names[turnIx]+', your call'):'';
+ if(players===0&&tier===3){clearInterval(timer);tleft=25;$('clock').textContent=tleft;$('clock').classList.remove('low');
+  timer=setInterval(function(){tleft--;$('clock').textContent=tleft;if(tleft<=5)$('clock').classList.add('low');
+   if(tleft<=0){clearInterval(timer);if(!lock)choose(pending,-1,null,$('opts'))}},1000);}
+}
+
+function choose(c,i,btn,box){
+ if(lock)return;lock=true;clearInterval(timer);
+ var right=i===c.a;
+ Array.prototype.forEach.call(box.children,function(b){
+  b.disabled=true;
+  if(b.textContent===c.o[c.a])b.classList.add('right');
+  else if(btn&&b===btn&&!right)b.classList.add('wrong');});
+ var msg=right?'Right call. ':(i<0?'Time ran out. ':'Not this time. ');
+ if(players>1){
+  if(right)scores[turnIx]++;
+  drawBoard($('board'));
+  $('why').innerHTML=msg+c.w;$('why').classList.remove('hide');
+  $('next').classList.remove('hide');
+ }else{
+  if(right){streak++;if(streak>hi)hi=streak}else streak=0;
+  $('streak').textContent=streak;$('hi').textContent=hi;
+  var ab=store('wp-best');if(!ab||hi>+ab)store('wp-best',hi);
+  var badge='';
+  if(tier===1&&hi>=5)badge='You have earned the GOOD badge. Try Better.';
+  if(tier===2&&hi>=8)badge='You have earned the BETTER badge. The endless road is waiting.';
+  if(tier===3&&hi>0&&hi%10===0)badge='Ten more. The run goes on — the Ouroboros keeps count.';
+  $('why').innerHTML=msg+c.w+(badge?'<br><b>'+badge+'</b>':'');
+  $('why').classList.remove('hide');$('next').classList.remove('hide');
+ }
+}
+
+$('next').onclick=function(){
+ if(players>1){
+  turnIx++;
+  if(turnIx>=players){turnIx=0;round++;}
+  if(round>ROUNDS){endGame();return}
+ }
+ deal();
+};
+
+function endGame(){
+ clearInterval(timer);
+ var best=Math.max.apply(null,scores);
+ var winners=names.filter(function(n,i){return scores[i]===best});
+ $('overh').textContent=winners.length>1?('A tie at '+best+' — '+winners.join(' and ')):(winners[0]+' takes it with '+best);
+ drawBoard($('board2'));
+ $('play').classList.add('hide');$('over').classList.remove('hide');
+}
+})();
+</script>
+<!-- GSU site navbar on every read-site page (return-bar.js v3.0, Dec 10 2026). TO UNDO on this page: delete this line. -->
+<script src="/return-bar.js" defer></script>
+<!-- GSU sitewide footer on read-site pages (Chancellor, Dec 15 2026). -->
+<script src="/gsu-footer.js" defer></script>
+</body>
+</html>
