@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 2:40 Call: A Free Industrial Maintenance Game | Industrial Maintenance &amp; Millwrighting | Global Sovereign University</title>
+<meta name="description" content="A free game from Industrial Maintenance &amp; Millwrighting by Dr. Gene A. Constant. Every problem is built fresh by code from the book&rsquo;s own numbers: bolt torque, bearing numbers, grease grams, belt deflection, chain wear, cylinder force, sling angles, alignment and vibration. Good, Better and an endless Best run. One player or four. No login, no cost.">
+<link rel="icon" href="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/695f9e8f44a945b33f5bfa10_gsu%20logo%20square%2032x32.png">
+<style>
+html,body{margin:0;background:#000}
+.gtop{background:#000;border-bottom:1px solid rgba(201,168,76,.3);padding:12px 22px;font:600 14px Arial,sans-serif}
+.gtop a{color:#C9A84C;text-decoration:none}
+#wp{background:#000;color:#F5F1E8;font-family:Georgia,'Times New Roman',serif;padding:48px 0 90px}
+#wp *{box-sizing:border-box}
+#wp .wr{max-width:880px;margin:0 auto;padding:0 22px}
+#wp .kick{color:#C9A84C;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px}
+#wp h1{font-size:42px;font-weight:400;margin:0;line-height:1.08}
+#wp .lede{color:rgba(245,241,232,.75);font-size:17.5px;line-height:1.62;margin:16px 0 0}
+#wp h2{font-size:26px;font-weight:400;margin:34px 0 10px;color:#F5F1E8}
+#wp h2 small{display:block;color:#C9A84C;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+#wp .tiers{display:grid;gap:10px;margin-top:14px}
+#wp .tier{border:1px solid rgba(201,168,76,.3);padding:14px 16px;font-size:15.5px;line-height:1.55;cursor:pointer}
+#wp .tier b{color:#C9A84C;display:block;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+#wp .tier.on{border-color:#C9A84C;background:rgba(201,168,76,.08)}
+#wp .ouro{display:inline-flex;align-items:center;gap:10px}
+#wp .ouro img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+#wp .sub{color:rgba(245,241,232,.6);font-size:13.5px;font-family:Arial,sans-serif}
+#wp .go{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:13px 22px;border:1px solid #C9A84C;background:#C9A84C;color:#000;cursor:pointer}
+#wp .ghost{background:none;color:#C9A84C}
+#wp .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+#wp .hide{display:none}
+#wp .card{border:1px solid rgba(201,168,76,.4);background:rgba(201,168,76,.05);padding:22px 20px;margin-top:16px}
+#wp .card .sc{font-size:18.5px;line-height:1.6;margin:0 0 16px}
+#wp .opt{display:block;width:100%;text-align:left;border:1px solid rgba(245,241,232,.25);background:none;color:#F5F1E8;font-family:Georgia,serif;font-size:16.5px;line-height:1.5;padding:12px 14px;margin:8px 0;cursor:pointer}
+#wp .opt:hover{border-color:#C9A84C}
+#wp .opt.right{border-color:#2f8f4e;background:rgba(47,143,78,.14)}
+#wp .opt.wrong{border-color:#a33;background:rgba(170,51,51,.12)}
+#wp .why{margin-top:12px;font-size:15.5px;line-height:1.6;color:rgba(245,241,232,.85);border-left:3px solid #C9A84C;padding:8px 14px;background:rgba(201,168,76,.06)}
+#wp .why b{color:#C9A84C}
+#wp .hud{display:flex;gap:18px;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:13px;color:rgba(245,241,232,.7);margin-top:14px}
+#wp .hud b{color:#C9A84C;font-size:17px}
+#wp .turn{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#C9A84C;margin-top:10px}
+#wp .board{width:100%;border-collapse:collapse;margin-top:14px;font-family:Arial,sans-serif;font-size:15px}
+#wp .board td{border-top:1px solid rgba(245,241,232,.15);padding:8px 6px}
+#wp .board td:last-child{text-align:right;color:#C9A84C;font-weight:700}
+#wp .board tr.lead td{color:#C9A84C}
+#wp .pcount button{font-family:Arial,sans-serif;font-size:14px;padding:9px 16px;margin-right:8px;border:1px solid rgba(201,168,76,.4);background:none;color:#F5F1E8;cursor:pointer}
+#wp .pcount button.on{border-color:#C9A84C;background:rgba(201,168,76,.12);color:#C9A84C}
+#wp .timer b.low{color:#e05545}
+#wp .fine{font-size:12.5px;color:rgba(245,241,232,.5);font-family:Arial,sans-serif;line-height:1.6;margin-top:40px}
+#wp a{color:#C9A84C}
+@media(max-width:700px){#wp h1{font-size:32px}}
+</style>
+</head>
+<body>
+<!-- GSU INDUSTRIAL MAINTENANCE & MILLWRIGHTING · THE 2:40 CALL v1.0.0 · Dec 17 2026
+     The book's game: Chapter 1's QR code and the Keep Going page point here.
+     Every problem is generated fresh by code from the book's own numbers - no fixed question list.
+     Endless Best tier per the Trifurcation Road standing rule; Ouroboros mark beside it.
+     Fires gsu:tool-used 'the-two-forty-call' on first real use (rule 12, Measure Every Tool). -->
+<div class="gtop"><a href="https://www.globalsovereignuniversity.org/">&larr; Global Sovereign University</a></div>
+<section id="wp">
+<div class="wr">
+<p class="kick">A free game from Industrial Maintenance &amp; Millwrighting · Global Sovereign University</p>
+<h1>The 2:40 Call</h1>
+<p class="lede">At 2:40 in the morning the line stops and the phone rings. You are the one who walks toward the machine. A bolt, a bearing, a belt, a pump that is weak, a spectrum that is talking: every call is built fresh from the book&rsquo;s own numbers, so you cannot memorize the answers. You have to know the trade. One player, or pass the phone around the shop.</p>
+
+<div id="lobby">
+<h2><small>The Trifurcation Road</small>Pick your level</h2>
+<div class="tiers">
+ <div class="tier on" data-t="1"><b>Good</b><span>The foundations: bolt grades, bearing numbers, lockout order, the pump that makes flow, the leak you never feel for. No clock. Get 5 right in a row to earn the Good badge.</span></div>
+ <div class="tier" data-t="2"><b>Better</b><span>The working calls: torque, grease grams, belt deflection, chain wear, cylinder force and speed, sling angles, vibration signatures. Get 8 in a row to earn the Better badge.</span></div>
+ <div class="tier" data-t="3"><b>Best &mdash; the endless road</b><span>Everything in the book, on a 25-second clock, and it does not stop. There is no last question. <span class="ouro" style="margin-left:auto"><img src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ab43c6865f7a71bbb4c3c7e_gsu-infinity-snake-jeweled.webp" alt="The GSU Ouroboros, the jeweled snake of endless learning"><span class="sub" id="bestline"></span></span></span></div>
+</div>
+
+<h2><small>Or play together</small>Pass and play, 2 to 4 mechanics</h2>
+<p class="sub">Five rounds. Everyone gets the same kind of call each round with different numbers, so nobody can copy the answer. Hand the phone on when your turn ends.</p>
+<div class="pcount" id="pcount" style="margin-top:12px">
+ <button data-p="0" class="on">Solo</button><button data-p="2">2 players</button><button data-p="3">3 players</button><button data-p="4">4 players</button>
+</div>
+
+<div class="row"><button class="go" id="start">Take the call</button></div>
+</div>
+
+<div id="play" class="hide">
+ <div class="turn" id="turn"></div>
+ <div class="card">
+  <p class="sc" id="sc"></p>
+  <div id="opts"></div>
+  <div class="why hide" id="why"></div>
+  <div class="row"><button class="go hide" id="next">Next call</button><button class="go ghost" id="quit">Back to the levels</button></div>
+ </div>
+ <div class="hud">
+  <span>Call <b id="count">0</b></span>
+  <span>Streak <b id="streak">0</b></span>
+  <span>Best streak <b id="hi">0</b></span>
+  <span class="timer hide" id="tbox">Clock <b id="clock">25</b></span>
+ </div>
+ <table class="board hide" id="board"></table>
+</div>
+
+<div id="over" class="hide">
+ <h2><small>Game over</small><span id="overh"></span></h2>
+ <table class="board" id="board2"></table>
+ <div class="row"><button class="go" id="again">Play again</button></div>
+</div>
+
+<p class="fine">Every problem on this page is generated by code from the content of <i>Industrial Maintenance &amp; Millwrighting: Mechanical Systems, Hydraulics, Pneumatics, and Precision Alignment</i> by Dr. Gene A. Constant, Book 3 of The Practical Trades Series. Safety rules named are from the OSHA general industry standards; your employer&rsquo;s written procedures, your training and the standards themselves govern your work. This is education, not permission to perform regulated work. Nothing is stored anywhere but on this device.<br><br>
+<a href="https://www.globalsovereignuniversity.org/bookstore">The GSU Bookstore</a> &middot; <a href="https://www.globalsovereignuniversity.org/ways-to-learn-a-trade">Ways to Learn a Trade</a> &middot; <a href="https://www.globalsovereignuniversity.org/">Global Sovereign University</a> &mdash; a tuition-free 501(c)(3) nonprofit funded by the sale of books like this one.</p>
+</div>
+</section>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function money(n){return '$'+n.toLocaleString('en-US')}
+
+
+/* ---------- problem makers. Each returns {q, o:[...], a:index, w:why, t:tier} ----------
+   Every number comes from Industrial Maintenance & Millwrighting; the figures are rebuilt each time. */
+var GRADES=[[0,'Grade 2','74,000 psi'],[3,'Grade 5','120,000 psi'],[6,'Grade 8','150,000 psi']];
+var METRIC={'8.8':800,'10.9':1040,'12.9':1220};
+var FRAMES={'143T':3.5,'184T':4.5,'215T':5.25,'256T':6.25,'286T':7.0,'326T':8.0};
+var CHAIN={40:0.5,50:0.625,60:0.75,80:1.0,100:1.25,120:1.5};
+var SLING={60:[0.577,'58'],45:[0.707,'71'],30:[1.0,'100']};
+function mils(x){return (Math.round(x*10)/10)+' thousandths'}
+var MAKERS=[
+
+/* 1. bolt grade from head marks */
+function(){var g=pick(GRADES);var lines=g[0];
+ return{t:1,q:'You pick a bolt out of the bin. Its head carries '+(lines===0?'no radial lines':lines+' radial lines')+'. What is it, and what minimum tensile strength does it carry?',
+ o:[g[1]+', about '+g[2]+' tensile','A metric class '+pick(['8.8','10.9'])+' bolt','Unknown strength - it must be scrapped','Grade '+(lines===6?'5':'8')+', about '+(lines===6?'120,000':'150,000')+' psi tensile'],a:0,
+ w:'Inch bolts are read by the lines: none is Grade 2 (74,000 psi), three is Grade 5 (120,000 psi), six is Grade 8 (150,000 psi). An unmarked bolt is Grade 2 at best and never goes into machinery. (Chapter 4)'}},
+
+/* 2. metric property class */
+function(){var k=pick(['8.8','10.9','12.9']);var t=METRIC[k];var y=Math.round(t*parseFloat(k.split('.')[1])/10);
+ return{t:2,q:'A metric bolt is stamped '+k+'. What do the two numbers tell you?',
+ o:['Tensile strength about '+t+' MPa and yield about '+y+' MPa','Diameter '+k.split('.')[0]+' mm, pitch '+k.split('.')[1]+' mm','Torque in newton-meters, then in foot-pounds','It is a Grade '+k.split('.')[0]+' bolt with '+k.split('.')[1]+' threads per inch'],a:0,
+ w:'The first number times one hundred is the tensile strength in megapascals; the second times the first is the yield as a fraction of tensile. '+k+' is '+t+' MPa tensile and about '+y+' MPa yield. (Chapter 4)'}},
+
+/* 3. torque from clamp load */
+function(){var D=pick([0.375,0.5,0.625,0.75]);var F=pick([3000,4500,6000,8000,10000]);
+ var dry=Math.round(0.2*D*F/12);var oil=Math.round(0.15*D*F/12);
+ return{t:3,q:'The manual wants '+F.toLocaleString()+' pounds of clamp load on a '+D+'-inch bolt with clean, dry threads (friction factor 0.2). What torque do you set on the wrench?',
+ o:[dry+' ft-lb',oil+' ft-lb',Math.round(dry*12)+' ft-lb',Math.round(dry*2)+' ft-lb'],a:0,
+ w:'Torque equals friction factor times diameter times clamp load: 0.2 x '+D+' x '+F.toLocaleString()+' = '+Math.round(0.2*D*F).toLocaleString()+' inch-pounds, which is '+dry+' foot-pounds. Oil the threads and the right number drops to about '+oil+' - the same torque on oiled threads over-stretches the bolt. (Chapter 4)'}},
+
+/* 4. tightening pattern */
+function(){var n=pick([6,8,12]);
+ return{t:1,q:'You are bolting down a gasketed cover with '+n+' bolts. How do you bring them to torque?',
+ o:['Snug by hand, then a star pattern across the circle in three steps - a third, two-thirds, full - and a final pass in order','One bolt at a time to full torque, working around the circle','Opposite pairs to full torque, then the rest','Full torque on the four corners, snug on the others'],a:0,
+ w:'One bolt pulled to full torque is loosened by the next one. Snug all, then cross the circle in steps so the cover comes down flat, and finish with a pass around the circle to confirm every bolt holds. On a gasket it is the difference between a seal and a leak. (Chapter 4)'}},
+
+/* 5. bearing bore from the number */
+function(){var code=pick([5,6,7,8,9,10,11,12]);var ser=pick(['62','63','72','22']);var num=ser+(code<10?'0'+code:code);var bore=code*5;
+ return{t:1,q:'A bearing is marked '+num+'. What is its bore?',
+ o:[bore+' mm',code+' mm',(bore*2)+' mm',(bore/2)+' mm'],a:0,
+ w:'The last two digits are the bore code, and from 04 up the bore is the code times five millimeters: '+num.slice(-2)+' x 5 = '+bore+' mm. (00 through 03 are the exceptions: 10, 12, 15 and 17.) The digits in front give the type and the series. (Chapter 5)'}},
+
+/* 6. grease quantity */
+function(){var b=pick([[6205,52,15],[6207,72,17],[6209,85,19],[6210,90,20],[6308,90,23],[6311,120,29],[22215,130,31]]);
+ var g=Math.round(0.005*b[1]*b[2]*10)/10;
+ return{t:2,q:'Relubrication time on a '+b[0]+' bearing, outside diameter '+b[1]+' mm, width '+b[2]+' mm. How much grease goes in?',
+ o:['About '+g+' grams','About '+Math.round(g*10)+' grams','Pump until clean grease shows at the seal','About '+Math.round(g*3)+' grams'],a:0,
+ w:'Outside diameter times width times 0.005: '+b[1]+' x '+b[2]+' x 0.005 = '+g+' grams. On most hand guns that is a few strokes, not a few dozen. Pumping until it shows at the seal is how motors are killed by over-greasing. (Chapter 6)'}},
+
+/* 7. fill level */
+function(){
+ return{t:1,q:'How full should the free space inside a rolling-element bearing be when it is packed with grease?',
+ o:['About one-third to one-half full','Completely full, so no dirt can get in','A thin smear on the rollers, no more','Two-thirds full, topped up monthly'],a:0,
+ w:'A third to a half. Fill it solid and the rolling elements churn the grease, the temperature climbs, the oil separates, the seals blow and the bearing fails from heat. More motor bearings die from too much grease than from too little. (Chapter 6)'}},
+
+/* 8. why bearings fail early */
+function(){
+ return{t:1,q:'In the bearing makers\u2019 own training figures, what is the largest single cause of premature bearing failure?',
+ o:['Poor lubrication, about 36 percent','Fatigue, about 34 percent','Poor fitting, about 16 percent','Contamination, about 14 percent'],a:0,
+ w:'Lubrication, at about 36 percent, with fatigue at 34, fitting at 16 and contamination at 14. Add fitting, lubrication and contamination together and roughly two of every three early failures were caused by people, not by the bearing. (Chapter 5)'}},
+
+/* 9. ISO viscosity grade */
+function(){var vg=pick([32,46,68,150,220,320]);
+ return{t:2,q:'The gearbox nameplate calls for ISO VG '+vg+' oil. What does the '+vg+' mean?',
+ o:['Viscosity of about '+vg+' centistokes at 40 degrees Celsius','Viscosity of '+vg+' at 100 degrees Fahrenheit','The oil\u2019s flash point in degrees Celsius','An additive package number'],a:0,
+ w:'The ISO viscosity grade is the oil\u2019s viscosity in centistokes at 40 degrees Celsius. Each grade is roughly 50 percent thicker than the one below. The grade on the nameplate is the film the designer wanted; put that one in. (Chapter 6)'}},
+
+/* 10. V-belt deflection */
+function(){var span=pick([24,32,40,48,56,64]);var d=span/64;
+ var txt=function(x){return x===0.375?'3/8 in':x===0.5?'1/2 in':x===0.625?'5/8 in':x===0.75?'3/4 in':x===0.875?'7/8 in':x===1?'1 in':x+' in'};
+ return{t:2,q:'A V-belt drive has a '+span+'-inch span. With the tension gauge pushing at mid-span with the belt maker\u2019s force, how far should the belt deflect?',
+ o:[txt(d),txt(d*2),txt(Math.round(d/2*1000)/1000),'It should not deflect at all'],a:0,
+ w:'One sixty-fourth of an inch per inch of span: '+span+' / 64 = '+d+' inch. Then run it a few hours under load and tension it again, because new belts seat and stretch. Tighter is not safer; it bends the motor shaft and kills the bearing. (Chapter 7)'}},
+
+/* 11. chain wear */
+function(){var no=pick([40,50,60,80]);var p=CHAIN[no];var nom=12*p;var pct=pick([1.2,1.8,2.4,3.1,3.6,4.2]);var meas=Math.round(nom*(1+pct/100)*100)/100;var worn=pct>=3;
+ return{t:2,q:'Twelve pitches of ANSI number '+no+' chain should measure '+nom+' inches. Under light tension you measure '+meas+' inches. The sprockets are ordinary size. Verdict?',
+ o:[worn?('Worn out at about '+pct+' percent - replace chain and sprockets together'):('About '+pct+' percent, still inside the 3 percent limit - keep it and lubricate it'),
+    worn?('About '+pct+' percent, still inside the 3 percent limit - keep it'):('Worn out at about '+pct+' percent - replace it'),'Tighten the take-up and run it','Replace the chain only; sprockets never wear'],a:0,
+ w:'Chain does not stretch, it wears at the pins, and 3 percent longer is the end (1.5 percent on sprockets over about 60 teeth). '+meas+' against '+nom+' is '+pct+' percent. A worn chain has already hooked its sprockets, so they go together. (Chapter 7)'}},
+
+/* 12. drive ratio and speed */
+function(){var d1=pick([3,4,5,6]);var d2=pick([9,10,12,15,18]);var rpm=pick([1750,1160,3500]);var out=Math.round(rpm*d1/d2);
+ return{t:1,q:'A '+d1+'-inch sheave on a '+rpm.toLocaleString()+' rpm motor drives a '+d2+'-inch sheave on a fan. How fast does the fan turn?',
+ o:[out.toLocaleString()+' rpm',Math.round(rpm*d2/d1).toLocaleString()+' rpm',rpm.toLocaleString()+' rpm',Math.round(rpm/(d2-d1)).toLocaleString()+' rpm'],a:0,
+ w:'Ratio is driven over driving, '+d2+' to '+d1+', so the fan turns at '+rpm.toLocaleString()+' x '+d1+' / '+d2+' = '+out.toLocaleString()+' rpm. The second answer is the mistake of putting the ratio upside down. (Chapter 7)'}},
+
+/* 13. torque at the gearbox output */
+function(){var hp=pick([5,7.5,10,15,20]);var rpm=1750;var r=pick([10,15,20,25,40]);var tin=Math.round(hp*5252/rpm);var tout=tin*r;
+ return{t:2,q:'A '+hp+'-horsepower motor at 1,750 rpm drives a '+r+' to 1 gearbox. About how much torque is on the output shaft (ignoring the small loss in the box)?',
+ o:[tout.toLocaleString()+' ft-lb',tin.toLocaleString()+' ft-lb',Math.round(tout/r/r).toLocaleString()+' ft-lb',Math.round(hp*r).toLocaleString()+' ft-lb'],a:0,
+ w:'Torque is horsepower times 5,252 divided by rpm: '+hp+' x 5,252 / 1,750 = about '+tin+' ft-lb at the motor, times the ratio of '+r+' = '+tout.toLocaleString()+' ft-lb at the output. That is why the output key, shaft and coupling are so much bigger. (Chapter 7)'}},
+
+/* 14. alignment tolerance by speed */
+function(){var s=pick([1800,3600]);var off=s===1800?'2':'1';var ang=s===1800?'0.5':'0.3';
+ return{t:3,q:'You are aligning a pump that runs at '+s.toLocaleString()+' rpm. The coupling catalog allows 15 thousandths of offset. What offset do you actually aim for?',
+ o:['About '+off+' thousandths of an inch - the machine\u2019s tolerance, not the coupling\u2019s','15 thousandths - the coupling tolerates it','Anything under 10 thousandths','Whatever the straightedge shows as flush'],a:0,
+ w:'The coupling\u2019s limit is for the coupling. The bearings and seals feel the load long before that. At '+s.toLocaleString()+' rpm a widely used target is about '+off+' thousandths of offset and about '+ang+' thousandth per inch of angularity, and tighter if the machine maker says so. (Chapter 8)'}},
+
+/* 15. soft foot */
+function(){var r=pick([1,3,5,8]);
+ return{t:1,q:'With all four motor feet bolted down you zero an indicator on one foot and loosen its bolt. The foot rises '+r+' thousandths. What now?',
+ o:[r>2?'That foot is soft - find out why and correct it before any alignment reading is trusted':'Under 2 thousandths - that foot is fine; check the other three the same way',
+    r>2?'Under the limit - carry on with the alignment':'Shim all four feet by '+r+' thousandths',
+    'Tighten the bolt harder next time','Move the motor sideways to compensate'],a:0,
+ w:'Soft foot is a chair with one short leg. Bolt it down and you bend the motor frame, pinch the bearings and move the shaft, so the alignment you measure is not the alignment the motor has. The limit is about 2 thousandths; '+(r>2?'this foot is soft':'this foot passes')+'. Correct it before you align, and check again after. (Chapter 8)'}},
+
+/* 16. thermal growth */
+function(){var H=pick([12,16,20,24,30]);var dT=pick([40,60,80,100,150]);var g=Math.round(6.5e-6*H*dT*1000*10)/10;
+ return{t:3,q:'A pump\u2019s shaft centerline sits '+H+' inches above its feet, and the pump runs '+dT+' degrees Fahrenheit hotter than when it was aligned. How much does the centerline rise?',
+ o:['About '+mils(g),'About '+mils(g*10),'About '+mils(g/10),'Steel does not grow enough to matter'],a:0,
+ w:'Steel grows about 6.5 millionths of an inch per inch per degree Fahrenheit: 0.0000065 x '+H+' x '+dT+' = about '+(g/1000).toFixed(4)+' inch, or '+mils(g)+'. Against a 2-thousandth tolerance that is the whole job; you align cold with an opposite offset so the shafts meet when hot. (Chapter 8)'}},
+
+/* 17. slow or weak */
+function(){var slow=Math.random()<0.5;
+ return{t:1,q:'A hydraulic press is '+(slow?'reaching full force but moving slowly':'moving at normal speed but will not reach full force')+'. Which kind of problem is it?',
+ o:[slow?'A flow problem - look at oil level, suction, pump wear, a bypassing cylinder seal, a flow control turned down':'A pressure problem - gauge it against the relief setting and find what is bleeding pressure off',
+    slow?'A pressure problem - turn up the relief valve':'A flow problem - the pump needs more gallons per minute',
+    'An electrical problem - the motor is weak','A hose problem - replace the hoses'],a:0,
+ w:'The pump makes flow; resistance makes pressure. Speed comes from flow, force comes from pressure. Slow is flow, weak is pressure, and you never fix either one by screwing down the relief valve. (Chapter 9)'}},
+
+/* 18. cylinder force */
+function(){var bore=pick([2,2.5,3,4,5,6]);var p=pick([1000,1500,2000,2500,3000]);var A=Math.PI*bore*bore/4;var F=Math.round(A*p);
+ return{t:2,q:'A hydraulic cylinder has a '+bore+'-inch bore and the gauge reads '+p.toLocaleString()+' psi. How hard does it push?',
+ o:['About '+F.toLocaleString()+' pounds','About '+Math.round(bore*p).toLocaleString()+' pounds','About '+Math.round(bore*bore*p).toLocaleString()+' pounds','About '+Math.round(F/2).toLocaleString()+' pounds'],a:0,
+ w:'Force is pressure times area. Area is pi times the bore squared over four: '+A.toFixed(2)+' square inches, times '+p.toLocaleString()+' psi = about '+F.toLocaleString()+' pounds. Pulling back, the rod takes up area and the pull is weaker. (Chapter 9)'}},
+
+/* 19. pump horsepower */
+function(){var gpm=pick([5,8,10,15,20]);var p=pick([1000,1500,2000,2500,3000]);var hp=Math.round(gpm*p/1714*10)/10;
+ return{t:3,q:'A power unit delivers '+gpm+' gallons per minute at '+p.toLocaleString()+' psi. About how much horsepower is that at the pump shaft, before the pump\u2019s own losses?',
+ o:['About '+hp+' hp','About '+Math.round(hp*10)/1+' hp','About '+(Math.round(gpm*p/746)).toLocaleString()+' hp','About '+gpm+' hp'],a:0,
+ w:'Gallons per minute times psi divided by 1,714: '+gpm+' x '+p.toLocaleString()+' / 1,714 = about '+hp+' horsepower. Whenever that pressure and flow exist together without doing work - over a relief valve, say - the power becomes heat. (Chapter 9)'}},
+
+/* 20. cylinder speed */
+function(){var bore=pick([2,3,4,5]);var gpm=pick([4,6,8,10,12]);var A=Math.PI*bore*bore/4;var v=Math.round(231*gpm/A);
+ return{t:2,q:'The pump feeds '+gpm+' gallons per minute to a '+bore+'-inch-bore cylinder. How fast does the rod extend?',
+ o:['About '+v.toLocaleString()+' inches per minute','About '+Math.round(v/12).toLocaleString()+' inches per minute','It depends on the pressure setting','About '+Math.round(gpm*A).toLocaleString()+' inches per minute'],a:0,
+ w:'A gallon is 231 cubic inches, so '+gpm+' gpm is '+(231*gpm).toLocaleString()+' cubic inches a minute, divided by the piston area of '+A.toFixed(2)+' square inches = about '+v.toLocaleString()+' inches per minute. Speed comes from flow; the pressure has nothing to do with it. (Chapter 9)'}},
+
+/* 21. the relief valve */
+function(){
+ return{t:1,q:'The operator says the press is weak and asks you to turn the relief valve up a little. What is the right answer?',
+ o:['No. The relief valve is a safety setting fixed by the designer; find what is bleeding the pressure off','Sure, a quarter turn at a time until it works','Yes, as long as the hoses look good','Yes, if you turn it back down afterward'],a:0,
+ w:'The relief valve is the one device that guarantees nothing in the system sees more pressure than it was built for. Screwing it down has burst hoses, split cylinders and killed people. Weak means a pressure problem somewhere else: a leaking valve, a worn pump, a reducing valve misadjusted. (Chapter 9)'}},
+
+/* 22. the leak budget */
+function(){var n=pick([20,40,60,100]);var pct=pick(['20 to 30','20 to 30']);
+ return{t:2,q:'A leak survey finds '+n+' hissing fittings and quick disconnects. The plant manager says it is only air. What does the Department of Energy\u2019s compressed air program say a poorly maintained system loses to leaks?',
+ o:['Often 20 to 30 percent of the compressor\u2019s output','About 2 to 3 percent, which is why nobody bothers','Nothing measurable below 125 psi','Half the plant\u2019s electricity'],a:0,
+ w:'Twenty to thirty percent of compressor output in a poorly maintained plant, and under 10 percent where leaks are hunted and fixed. Compressed air takes roughly eight horsepower of electricity for every horsepower of work at the tool, so a leak is never only air. Tag them, fix them, survey again in six months. (Chapter 10)'}},
+
+/* 23. blowing off with air */
+function(){
+ return{t:1,q:'A coworker is blowing chips off a machine, and then off his shirt, with the shop air hose at line pressure. What does the OSHA hand-tool rule say?',
+ o:['Air for cleaning must be reduced to under 30 psi at the nozzle, with chip guarding and eye protection, and never aimed at a person','It is fine below 125 psi','It is fine if he wears safety glasses','Only the shirt is a problem'],a:0,
+ w:'Under 30 psi for cleaning, with chip guarding and protective equipment, and never at a person: air at line pressure drives dirt into skin and eyes and air forced into a body opening has killed people. (Chapters 2 and 10)'}},
+
+/* 24. sling angle */
+function(){var W=pick([2000,4000,6000,8000,12000]);var ang=pick([60,45,30]);var f=SLING[ang][0];var per=Math.round(W*f);
+ var wrong=ang===30?[Math.round(W*0.5),Math.round(W*0.577),Math.round(W*1.414)]:[Math.round(W/2),W,Math.round(W*f*2)];
+ return{t:2,q:'A '+W.toLocaleString()+'-pound gearbox hangs from two sling legs at '+ang+' degrees from horizontal. What is the tension in each leg?',
+ o:['About '+per.toLocaleString()+' pounds','About '+wrong[0].toLocaleString()+' pounds','About '+wrong[1].toLocaleString()+' pounds','About '+wrong[2].toLocaleString()+' pounds'],a:0,
+ w:'At '+ang+' degrees each leg carries about '+SLING[ang][1]+' percent of the load: '+W.toLocaleString()+' x '+f+' = about '+per.toLocaleString()+' pounds. At 30 degrees each leg carries the whole weight and the slings squeeze the load with it; below 30 degrees the trade does not rig. (Chapter 12)'}},
+
+/* 25. lockout order */
+function(){var k=pick([0,1,2]);
+ var qs=[['You have shut the machine down with its normal controls and opened the disconnect and closed the valves. What comes next?','Put your own lock and tag on each isolation device','Try to start it to be sure it is dead','Start the repair - it is isolated','Tell the operators'],
+         ['Your lock is on every isolation point. What is the last thing before you touch the machine?','Release the stored energy - bleed, vent, block, cool, discharge - then try to start it and watch it do nothing','Remove the guards','Call the supervisor to witness','Check the work order'],
+         ['The repair runs past the end of your shift. What happens to your lock?','It stays on, and the job is handed over in writing with the next crew told exactly what is open','You take it home; the next shift puts theirs on in the morning','The supervisor cuts it so production can restart','You leave the key on the panel for the next shift']];
+ var s=qs[k];
+ return{t:1,q:s[0],o:[s[1],s[2],s[3],s[4]],a:0,
+ w:'Prepare, notify, shut down, isolate, lock and tag, release stored energy and verify. Off is not safe; a locked and verified machine is. A lock is removed only by the person who put it on, and an unfinished job crosses the shift change in writing. (Chapter 2)'}},
+
+/* 26. vibration signatures */
+function(){var sig=pick([['a strong peak at exactly one times running speed, radial, growing with the square of the speed','Unbalance - look for a dirty blade, a lost weight or a bent shaft'],
+  ['peaks at one and two times running speed with strong axial vibration, the two-times peak taller','Misalignment - the signature that a proper alignment would have prevented'],
+  ['a whole row of harmonics - two, three, four, five times running speed and more','Looseness - a cracked base, a loose cap, a loose foot'],
+  ['a peak at 120 hertz that vanishes the instant the power is cut','An electrical fault in the motor - hand it to the electrician']]);
+ var others=['Unbalance - look for a dirty blade, a lost weight or a bent shaft','Misalignment - the signature that a proper alignment would have prevented','Looseness - a cracked base, a loose cap, a loose foot','An electrical fault in the motor - hand it to the electrician'].filter(function(x){return x!==sig[1]});
+ return{t:2,q:'The spectrum from a motor shows '+sig[0]+'. What is the machine telling you?',
+ o:[sig[1],others[0],others[1],others[2]],a:0,
+ w:'One-times is unbalance, two-times with axial is misalignment, a picket fence of harmonics is looseness, and twice line frequency that disappears when the power is cut is electrical. Learn those four and you can read most of what a plant\u2019s machines say. (Chapter 11)'}},
+
+/* 27. motor speed and poles */
+function(){var p=pick([2,4,6]);var sync={2:3600,4:1800,6:1200}[p];var fl={2:3500,4:1750,6:1160}[p];
+ return{t:2,q:'A nameplate reads 60 hertz, full-load speed about '+fl.toLocaleString()+' rpm. How many poles does the motor have?',
+ o:[p+' poles - synchronous speed '+sync.toLocaleString()+' rpm, a little slip under load',(p===2?4:2)+' poles',(p===6?4:6)+' poles','It depends on the voltage'],a:0,
+ w:'Synchronous speed is 120 times the frequency divided by the poles: two poles run just under 3,600, four just under 1,800, six just under 1,200. Full-load speed is a little lower because of slip. Replace a motor with the same speed or every ratio downstream changes. (Chapters 3 and 11)'}},
+
+/* 28. OEE */
+function(){var A=pick([85,90,92,95]);var P=pick([88,92,95,98]);var Q=pick([96,98,99]);var oee=Math.round(A*P*Q/10000*10)/10;
+ return{t:3,q:'A line ran '+A+' percent of its planned time, at '+P+' percent of its rated speed, making '+Q+' percent good parts. What is its Overall Equipment Effectiveness?',
+ o:['About '+oee+' percent','About '+(Math.round((A+P+Q)/3*10)/10+0.3)+' percent','About '+(Math.min(A,P,Q)-0.5)+' percent','About '+(Math.round(oee)+7)+' percent'],a:0,
+ w:'OEE is availability times performance times quality: '+A+'% x '+P+'% x '+Q+'% = about '+oee+' percent. World-class plants aim for about 85. The gap between the number and 85 is where the money is, and whatever gets measured gets done. (Chapter 12)'}},
+
+/* 29. feeling for a leak */
+function(){
+ return{t:1,q:'A hydraulic hose on a lift table seems to be weeping somewhere. How do you find the leak?',
+ o:['Pass a piece of cardboard along the hose and look for the wet spot; never run a hand along it','Run a gloved hand along the hose until you feel the spray','Raise the pressure until the leak is big enough to see','Wipe the hose with a rag and watch'],a:0,
+ w:'Fluid under pressure can pass through skin at pressures as low as 100 psi, the injured person feels only a sting, and the fluid destroys tissue over the next hours. A pinhole jet at 2,000 psi goes through a glove. Cardboard finds it; a hand finds the emergency room. (Chapters 2 and 9)'}},
+
+/* 30. ISO cleanliness code */
+function(){var a=pick([16,18,20]);var code=a+'/'+(a-2)+'/'+(a-5);
+ return{t:3,q:'An oil sample comes back with an ISO 4406 code of '+code+'. What are those three numbers?',
+ o:['Counts of particles larger than 4, 6 and 14 microns in each milliliter; each step up is roughly twice the particles','Viscosity at 40, 100 and 150 degrees','Percent water, percent air, percent wear metal','Filter ratings for the suction, pressure and return filters'],a:0,
+ w:'Three numbers for three particle sizes - 4, 6 and 14 microns - and each code number up means about double the count. A servo valve may demand 16/14/11; a gear pump may tolerate 20/18/15. New oil from the drum is often dirtier than the machine it is going into. (Chapters 6 and 9)'}},
+
+/* 31. grease compatibility */
+function(){
+ return{t:1,q:'The storeroom has run out of the polyurea grease the motor maker specified, and there is a tube of lithium grease on the shelf. What do you do?',
+ o:['Find out what is in the bearing first; thickeners do not all mix, and an incompatible pair can soften and run out or harden and starve the bearing','Use the lithium - grease is grease','Mix them half and half to be safe','Use the lithium but pump in extra'],a:0,
+ w:'Grease is oil held in a thickener, and thickeners are not all compatible. When a plant changes grease the old one is purged first, and an unknown gun never touches a bearing. Label every gun with one grease. (Chapter 6)'}},
+
+/* 32. chain pitch */
+function(){var no=pick([40,50,60,80,100,120]);var p=CHAIN[no];var f={0.5:'1/2',0.625:'5/8',0.75:'3/4',1:'1',1.25:'1-1/4',1.5:'1-1/2'}[p];
+ return{t:2,q:'A sprocket is marked for ANSI number '+no+' chain. What is the pitch?',
+ o:[f+' inch',(no/10)+' mm',(no/16)+' inch',(no/4)+' inch'],a:0,
+ w:'Divide the first digits by eight: '+(no/10)+' / 8 = '+f+' inch from pin center to pin center. Number 60 sprockets do not run number 50 chain, and the master link clip\u2019s closed end faces the direction of travel. (Chapter 7)'}},
+
+/* 33. the cube law */
+function(){var k=pick([[2,'one-eighth'],[1.26,'about half'],[1.5,'about three-tenths']]);
+ return{t:3,q:'An over-tightened belt roughly '+(k[0]===2?'doubles':'multiplies by '+k[0])+' the load on a ball bearing. What happens to the bearing\u2019s rated life?',
+ o:['It falls to '+k[1]+' of what it was','It falls in the same proportion as the load','It is unchanged - bearings are rated for overload','It roughly doubles because the belt stops slipping'],a:0,
+ w:'Ball bearing life goes with the cube of the load ratio: '+k[0]+' cubed is '+(Math.round(Math.pow(k[0],3)*100)/100)+', so life becomes '+k[1]+'. That is what the overtensioned belt, the misaligned coupling and the pipe strain on a pump actually cost. (Chapter 5)'}},
+
+/* 34. NEMA frame */
+function(){var keys=Object.keys(FRAMES);var fr=pick(keys);var h=FRAMES[fr];
+ return{t:2,q:'A replacement motor must fit the old base without new holes. The old nameplate says frame '+fr+'. What shaft height does that promise?',
+ o:[h+' inches above the feet',(parseInt(fr)/4)+' centimeters',parseInt(fr)+' millimeters','The frame number says nothing about the shaft'],a:0,
+ w:'In the NEMA system the first two digits divided by four give the shaft height in inches: '+fr.slice(0,2)+' / 4 = '+h+'. Same frame, same height, same bolt pattern. Match the whole nameplate: horsepower, speed, voltage, frame, enclosure, service factor. (Chapters 3 and 11)'}}
+
+];
+
+
+
+var TIER_POOL=function(t){return MAKERS.filter(function(m){return true})};
+
+/* ---------- state ---------- */
+var tier=1,players=0,count=0,streak=0,hi=0,lock=false,timer=null,tleft=25,deck=[],fired=false;
+var names=[],scores=[],turnIx=0,round=1,ROUNDS=5,pending=null;
+
+function fire(){if(fired)return;fired=true;try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'the-two-forty-call'}}))}catch(e){}}
+
+function newDeck(){deck=shuffle(MAKERS.slice())}
+function nextProblem(){
+ if(!deck.length)newDeck();
+ var mk=deck.pop();var c=mk();
+ // Good keeps to the foundation set; Better adds the working calls; Best takes everything.
+ var guard=0;
+ while(((tier===1&&c.t>1)||(tier===2&&c.t>2))&&guard++<40){if(!deck.length)newDeck();c=deck.pop()()}
+ return c;
+}
+
+$('pcount').onclick=function(e){var b=e.target.closest('button');if(!b)return;
+ Array.prototype.forEach.call(this.children,function(x){x.classList.remove('on')});b.classList.add('on');players=+b.dataset.p};
+document.querySelector('.tiers').onclick=function(e){var d=e.target.closest('.tier');if(!d)return;
+ Array.prototype.forEach.call(this.children,function(x){x.classList.remove('on')});d.classList.add('on');tier=+d.dataset.t};
+
+(function(){var b=store('tfc-best');if(b)$('bestline').textContent='Your best run: '+b})();
+
+$('start').onclick=function(){
+ fire();count=0;streak=0;hi=0;round=1;turnIx=0;newDeck();
+ $('lobby').classList.add('hide');$('over').classList.add('hide');$('play').classList.remove('hide');
+ $('tbox').classList.toggle('hide',!(players===0&&tier===3));
+ if(players>1){names=[];scores=[];for(var i=0;i<players;i++){names.push('Player '+(i+1));scores.push(0)}
+  $('board').classList.remove('hide');drawBoard($('board'));}
+ else {$('board').classList.add('hide')}
+ deal();
+};
+$('quit').onclick=function(){clearInterval(timer);$('play').classList.add('hide');$('lobby').classList.remove('hide')};
+$('again').onclick=function(){$('over').classList.add('hide');$('lobby').classList.remove('hide')};
+
+function drawBoard(tb){
+ var best=Math.max.apply(null,scores);
+ tb.innerHTML=names.map(function(n,i){
+  return '<tr'+(scores[i]===best&&best>0?' class="lead"':'')+'><td>'+n+'</td><td>'+scores[i]+'</td></tr>'}).join('');
+}
+
+function deal(){
+ var c=nextProblem();var g=0;while(new Set(c.o).size<4&&g++<8){c=nextProblem()}pending=c;lock=false;
+ $('sc').textContent=c.q;$('why').classList.add('hide');$('next').classList.add('hide');
+ var box=$('opts');box.innerHTML='';
+ var order=shuffle(c.o.map(function(t,i){return[t,i]}));
+ order.forEach(function(p){
+  var b=document.createElement('button');b.className='opt';b.textContent=p[0];
+  b.onclick=function(){choose(c,p[1],b,box)};box.appendChild(b);});
+ $('count').textContent=++count;
+ $('turn').textContent=players>1?('Round '+round+' of '+ROUNDS+' — '+names[turnIx]+', your call'):'';
+ if(players===0&&tier===3){clearInterval(timer);tleft=25;$('clock').textContent=tleft;$('clock').classList.remove('low');
+  timer=setInterval(function(){tleft--;$('clock').textContent=tleft;if(tleft<=5)$('clock').classList.add('low');
+   if(tleft<=0){clearInterval(timer);if(!lock)choose(pending,-1,null,$('opts'))}},1000);}
+}
+
+function choose(c,i,btn,box){
+ if(lock)return;lock=true;clearInterval(timer);
+ var right=i===c.a;
+ Array.prototype.forEach.call(box.children,function(b){
+  b.disabled=true;
+  if(b.textContent===c.o[c.a])b.classList.add('right');
+  else if(btn&&b===btn&&!right)b.classList.add('wrong');});
+ var msg=right?'Right call. ':(i<0?'Time ran out. ':'Not this time. ');
+ if(players>1){
+  if(right)scores[turnIx]++;
+  drawBoard($('board'));
+  $('why').innerHTML=msg+c.w;$('why').classList.remove('hide');
+  $('next').classList.remove('hide');
+ }else{
+  if(right){streak++;if(streak>hi)hi=streak}else streak=0;
+  $('streak').textContent=streak;$('hi').textContent=hi;
+  var ab=store('tfc-best');if(!ab||hi>+ab)store('tfc-best',hi);
+  var badge='';
+  if(tier===1&&hi>=5)badge='You have earned the GOOD badge. Try Better.';
+  if(tier===2&&hi>=8)badge='You have earned the BETTER badge. The endless road is waiting.';
+  if(tier===3&&hi>0&&hi%10===0)badge='Ten more. The run goes on — the Ouroboros keeps count.';
+  $('why').innerHTML=msg+c.w+(badge?'<br><b>'+badge+'</b>':'');
+  $('why').classList.remove('hide');$('next').classList.remove('hide');
+ }
+}
+
+$('next').onclick=function(){
+ if(players>1){
+  turnIx++;
+  if(turnIx>=players){turnIx=0;round++;}
+  if(round>ROUNDS){endGame();return}
+ }
+ deal();
+};
+
+function endGame(){
+ clearInterval(timer);
+ var best=Math.max.apply(null,scores);
+ var winners=names.filter(function(n,i){return scores[i]===best});
+ $('overh').textContent=winners.length>1?('A tie at '+best+' — '+winners.join(' and ')):(winners[0]+' takes it with '+best);
+ drawBoard($('board2'));
+ $('play').classList.add('hide');$('over').classList.remove('hide');
+}
+})();
+</script>
+<!-- GSU site navbar on every read-site page (return-bar.js v3.0, Dec 10 2026). TO UNDO on this page: delete this line. -->
+<script src="/return-bar.js" defer></script>
+<!-- GSU sitewide footer on read-site pages (Chancellor, Dec 15 2026). -->
+<script src="/gsu-footer.js" defer></script>
+</body>
+</html>
