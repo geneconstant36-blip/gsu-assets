@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Wire Map: A Free Low-Voltage Cabling Game | The Low-Voltage Technician | Global Sovereign University</title>
+<meta name="description" content="A free game from The Low-Voltage Technician by Dr. Gene A. Constant. Every problem is built fresh by code from the book&rsquo;s own numbers: T568B, the hundred-meter rule, plenum and riser, PoE watts, fiber loss budgets, wire-map faults, maglocks and the fire alarm, the 2023 Code articles. Good, Better, and the endless Best road. No login.">
+<link rel="icon" href="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/695f9e8f44a945b33f5bfa10_gsu%20logo%20square%2032x32.png">
+<style>
+html,body{margin:0;background:#000}
+.gtop{background:#000;border-bottom:1px solid rgba(201,168,76,.3);padding:12px 22px;font:600 14px Arial,sans-serif}
+.gtop a{color:#C9A84C;text-decoration:none}
+#wp{background:#000;color:#F5F1E8;font-family:Georgia,'Times New Roman',serif;padding:48px 0 90px}
+#wp *{box-sizing:border-box}
+#wp .wr{max-width:880px;margin:0 auto;padding:0 22px}
+#wp .kick{color:#C9A84C;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px}
+#wp h1{font-size:42px;font-weight:400;margin:0;line-height:1.08}
+#wp .lede{color:rgba(245,241,232,.75);font-size:17.5px;line-height:1.62;margin:16px 0 0}
+#wp h2{font-size:26px;font-weight:400;margin:34px 0 10px;color:#F5F1E8}
+#wp h2 small{display:block;color:#C9A84C;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+#wp .tiers{display:grid;gap:10px;margin-top:14px}
+#wp .tier{border:1px solid rgba(201,168,76,.3);padding:14px 16px;font-size:15.5px;line-height:1.55;cursor:pointer}
+#wp .tier b{color:#C9A84C;display:block;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+#wp .tier.on{border-color:#C9A84C;background:rgba(201,168,76,.08)}
+#wp .ouro{display:inline-flex;align-items:center;gap:10px}
+#wp .ouro img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+#wp .sub{color:rgba(245,241,232,.6);font-size:13.5px;font-family:Arial,sans-serif}
+#wp .go{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:13px 22px;border:1px solid #C9A84C;background:#C9A84C;color:#000;cursor:pointer}
+#wp .ghost{background:none;color:#C9A84C}
+#wp .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+#wp .hide{display:none}
+#wp .card{border:1px solid rgba(201,168,76,.4);background:rgba(201,168,76,.05);padding:22px 20px;margin-top:16px}
+#wp .card .sc{font-size:18.5px;line-height:1.6;margin:0 0 16px}
+#wp .opt{display:block;width:100%;text-align:left;border:1px solid rgba(245,241,232,.25);background:none;color:#F5F1E8;font-family:Georgia,serif;font-size:16.5px;line-height:1.5;padding:12px 14px;margin:8px 0;cursor:pointer}
+#wp .opt:hover{border-color:#C9A84C}
+#wp .opt.right{border-color:#2f8f4e;background:rgba(47,143,78,.14)}
+#wp .opt.wrong{border-color:#a33;background:rgba(170,51,51,.12)}
+#wp .why{margin-top:12px;font-size:15.5px;line-height:1.6;color:rgba(245,241,232,.85);border-left:3px solid #C9A84C;padding:8px 14px;background:rgba(201,168,76,.06)}
+#wp .why b{color:#C9A84C}
+#wp .hud{display:flex;gap:18px;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:13px;color:rgba(245,241,232,.7);margin-top:14px}
+#wp .hud b{color:#C9A84C;font-size:17px}
+#wp .turn{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#C9A84C;margin-top:10px}
+#wp .board{width:100%;border-collapse:collapse;margin-top:14px;font-family:Arial,sans-serif;font-size:15px}
+#wp .board td{border-top:1px solid rgba(245,241,232,.15);padding:8px 6px}
+#wp .board td:last-child{text-align:right;color:#C9A84C;font-weight:700}
+#wp .board tr.lead td{color:#C9A84C}
+#wp .pcount button{font-family:Arial,sans-serif;font-size:14px;padding:9px 16px;margin-right:8px;border:1px solid rgba(201,168,76,.4);background:none;color:#F5F1E8;cursor:pointer}
+#wp .pcount button.on{border-color:#C9A84C;background:rgba(201,168,76,.12);color:#C9A84C}
+#wp .timer b.low{color:#e05545}
+#wp .fine{font-size:12.5px;color:rgba(245,241,232,.5);font-family:Arial,sans-serif;line-height:1.6;margin-top:40px}
+#wp a{color:#C9A84C}
+@media(max-width:700px){#wp h1{font-size:32px}}
+</style>
+</head>
+<body>
+<!-- GSU THE LOW-VOLTAGE TECHNICIAN · THE WIRE MAP v1.0.0 · Dec 19 2026
+     The book's game: Chapter 1's QR code and the Keep Going page point here.
+     Every problem is generated fresh by code from the book's own numbers - no fixed question list.
+     Endless Best tier per the Trifurcation Road standing rule; Ouroboros mark beside it.
+     Fires gsu:tool-used 'the-wire-map' on first real use (rule 12, Measure Every Tool). -->
+<div class="gtop"><a href="https://www.globalsovereignuniversity.org/">&larr; Global Sovereign University</a></div>
+<section id="wp">
+<div class="wr">
+<p class="kick">A free game from The Low-Voltage Technician · Global Sovereign University</p>
+<h1>The Wire Map</h1>
+<p class="lede">A run is in. Now prove it. Eight wires in one order, a hundred meters and not one more, the right jacket for the space, the watts the switch can give, the light that must come out the far end of the glass, and the door that must open when the alarm sounds. Every problem on this page is built fresh from the book&rsquo;s own numbers, so no two runs are the same.</p>
+
+<div id="lobby">
+<h2><small>The Trifurcation Road</small>Pick your level</h2>
+<div class="tiers">
+ <div class="tier on" data-t="1"><b>Good</b><span>The foundations: the T568B order, plenum and riser, the hundred-meter rule, solid and stranded, the ladder rule, the PoE types, the fiber you never look into. No clock. Get 5 right in a row to earn the Good badge.</span></div>
+ <div class="tier" data-t="2"><b>Better</b><span>The working runs: reading a wire map, picking the category and the fiber for the job, loss budgets, bend radius, conduit fill, boxes of cable, PoE budgets, the Code articles, the maglock and the fire alarm. Get 8 in a row to earn the Better badge.</span></div>
+ <div class="tier" data-t="3"><b>Best &mdash; the endless road</b><span>Everything in the book, on a 25-second clock, and it does not stop. There is no last run. <span class="ouro" style="margin-left:auto"><img src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ab43c6865f7a71bbb4c3c7e_gsu-infinity-snake-jeweled.webp" alt="The GSU Ouroboros, the jeweled snake of endless learning"><span class="sub" id="bestline"></span></span></span></div>
+</div>
+
+<h2><small>Or play together</small>Pass and play, 2 to 4 technicians</h2>
+<p class="sub">Five rounds. Everyone gets the same kind of run each round with different numbers, so nobody can copy the answer. Hand the phone on when your turn ends.</p>
+<div class="pcount" id="pcount" style="margin-top:12px">
+ <button data-p="0" class="on">Solo</button><button data-p="2">2 players</button><button data-p="3">3 players</button><button data-p="4">4 players</button>
+</div>
+
+<div class="row"><button class="go" id="start">Test the run</button></div>
+</div>
+
+<div id="play" class="hide">
+ <div class="turn" id="turn"></div>
+ <div class="card">
+  <p class="sc" id="sc"></p>
+  <div id="opts"></div>
+  <div class="why hide" id="why"></div>
+  <div class="row"><button class="go hide" id="next">Next run</button><button class="go ghost" id="quit">Back to the levels</button></div>
+ </div>
+ <div class="hud">
+  <span>Run <b id="count">0</b></span>
+  <span>Streak <b id="streak">0</b></span>
+  <span>Best streak <b id="hi">0</b></span>
+  <span class="timer hide" id="tbox">Clock <b id="clock">25</b></span>
+ </div>
+ <table class="board hide" id="board"></table>
+</div>
+
+<div id="over" class="hide">
+ <h2><small>Game over</small><span id="overh"></span></h2>
+ <table class="board" id="board2"></table>
+ <div class="row"><button class="go" id="again">Play again</button></div>
+</div>
+
+<p class="fine">Every problem on this page is generated by code from the content of <i>The Low-Voltage Technician: Structured Cabling, Fiber, Cameras, Access Control, and the Business of the Limited-Energy Trade</i> by Dr. Gene A. Constant, Book 5 of The Practical Trades Series. Chapter 1 is free to read at <a href="https://read.globalsovereignuniversity.org/the-low-voltage-technician.html">read.globalsovereignuniversity.org/the-low-voltage-technician.html</a>; the whole book is in the GSU Bookstore as an ebook and a paperback. The game is free, needs no login, and keeps nothing but your best streak on your own device. It teaches the book; it does not replace the Code, the standards, the manufacturer, your state&rsquo;s licensing board or your lead technician.<br>
+<a href="https://www.globalsovereignuniversity.org/bookstore">The GSU Bookstore</a> &middot; <a href="https://www.globalsovereignuniversity.org/ways-to-learn-a-trade">Ways to Learn a Trade</a> &middot; <a href="https://www.globalsovereignuniversity.org/">Global Sovereign University</a></p>
+</div>
+</section>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function r1(x){return Math.round(x*10)/10}
+function r2(x){return Math.round(x*100)/100}
+
+/* ---------- problem makers. Each returns {q, o:[...], a:index, w:why, t:tier} ----------
+   Every number comes from The Low-Voltage Technician; the figures are rebuilt each time. */
+var B=['white-orange','orange','white-green','blue','white-blue','green','white-brown','brown'];
+var CATS=[['5e',100,'1 Gb/s to 100 m'],['6',250,'10 Gb/s to about 55 m'],['6A',500,'10 Gb/s to 100 m'],['8',2000,'40 Gb/s to 30 m']];
+var POE=[['802.3af, Type 1',15.4,13,'2003'],['802.3at, Type 2',30,25.5,'2009'],['802.3bt, Type 3',60,51,'2018'],['802.3bt, Type 4',90,71.3,'2018']];
+var RATE=[['a return-air plenum above a drop ceiling','CMP'],['a shaft or a chase that runs floor to floor','CMR'],['a one-story office with no plenum','CM']];
+var ART=[['Class 2 and Class 3 power-limited circuits','725'],['the cable requirements for power-limited circuits','722'],['Class 1 power-limited circuits','724'],['Class 4 fault-managed power','726'],['fire alarm systems','760'],['optical fiber cables','770'],['communications circuits, the general rules','800']];
+var MAKERS=[
+
+/* 1. pin to colour (T568B) */
+function(){var p=ri(1,8);var c=B[p-1];var wrong=shuffle(B.filter(function(x){return x!==c})).slice(0,3);
+ return{t:1,q:'T568B, pin '+p+'. Which wire goes in the slot?',o:[c].concat(wrong),a:0,
+ w:'T568B from pin 1 to pin 8: white-orange, orange, white-green, blue, white-blue, green, white-brown, brown. Pin '+p+' is '+c+'. Recite it until you can do it half asleep. (Chapter 6)'}},
+
+/* 2. colour to pin */
+function(){var p=ri(1,8);var c=B[p-1];var o=[String(p)];var g=0;while(o.length<4&&g++<30){var k=String(ri(1,8));if(o.indexOf(k)<0)o.push(k)}
+ return{t:1,q:'T568B. The '+c+' wire lands on which pin?',o:o.map(function(x){return 'Pin '+x}),a:0,
+ w:'The '+c+' wire is pin '+p+' in T568B. The green pair is the odd one: pins 3 and 6, split around the blue pair on 4 and 5. (Chapter 6)'}},
+
+/* 3. the split pair */
+function(){return{t:1,q:'In T568B, which pair is the one beginners get wrong, because its two wires are not side by side?',
+ o:['The green pair, on pins 3 and 6','The blue pair, on pins 4 and 5','The orange pair, on pins 1 and 2','The brown pair, on pins 7 and 8'],a:0,
+ w:'Green sits on pins 3 and 6, split around the blue pair in the center, a habit left over from putting the first telephone line on the center pins. Every other pair is side by side. (Chapter 6)'}},
+
+/* 4. fire rating for a space */
+function(){var r=pick(RATE);var o=['CMP (plenum)','CMR (riser)','CM (general purpose)','CMX (residential)'];var a=o.findIndex(function(x){return x.indexOf(r[1])===0});
+ return{t:1,q:'You are pulling cable through '+r[0]+'. What is the lowest jacket rating the Code allows there?',o:o,a:a,
+ w:'Plenum spaces take CMP, vertical shafts take CMR, and ordinary spaces take CM; a higher rating may always substitute for a lower one and a lower one never for a higher. '+r[1]+' is the floor for '+r[0]+'. (Chapters 2 and 4)'}},
+
+/* 5. substitution */
+function(){var hi=pick([['CMP','CMR'],['CMP','CM'],['CMR','CM']]);var up=Math.random()<0.5;var have=up?hi[0]:hi[1];var need=up?hi[1]:hi[0];
+ return{t:1,q:'The space calls for '+need+' cable. The truck has a box marked '+have+'. May you use it?',
+ o:[up?'Yes: a higher rating always substitutes for a lower one':'No: a lower rating never substitutes for a higher one',up?'No: the ratings must match exactly':'Yes, if the inspector has already signed off the floor','Yes, if the run is under 50 feet','Only if the cable is also shielded'],a:0,
+ w:up?(have+' outranks '+need+', so it is allowed; it costs more, that is all. The rule runs one way only.'):('The space needs '+need+' and '+have+' is below it. The inspector may never lift the tile. The fire will. There is no version of the plenum mistake that saves money.')+' (Chapter 5)'}},
+
+/* 6. the hundred-metre plan */
+function(){var m=pick([62,74,83,88,92,97,104]);var ft=Math.round(m*3.281);var ok=m<=90;
+ return{t:1,q:'You walk a planned horizontal run and it measures '+m+' meters ('+ft+' feet) from the patch panel to the jack. Verdict?',
+ o:[ok?'Inside the 90-meter permanent link: pull it':'Over the 90-meter permanent link: a closer closet, fiber, or a new plan',ok?'Too long: the limit is 60 meters':'Fine: the limit is 100 meters for the cable itself','Fine if you use Category 6A','Fine if you skip the patch cords'],a:0,
+ w:'The channel is 100 meters: 90 for the permanent link in the building plus 10 for the two patch cords. '+m+' meters is '+(ok?'inside':'past')+' the 90. A 97-meter run passes a wire map today and fails the customer on the day they upgrade. (Chapter 4)'}},
+
+/* 7. solid or stranded */
+function(){var which=Math.random()<0.5;
+ return{t:1,q:which?'You are punching down a horizontal run on a keystone jack. Which conductor type should the cable have?':'You are crimping an RJ45 plug on a patch cord. Which conductor type should the cord have?',
+ o:[which?'Solid conductors: they seat properly in a punch-down contact':'Stranded conductors: they bend without breaking and take a crimped plug',which?'Stranded conductors: they are more flexible in the wall':'Solid conductors: they carry the signal farther','Either, as long as the colors match','Shielded conductors, always'],a:0,
+ w:'Solid wire is for the runs through the building and the punch-down connectors; stranded wire is for patch cords and crimped plugs. Put solid in a plug meant for stranded and it fails in a year; put stranded in a punch-down and it may never work. (Chapter 4)'}},
+
+/* 8. the ladder rule */
+function(){var h=pick([8,12,16,20,24]);var d=h/4;
+ return{t:1,q:'A straight ladder reaches a point '+h+' feet up the wall. How far out from the wall does its foot go?',
+ o:[d+' feet: one foot out for every four up',(h/2)+' feet: one foot out for every two up',(h/8)+' feet: one out for every eight up','As close to the wall as it will stand'],a:0,
+ w:'One foot out for every four feet up: '+h+' / 4 = '+d+' feet. Three points of contact, belt buckle between the rails, fiberglass near anything electrical, and nobody was ever fired for moving a ladder. (Chapter 2)'}},
+
+/* 9. PoE type to watts */
+function(){var p=pick(POE);var o=[p[1]+' W from the switch, about '+p[2]+' W at the device'];POE.filter(function(x){return x!==p}).forEach(function(x){o.push(x[1]+' W from the switch, about '+x[2]+' W at the device')});
+ return{t:1,q:'A device data sheet asks for '+p[0]+' power. What does the switch port have to deliver?',o:o,a:0,
+ w:p[0]+' ('+p[3]+') is '+p[1]+' watts at the switch and about '+p[2]+' at the far end after the cable takes its share. Type 1 runs a phone, Type 2 a pan-tilt camera, Types 3 and 4 lights, screens and laptops. (Chapter 4)'}},
+
+/* 10. fiber eye safety */
+function(){return{t:1,q:'A fiber port on a switch may be live. How do you find out whether light is coming out of it?',
+ o:['With a power meter, never by looking','Look into it briefly; the light is too weak to hurt','Look through the inspection scope at the port','Hold a white card up and look for a dot'],a:0,
+ w:'The light is infrared, which the eye cannot see, and some lasers can damage the retina. Never look into a fiber or a port unless the far end is proved dark; use the meter, and point a visual fault locator at a wall, not a face. (Chapters 2 and 8)'}},
+
+/* 11. Class 2 limit */
+function(){return{t:1,q:'Where does the Code draw the line that most of this trade lives under: a Class 2 power-limited circuit is limited to how much power?',
+ o:['100 volt-amperes','1,000 volt-amperes','30 watts','15 amperes'],a:0,
+ w:'A Class 2 circuit is limited to 100 volt-amperes, which is why Oregon\u2019s Class B limited energy license is written for systems under 100 VA. Class 1 power-limited, in Article 724, is the 30-volt, 1,000-VA class. (Chapters 1 and 12)'}},
+
+/* 12. zip ties */
+function(){return{t:1,q:'You are dressing a bundle of forty data cables in a rack. What holds the bundle?',
+ o:['Velcro straps, loose enough to turn','Plastic zip ties, pulled tight','Electrical tape every foot','Nothing; let it hang'],a:0,
+ w:'Velcro only. A zip tie pulled tight crushes the pairs and opens the twist under it, and the tester finds the crosstalk at exactly that spot. (Chapter 3)'}},
+
+/* 13. reading the wire map */
+function(){var f=pick([['pins 3 and 6 stay dark','an open on the green pair: a wire did not seat, or broke; reseat the end you did last'],['pins 1 and 2 light in each other\u2019s place','a reversed pair: the orange solid and stripe are swapped at one end; repunch that pair'],['pins 1-2 and 3-6 light in each other\u2019s places','crossed pairs: one end was done to A and the other to B; repunch the jack to B'],['two lamps light together on pins 4 and 5','a short on the blue pair: a stray strand or a crushed spot bridges the two; look at the terminations first'],['all eight lamps light in order, but the run fails at gigabit speed','a split pair: the pins are right but one orange and one green wire were twisted together; only a qualifier sees it']]);
+ var all=['an open on the green pair: a wire did not seat, or broke; reseat the end you did last','a reversed pair: the orange solid and stripe are swapped at one end; repunch that pair','crossed pairs: one end was done to A and the other to B; repunch the jack to B','a short on the blue pair: a stray strand or a crushed spot bridges the two; look at the terminations first','a split pair: the pins are right but one orange and one green wire were twisted together; only a qualifier sees it'];
+ var o=[f[1]].concat(shuffle(all.filter(function(x){return x!==f[1]})).slice(0,3));
+ return{t:2,q:'Wire-map test. The far-end lamps show that '+f[0]+'. What is it, and what do you do?',o:o.map(function(x){return x.charAt(0).toUpperCase()+x.slice(1)}),a:0,
+ w:'Open, short, reversed, crossed, split: five faults, and each one tells you what your hands did. The split pair is the one the cheap tester cannot see. (Chapter 7)'}},
+
+/* 14. category for the job */
+function(){var j=pick([['10 Gb/s to a wireless access point 80 meters away','6A'],['1 Gb/s to a desk 85 meters away, lowest cost','5e'],['40 Gb/s between a switch and a server 15 meters apart inside a data center','8'],['10 Gb/s to a camera 90 meters away that also draws 60 watts','6A'],['10 Gb/s over a 40-meter run in a small office','6']]);
+ var o=['Category '+j[1]];CATS.filter(function(c){return c[0]!==j[1]}).forEach(function(c){o.push('Category '+c[0])});
+ return{t:2,q:'The job: '+j[0]+'. Which category do you pull?',o:o,a:0,
+ w:'5e is a gigabit to 100 m; 6 is ten gigabits to about 55 m; 6A is ten gigabits to the full 100 m and the right answer for anything that will be used for twenty years, feed an access point or carry high power; 8 is 40 gigabits for 30 m inside a data center. When in doubt, pull 6A. (Chapter 4)'}},
+
+/* 15. fiber for the distance */
+function(){var j=pick([['10 Gb/s across a campus, 2 kilometers','single-mode OS2'],['10 Gb/s between two closets 350 meters apart','multimode OM4'],['10 Gb/s between two racks 120 meters apart, lowest-cost optics','multimode OM3'],['10 Gb/s to a building 8 kilometers away','single-mode OS2']]);
+ var o=[j[1]].concat(['single-mode OS2','multimode OM4','multimode OM3','Category 6A copper'].filter(function(x){return x!==j[1]}));
+ return{t:2,q:'The link: '+j[0]+'. Which do you specify?',o:o.map(function(x){return x.charAt(0).toUpperCase()+x.slice(1)}),a:0,
+ w:'At ten gigabits, OM3 reaches about 300 meters, OM4 about 400, and single-mode ten kilometers and more. Copper stops at 100. The two fiber families do not mix: a single-mode transmitter on multimode glass lights up and does not work. (Chapter 8)'}},
+
+/* 16. loss budget */
+function(){var km=pick([0.3,0.5,1,2,4]);var con=pick([2,4]);var spl=pick([0,1,2]);var per=0.35;var b=r2(km*per+con*0.75+spl*0.1);
+ return{t:2,q:'Single-mode link, '+km+' km at 0.35 dB/km, '+con+' mated connector pairs at 0.75 dB each, '+spl+' fusion splice'+(spl===1?'':'s')+' at 0.1 dB. What loss budget does the link have to beat?',
+ o:[b+' dB',r2(b+0.75)+' dB',r2(km*per)+' dB',r2(b*2)+' dB'],a:0,
+ w:'Add the parts: '+km+' x 0.35 = '+r2(km*per)+' dB of glass, '+con+' x 0.75 = '+r2(con*0.75)+' dB of connectors, '+spl+' x 0.1 = '+r2(spl*0.1)+' dB of splices, total '+b+' dB. The light source and power meter prove the link against that number; the OTDR finds where any extra loss lives. (Chapter 8)'}},
+
+/* 17. bend radius */
+function(){var d=pick([0.22,0.25,0.3,0.35]);var m=r1(d*4);
+ return{t:2,q:'A Category 6A cable is '+d+' inches in diameter. What is the tightest bend it may take?',
+ o:['About '+m+' inches: four times the diameter','About '+r1(d)+' inches: one diameter','About '+r1(d*10)+' inches: ten times the diameter','There is no limit for copper'],a:0,
+ w:'Four times the cable diameter for four-pair twisted pair: 4 x '+d+' = '+m+' inches. Tighter and the pairs flatten, the twist opens and the run fails at exactly that corner. Fiber has a larger rule, ten diameters at rest and twenty under tension. (Chapters 5 and 8)'}},
+
+/* 18. pull tension */
+function(){var f=pick([14,19,23,28,34,41]);var ok=f<=25;
+ return{t:2,q:'A tension gauge on a four-pair pull reads '+f+' pounds of force. What do you do?',
+ o:[ok?'Keep pulling steadily: the limit is 25 pounds':'Stop and find the catch: the limit is 25 pounds',ok?'Stop: anything over 10 pounds stretches the pairs':'Keep pulling: the jacket is rated to 100 pounds','Switch to a vehicle pull','Add soap to the conduit and pull harder'],a:0,
+ w:'Twenty-five pounds of force is the ceiling for four-pair cable. Past it the pairs stretch and the twist opens along the whole run. '+f+' pounds is '+(ok?'inside the limit':'past it: something is caught')+'. Lubricant made for cable, never soap or oil. (Chapter 5)'}},
+
+/* 19. conduit fill */
+function(){var c=pick([[1,0.864],[1.25,1.496],[1.5,2.036],[2,3.356]]);var d=pick([0.23,0.25,0.3]);var ca=Math.PI*d*d/4;var n=Math.floor(c[1]*0.4/ca);
+ return{t:2,q:'A '+c[0]+'-inch EMT conduit has an inside area of about '+c[1]+' square inches. Your cable is '+d+' inches in diameter ('+r2(ca)+' square inches each). At the 40 percent fill rule, how many cables may go in?',
+ o:[n+' cables',Math.floor(c[1]/ca)+' cables',Math.floor(n/2)+' cables',(n+4)+' cables'],a:0,
+ w:'Forty percent of '+c[1]+' is '+r2(c[1]*0.4)+' square inches; divided by '+r2(ca)+' per cable is '+n+' cables, rounded down. The rest of the space is for the second pull and for the cable at the bottom not to be crushed. (Chapter 5)'}},
+
+/* 20. boxes of cable */
+function(){var drops=pick([18,24,36,48,60]);var avg=pick([45,55,65,75]);var tot=drops*avg*1.1;var boxes=Math.ceil(tot/305);
+ return{t:2,q:'The schedule has '+drops+' drops at an average of '+avg+' meters each. With 10 percent for waste and service loops, how many 1,000-foot boxes do you load?',
+ o:[boxes+' boxes',Math.ceil(drops*avg/1000)+' boxes',(boxes+2)+' boxes',(boxes*2)+' boxes'],a:0,
+ w:drops+' x '+avg+' x 1.1 = '+Math.round(tot)+' meters. A box is 1,000 feet, which is 305 meters, so '+r1(tot/305)+' boxes, rounded up to '+boxes+'. The footage marks on the jacket are how you measure a run without a tape. (Chapters 4 and 12)'}},
+
+/* 21. PoE budget */
+function(){var bud=pick([370,740]);var w=pick([[13,'telephones'],[25.5,'pan-tilt cameras'],[51,'PoE lighting controllers'],[71.3,'90-watt screens']]);var n=Math.floor(bud/w[0]);
+ return{t:2,q:'A 48-port switch has a PoE budget of '+bud+' watts. How many '+w[1]+' drawing '+w[0]+' watts each can it power at once?',
+ o:[n+' devices','48 devices: one per port',Math.floor(n/2)+' devices',(n+10)+' devices'],a:0,
+ w:'The budget is finite: '+bud+' / '+w[0]+' = '+r1(bud/w[0])+', so '+n+' devices and no more, whatever the port count says. A closet full of 90-watt devices needs a switch and a power supply sized for them. (Chapter 4)'}},
+
+/* 22. Code article */
+function(){var a=pick(ART);var o=[a[1]].concat(shuffle(ART.filter(function(x){return x!==a}).map(function(x){return x[1]})).slice(0,3));
+ return{t:2,q:'2023 National Electrical Code. Which article covers '+a[0]+'?',o:o.map(function(x){return 'Article '+x}),a:0,
+ w:'In the 2023 edition: 722 is the cable requirements for all power-limited circuits, 724 is Class 1, 725 is Class 2 and 3, 726 is Class 4 fault-managed power, 760 is fire alarm, 770 is optical fiber, and the 800 series is communications. Your state may still enforce an older edition with the old numbers. (Chapter 12)'}},
+
+/* 23. the maglock */
+function(){var s=pick([['the building has no fire alarm system','Use an electric strike instead; the door then opens from inside with its own handle'],['the customer wants to save money and skip the push button','Install the button anyway; a maglock needs the fire alarm tie, the exit sensor and a marked button'],['the exit sensor is mounted high above the door','Move or add a sensor that a person at the door will trigger, including someone crouched below smoke']]);
+ return{t:2,q:'A magnetic lock is wanted on a back door, and '+s[0]+'. What do you do?',
+ o:[s[1],'Install the maglock as asked; the customer is paying','Wire the maglock fail-secure so it holds when power fails','Put the maglock on a plug-in supply in the office and leave the alarm out of it'],a:0,
+ w:'A maglock has no latch and holds the door in both directions, so it is always fail-safe and must release on the fire alarm, on the inside sensor and on a marked push button. The first question is never how many doors. It is what happens when the power is off and the room is full of smoke. (Chapter 10)'}},
+
+/* 24. the password */
+function(){var n=pick([6,12,24]);
+ return{t:2,q:'You have just mounted '+n+' IP cameras and they all come up on the network with the factory login. What happens before you leave?',
+ o:['Every camera gets a unique strong password and current firmware, on its own VLAN, with no port opened to the internet','Leave the factory login so the customer can get in; write it on the recorder','Open a port on the router so the owner can view from home','Change the password on the recorder only; the cameras are behind it'],a:0,
+ w:'In 2016 the Mirai software logged into about 100,000 cameras and recorders with a short list of factory passwords and took down much of the internet for a day. A camera with its factory password is a door you left open on the far side of the world. (Chapter 10)'}},
+
+/* 25. rack units */
+function(){var u=pick([2,4,6,12,24,42]);var inch=r2(u*1.75);
+ return{t:2,q:'A piece of equipment is '+u+'U tall. How many inches of rack space does it take?',
+ o:[inch+' inches',(u*2)+' inches',(u*1.5)+' inches',(u)+' inches'],a:0,
+ w:'A rack unit is 1.75 inches, in a frame nineteen inches wide that dates from the telephone exchanges of a century ago. '+u+' x 1.75 = '+inch+' inches; a 42U rack stands a little over six feet. (Chapter 9)'}},
+
+/* 26. the label */
+function(){var c=pick(['1A','2A','2B','3C']);var p=ri(1,4);var port=ri(1,48);var lab=c+'-0'+p+'-'+(port<10?'0':'')+port;
+ return{t:2,q:'A jack is labeled '+lab+'. Where does its cable land?',
+ o:['Closet '+c+', patch panel '+p+', port '+port,'Floor '+p+', room '+c+', jack '+port,'Switch '+c+', module '+p+', cable '+port,'It is a serial number with no meaning'],a:0,
+ w:'TIA-606: closet, panel, port, the same identifier on both ends of the cable and on the ports it joins, so a technician who has never seen the building can walk from the jack to the port without asking anyone. (Chapter 7)'}},
+
+/* 27. the Oregon licenses */
+function(){var j=pick([['data, telephone, cameras and access control in an office','Class B, LEB: limited energy systems under 100 VA without protective signaling'],['a fire alarm panel and its devices','Class A, LEA: all limited energy systems including protective signaling'],['an intrusion alarm reporting to a monitoring center','Class A, LEA: protective signaling is Class A work']]);
+ var o=[j[1]].concat(['Class B, LEB: limited energy systems under 100 VA without protective signaling','Class A, LEA: all limited energy systems including protective signaling','No license: data cabling is unregulated everywhere','A general journeyman electrician license only'].filter(function(x){return x!==j[1]}).slice(0,3));
+ return{t:2,q:'In Oregon, which license covers installing '+j[0]+'?',o:o,a:0,
+ w:'Oregon\u2019s Class B limited energy technician covers systems under 100 volt-amperes that do not include protective signaling; the Class A covers everything including fire alarm and security, and asks more hours. Other states differ more than in almost any other trade: find the rule before you take the money. (Chapters 10 and 12)'}},
+
+/* 28. untwist */
+function(){return{t:1,q:'How much of a pair may be untwisted at a termination?',
+ o:['About half an inch at most; aim for less','About two inches, so the wires lie flat','As much as the jack needs; the twist does not matter at the end','One full inch exactly'],a:0,
+ w:'The standard allows about half an inch and a careful technician leaves less. Every extra quarter inch of parallel wire at the end of a hundred-meter run is a little antenna the tester will find as crosstalk. (Chapter 6)'}},
+
+/* 29. certifier calibration */
+function(){var yrs=pick([1,2,3]);
+ return{t:2,q:'A customer asks for the certification report and the certifier\u2019s calibration certificate. The tester was last calibrated '+yrs+' year'+(yrs>1?'s':'')+' ago. What does that mean?',
+ o:[yrs===1?'The report stands: calibration is yearly and this one is current':'The report does not stand: calibration is yearly and this one has lapsed','Calibration is only for fiber testers','A calibration is good for five years','The customer has no right to ask'],a:0,
+ w:'A certifier is calibrated once a year by its maker and the report carries the date. Customers who know the trade ask for it, and a company that cannot produce it has not certified anything. Whatever gets measured gets done. (Chapter 7)'}},
+
+/* 30. the one foot rule in the closet */
+function(){return{t:1,q:'Where does a closet\u2019s uninterruptible power supply earn its keep on the worst day?',
+ o:['It carries the door controllers and the switches through an outage so the doors still work','It makes the cameras record in higher resolution','It replaces the dedicated electrical circuit','It cools the rack'],a:0,
+ w:'A door controller on a UPS keeps the doors working when the lights go out; one without it fails to whatever state its lock was built to fail to. Size the UPS to the load, date the batteries, test it. (Chapter 9)'}},
+
+/* 31. separation from power */
+function(){return{t:1,q:'Your data cable has to get past a 277-volt lighting circuit in the ceiling. How?',
+ o:['Cross it at a right angle; never run alongside it or inside its conduit','Tie the data cable to the conduit so both are supported','Run them side by side; low voltage cannot be harmed','Put the data cable inside the same conduit to save a pathway'],a:0,
+ w:'Class 2 and communications conductors may not share a raceway or box with power unless a barrier separates them, and parallel runs beside power pick up a hum that shows up as errors nobody can explain. Cross at right angles and keep your distance. (Chapter 5)'}},
+
+/* 32. inspect before you connect */
+function(){return{t:1,q:'A brand-new LC connector comes out of its factory bag. Before it goes into the port:',
+ o:['Inspect it with the scope, clean it, inspect it again','Plug it in; new connectors are clean','Wipe it on your sleeve and plug it in','Blow on it and plug it in'],a:0,
+ w:'Inspect before you connect: every connector, every time, new ones included. A speck of dust on a nine-micron core is a boulder in a tunnel, and dirt is the most common fiber fault in the world. (Chapter 8)'}},
+
+/* 33. fiber shards */
+function(){return{t:1,q:'You have just cleaved a fiber. Where does the scrap go?',
+ o:['Into the labeled sharps container, every one','Into your pocket until the end of the day','On the floor; it is too small to matter','Into the regular trash with the jacket scraps'],a:0,
+ w:'A cleaved shard is a needle of glass, nearly invisible, sharp enough to enter the skin unfelt and small enough to travel in the blood. Dark mat, sharps container, no food at the bench. (Chapters 2 and 8)'}},
+
+/* 34. the bid arithmetic */
+function(){var drops=pick([16,24,32]);var per=pick([165,185,210]);var cams=pick([2,4,6]);var cp=pick([450,600]);var sub=drops*per+cams*cp;var m=pick([15,20,25]);var tot=Math.round(sub*(1+m/100));
+ return{t:2,q:'The Bid: '+drops+' drops at $'+per+' each installed and tested, plus '+cams+' cameras at $'+cp+' each, then a '+m+' percent margin for the one job in ten that goes wrong. What do you write on the proposal?',
+ o:['$'+tot.toLocaleString('en-US')+', with the drops and the cameras as separate lines','$'+sub.toLocaleString('en-US')+', one round number','$'+Math.round(sub*0.9).toLocaleString('en-US')+', to win the job','$'+Math.round(tot*2).toLocaleString('en-US')+', to be safe'],a:0,
+ w:drops+' x $'+per+' = $'+(drops*per).toLocaleString('en-US')+'; '+cams+' x $'+cp+' = $'+(cams*cp).toLocaleString('en-US')+'; subtotal $'+sub.toLocaleString('en-US')+'; with '+m+' percent, $'+tot.toLocaleString('en-US')+'. Separate lines, in writing, with what is and is not included. Failures in this business are of counting, not skill. (Chapter 12)'}}
+];
+
+var TIER_POOL=function(t){return MAKERS.filter(function(m){return true})};
+
+/* ---------- state ---------- */
+var tier=1,players=0,count=0,streak=0,hi=0,lock=false,timer=null,tleft=25,deck=[],fired=false;
+var names=[],scores=[],turnIx=0,round=1,ROUNDS=5,pending=null;
+
+function fire(){if(fired)return;fired=true;try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'the-wire-map'}}))}catch(e){}}
+
+function newDeck(){deck=shuffle(MAKERS.slice())}
+function nextProblem(){
+ if(!deck.length)newDeck();
+ var mk=deck.pop();var c=mk();
+ // Good keeps to the foundation set; Better adds the working calls; Best takes everything.
+ var guard=0;
+ while(((tier===1&&c.t>1)||(tier===2&&c.t>2))&&guard++<40){if(!deck.length)newDeck();c=deck.pop()()}
+ return c;
+}
+
+$('pcount').onclick=function(e){var b=e.target.closest('button');if(!b)return;
+ Array.prototype.forEach.call(this.children,function(x){x.classList.remove('on')});b.classList.add('on');players=+b.dataset.p};
+document.querySelector('.tiers').onclick=function(e){var d=e.target.closest('.tier');if(!d)return;
+ Array.prototype.forEach.call(this.children,function(x){x.classList.remove('on')});d.classList.add('on');tier=+d.dataset.t};
+
+(function(){var b=store('twm-best');if(b)$('bestline').textContent='Your best run: '+b})();
+
+$('start').onclick=function(){
+ fire();count=0;streak=0;hi=0;round=1;turnIx=0;newDeck();
+ $('lobby').classList.add('hide');$('over').classList.add('hide');$('play').classList.remove('hide');
+ $('tbox').classList.toggle('hide',!(players===0&&tier===3));
+ if(players>1){names=[];scores=[];for(var i=0;i<players;i++){names.push('Tech '+(i+1));scores.push(0)}
+  $('board').classList.remove('hide');drawBoard($('board'));}
+ else {$('board').classList.add('hide')}
+ deal();
+};
+$('quit').onclick=function(){clearInterval(timer);$('play').classList.add('hide');$('lobby').classList.remove('hide')};
+$('again').onclick=function(){$('over').classList.add('hide');$('lobby').classList.remove('hide')};
+
+function drawBoard(tb){
+ var best=Math.max.apply(null,scores);
+ tb.innerHTML=names.map(function(n,i){
+  return '<tr'+(scores[i]===best&&best>0?' class="lead"':'')+'><td>'+n+'</td><td>'+scores[i]+'</td></tr>'}).join('');
+}
+
+function deal(){
+ var c=nextProblem();var g=0;while(new Set(c.o).size<4&&g++<8){c=nextProblem()}pending=c;lock=false;
+ $('sc').textContent=c.q;$('why').classList.add('hide');$('next').classList.add('hide');
+ var box=$('opts');box.innerHTML='';
+ var order=shuffle(c.o.map(function(t,i){return[t,i]}));
+ order.forEach(function(p){
+  var b=document.createElement('button');b.className='opt';b.textContent=p[0];
+  b.onclick=function(){choose(c,p[1],b,box)};box.appendChild(b);});
+ $('count').textContent=++count;
+ $('turn').textContent=players>1?('Round '+round+' of '+ROUNDS+' — '+names[turnIx]+', your run'):'';
+ if(players===0&&tier===3){clearInterval(timer);tleft=25;$('clock').textContent=tleft;$('clock').classList.remove('low');
+  timer=setInterval(function(){tleft--;$('clock').textContent=tleft;if(tleft<=5)$('clock').classList.add('low');
+   if(tleft<=0){clearInterval(timer);if(!lock)choose(pending,-1,null,$('opts'))}},1000);}
+}
+
+function choose(c,i,btn,box){
+ if(lock)return;lock=true;clearInterval(timer);
+ var right=i===c.a;
+ Array.prototype.forEach.call(box.children,function(b){
+  b.disabled=true;
+  if(b.textContent===c.o[c.a])b.classList.add('right');
+  else if(btn&&b===btn&&!right)b.classList.add('wrong');});
+ var msg=right?'Clean termination. ':(i<0?'Time ran out. ':'Fault found. ');
+ if(players>1){
+  if(right)scores[turnIx]++;
+  drawBoard($('board'));
+  $('why').innerHTML=msg+c.w;$('why').classList.remove('hide');
+  $('next').classList.remove('hide');
+ }else{
+  if(right){streak++;if(streak>hi)hi=streak}else streak=0;
+  $('streak').textContent=streak;$('hi').textContent=hi;
+  var ab=store('twm-best');if(!ab||hi>+ab)store('twm-best',hi);
+  var badge='';
+  if(tier===1&&hi>=5)badge='You have earned the GOOD badge: the wire map is yours. Try Better.';
+  if(tier===2&&hi>=8)badge='You have earned the BETTER badge: you can certify a run. The endless road is waiting.';
+  if(tier===3&&hi>0&&hi%10===0)badge='Ten more runs certified. The road goes on — the Ouroboros keeps count.';
+  $('why').innerHTML=msg+c.w+(badge?'<br><b>'+badge+'</b>':'');
+  $('why').classList.remove('hide');$('next').classList.remove('hide');
+ }
+}
+
+$('next').onclick=function(){
+ if(players>1){
+  turnIx++;
+  if(turnIx>=players){turnIx=0;round++;}
+  if(round>ROUNDS){endGame();return}
+ }
+ deal();
+};
+
+function endGame(){
+ clearInterval(timer);
+ var best=Math.max.apply(null,scores);
+ var winners=names.filter(function(n,i){return scores[i]===best});
+ $('overh').textContent=winners.length>1?('A tie at '+best+' — '+winners.join(' and ')):(winners[0]+' takes it with '+best);
+ drawBoard($('board2'));
+ $('play').classList.add('hide');$('over').classList.remove('hide');
+}
+})();
+</script>
+<!-- GSU site navbar on every read-site page (return-bar.js v3.0, Dec 10 2026). TO UNDO on this page: delete this line. -->
+<script src="/return-bar.js" defer></script>
+<!-- GSU sitewide footer on read-site pages (Chancellor, Dec 15 2026). -->
+<script src="/gsu-footer.js" defer></script>
+</body>
+</html>
