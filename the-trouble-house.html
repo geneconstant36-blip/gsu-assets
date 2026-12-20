@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Trouble House: A Free Trades Troubleshooting Game | Global Sovereign University</title>
+<meta name="description" content="A free trades game hosted by GEEN FRANKENSTEEN. Something is wrong in every room. Put safety first, pick your tools, read the meters and find the real cause. Electrical, plumbing, appliances and heating. Good, Better and an endless Best run, a Daily Trouble, one to four players. No login.">
+<link rel="icon" href="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/695f9e8f44a945b33f5bfa10_gsu%20logo%20square%2032x32.png">
+<style>
+html,body{margin:0;background:#000}
+#wp{background:#000;color:#F5F1E8;font-family:Georgia,'Times New Roman',serif;padding:44px 0 90px}
+#wp *{box-sizing:border-box}
+#wp .wr{max-width:900px;margin:0 auto;padding:0 22px}
+#wp .kick{color:#C9A84C;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px}
+#wp h1{font-size:44px;font-weight:400;margin:0;line-height:1.08}
+#wp h1 em{color:#D9342B;font-style:normal}
+#wp .lede{color:rgba(245,241,232,.8);font-size:17.5px;line-height:1.62;margin:16px 0 0}
+#wp h2{font-size:26px;font-weight:400;margin:34px 0 10px}
+#wp h2 small{display:block;color:#C9A84C;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+#wp .host{display:flex;gap:20px;align-items:flex-end;margin-top:22px}
+#wp .host img.fig{width:130px;height:auto;flex:none}
+#wp .bubble{border:1px solid #C9A84C;background:rgba(201,168,76,.07);padding:14px 16px;font-size:16.5px;line-height:1.55;position:relative}
+#wp .bubble b{color:#C9A84C;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:4px}
+#wp .tiers{display:grid;gap:10px;margin-top:14px}
+#wp .tier{border:1px solid rgba(201,168,76,.3);padding:14px 16px;font-size:15.5px;line-height:1.55;cursor:pointer;display:flex;gap:14px;align-items:center}
+#wp .tier b{color:#C9A84C;display:block;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+#wp .tier.on{border-color:#C9A84C;background:rgba(201,168,76,.09)}
+#wp .tier img{width:50px;height:50px;border-radius:50%;object-fit:cover;flex:none}
+#wp .sub{color:rgba(245,241,232,.65);font-size:13.5px;font-family:Arial,sans-serif;line-height:1.5}
+#wp .go{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:13px 22px;border:1px solid #C9A84C;background:#C9A84C;color:#000;cursor:pointer}
+#wp .ghost{background:none;color:#C9A84C}
+#wp .red{background:#D9342B;border-color:#D9342B;color:#fff}
+#wp .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+#wp .hide{display:none}
+#wp .card{border:1px solid rgba(201,168,76,.4);background:rgba(201,168,76,.04);padding:22px 20px;margin-top:16px}
+#wp .call{font-size:19px;line-height:1.6;margin:0 0 6px}
+#wp .room{font-family:Arial,sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#D9342B;margin-bottom:8px}
+#wp .step{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#C9A84C;margin:18px 0 6px}
+#wp .opt{display:block;width:100%;text-align:left;border:1px solid rgba(245,241,232,.25);background:none;color:#F5F1E8;font-family:Georgia,serif;font-size:16.5px;line-height:1.5;padding:12px 14px;margin:8px 0;cursor:pointer}
+#wp .opt:hover{border-color:#C9A84C}
+#wp .opt:disabled{cursor:default}
+#wp .opt.right{border-color:#2f8f4e;background:rgba(47,143,78,.15)}
+#wp .opt.wrong{border-color:#D9342B;background:rgba(217,52,43,.13)}
+#wp .tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+#wp .tool{border:1px solid rgba(201,168,76,.35);background:none;color:#F5F1E8;font-family:Arial,sans-serif;font-size:14px;padding:11px 10px;cursor:pointer;text-align:left}
+#wp .tool span{display:block;color:rgba(245,241,232,.55);font-size:12px;margin-top:3px}
+#wp .tool.used{border-color:#C9A84C;background:rgba(201,168,76,.1)}
+#wp .reading{font-family:'Courier New',monospace;font-size:15px;line-height:1.55;border-left:3px solid #C9A84C;padding:6px 12px;margin:8px 0;background:rgba(201,168,76,.05)}
+#wp .reading b{color:#C9A84C;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;display:block}
+#wp .why{margin-top:12px;font-size:15.5px;line-height:1.6;color:rgba(245,241,232,.88);border-left:3px solid #C9A84C;padding:8px 14px;background:rgba(201,168,76,.06)}
+#wp .why.bad{border-left-color:#D9342B;background:rgba(217,52,43,.08)}
+#wp .why b{color:#C9A84C}
+#wp .hud{display:flex;gap:18px;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:13px;color:rgba(245,241,232,.72);margin-top:14px}
+#wp .hud b{color:#C9A84C;font-size:17px}
+#wp .hud .x{color:#D9342B}
+#wp .turn{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#C9A84C;margin-top:10px}
+#wp .board{width:100%;border-collapse:collapse;margin-top:14px;font-family:Arial,sans-serif;font-size:15px}
+#wp .board td{border-top:1px solid rgba(245,241,232,.15);padding:8px 6px}
+#wp .board td:last-child{text-align:right;color:#C9A84C;font-weight:700}
+#wp .pcount button{font-family:Arial,sans-serif;font-size:14px;padding:9px 16px;margin-right:8px;border:1px solid rgba(201,168,76,.4);background:none;color:#F5F1E8;cursor:pointer}
+#wp .pcount button.on{border-color:#C9A84C;background:rgba(201,168,76,.12);color:#C9A84C}
+#wp input.nm{background:#000;border:1px solid rgba(245,241,232,.3);color:#F5F1E8;font-size:15px;padding:8px 10px;margin:4px 6px 4px 0;width:150px}
+#wp .fine{font-size:12.5px;color:rgba(245,241,232,.55);font-family:Arial,sans-serif;line-height:1.6;margin-top:40px}
+#wp a{color:#C9A84C}
+#wp ul.how{font-size:16px;line-height:1.65;padding-left:20px}
+@media(max-width:700px){#wp h1{font-size:33px}#wp .host img.fig{width:92px}}
+</style>
+</head>
+<body>
+<!-- GSU TRADES · THE TROUBLE HOUSE v1.0.0 · Dec 20 2026
+     Trades Hub Rabbit ordered by the Chancellor, Dec 19 2026. Host: GEEN FRANKENSTEEN, GSU Trades spokesman.
+     Safety first, then tools, then the diagnosis. Each job links to the free GSU lesson that teaches it.
+     Good, Better and an endless Best run (Trifurcation Road), Ouroboros beside Best. Daily Trouble is date-seeded on the device.
+     Fires gsu:tool-used 'the-trouble-house' on first real use. -->
+<div id="wp"><div class="wr">
+<p class="kick">GSU Trades Hub · Free · No login</p>
+<h1>The <em>Trouble</em> House</h1>
+<p class="lede">Something is wrong in every room. A customer calls, you put safety first, pick your tools, read the meters and name the real cause. Electrical, plumbing, appliances and heating, the way the trades really troubleshoot: safe, then test, then fix.</p>
+<div class="host">
+ <img class="fig" src="/img/geen-frankensteen-figure-220.png" alt="GEEN FRANKENSTEEN, GSU Trades spokesman, in a lab coat holding a light bulb">
+ <div class="bubble"><b>GEEN FRANKENSTEEN says</b><span id="hostline">Fix it and you own it. Guess, and you buy parts you never needed. Test first. And one rule never bends: a safety mistake ends your shift.</span>
+ <div class="row" style="margin-top:10px"><button class="go ghost" id="hear" type="button">🔊 Hear GEEN</button></div></div>
+</div>
+
+<div id="setup">
+<h2><small>Step 1</small>Pick your road</h2>
+<div class="tiers" id="tiers">
+ <div class="tier on" data-t="good"><div><b>Good · Apprentice</b>Five jobs. Hints on every reading. Three answers to choose from. Tools cost nothing.</div></div>
+ <div class="tier" data-t="better"><div><b>Better · Journeyman</b>Seven jobs. Four answers. Every tool you use past two costs you points, the way time costs a real tech.</div></div>
+ <div class="tier" data-t="best"><img src="/img/ouroboros-ring.jpg" alt="Ouroboros, the GSU sign of the endless road"><div><b>Best · Master · Endless</b>The calls never stop and the house keeps getting harder. Three wrong calls or one safety mistake and your shift is over. How far can you go?</div></div>
+ <div class="tier" data-t="daily"><div><b>Daily Trouble · <span id="dday"></span></b>Today's five jobs are the same for everyone on any device. Journeyman rules. Beat your own best today.<div class="sub" id="dbest"></div></div></div>
+</div>
+<h2><small>Step 2</small>How many players?</h2>
+<p class="sub">Pass the device. Each player takes a job in turn on the same house.</p>
+<div class="pcount" id="pcount"><button class="on" data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button></div>
+<div id="names" class="row"></div>
+<div class="row"><button class="go" id="start" type="button">Open the front door</button></div>
+<h2><small>How a job works</small>Safe, test, fix</h2>
+<ul class="how">
+<li><b>Safety first.</b> Choose the safe first move. Pick a dangerous one and the shift ends, in every road.</li>
+<li><b>Test.</b> Use any of six tools. Each reading is a clue. Some tools tell you nothing on some jobs, just like real life.</li>
+<li><b>Diagnose.</b> Name the real cause. Right answers score; wrong ones cost a strike.</li>
+<li><b>Learn it free.</b> Every job links to the free GSU lesson that teaches it.</li>
+</ul>
+</div>
+
+<div id="play" class="hide">
+ <div class="hud"><span>Player <b id="hp"></b></span><span>Job <b id="hj"></b></span><span>Score <b id="hs"></b></span><span>Strikes <b class="x" id="hx"></b></span></div>
+ <div class="card" id="job">
+  <div class="room" id="jroom"></div>
+  <p class="call" id="jcall"></p>
+  <div id="sstep"><div class="step">1 · Safety first</div><p id="sq" style="font-size:16.5px;margin:0"></p><div id="sopts"></div></div>
+  <div id="tstep" class="hide"><div class="step">2 · Test. Pick your tools</div><div class="tools" id="tools"></div><div id="reads"></div>
+   <div class="row"><button class="go" id="todiag" type="button">I know what it is</button></div></div>
+  <div id="dstep" class="hide"><div class="step">3 · What is the real cause?</div><div id="dopts"></div></div>
+  <div id="result"></div>
+  <div class="row hide" id="nextrow"><button class="go" id="next" type="button">Next call</button></div>
+ </div>
+</div>
+
+<div id="over" class="hide">
+ <h2><small>End of shift</small><span id="overh"></span></h2>
+ <table class="board" id="board"></table>
+ <p class="sub" id="overnote"></p>
+ <div class="row"><button class="go" id="again" type="button">Play again</button><a class="go ghost" style="text-decoration:none" href="https://www.globalsovereignuniversity.org/ways-to-learn-a-trade">More ways to learn a trade</a></div>
+</div>
+
+<p class="fine">The Trouble House teaches how troubleshooting works. It is not a license or a substitute for a licensed professional. Electricity, gas and high-pressure water can kill: when in doubt, shut it off and call a pro. Readings are teaching examples. Your scores stay on this device.</p>
+</div></div>
+<script>
+var TOOLS=[
+ {k:'look',n:'Eyes, ears and nose',d:'Look, listen, smell. Free.'},
+ {k:'ncvt',n:'Non-contact voltage tester',d:'Beeps near a live wire.'},
+ {k:'plug',n:'Plug-in outlet tester',d:'Three lights read the wiring.'},
+ {k:'meter',n:'Multimeter',d:'Volts, ohms and continuity.'},
+ {k:'gauge',n:'Water pressure gauge',d:'Screws onto a hose bib.'},
+ {k:'thermo',n:'Thermometer',d:'Reads air and water temperature.'}
+];
+var SAFE={
+ elec:{q:'Before you open or touch anything electrical, what comes first?',o:[['Turn off the breaker, then prove it dead with the tester on a known live outlet first',1],['Work carefully with the power on so you can see what changes',0],['Unscrew the cover plate and look; plates are safe',0]]},
+ cord:{q:'Before you open this appliance, what comes first?',o:[['Unplug it (or shut its breaker), and keep the plug where you can see it',1],['Leave it plugged in so the readings are real',0],['Turn the dial to Off; that cuts the power inside',0]]},
+ water:{q:'Before you take anything apart on a water line, what comes first?',o:[['Close the shutoff valve for that fixture (or the main) and open the faucet to drain the pressure',1],['Loosen the nut slowly; a little spray is normal',0],['Nothing; cold water lines are harmless',0]]},
+ look:{q:'This job starts with looking only. What is the safe first move?',o:[['Look and test from the outside before opening anything',1],['Take it apart right away to save time',0],['Spray it with lubricant first',0]]}
+};
+var L=function(t,s){return {t:t,u:'https://www.globalsovereignuniversity.org/'+s}};
+var FAULTS=[
+{id:'gfci',trade:'Electrical',room:'Upstairs bathroom',safe:'look',call:'"My bathroom outlets died. The lights in there still work, and I never touched the breaker panel."',
+ r:{look:'The kitchen GFCI outlet two rooms away has its RESET button popped out. Nothing in the panel is tripped.',ncvt:'No beep at the bathroom outlet slots.',plug:'Bathroom outlet: all three lights OFF.',meter:'Bathroom outlet: 0 volts hot to neutral.'},
+ c:['A GFCI outlet upstream on the same circuit has tripped; reset it, then press TEST and RESET to prove it works','The bathroom outlet has burned out and must be replaced','The main breaker has failed','The light switch controls the outlets'],
+ fix:'One GFCI can protect every outlet after it on the circuit. Find the tripped one, reset it, and test it. If it trips again at once, something on that circuit is leaking current to ground, and that needs finding before you reset it again.',l:L('Residential Electrical Lesson 6: GFCI and AFCI Protection','residential-electrical-6')},
+{id:'overload',trade:'Electrical',room:'Kitchen',safe:'look',call:'"Every morning the breaker trips when I run the microwave and the toaster together."',
+ r:{look:'The breaker is marked 15 A. The microwave label says 1,200 watts and the toaster says 1,100 watts. Both plug into the same counter circuit.',meter:'120 volts at the outlet with nothing running.',plug:'Correct wiring: two amber lights.',ncvt:'Beeps. The outlet is live.'},
+ c:['The circuit is overloaded: about 19 amps on a 15 amp breaker. Run one appliance on a different circuit','The breaker is bad and should be replaced with a 30 amp breaker','The outlet is wired backward','The toaster has a short inside'],
+ fix:'Watts divided by volts gives amps: 2,300 watts at 120 volts is about 19 amps. The breaker is doing its job. Never put in a bigger breaker than the wire is rated for; that is how wires overheat inside walls.',l:L('Residential Electrical Lesson 3: Understanding Circuits and Loads','residential-electrical-3')},
+{id:'reversed',trade:'Electrical',room:'Living room',safe:'elec',call:'"My lamp works, but the outlet tester I bought shows two lights in the wrong place."',
+ r:{plug:'Lights read: HOT/NEUTRAL REVERSED.',ncvt:'Beeps at the LEFT (wide) slot instead of the right (narrow) slot.',meter:'120 volts between the slots; 120 volts wide slot to ground.',look:'The outlet looks new. The owner says a friend replaced it last month.'},
+ c:['Hot and neutral are swapped at the outlet; with the power off and proven dead, move the black wire to the brass screw and the white to the silver screw','The outlet needs a ground wire added','The lamp is faulty','The breaker panel is wired backward'],
+ fix:'Black (hot) goes to the brass screw, white (neutral) to the silver screw. A reversed outlet still lights a lamp, but it can leave a lamp socket shell live. Power off, prove dead, then fix it.',l:L('Residential Electrical Lesson 4: Outlets','residential-electrical-4')},
+{id:'opengnd',trade:'Electrical',room:'Bedroom',safe:'elec',call:'"I want to plug my computer in here. Is this outlet safe?"',
+ r:{plug:'Lights read: OPEN GROUND.',meter:'120 volts hot to neutral; 0 volts hot to ground.',look:'The house was built in the 1950s. The outlet has three holes, but the box is plastic and only two wires enter it.',ncvt:'Beeps. The outlet is live.'},
+ c:['There is no ground: a three-hole outlet was put on two-wire cable. Fit a GFCI outlet labeled No Equipment Ground, or run a ground','The outlet is fine; three holes means it is grounded','The neutral wire is broken','The breaker is too small'],
+ fix:'Three holes do not prove a ground. The electrical code allows a GFCI outlet, labeled No Equipment Ground, on old two-wire circuits. It protects people, though it does not give surge protectors a ground to work with.',l:L('Residential Electrical Lesson 4: Outlets','residential-electrical-4')},
+{id:'threeway',trade:'Electrical',room:'Stairway',safe:'elec',call:'"The stair light works from the bottom switch only when the top switch is in one position. A handyman replaced the top switch."',
+ r:{look:'The new top switch is a three-way switch. One dark screw and two brass screws. The red wire sits on the dark screw.',meter:'With power off and proven dead: continuity changes between the dark screw and each brass screw as you flip it. Switch is good.',ncvt:'Beeps on the red wire with the bottom switch up.'},
+ c:['A traveler (red) is on the common (dark) screw; the common wire goes on the dark screw and the two travelers go on the brass screws','The bulb is the wrong size','Three-way switches always work like that','The bottom switch is broken'],
+ fix:'A three-way switch has one common screw (dark) and two traveler screws (brass). Mark the wire that was on the old switch\'s common screw before you take it off.',l:L('Residential Electrical Lesson 5: Switches','residential-electrical-5')},
+{id:'flicker',trade:'Electrical',room:'Dining room',safe:'elec',call:'"The dining room fixture flickers. New bulbs did not help. Only this one light does it."',
+ r:{look:'With power off and proven dead, the canopy is down: one wire nut is loose and the copper shows scorch marks.',meter:'Before shutoff: voltage at the fixture jumps between 118 and 60 volts when the chain is touched.',ncvt:'Beeps steadily at the switch.',plug:'Outlets in the room test correct.'},
+ c:['A loose, heat-damaged wire connection at the fixture; cut back to clean copper and make a tight new connection','Bad power from the utility company','The bulbs are the wrong color','The switch needs a dimmer'],
+ fix:'One flickering fixture points to a loose connection near that fixture. Loose connections make heat. A whole house flickering points to the service or the main neutral, which is a call to the utility or an electrician.',l:L('Residential Electrical Lesson 8: Light Fixtures and Ceiling Fans','residential-electrical-8')},
+{id:'hotoutlet',trade:'Electrical',room:'Home office',safe:'elec',call:'"The outlet behind my space heater feels warm and the cover looks a little brown."',
+ r:{look:'Brown scorch at the top slot. The heater draws 1,500 watts. With power off and proven dead, the outlet is open: wires are pushed into the back holes (backstab), not wrapped on the screws.',ncvt:'Beeps. Outlet is live.',thermo:'Cover plate reads 118°F with the heater running. The room is 68°F.'},
+ c:['A failing backstab connection overheating under a heavy load; turn the circuit off and replace the outlet with the wires on the screws','Normal; outlets get warm','The heater thermostat is set too high','The cover plate is cheap plastic'],
+ fix:'A warm outlet is a warning, not normal. Stop using it, turn off the breaker, and replace it with the wires wrapped clockwise under the screws. Plug heavy heaters straight into the wall, never into a power strip.',l:L('Residential Electrical Lesson 10: Electrical Safety','residential-electrical-10')},
+{id:'flapper',trade:'Plumbing',room:'Main bathroom',safe:'look',call:'"The toilet runs by itself every twenty minutes, day and night. My water bill went up."',
+ r:{look:'Tank lid off: water is at the right level, below the overflow tube. A few drops of food coloring in the tank show color in the bowl after 15 minutes without flushing.',gauge:'House pressure 60 psi. Normal.'},
+ c:['The flapper is leaking, so the tank slowly drains and refills; replace the flapper','The fill valve is set too high','The water pressure is too high','The toilet is cracked'],
+ fix:'The dye test proves it: color in the bowl means water is slipping past the flapper. If the water ran into the overflow tube instead, the fill valve would be the problem.',l:L('Plumbing Lesson 6: Toilet Troubles','plumbing-6')},
+{id:'aerator',trade:'Plumbing',room:'Kitchen',safe:'look',call:'"The kitchen faucet is a trickle now. The bathroom faucets are fine."',
+ r:{gauge:'Hose bib reads 58 psi. Normal house pressure.',look:'The faucet tip (aerator) unscrews. Its screen is packed with white grit. Without it, water flows strong.',thermo:'Hot and cold both weak.'},
+ c:['A clogged aerator screen; clean or replace it','The water main is failing','The water heater is full of sediment','The pipes in the wall are frozen'],
+ fix:'When one faucet is weak and the rest are fine, start at that faucet. Normal pressure at the hose bib rules out the whole-house supply.',l:L('Plumbing Lesson 5: Faucet Fixes','plumbing-5')},
+{id:'mainvalve',trade:'Plumbing',room:'Whole house',safe:'look',call:'"Every faucet in the house is weak, ever since the city fixed a leak on our street."',
+ r:{gauge:'Hose bib reads 24 psi. Most homes run 40 to 80 psi.',look:'At the meter, the main shutoff valve handle is only a quarter open. A tag from the city crew hangs on it.'},
+ c:['The main shutoff was not fully reopened after the repair; open it fully','Every aerator in the house clogged at once','The water heater has failed','A pipe burst inside a wall'],
+ fix:'Whole-house trouble points to whole-house causes. A pressure gauge on a hose bib tells you in one minute whether the problem is the supply or the fixture.',l:L('Plumbing Lesson 1: Decoding Your Home\'s Plumbing System','plumbing-1')},
+{id:'ptrap',trade:'Plumbing',room:'Bathroom',safe:'water',call:'"The bathroom sink drains so slowly it takes five minutes to empty."',
+ r:{look:'The pop-up stopper lifts out wrapped in hair and soap. The P-trap below is plastic with hand-tight nuts.',gauge:'Pressure 55 psi. Normal.'},
+ c:['Hair and soap at the stopper and in the P-trap; pull the stopper, clean it, and clean the trap with a bucket under it','The vent stack is crushed','The sewer main is broken','The faucet is too strong'],
+ fix:'One slow sink usually means a clog close to that sink. Every drain in the house slow, or gurgling together, points further down the line.',l:L('Plumbing Lesson 3: The Mighty P-Trap','plumbing-3')},
+{id:'drytrap',trade:'Plumbing',room:'Basement',safe:'look',call:'"The basement smells like a sewer, but nothing is backing up."',
+ r:{look:'The floor drain in the corner is dry. You can see no water in its trap. Nobody has used it in a year.',nose:'Smell is strongest at the floor drain.',gauge:'Pressure normal.'},
+ c:['The floor drain trap dried out and lets sewer gas in; pour water into it (a little mineral oil on top slows evaporation)','The sewer line has collapsed','A dead animal is in the wall','The water heater is leaking gas'],
+ fix:'Every trap holds a plug of water that blocks sewer gas. Traps in drains nobody uses can dry out. Refill them a few times a year.',l:L('Plumbing Lesson 3: The Mighty P-Trap','plumbing-3')},
+{id:'tpr',trade:'Plumbing',room:'Garage',safe:'look',call:'"The pipe on the side of my water heater drips water onto the floor."',
+ r:{gauge:'Hose bib reads 98 psi. That is high.',look:'The drip comes from the relief valve discharge pipe. There is no expansion tank. A pressure reducing valve was installed last year.',thermo:'Hot water at the kitchen tap: 124°F. Normal.'},
+ c:['High pressure and thermal expansion are opening the relief valve; add an expansion tank and have the pressure regulator checked','Cap the relief pipe so it stops dripping','The tank is rusted through','The water is set too hot'],
+ fix:'The relief valve is the tank\'s last safety device. Never cap or plug it. With a pressure regulator in the line, heated water has nowhere to expand, so the pressure climbs. An expansion tank gives it room.',l:L('Plumbing Lesson 7: Water Heater Wisdom','plumbing-7')},
+{id:'element',trade:'Appliance',room:'Garage',safe:'elec',call:'"No hot water at all. The electric water heater is about ten years old."',
+ r:{look:'The water heater breaker is ON. Under the upper access panel the red reset button on the high-limit switch was popped and now clicks back in.',meter:'Power off and proven dead, wires off: upper element reads OL (open, no continuity). Lower element reads 13 ohms.',thermo:'Hot tap reads 61°F, the same as cold.',ncvt:'Beeps at the heater\'s wiring cover with the breaker on.'},
+ c:['The upper element has burned out (it reads open); replace it, then reset the high-limit switch','The thermostat is set too low','The tank is full of sediment','The breaker is bad'],
+ fix:'A good 4,500 watt element reads about 11 to 13 ohms. OL means the coil is broken. Water heaters run on 240 volts: power off at the breaker and prove dead before you open a panel.',l:L('Appliance Repair Lesson 10: Water Heaters','appliance-repair-10')},
+{id:'dryerfuse',trade:'Appliance',room:'Laundry',safe:'cord',call:'"The dryer tumbles fine, but the clothes come out cold and damp."',
+ r:{look:'Lint screen is clean. The outside vent flap barely opens; the vent hose behind the dryer is packed with lint.',meter:'Unplugged, back panel off: the thermal fuse reads OL (open). The heating element reads 10 ohms (good).',thermo:'Air from the outside vent is 72°F after 10 minutes on High.'},
+ c:['A blocked vent made the dryer overheat and blew the thermal fuse; clean the whole vent, then replace the fuse','The motor is failing','The drum belt broke','The dryer needs a new timer'],
+ fix:'A thermal fuse blows to protect the dryer and the house. If you replace the fuse without clearing the vent, the new one will blow too, and lint fires are a leading cause of dryer fires.',l:L('Appliance Repair Lesson 3: Dryers','appliance-repair-3')},
+{id:'washpump',trade:'Appliance',room:'Laundry',safe:'cord',call:'"The washer stops with water still in the drum and flashes a drain error."',
+ r:{look:'Front-load washer. Behind the small door at the bottom front is the pump filter. When opened over a towel and pan, it holds a sock and two coins.',meter:'Unplugged: drain pump coil reads 170 ohms (within range).'},
+ c:['The pump filter is clogged; drain it, clear it, and run a rinse and spin','The water inlet valve has failed','The door lock is broken','The control board is bad'],
+ fix:'Check the cheap, easy things first. A pump filter clog is common and costs nothing to fix. Have towels and a shallow pan ready; the filter lets out the water left in the drum.',l:L('Appliance Repair Lesson 2: Washing Machines','appliance-repair-2')},
+{id:'coils',trade:'Appliance',room:'Kitchen',safe:'cord',call:'"The fridge feels warm. The freezer is still cold, but not like it was."',
+ r:{thermo:'Fridge 46°F (should be 35 to 38°F). Freezer 10°F (should be 0°F).',look:'Behind the bottom grille the condenser coils are matted with dust and pet hair. The fan back there is running.',meter:'Outlet reads 121 volts.'},
+ c:['Dirty condenser coils cannot shed heat; unplug, clean the coils, and check temperatures again in 24 hours','The door light is staying on','The fridge needs refrigerant','The thermostat dial is broken'],
+ fix:'A refrigerator moves heat out through its coils. Covered in dust, they cannot get rid of it, so the whole box runs warm. Clean them twice a year, more with pets.',l:L('Appliance Repair Lesson 5: Refrigerators','appliance-repair-5')},
+{id:'disposal',trade:'Appliance',room:'Kitchen',safe:'cord',call:'"The garbage disposal hums when I flip the switch, but it will not turn."',
+ r:{look:'With the switch off and the unit unplugged under the sink, a flashlight shows a peach pit wedged against the grinding plate. There is a hex socket in the center of the bottom.',meter:'Unplugged: motor windings read continuity.'},
+ c:['The disposal is jammed; with the power off, turn the hex socket with the hex key to free it, pull the pit out with tongs, then press the red reset button','The motor is burned out','The switch is bad','The drain is clogged'],
+ fix:'A hum means power is reaching a motor that cannot turn. Never put your hand inside. Power off, free the plate from below with the hex key, remove the jam with tongs, reset.',l:L('Appliance Repair Lesson 8: Garbage Disposals','appliance-repair-8')},
+{id:'microwave',trade:'Appliance',room:'Kitchen',safe:'mwave',call:'"The microwave runs, the light is on and the plate turns, but the food stays cold."',
+ r:{look:'The unit is 12 years old. The label inside the door says the parts behind the cover are high voltage.',thermo:'A cup of water reads 66°F before and 67°F after two minutes.',meter:'Outlet reads 120 volts.'},
+ c:['A high-voltage part has failed (magnetron, diode or capacitor). Do not open it; repair is for a trained technician, or replace it','The turntable motor is weak','The door seal is dirty','The outlet is low on power'],
+ fix:'A microwave\'s capacitor can hold a deadly charge even when unplugged. Knowing when not to open something is a professional skill too.',l:L('Appliance Repair Lesson 7: Microwaves','appliance-repair-7')},
+{id:'filter',trade:'HVAC',room:'Hallway furnace',safe:'cord',call:'"The furnace turns on and off every few minutes and the bedrooms never get warm."',
+ r:{look:'The furnace filter is gray and bowed in. The date written on it is fourteen months ago.',thermo:'Return air 64°F. Supply air at the nearest register 150°F, hotter than normal.',meter:'Thermostat wires read 24 volts. Normal.'},
+ c:['A clogged filter starves the furnace of air; it overheats and the limit switch shuts it off. Replace the filter','The thermostat is in the wrong room','The gas company is low on gas','The ducts need to be replaced'],
+ fix:'No air, no heat moved. The furnace protects itself by shutting off when it gets too hot, then restarts, over and over. Turn the furnace off at its switch before you change the filter, and check filters every one to three months.',l:L('Appliance Repair Lesson 9: HVAC Filters, Thermostats and the Air Handler','appliance-repair-9')},
+{id:'gas',trade:'Safety',room:'Basement',safe:'gas',call:'"I smell rotten eggs near the furnace and water heater. Can you find the leak?"',
+ r:{nose:'Strong rotten-egg smell.'},
+ c:['Treat it as a gas leak: get everyone out, do not touch switches, and call the gas company or 911 from outside','Light a match to find the leak','Turn on the fan to clear the smell','Spray soapy water on every pipe first'],
+ fix:'Natural gas is given a rotten-egg smell on purpose. A switch, a phone or a doorbell can make a spark. Leave, then call from outside. The gas company comes out free.',l:L('Plumbing Lesson 9: Knowing Your Limits','plumbing-9')}
+];
+SAFE.mwave={q:'Before you do anything inside this microwave, what is the safe move?',o:[['Unplug it and do not open the cabinet; parts inside hold a dangerous charge even unplugged',1],['Unplug it, take the cover off and check the parts with the meter',0],['Leave it plugged in so you can hear what fails',0]]};
+SAFE.gas={q:'The smell is strong. What do you do first?',o:[['Get everyone out now, touch no switches, and call from outside',1],['Find the leak first so you can tell the gas company where it is',0],['Open a window and keep working',0]]};
+(function(){
+var $=function(i){return document.getElementById(i)};
+var done=[],tier='good',np=1,names=[],scores=[],strikes=[],out=[],queue=[],jobN=0,cur=0,fired=false,f=null,used=[],rng=Math.random;
+var LINES=['Fix it and you own it. Guess, and you buy parts you never needed.','A meter never lies. A customer sometimes guesses.','Start with the cheap, easy checks. They fix more than you would think.','Power off. Prove it dead. Then touch it.','One room acting up? Look close. The whole house acting up? Look at the source.'];
+function fire(){if(fired)return;fired=true;try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'the-trouble-house'}}))}catch(e){}}
+function say(t){$('hostline').textContent=t}
+$('hear').onclick=function(){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance($('hostline').textContent.replace(/"/g,''));u.rate=.95;speechSynthesis.speak(u)}catch(e){}};
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function seeded(s){var h=1779033703^s.length;for(var i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
+function shuffle(a,r){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+$('dday').textContent=today();
+function showBest(){var b=null;try{b=localStorage.getItem('gsuTH-'+today())}catch(e){}$('dbest').textContent=b?('Your best today: '+b+' points'):'No score yet today.'}
+showBest();
+Array.prototype.forEach.call(document.querySelectorAll('#tiers .tier'),function(el){el.onclick=function(){document.querySelectorAll('#tiers .tier').forEach(function(x){x.classList.remove('on')});el.classList.add('on');tier=el.getAttribute('data-t')}});
+function drawNames(){var h='';for(var i=0;i<np;i++)h+='<input class="nm" id="n'+i+'" maxlength="16" value="'+(names[i]||('Player '+(i+1)))+'" aria-label="Name of player '+(i+1)+'">';$('names').innerHTML=np>1?h:''}
+Array.prototype.forEach.call(document.querySelectorAll('#pcount button'),function(b){b.onclick=function(){document.querySelectorAll('#pcount button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');np=+b.getAttribute('data-n');drawNames()}});
+function perPlayer(){return tier==='good'?5:tier==='better'?7:tier==='daily'?5:9999}
+function build(){
+ rng=tier==='daily'?seeded('gsu-trouble-'+today()):Math.random;
+ var deck=[];
+ if(tier==='daily'){var d=shuffle(FAULTS,rng).slice(0,5);for(var i=0;i<np;i++)deck=deck.concat(d.map(function(x){return {f:x,p:i}}));
+   var o=[];for(var k=0;k<5;k++)for(var p=0;p<np;p++)o.push(deck[p*5+k]);return o}
+ return null;
+}
+$('start').onclick=function(){
+ names=[];for(var i=0;i<np;i++){var e=$('n'+i);names.push(e&&e.value.trim()?e.value.trim():(np>1?'Player '+(i+1):'You'))}
+ scores=names.map(function(){return 0});strikes=names.map(function(){return 0});out=names.map(function(){return false});done=names.map(function(){return 0});
+ queue=build();jobN=0;cur=0;bag=[];
+ $('setup').classList.add('hide');$('over').classList.add('hide');$('play').classList.remove('hide');
+ deal();window.scrollTo(0,$('play').offsetTop-20);
+};
+var bag=[];
+function draw(){if(!bag.length)bag=shuffle(FAULTS,Math.random);return bag.pop()}
+function level(){return done[cur]} // jobs completed per player
+function hud(){$('hp').textContent=names[cur];$('hj').textContent=(done[cur]+1)+(perPlayer()<999?' of '+perPlayer():'');$('hs').textContent=scores[cur];$('hx').textContent=strikes[cur]+(tier==='best'?' of 3':'')}
+function canPlay(i){return !out[i]&&done[i]<perPlayer()}
+function pick(){for(var k=0;k<np;k++){var i=(cur+k)%np;if(canPlay(i))return i}return -1}
+function deal(){
+ if(tier==='daily'){if(jobN>=queue.length)return end();f=queue[jobN].f;cur=queue[jobN].p}
+ else{
+  var nx=pick();if(nx<0)return end();cur=nx;
+  f=draw();
+ }
+ used=[];hud();
+ $('jroom').textContent=f.trade+' · '+f.room;$('jcall').textContent=f.call;
+ say(f.call+' '+LINES[Math.floor(Math.random()*LINES.length)]);
+ var s=SAFE[f.safe];$('sq').textContent=s.q;
+ var opts=shuffle(s.o,rng);$('sopts').innerHTML='';
+ opts.forEach(function(o){var b=document.createElement('button');b.className='opt';b.type='button';b.textContent=o[0];b.onclick=function(){safety(b,o[1])};$('sopts').appendChild(b)});
+ ['tstep','dstep','nextrow'].forEach(function(i){$(i).classList.add('hide')});$('sstep').classList.remove('hide');$('result').innerHTML='';$('reads').innerHTML='';
+ $('tools').innerHTML='';
+ TOOLS.forEach(function(t){var b=document.createElement('button');b.className='tool';b.type='button';b.innerHTML=t.n+'<span>'+t.d+'</span>';b.onclick=function(){useTool(t,b)};$('tools').appendChild(b)});
+}
+function safety(btn,ok){
+ fire();
+ Array.prototype.forEach.call($('sopts').children,function(b){b.disabled=true});
+ if(ok){btn.classList.add('right');
+  if(f.id==='gas'){scores[cur]+=150;finish(true,'<b>Right call. That is the whole job.</b> '+f.fix);return}
+  $('tstep').classList.remove('hide');
+  if(f.id==='microwave'){$('tools').querySelectorAll('.tool').forEach(function(b){if(/Multimeter/.test(b.textContent))b.disabled=true})}
+ }else{btn.classList.add('wrong');out[cur]=true;
+  var msg='<b>Safety mistake. Shift over.</b> '+SAFE[f.safe].o.filter(function(o){return o[1]})[0][0]+'. '+f.fix;
+  say('Stop. That one can hurt you. Safety first, every time.');
+  finish(false,msg,true)}
+}
+function useTool(t,b){
+ if(b.classList.contains('used'))return;b.classList.add('used');used.push(t.k);
+ var r=f.r[t.k];if(t.k==='look'&&f.r.nose)r=(r?r+' ':'')+f.r.nose;
+ var hint='';if(tier==='good')hint=r?' <span class="sub">(This reading matters.)</span>':'';
+ var d=document.createElement('div');d.className='reading';d.innerHTML='<b>'+t.n+'</b>'+(r||'Nothing useful here for this job.')+hint;$('reads').appendChild(d);
+}
+$('todiag').onclick=function(){
+ if(!used.length){say('Test before you guess. Use at least one tool.');return}
+ $('tstep').classList.add('hide');$('dstep').classList.remove('hide');
+ var n=tier==='good'?3:4;var right=f.c[0];var wrong=shuffle(f.c.slice(1),rng).slice(0,n-1);
+ var opts=shuffle([right].concat(wrong),rng);$('dopts').innerHTML='';
+ opts.forEach(function(o){var b=document.createElement('button');b.className='opt';b.type='button';b.textContent=o;b.onclick=function(){diag(b,o===right)};$('dopts').appendChild(b)});
+};
+function diag(btn,ok){
+ Array.prototype.forEach.call($('dopts').children,function(b){b.disabled=true;if(b.textContent===f.c[0])b.classList.add('right')});
+ if(ok){
+  var pts=100,extra=Math.max(0,used.length-2);
+  if(tier!=='good')pts-=extra*15;
+  if(tier==='best')pts+=level()*10;
+  pts=Math.max(pts,25);scores[cur]+=pts;
+  say('That is it. '+LINES[Math.floor(Math.random()*LINES.length)]);
+  finish(true,'<b>Right. +'+pts+' points.</b> '+f.fix);
+ }else{btn.classList.add('wrong');strikes[cur]++;
+  if(tier==='best'&&strikes[cur]>=3)out[cur]=true;
+  say('Not this time. Read the meters again; they were telling you.');
+  finish(false,'<b>Not the cause. Strike '+strikes[cur]+(tier==='best'?' of 3':'')+'.</b> The answer: '+f.c[0]+'. '+f.fix);
+ }
+ hud();
+}
+function pick2(){for(var k=1;k<=np;k++){var i=(cur+k)%np;if(canPlay(i))return i}return -1}
+function finish(ok,msg,danger){
+ $('result').innerHTML='<div class="why'+(ok?'':' bad')+'">'+msg+'<br><br>Learn this free: <a href="'+f.l.u+'" target="_blank" rel="noopener">'+f.l.t+'</a></div>';
+ $('nextrow').classList.remove('hide');
+ done[cur]++;
+ var last=tier==='daily'?!queue.slice(jobN+1).some(function(q){return !out[q.p]}):pick2()<0;
+ done[cur]--;
+ $('next').textContent=last?'See the scores':(np>1?'Pass to the next player':'Next call');
+ hud();
+}
+$('next').onclick=function(){
+ jobN++;done[cur]++;
+ if(tier==='daily'){while(jobN<queue.length&&out[queue[jobN].p])jobN++}
+ else{cur=(cur+1)%np}
+ deal();window.scrollTo(0,$('play').offsetTop-20);
+};
+function end(){
+ $('play').classList.add('hide');$('over').classList.remove('hide');
+ var best=Math.max.apply(null,scores),w=names.filter(function(n,i){return scores[i]===best});
+ $('overh').textContent=np>1?(w.length>1?'A tie at '+best+': '+w.join(' and '):w[0]+' wins with '+best):'You scored '+best;
+ var order=names.map(function(n,i){return i}).sort(function(a,b){return scores[b]-scores[a]});
+ $('board').innerHTML=order.map(function(i){return '<tr><td>'+names[i].replace(/</g,'&lt;')+(out[i]?' · shift over':'')+'</td><td>'+scores[i]+'</td></tr>'}).join('');
+ var note='';
+ if(tier==='daily'){try{var k='gsuTH-'+today(),old=+(localStorage.getItem(k)||0);if(best>old){localStorage.setItem(k,best);note='A new best for today. '}}catch(e){}note+='Come back tomorrow for a new Daily Trouble.'}
+ if(tier==='best')note='The road never ends. Every master started as an apprentice.';
+ $('overnote').textContent=note;showBest();
+ say(tier==='best'?'The house never runs out of trouble. Neither does a good career.':'Good shift. Pick a harder road when you are ready.');
+}
+$('again').onclick=function(){$('over').classList.add('hide');$('setup').classList.remove('hide');window.scrollTo(0,0)};
+})();
+</script>
+<!-- GSU site navbar on every read-site page (return-bar.js v3.0). TO UNDO on this page: delete this line. -->
+<script src="/return-bar.js" defer></script>
+<!-- GSU sitewide footer on read-site pages (Chancellor, Dec 15 2026). -->
+<script src="/gsu-footer.js" defer></script>
+</body>
+</html>
