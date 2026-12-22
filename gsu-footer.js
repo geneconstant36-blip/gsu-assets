@@ -11,6 +11,7 @@
    Links copied from the www footer on Dec 15 2026. The www footer's "GENO answers voice calls
    on every page" box is left out here, because read-site pages do not carry the call button.
    Does nothing inside an iframe, nothing when <body data-gsu-nofooter> is set, nothing in print.
+   Dec 22 2026: 'Check a Certificate' (/verify) added to Foundation, matching www footer v3.2.
    Idempotent. No counting, no cookies, nothing sent.
    ============================================================ */
 (function () {
@@ -23,7 +24,7 @@
     var cols = [
       ['Learn', [['/homeschool','Homeschool'],['/tradification','Trades'],['/readification','Reading'],['/writification','Writing'],['/mathification','Math'],['/science','Science'],['/historification','The American Story'],['/civics','Civics'],['/financification','Financial Literacy'],['/humanics','Humanics'],['/critical-thinking','Critical Thinking'],['/digitification','Computer Literacy'],['/language-lab','Language Lab'],['/comprehension-bridge','Comprehension Bridge'],['/phonics','Phonics & Adult Literacy'],['/budget-master','Budget Master']]],
       ['Library', [['/library','Browse the Full Library'],['/disruption-series','The Disruption Trilogy'],['/library#sovereign-trades','Sovereign Trades Series'],['/library#sovereign-intelligence','Sovereign Intelligence Series'],['/library#history-americans','History of the Americans'],['/library#digital-farm','Digital Farm Series'],['/library#behavior','Behavior Series'],['/library#healthy-republic','Healthy Republic Series'],['/library#trivium','Sovereign Mind Trivium'],['/library#you-series','You Series'],['/library#standalone','Standalone Titles'],['https://constantgene.gumroad.com','GSU Bookstore ↗']]],
-      ['Foundation', [['/about','About GSU'],['/quid-pro-quo','Donations · Books for Books'],['/about#founder','Founder · Dr. Gene A. Constant'],['/mission','Mission'],['/deep-research','Deep Research'],['/contact','Contact'],['/about#nonprofit','501(c)(3) Status']]],
+      ['Foundation', [['/about','About GSU'],['/verify','Check a Certificate'],['/quid-pro-quo','Donations · Books for Books'],['/about#founder','Founder · Dr. Gene A. Constant'],['/mission','Mission'],['/deep-research','Deep Research'],['/contact','Contact'],['/about#nonprofit','501(c)(3) Status']]],
       ['Connect', [['/contact','Talk to GSU'],['/contact','Contact Form'],['https://www.tiktok.com/@drgeneaconstantdba','Dr. Gene on TikTok ↗'],['https://www.youtube.com/@GSUGlobalSovereignUniversity','GSU on YouTube ↗']]]
     ];
     function href(h) { return h.indexOf('http') === 0 ? h : W + h; }
