@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find the Fault: A Free Electrical Code and Troubleshooting Game | Global Sovereign University</title>
+<meta name="description" content="A free game for electrical apprentices. Practice the Code rules, the calculations and the half-splitting method from The Apprentice’s Field Guide. Good, Better and the endless Best road, for one to four players. No login.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/apprentice-find-the-fault.html">
+<link rel="icon" href="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/695f9e8f44a945b33f5bfa10_gsu%20logo%20square%2032x32.png">
+<style>
+html,body{margin:0;background:#000}
+.gtop{background:#000;border-bottom:1px solid rgba(201,168,76,.3);padding:12px 22px;font:600 14px Arial,sans-serif}
+.gtop a{color:#C9A84C;text-decoration:none}
+#wp{background:#000;color:#F5F1E8;font-family:Georgia,'Times New Roman',serif;padding:48px 0 90px}
+#wp *{box-sizing:border-box}
+#wp .wr{max-width:880px;margin:0 auto;padding:0 22px}
+#wp .kick{color:#C9A84C;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px}
+#wp h1{font-size:42px;font-weight:400;margin:0;line-height:1.08}
+#wp .lede{color:rgba(245,241,232,.75);font-size:17.5px;line-height:1.62;margin:16px 0 0}
+#wp h2{font-size:26px;font-weight:400;margin:34px 0 10px;color:#F5F1E8}
+#wp h2 small{display:block;color:#C9A84C;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+#wp .tiers{display:grid;gap:10px;margin-top:14px}
+#wp .tier{border:1px solid rgba(201,168,76,.3);padding:14px 16px;font-size:15.5px;line-height:1.55;cursor:pointer}
+#wp .tier b{color:#C9A84C;display:block;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+#wp .tier.on{border-color:#C9A84C;background:rgba(201,168,76,.08)}
+#wp .ouro{display:inline-flex;align-items:center;gap:10px}
+#wp .ouro img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+#wp .sub{color:rgba(245,241,232,.6);font-size:13.5px;font-family:Arial,sans-serif}
+#wp .go{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:13px 22px;border:1px solid #C9A84C;background:#C9A84C;color:#000;cursor:pointer}
+#wp .ghost{background:none;color:#C9A84C}
+#wp .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+#wp .hide{display:none}
+#wp .card{border:1px solid rgba(201,168,76,.4);background:rgba(201,168,76,.05);padding:22px 20px;margin-top:16px}
+#wp .card .sc{font-size:18.5px;line-height:1.6;margin:0 0 16px}
+#wp .opt{display:block;width:100%;text-align:left;border:1px solid rgba(245,241,232,.25);background:none;color:#F5F1E8;font-family:Georgia,serif;font-size:16.5px;line-height:1.5;padding:12px 14px;margin:8px 0;cursor:pointer}
+#wp .opt:hover{border-color:#C9A84C}
+#wp .opt.right{border-color:#2f8f4e;background:rgba(47,143,78,.14)}
+#wp .opt.wrong{border-color:#a33;background:rgba(170,51,51,.12)}
+#wp .why{margin-top:12px;font-size:15.5px;line-height:1.6;color:rgba(245,241,232,.85);border-left:3px solid #C9A84C;padding:8px 14px;background:rgba(201,168,76,.06)}
+#wp .why b{color:#C9A84C}
+#wp .hud{display:flex;gap:18px;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:13px;color:rgba(245,241,232,.7);margin-top:14px}
+#wp .hud b{color:#C9A84C;font-size:17px}
+#wp .turn{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#C9A84C;margin-top:10px}
+#wp .board{width:100%;border-collapse:collapse;margin-top:14px;font-family:Arial,sans-serif;font-size:15px}
+#wp .board td{border-top:1px solid rgba(245,241,232,.15);padding:8px 6px}
+#wp .board td:last-child{text-align:right;color:#C9A84C;font-weight:700}
+#wp .board tr.lead td{color:#C9A84C}
+#wp .pcount button{font-family:Arial,sans-serif;font-size:14px;padding:9px 16px;margin-right:8px;border:1px solid rgba(201,168,76,.4);background:none;color:#F5F1E8;cursor:pointer}
+#wp .pcount button.on{border-color:#C9A84C;background:rgba(201,168,76,.12);color:#C9A84C}
+#wp .timer b.low{color:#e05545}
+#wp .fine{font-size:12.5px;color:rgba(245,241,232,.5);font-family:Arial,sans-serif;line-height:1.6;margin-top:40px}
+#wp a{color:#C9A84C}
+@media(max-width:700px){#wp h1{font-size:32px}}
+
+#wp svg.house{width:100%;height:auto;display:block;margin-top:14px;touch-action:manipulation}
+#wp .v{cursor:pointer}#wp .v circle.hit{fill:#C8102E;stroke:#fff;stroke-width:2.5}#wp .v.right circle.hit{fill:#2f8f4e}#wp .v.wrong circle.hit{fill:#555}
+#wp .v text{fill:#fff;font:700 17px Arial,sans-serif;text-anchor:middle;pointer-events:none}
+#wp .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#wp .chips button{font:15px Arial,sans-serif;padding:11px 13px;min-height:44px;border:1px solid rgba(201,168,76,.5);background:none;color:#F5F1E8;cursor:pointer;text-align:left}
+#wp .chips button b{color:#C9A84C;margin-right:7px}#wp .chips button:hover,#wp .chips button:focus-visible{border-color:#C9A84C;background:rgba(201,168,76,.12)}#wp .chips .right{border-color:#2f8f4e;background:rgba(47,143,78,.25)}#wp .chips .wrong{border-color:#a33;background:rgba(170,51,51,.2)}
+#wp .rise{transition:y .6s,height .6s}@media(prefers-reduced-motion:reduce){#wp .rise{transition:none}}
+#wp .safe{font-family:Arial,sans-serif;font-size:14px;line-height:1.6;border:1px solid #C8102E;padding:12px 14px;margin-top:22px}
+#wp .legend{font:12px Arial,sans-serif;color:rgba(245,241,232,.75);margin-top:6px}
+</style>
+</head>
+<body>
+<!-- GSU THE APPRENTICE'S FIELD GUIDE - FIND THE FAULT v1.0.0 - Dec 22 2026
+     The book's game (The Practical Trades Series, Book 13). Chapter 1's printed QR code points here: never rename or remove this file.
+     Every question is generated by code from the book's own rules and tables. Endless Best tier (Trifurcation Road), Ouroboros beside it.
+     Fires gsu:tool-used 'apprentice-find-the-fault' on first real use. -->
+<div class="gtop"><a href="https://www.globalsovereignuniversity.org/">&larr; Global Sovereign University</a></div>
+<section id="wp"><div class="wr">
+<p class="kick">A free game from The Apprentice’s Field Guide</p>
+<h1>Find the Fault</h1>
+<p class="lede">You are an apprentice with a journeyman beside you. Answer the Code question, work the numbers, and find the fault. A right answer keeps the job clean; a wrong one earns callback points. Every question is new.</p>
+<div id="lobby">
+<h2><small>The Trifurcation Road</small>Pick your level</h2>
+<div class="tiers">
+ <div class="tier on" data-t="1" tabindex="0" role="button"><b>Good</b><span>The rules: box fill, grounding, clearances, GFCI and the meter readings. No clock. Get 5 right in a row to earn the Good badge.</span></div>
+ <div class="tier" data-t="2" tabindex="0" role="button"><b>Better</b><span>Load calculations, box fill, ampacity corrections, voltage drop and fault current. No clock. Get 8 in a row to earn the Better badge.</span></div>
+ <div class="tier" data-t="3" tabindex="0" role="button"><b>Best &mdash; the endless road</b><span>Everything at once, plus half-splitting puzzles, against a clock that tightens as you improve. It does not stop. <span class="ouro"><img src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ab43c6865f7a71bbb4c3c7e_gsu-infinity-snake-jeweled.webp" alt="The GSU Ouroboros, the jeweled snake of endless learning"><span class="sub" id="bestline"></span></span></span></div>
+</div>
+<h2><small>Or play together</small>Pass and play, 2 to 4 players</h2>
+<p class="sub">Five rounds. Everyone gets a different question. The fewest callback points wins.</p>
+<div class="pcount" id="pcount" style="margin-top:12px"><button data-p="0" class="on">Solo</button><button data-p="2">2 players</button><button data-p="3">3 players</button><button data-p="4">4 players</button></div>
+<div class="row"><button class="go" id="start">Start</button></div>
+</div>
+<div id="play" class="hide">
+ <div class="turn" id="turn"></div>
+ <div class="card"><p class="sc" id="sc" aria-live="polite"></p><p class="sub" style="margin:0">Choose the best answer.</p></div>
+ 
+ 
+ <div class="chips" id="chips"></div>
+ <div class="why hide" id="why" aria-live="polite"></div>
+ <div class="row"><button class="go hide" id="next">Next question</button><button class="go ghost" id="quit">Back to the levels</button></div>
+ <div class="hud"><span>Question <b id="count">0</b></span><span>Streak <b id="streak">0</b></span><span>Best streak <b id="hi">0</b></span><span>Callback points <b id="gal">0</b></span><span class="timer hide" id="tbox">Clock <b id="clock"></b></span></div>
+ <table class="board hide" id="board"></table>
+</div>
+<div id="over" class="hide"><h2><small>Game over</small><span id="overh"></span></h2><table class="board" id="board2"></table><div class="row"><button class="go" id="again">Play again</button></div></div>
+<div class="safe"><b>Education, not permission:</b> this is a practice game. It does not replace a license, the Code or a licensed electrician. Numbers follow the 2023 National Electrical Code; check the edition your area enforces. Live testing is supervised work, and every conductor is tested before you touch it.</div>
+<p class="fine">Built from <i>The Apprentice’s Field Guide: Wiring, Grounding, and Troubleshooting</i> by Dr. Gene A. Constant, Book 13 of The Practical Trades Series. Callback points are for scorekeeping. The game is free, needs no login, and keeps only your best streak, on your own device.<br>
+<a href="https://www.globalsovereignuniversity.org/residential-electrical-class">The free Residential Electrical Class</a> &middot; <a href="https://www.globalsovereignuniversity.org/books/the-apprentices-field-guide">About the book</a> &middot; <a href="https://www.globalsovereignuniversity.org/bookstore">The GSU Bookstore</a></p>
+</div></section>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=ri(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+/* a question: {q, o:[options], a:index of right answer, w:why} ; options are shuffled when dealt */
+function mk(q,right,wrong,w){return{q:q,o:[right].concat(wrong),a:0,w:w}}
+/* GOOD: rules and safe habits from the book (Chapters 1, 3, 4, 5, 6). Each generator varies its numbers, so the pool does not run dry. */
+var EGC=[[15,'14 AWG'],[20,'12 AWG'],[30,'10 AWG'],[40,'10 AWG'],[60,'10 AWG'],[100,'8 AWG'],[200,'6 AWG']];
+var VOL=[[14,'2.00'],[12,'2.25'],[10,'2.50']];
+var CLR=[['a sidewalk only pedestrians can reach','10 feet'],['a residential driveway','12 feet'],['a public street with truck traffic','18 feet']];
+var DEP=[['direct-burial cable','24 inches'],['rigid metal conduit','6 inches'],['PVC conduit, not in concrete','18 inches'],['a 120-volt, 20-ampere residential circuit with GFCI protection','12 inches']];
+var BRK=[[14,15],[12,20],[10,30]];
+var GFL=['a bathroom','a garage','a kitchen','a basement','a crawl space','an outdoor receptacle','a laundry area','a receptacle within 6 feet of a sink'];
+var GOOD=[
+function(){var e=pick(EGC);return mk('What is the smallest copper equipment grounding conductor for a circuit protected at '+e[0]+' amperes?',e[1]+' copper',shuffle(['14 AWG','12 AWG','10 AWG','8 AWG','6 AWG'].filter(function(x){return x!==e[1]})).slice(0,3).map(function(x){return x+' copper'}),'Table 250.122 sizes the equipment grounding conductor by the breaker or fuse ahead of it. '+e[0]+' amperes calls for '+e[1]+' copper. (Chapter 4)')},
+function(){var v=pick(VOL);return mk('In box fill, how many cubic inches does one '+v[0]+' AWG conductor count for?',v[1]+' cubic inches',VOL.filter(function(x){return x!==v}).map(function(x){return x[1]+' cubic inches'}).concat(['1.00 cubic inch']),'14 AWG counts 2.00, 12 AWG 2.25 and 10 AWG 2.50 cubic inches. (Chapter 1)')},
+function(){var d=pick(['a switch','a receptacle','a dimmer','a GFCI receptacle']);return mk('In box fill, how many conductor volumes does '+d+' count for?','Two volumes of the largest conductor connected to it',['One volume','Nothing, devices do not count','Half a volume'],'A device yoke always counts as two. It takes up room, and the conductors bend around it. (Chapter 1)')},
+function(){var b=pick(BRK);return mk('What is the largest breaker allowed on '+b[0]+' AWG copper in ordinary house wiring?',b[1]+' amperes',shuffle([15,20,25,30,40].filter(function(x){return x!==b[1]})).slice(0,3).map(function(x){return x+' amperes'}),'Section 240.4(D): 14 AWG copper gets 15 amperes, 12 AWG gets 20, 10 AWG gets 30. (Chapter 1)')},
+function(){var c=pick(CLR);return mk('How high must a 120/240-volt overhead service drop be above '+c[0]+'?',c[1],CLR.filter(function(x){return x!==c}).map(function(x){return x[1]}).concat(['8 feet']).slice(0,3),'Section 230.24(B): 10 feet over pedestrian areas, 12 feet over residential driveways, 18 feet over streets with truck traffic. (Chapter 1)')},
+function(){var d=pick(DEP);return mk('What is the minimum cover for '+d[0]+' in a residential yard?',d[1],DEP.filter(function(x){return x!==d}).map(function(x){return x[1]}),'Table 300.5 gives the minimum cover from the top of the cable or raceway to the finished grade. (Chapter 1)')},
+function(){var l=pick(GFL);return mk('Does a 125-volt receptacle in '+l+' of a home need GFCI protection under the 2023 Code?','Yes',['No','Only in new homes over 3,000 square feet','Only if it serves a refrigerator'],'Section 210.8(A) lists bathrooms, garages, outdoors, crawl spaces, basements, kitchens, laundry areas and areas near sinks, tubs and showers. (Chapter 3)')},
+function(){return mk('A Class A GFCI is built to trip at about how much leakage current?','6 milliamperes',['60 milliamperes','15 amperes','600 milliamperes'],'It trips at about 6 milliamperes and not below 4, small enough to protect a person. (Chapter 3)')},
+function(){return mk('Where are the neutral and the equipment grounding conductors bonded together?','At the service only',['In every subpanel','In every receptacle box','Wherever it is convenient'],'Neutral and ground meet once, at the service. A bond in a subpanel puts neutral current on grounded metal. (Chapter 4)')},
+function(){return mk('A hot wire touches a metal box. What path makes the breaker trip?','The equipment grounding conductor back to the service and the transformer',['The earth, through the ground rod','The water in the soil','The air around the box'],'Fault current goes home to the source, not into the dirt. The earth is too poor a path to trip a breaker. (Chapter 4)')},
+function(){var r=pick([20,25,40,60]);var ok=r<=25;return mk('A single ground rod tests at '+r+' ohms. Is a second electrode required?',ok?'No, 25 ohms or less may stand alone':'Yes, above 25 ohms needs a supplemental electrode',[ok?'Yes, above 25 ohms needs a supplemental electrode':'No, 25 ohms or less may stand alone','Only in wet soil','Rods are never tested'],'Section 250.53(A)(2). In practice most electricians simply drive two rods at least 6 feet apart. (Chapter 4)')},
+function(){return mk('How far apart must two ground rods be?','At least 6 feet',['At least 6 inches','At least 25 feet','They may touch'],'Section 250.53(A)(3). (Chapter 4)')},
+function(){var d=pick([1,1.25]);var ok=(3.5-d)/2>=1.25;return mk('A '+(d===1?'1-inch':'1¼-inch')+' hole is bored in the center of a 2×4 stud, 3½ inches deep. Is a steel plate needed?',ok?'No, 1¼ inches remains to each edge':'Yes, less than 1¼ inches remains',[ok?'Yes, less than 1¼ inches remains':'No, 1¼ inches remains to each edge','Only if the cable is 12 AWG','Plates are never required'],'The edge of the hole must be at least 1¼ inches from the edge of the stud. ('+3.5+' − '+d+') ÷ 2 = '+((3.5-d)/2)+' inches. (Chapter 5)')},
+function(){return mk('NM cable must be secured within how far of each box?','12 inches',['24 inches','4½ feet','6 feet'],'Section 334.30: within 12 inches of each box, then at least every 4½ feet. (Chapter 5)')},
+function(){return mk('What cable runs between two three-way switches?','A 3-wire cable with ground',['A 2-wire cable with ground','A single wire','Low-voltage cable'],'Two travelers, the neutral and the ground. One common in, two travelers between, one common out. (Chapter 5)')},
+function(){var a=pick(['living room','bedroom','family room','dining room']);return mk('In a '+a+', no point along the wall floor line may be farther than what from a receptacle?','6 feet',['12 feet','2 feet','10 feet'],'Section 210.52(A): the 6-foot rule, which works out to receptacles no more than 12 feet apart. (Chapter 5)')},
+function(){return mk('Along a kitchen counter, no point may be farther than what from a receptacle?','24 inches',['6 feet','12 inches','36 inches'],'That works out to receptacles no more than 4 feet apart along the counter. (Chapter 5)')},
+function(){return mk('With the power off and loads removed, hot to neutral reads OL. What does it mean?','Good: there is no short between them',['A short circuit','A ground fault','The meter is broken'],'On this test, continuity is the bad news. OL means open, which is what a healthy circuit should read. (Chapter 6)')},
+function(){var w=pick(['hot to neutral','hot to ground','neutral to ground']);var m={'hot to neutral':'A short between hot and neutral','hot to ground':'A ground fault','neutral to ground':'A neutral touching ground downstream'};return mk('Power off, loads removed: '+w+' reads near 0 ohms. What have you found?',m[w],Object.keys(m).filter(function(k){return k!==w}).map(function(k){return m[k]}).concat(['A healthy circuit']),'With loads removed, these pairs should read open. Near zero means they are touching somewhere. (Chapter 6)')},
+function(){return mk('Downstream of an open neutral, with a lamp plugged in, what does neutral to ground read?','About 120 volts: the white wire can be live',['Zero volts, so it is safe','240 volts','It cannot be measured'],'The lamp pulls the broken neutral up to the hot voltage. Test every conductor before you touch it. (Chapter 6)')},
+function(){var k=pick([4,5,6,7]);var n=Math.pow(2,k);return mk('A circuit has '+n+' connections in a chain. How many tests does half-splitting need, at most?',k+' tests',[n+' tests',(n/2)+' tests',(k+3)+' tests'],n+' halves '+k+' times to reach 1. Split the problem in half, and then split it again. (Chapter 6)')},
+function(){return mk('A breaker trips the instant it is reset, with nothing plugged in. What does that point to?','A short or ground fault in the wiring or a hardwired load',['A mild overload','A weak breaker that needs a larger size','Normal behavior'],'Find the cause before you restore power, and never install a larger breaker. (Chapter 3)')},
+function(){return mk('Which describes a bootleg ground?','A jumper from neutral to ground at a receptacle',['A second ground rod','A green screw in the service panel','A GFCI with no ground'],'It fools a plug-in tester and puts the neutral on the metal case of whatever is plugged in. (Chapter 4)')}
+];
+/* BETTER: the calculations (Chapters 1, 2, 3) */
+function wrongs(r,list){var s={};s[r]=1;var out=[];list.forEach(function(x){x=Math.round(x*100)/100;if(x>0&&!s[x]){s[x]=1;out.push(x)}});var k=1;while(out.length<3){var x=Math.round((r+k*(k%2?1:-1)*Math.max(1,r*.15))*100)/100;k++;if(x>0&&!s[x]){s[x]=1;out.push(x)}}return out.slice(0,3)}
+function n(x,u){return x.toLocaleString('en-US')+' '+u}
+var CM={14:4110,12:6530,10:10380,8:16510,6:26240};
+var A90={14:25,12:30,10:40,8:55};
+var TC=[['36 to 40 °C',0.91],['41 to 45 °C',0.87],['46 to 50 °C',0.82]];
+var ADJ=[['4 to 6',0.8],['7 to 9',0.7],['10 to 20',0.5]];
+var BETTER=[
+function(){var a=ri(12,36)*100;var va=a*3;return mk('A home has '+a.toLocaleString('en-US')+' square feet of living space. What is its general lighting load under the 2023 Code?',n(va,'volt-amperes'),wrongs(va,[a*2,a*3.5,a*1.5]).map(function(x){return n(x,'volt-amperes')}),a+' × 3 volt-amperes per square foot = '+va.toLocaleString('en-US')+'. (Chapter 1)')},
+function(){var a=ri(12,36)*100;var va=a*3;var c=Math.ceil(va/2400);return mk('A '+a.toLocaleString('en-US')+'-square-foot home has a general lighting load of '+va.toLocaleString('en-US')+' volt-amperes. At least how many 20-ampere, 120-volt circuits does it need?',c+' circuits',[c-1,c+1,c+2].filter(function(x){return x>0}).map(function(x){return x+' circuits'}).concat([(c+3)+' circuits']).slice(0,3),'A 20-ampere circuit carries 2,400 volt-amperes. '+va.toLocaleString('en-US')+' ÷ 2,400 = '+(va/2400).toFixed(2)+', so round up to '+c+'. (Chapter 1)')},
+function(){var L=pick([8,10,12,14,16,18,20,24,28,32]);var need=Math.round(L*1.25*100)/100;var sizes=[15,20,25,30,35,40,45,50];var r=sizes.filter(function(x){return x>=need})[0];return mk('A continuous load draws '+L+' amperes. What is the smallest standard breaker for it?',r+' amperes',sizes.filter(function(x){return x!==r}).filter(function(x){return Math.abs(x-r)<=15}).slice(0,3).map(function(x){return x+' amperes'}),L+' × 1.25 = '+need+' amperes, so the next standard size up is '+r+'. (Chapter 1)')},
+function(){var g=pick([14,12]);var cab=ri(1,3),three=ri(0,cab);var cond=cab*2+three;var dev=pick([0,1]),cl=pick([0,1]);var vol=cond+1+(dev?2:0)+(cl?1:0);var v=vol*(g===14?2:2.25);v=Math.round(v*100)/100;var desc=cab+' cable'+(cab>1?'s':'')+' of '+g+' AWG with ground ('+(three?three+' of them 3-wire':'all 2-wire')+')'+(dev?', one switch':', no device')+(cl?', internal clamps':', no clamps');return mk('A box holds '+desc+'. What is the smallest box volume allowed?',n(v,'cubic inches'),wrongs(v,[v-(g===14?2:2.25),v+(g===14?4:4.5),(vol-1)*(g===14?2:2.25)]).map(function(x){return n(x,'cubic inches')}),cond+' insulated conductors + 1 for the grounds'+(dev?' + 2 for the switch':'')+(cl?' + 1 for the clamps':'')+' = '+vol+' volumes × '+(g===14?'2.00':'2.25')+' = '+v+' cubic inches. (Chapter 1)')},
+function(){var g=pick([14,12,10,8]);var t=pick(TC);var r=Math.round(A90[g]*t[1]*10)/10;return mk('A '+g+' AWG THHN conductor ('+A90[g]+' amperes at 90 °C) runs in air of '+t[0]+'. What is its corrected ampacity?',n(r,'amperes'),wrongs(r,[A90[g],A90[g]*0.8,r+5]).map(function(x){return n(x,'amperes')}),A90[g]+' × '+t[1]+' = '+r+' amperes. (Chapter 2)')},
+function(){var g=pick([14,12,10,8]);var a=pick(ADJ);var r=Math.round(A90[g]*a[1]*10)/10;return mk(a[0]+' current-carrying '+g+' AWG THHN conductors ('+A90[g]+' amperes at 90 °C) share a raceway at normal temperature. What is each one’s adjusted ampacity?',n(r,'amperes'),wrongs(r,[A90[g],A90[g]*0.9,r-4]).map(function(x){return n(x,'amperes')}),A90[g]+' × '+a[1]+' = '+r+' amperes. (Chapter 2)')},
+function(){var g=pick([14,12,10,8,6]);var I=pick([10,12,15,16,20]);var L=pick([50,75,100,125,150]);var V=pick([120,240]);var d=2*12.9*I*L/CM[g];var dv=Math.round(d*100)/100;var p=Math.round(d/V*1000)/10;return mk('A '+I+'-ampere load is '+L+' feet away on '+g+' AWG copper at '+V+' volts. About what percent is the voltage drop? (VD = 2 × 12.9 × I × L ÷ CM; '+g+' AWG = '+CM[g].toLocaleString('en-US')+' CM)',p+' percent',wrongs(p,[Math.round(p*2*10)/10,Math.round(p/2*10)/10,Math.round(dv*10)/10]).map(function(x){return x+' percent'}),'2 × 12.9 × '+I+' × '+L+' ÷ '+CM[g]+' = '+dv+' volts. '+dv+' ÷ '+V+' = '+p+' percent. Aim for 3 percent on a branch circuit. (Chapter 2)')},
+function(){var Z=pick([0.006,0.008,0.012,0.015,0.02,0.03,0.04]);var I=Math.round(240/Z);var ok=I<=10000;return mk('The impedance from the transformer to a 240-volt panel is '+Z+' ohm. Will breakers with a 10,000-ampere interrupting rating do?',ok?'Yes: '+n(I,'amperes')+' is available, within 10,000':'No: '+n(I,'amperes')+' is available',[ok?'No: '+n(I,'amperes')+' is available':'Yes: '+n(I,'amperes')+' is available, within 10,000','Interrupting rating does not matter at home','Only if the breakers are new'],'240 ÷ '+Z+' = '+I.toLocaleString('en-US')+' amperes. The interrupting rating must equal or exceed the available fault current (Section 110.9). (Chapter 3)')},
+function(){var V=pick([120,240]);var W=pick([600,900,1200,1500,1800,3600,4500]);var I=Math.round(W/V*100)/100;return mk('A '+W.toLocaleString('en-US')+'-watt load runs on '+V+' volts. How many amperes does it draw?',n(I,'amperes'),wrongs(I,[W/120===I?W/240:W/120,I*2,I+5]).map(function(x){return n(x,'amperes')}),'I = P ÷ V, so '+W.toLocaleString('en-US')+' ÷ '+V+' = '+I+' amperes. (Chapter 3)')}
+];
+/* SPLIT: half-splitting puzzles, used on the endless road (Chapter 6) */
+var SPLIT=[
+function(){var N=ri(8,16);var lo=ri(1,N-3),hi=ri(lo+2,N);var m=Math.floor((lo+hi)/2);var w=shuffle([lo,hi,lo+1,hi-1,m+2,m-1].filter(function(x){return x!==m&&x>=1&&x<=N}));var u={};w=w.filter(function(x){if(u[x])return false;u[x]=1;return true}).slice(0,3);return mk('Receptacles 1 to '+N+' are wired in a chain. Box '+lo+' has power and box '+hi+' is dead. Where do you test next?','Box '+m,w.map(function(x){return 'Box '+x}),'Test in the middle of what you do not know yet: between '+lo+' and '+hi+', that is box '+m+'. (Chapter 6)')},
+function(){var N=ri(6,12);var f=ri(1,N-1);return mk('In a chain of '+N+' receptacles, box '+f+' has power and box '+(f+1)+' is dead. Where is the fault most likely to be?','At box '+f+' or box '+(f+1)+': the last good or the first bad',['At the panel','At box '+N+', the end of the run','At box 1, always'],'Turn the power off, lock and tag it, prove it dead, and open the last good box and the first bad one. (Chapter 6)')}
+];
+
+var tier=1,players=0,count=0,streak=0,hi=0,risk=0,lock=true,timer=null,tleft=0,tmax=0,fired=false,cur=null,last='',names=[],scores=[],turnIx=0,round=1,ROUNDS=5;
+function fire(){if(fired)return;fired=true;try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'apprentice-find-the-fault'}}))}catch(e){}}
+function make(){var c,g=0,pool=tier===1?GOOD:tier===2?BETTER:GOOD.concat(BETTER,BETTER,SPLIT,SPLIT,SPLIT);do{c=pick(pool)();}while(c.q===last&&g++<12);last=c.q;var right=c.o[0];c.o=shuffle(c.o);c.a=c.o.indexOf(right);return c}
+function sel(box,cls,d){Array.prototype.forEach.call(box.querySelectorAll(cls),function(x){x.classList.remove('on')});d.classList.add('on')}
+$('pcount').onclick=function(e){var b=e.target.closest('button');if(b){sel(this,'button',b);players=+b.dataset.p}};
+var tw=document.querySelector('#wp .tiers');function pt(e){var d=e.target.closest('.tier');if(d){sel(tw,'.tier',d);tier=+d.dataset.t}}
+tw.onclick=pt;tw.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pt(e)}};
+var KEY='aftf-best';function bl(){var b=store(KEY);if(b)$('bestline').textContent='Your best run: '+b}bl();
+$('start').onclick=function(){fire();count=streak=hi=risk=0;round=1;turnIx=0;$('streak').textContent=$('hi').textContent=$('gal').textContent=0;
+ ['lobby','over'].forEach(function(i){$(i).classList.add('hide')});$('play').classList.remove('hide');$('tbox').classList.toggle('hide',tier!==3);
+ names=[];scores=[];for(var i=0;i<players;i++){names.push('Player '+(i+1));scores.push(0)}$('board').classList.toggle('hide',!players);if(players)board($('board'));deal()};
+$('quit').onclick=function(){clearInterval(timer);$('play').classList.add('hide');$('lobby').classList.remove('hide');bl()};
+$('again').onclick=function(){$('over').classList.add('hide');$('lobby').classList.remove('hide')};
+function board(t){var b=Math.min.apply(null,scores);t.innerHTML=names.map(function(n,i){return '<tr'+(scores[i]===b?' class="lead"':'')+'><td>'+n+'</td><td>'+scores[i]+' callback points</td></tr>'}).join('')}
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function deal(){clearInterval(timer);cur=make();lock=false;$('sc').textContent=cur.q;$('why').classList.add('hide');$('next').classList.add('hide');
+ $('chips').innerHTML=cur.o.map(function(o,i){return '<button data-v="'+i+'"><b>'+'ABCD'.charAt(i)+'</b>'+esc(o)+'</button>'}).join('');
+ $('count').textContent=++count;$('turn').textContent=players?('Round '+round+' of '+ROUNDS+' — '+names[turnIx]):'';
+ if(tier===3){tmax=tleft=Math.max(10,28-Math.floor(streak/3));$('clock').textContent=tleft;$('clock').classList.remove('low');
+  timer=setInterval(function(){tleft--;$('clock').textContent=tleft;if(tleft<=5)$('clock').classList.add('low');if(tleft<=0)choose(null)},1000)}}
+function choose(k){if(lock)return;lock=true;clearInterval(timer);k=k===null?null:+k;var ok=k===cur.a,lost=ok?0:10;risk+=lost;$('gal').textContent=risk;
+ Array.prototype.forEach.call($('chips').querySelectorAll('button'),function(b){b.disabled=true;if(+b.dataset.v===cur.a)b.classList.add('right');else if(+b.dataset.v===k)b.classList.add('wrong')});
+ var m=ok?'Right. ':(k!==null?'Not that one. The right answer: '+cur.o[cur.a]+'. ':'Out of time. The right answer: '+cur.o[cur.a]+'. '),bd='';
+ if(players){scores[turnIx]+=lost;board($('board'))}
+ if(ok){streak++;hi=Math.max(hi,streak)}else streak=0;$('streak').textContent=streak;$('hi').textContent=hi;
+ if(!players){if(tier===3&&hi>+(store(KEY)||0))store(KEY,hi);if(ok&&tier===1&&streak===5)bd='You have earned the GOOD badge: you know the rules. Try Better.';if(ok&&tier===2&&streak===8)bd='You have earned the BETTER badge: you can work the numbers. The endless road is waiting.';if(ok&&tier===3&&streak%10===0)bd='Ten more in a row. The road goes on, and the Ouroboros keeps count.'}
+ $('why').innerHTML='<b>'+m+'</b>'+esc(cur.w)+(bd?'<br><b>'+bd+'</b>':'');$('why').classList.remove('hide');$('next').classList.remove('hide');$('next').focus({preventScroll:true});$('why').scrollIntoView({block:'nearest'})}
+$('chips').onclick=function(e){var b=e.target.closest('[data-v]');if(b)choose(b.dataset.v)};
+$('next').onclick=function(){if(players){turnIx++;if(turnIx>=players){turnIx=0;round++}if(round>ROUNDS){var b=Math.min.apply(null,scores),w=names.filter(function(n,i){return scores[i]===b});$('overh').textContent=(w.length>1?w.join(' and ')+' tie':w[0]+' wins')+' with the fewest callback points: '+b;board($('board2'));$('play').classList.add('hide');$('over').classList.remove('hide');return}}deal();$('sc').scrollIntoView({block:'nearest'})};
+window.__aftf={make:function(){return make()},GOOD:GOOD,BETTER:BETTER,SPLIT:SPLIT};
+})();
+</script>
+
+<script src="/return-bar.js" defer></script>
+<script src="/gsu-footer.js" defer></script>
+</body>
+</html>
