@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trace the Fault: A Free Industrial Electrical Troubleshooting Game | Global Sovereign University</title>
+<meta name="description" content="A free game for maintenance technicians. Practice the safety habits, the readings, the calculations and the half-splitting method from Applied Electrical Troubleshooting. Good, Better and the endless Best road, for one to four players. No login.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/trace-the-fault.html">
+<link rel="icon" href="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/695f9e8f44a945b33f5bfa10_gsu%20logo%20square%2032x32.png">
+<style>
+html,body{margin:0;background:#000}
+.gtop{background:#000;border-bottom:1px solid rgba(201,168,76,.3);padding:12px 22px;font:600 14px Arial,sans-serif}
+.gtop a{color:#C9A84C;text-decoration:none}
+#wp{background:#000;color:#F5F1E8;font-family:Georgia,'Times New Roman',serif;padding:48px 0 90px}
+#wp *{box-sizing:border-box}
+#wp .wr{max-width:880px;margin:0 auto;padding:0 22px}
+#wp .kick{color:#C9A84C;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px}
+#wp h1{font-size:42px;font-weight:400;margin:0;line-height:1.08}
+#wp .lede{color:rgba(245,241,232,.75);font-size:17.5px;line-height:1.62;margin:16px 0 0}
+#wp h2{font-size:26px;font-weight:400;margin:34px 0 10px;color:#F5F1E8}
+#wp h2 small{display:block;color:#C9A84C;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+#wp .tiers{display:grid;gap:10px;margin-top:14px}
+#wp .tier{border:1px solid rgba(201,168,76,.3);padding:14px 16px;font-size:15.5px;line-height:1.55;cursor:pointer}
+#wp .tier b{color:#C9A84C;display:block;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+#wp .tier.on{border-color:#C9A84C;background:rgba(201,168,76,.08)}
+#wp .ouro{display:inline-flex;align-items:center;gap:10px}
+#wp .ouro img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+#wp .sub{color:rgba(245,241,232,.6);font-size:13.5px;font-family:Arial,sans-serif}
+#wp .go{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:13px 22px;border:1px solid #C9A84C;background:#C9A84C;color:#000;cursor:pointer}
+#wp .ghost{background:none;color:#C9A84C}
+#wp .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+#wp .hide{display:none}
+#wp .card{border:1px solid rgba(201,168,76,.4);background:rgba(201,168,76,.05);padding:22px 20px;margin-top:16px}
+#wp .card .sc{font-size:18.5px;line-height:1.6;margin:0 0 16px}
+#wp .opt{display:block;width:100%;text-align:left;border:1px solid rgba(245,241,232,.25);background:none;color:#F5F1E8;font-family:Georgia,serif;font-size:16.5px;line-height:1.5;padding:12px 14px;margin:8px 0;cursor:pointer}
+#wp .opt:hover{border-color:#C9A84C}
+#wp .opt.right{border-color:#2f8f4e;background:rgba(47,143,78,.14)}
+#wp .opt.wrong{border-color:#a33;background:rgba(170,51,51,.12)}
+#wp .why{margin-top:12px;font-size:15.5px;line-height:1.6;color:rgba(245,241,232,.85);border-left:3px solid #C9A84C;padding:8px 14px;background:rgba(201,168,76,.06)}
+#wp .why b{color:#C9A84C}
+#wp .hud{display:flex;gap:18px;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:13px;color:rgba(245,241,232,.7);margin-top:14px}
+#wp .hud b{color:#C9A84C;font-size:17px}
+#wp .turn{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#C9A84C;margin-top:10px}
+#wp .board{width:100%;border-collapse:collapse;margin-top:14px;font-family:Arial,sans-serif;font-size:15px}
+#wp .board td{border-top:1px solid rgba(245,241,232,.15);padding:8px 6px}
+#wp .board td:last-child{text-align:right;color:#C9A84C;font-weight:700}
+#wp .board tr.lead td{color:#C9A84C}
+#wp .pcount button{font-family:Arial,sans-serif;font-size:14px;padding:9px 16px;margin-right:8px;border:1px solid rgba(201,168,76,.4);background:none;color:#F5F1E8;cursor:pointer}
+#wp .pcount button.on{border-color:#C9A84C;background:rgba(201,168,76,.12);color:#C9A84C}
+#wp .timer b.low{color:#e05545}
+#wp .fine{font-size:12.5px;color:rgba(245,241,232,.5);font-family:Arial,sans-serif;line-height:1.6;margin-top:40px}
+#wp a{color:#C9A84C}
+@media(max-width:700px){#wp h1{font-size:32px}}
+
+#wp svg.house{width:100%;height:auto;display:block;margin-top:14px;touch-action:manipulation}
+#wp .v{cursor:pointer}#wp .v circle.hit{fill:#C8102E;stroke:#fff;stroke-width:2.5}#wp .v.right circle.hit{fill:#2f8f4e}#wp .v.wrong circle.hit{fill:#555}
+#wp .v text{fill:#fff;font:700 17px Arial,sans-serif;text-anchor:middle;pointer-events:none}
+#wp .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#wp .chips button{font:15px Arial,sans-serif;padding:11px 13px;min-height:44px;border:1px solid rgba(201,168,76,.5);background:none;color:#F5F1E8;cursor:pointer;text-align:left}
+#wp .chips button b{color:#C9A84C;margin-right:7px}#wp .chips button:hover,#wp .chips button:focus-visible{border-color:#C9A84C;background:rgba(201,168,76,.12)}#wp .chips .right{border-color:#2f8f4e;background:rgba(47,143,78,.25)}#wp .chips .wrong{border-color:#a33;background:rgba(170,51,51,.2)}
+#wp .rise{transition:y .6s,height .6s}@media(prefers-reduced-motion:reduce){#wp .rise{transition:none}}
+#wp .safe{font-family:Arial,sans-serif;font-size:14px;line-height:1.6;border:1px solid #C8102E;padding:12px 14px;margin-top:22px}
+#wp .legend{font:12px Arial,sans-serif;color:rgba(245,241,232,.75);margin-top:6px}
+</style>
+</head>
+<body>
+<!-- GSU APPLIED ELECTRICAL TROUBLESHOOTING - TRACE THE FAULT v1.0.0 - Dec 23 2026
+     The book's game (The Practical Trades Series, Book 14). Chapter 1's printed QR code points here: never rename or remove this file.
+     Every question is generated by code from the book's own rules and tables. Endless Best tier (Trifurcation Road), Ouroboros beside it.
+     Fires gsu:tool-used 'trace-the-fault' on first real use. -->
+<div class="gtop"><a href="https://www.globalsovereignuniversity.org/">&larr; Global Sovereign University</a></div>
+<section id="wp"><div class="wr">
+<p class="kick">A free game from Applied Electrical Troubleshooting</p>
+<h1>Trace the Fault</h1>
+<p class="lede">The line is down and everyone has a theory. Make it safe, work the numbers and trace the fault to the one device that is denying permission. A right answer gets production back; a wrong one earns downtime minutes. Every question is new.</p>
+<div id="lobby">
+<h2><small>The Trifurcation Road</small>Pick your level</h2>
+<div class="tiers">
+ <div class="tier on" data-t="1" tabindex="0" role="button"><b>Good</b><span>The method: lockout, live-dead-live, measuring across the load, trips, PLC lights and drive faults. No clock. Get 5 right in a row to earn the Good badge.</span></div>
+ <div class="tier" data-t="2" tabindex="0" role="button"><b>Better</b><span>Voltage and current unbalance, polarization index, motor speed, volts per hertz, DC bus, loop current and supply loading. No clock. Get 8 in a row to earn the Better badge.</span></div>
+ <div class="tier" data-t="3" tabindex="0" role="button"><b>Best &mdash; the endless road</b><span>Everything at once, plus permission-chain puzzles, against a clock that tightens as you improve. It does not stop. <span class="ouro"><img src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ab43c6865f7a71bbb4c3c7e_gsu-infinity-snake-jeweled.webp" alt="The GSU Ouroboros, the jeweled snake of endless learning"><span class="sub" id="bestline"></span></span></span></div>
+</div>
+<h2><small>Or play together</small>Pass and play, 2 to 4 players</h2>
+<p class="sub">Five rounds. Everyone gets a different question. The fewest downtime minutes wins.</p>
+<div class="pcount" id="pcount" style="margin-top:12px"><button data-p="0" class="on">Solo</button><button data-p="2">2 players</button><button data-p="3">3 players</button><button data-p="4">4 players</button></div>
+<div class="row"><button class="go" id="start">Start</button></div>
+</div>
+<div id="play" class="hide">
+ <div class="turn" id="turn"></div>
+ <div class="card"><p class="sc" id="sc" aria-live="polite"></p><p class="sub" style="margin:0">Choose the best answer.</p></div>
+ 
+ 
+ <div class="chips" id="chips"></div>
+ <div class="why hide" id="why" aria-live="polite"></div>
+ <div class="row"><button class="go hide" id="next">Next question</button><button class="go ghost" id="quit">Back to the levels</button></div>
+ <div class="hud"><span>Question <b id="count">0</b></span><span>Streak <b id="streak">0</b></span><span>Best streak <b id="hi">0</b></span><span>Downtime minutes <b id="gal">0</b></span><span class="timer hide" id="tbox">Clock <b id="clock"></b></span></div>
+ <table class="board hide" id="board"></table>
+</div>
+<div id="over" class="hide"><h2><small>Game over</small><span id="overh"></span></h2><table class="board" id="board2"></table><div class="row"><button class="go" id="again">Play again</button></div></div>
+<div class="safe"><b>Education, not permission:</b> this is a practice game. It does not replace training, OSHA rules, NFPA 70E, your facility’s procedures or a qualified person. Energized testing is planned work by qualified people, and every repair is done under lock.</div>
+<p class="fine">Built from <i>Applied Electrical Troubleshooting: A Real-World Guide for Maintenance Technicians</i> by Dr. Gene A. Constant, Book 14 of The Practical Trades Series. Downtime minutes are for scorekeeping. The game is free, needs no login, and keeps only your best streak, on your own device.<br>
+<a href="https://www.globalsovereignuniversity.org/modern-tpm-class">The free Modern TPM Class</a> &middot; <a href="https://www.globalsovereignuniversity.org/bookstore">The GSU Bookstore</a></p>
+</div></section>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=ri(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+/* a question: {q, o:[options], a:index of right answer, w:why} ; options are shuffled when dealt */
+function mk(q,right,wrong,w){return{q:q,o:[right].concat(wrong),a:0,w:w}}
+/* GOOD: the method, safety and the readings (Chapters 1 to 10). Generators vary their details so the pool does not run dry. */
+var SRC=['a control transformer fed from a different panel','a UPS supplying the PLC','a separate feed for the panel heater','the charged DC bus of a drive','a 120-volt receptacle inside the cabinet','a pneumatic cylinder still under pressure'];
+var NC=['stop pushbutton','E-stop contact','overload contact','guard switch','safety relay output'];
+var SYM=[['trips the instant it is reset','A short circuit or ground fault'],['trips after twenty minutes at full production','An overload: load, voltage or cooling'],['trips only on one phase','Single-phasing or a high-resistance connection']];
+var DRV=[['overvoltage while stopping a heavy fan','The deceleration is too fast for the load'],['undervoltage when a large compressor starts','A line sag pulling down the DC bus'],['overcurrent while accelerating','A jam, too short a ramp or a motor lead fault'],['heatsink overtemperature on hot afternoons','A clogged filter or failed cooling fan']];
+var PLC=[['the input LED is off but the sensor is actuated','Field wiring, the sensor or the input common'],['the logic is true but the output LED is off','A mode, an inhibit or the wrong output tag'],['the output LED is on but the valve does not shift','The output path: fuse, wiring, the load itself']];
+var GOOD=[
+function(){var s=pick(SRC);return mk('The main disconnect is locked open. Which of these could still keep part of the machine energized?',s[0].toUpperCase()+s.slice(1),['Nothing, the main is open','Only the motor windings','The ground rod'],'Find every source. Control power, UPS supplies, heaters, drive capacitors and stored mechanical energy can all defeat the main disconnect. (Chapter 1)')},
+function(){return mk('What are the three steps of live-dead-live?','Prove the meter live, test the circuit, prove the meter live again',['Test the circuit three times','Open, close, open the disconnect','Check hot, neutral and ground'],'The first and third steps prove the meter works, so a dead battery or blown meter fuse cannot fool you. (Chapter 1)')},
+function(){return mk('Which work belongs under lockout/tagout, not energized?','Tightening a terminal or replacing a contactor',['A planned voltage measurement by a qualified person','Reading a drive keypad','Watching the HMI'],'Testing can sometimes be energized. Repair, tightening and parts replacement are done in an electrically safe work condition. (Chapter 1)')},
+function(){return mk('A cabinet has no arc flash label. What does that mean?','Stop and involve the right people before energized work',['It is safe to proceed','It is under 50 volts','Arc flash only happens in switchgear'],'No label is a reason to slow down, not permission to proceed. (Chapter 1)')},
+function(){var d=pick(NC);return mk('Why is a '+d+' wired normally closed in the run circuit?','So a broken wire or loose terminal stops the machine',['To save wire','Because NC contacts are cheaper','So the machine restarts after a power loss'],'That is fail-safe behavior: losing the signal stops the machine instead of letting it run. (Chapter 2)')},
+function(){return mk('To learn whether a contactor coil is being fed, where do you put the meter?','Across the coil, one probe on each coil terminal',['From one coil terminal to ground','Across the main power contacts','On the motor leads'],'Measure across the load. Measuring to ground can give ghost or partial readings. (Chapter 2)')},
+function(){var v=pick(['120 volts','24 volts DC']);return mk('During a start command you read '+v+' across the coil, but the contactor does not pull in. What is the next suspect?','The coil or the contactor mechanism itself',['A permission upstream','The PLC program','The main breaker'],'Full voltage across the load means the circuit delivered the command. The device is the suspect. (Chapters 2 and 4)')},
+function(){return mk('In a series chain of closed contacts, what does a contact read across it when it is open?','Nearly full control voltage',['Near zero volts','Half the control voltage','Nothing can be read'],'A good closed contact drops almost nothing. The open one has the full voltage across it, and it is the one denying permission. (Chapter 2)')},
+function(){return mk('Why must resistance and continuity be measured only on de-energized circuits?','Live voltage can damage the meter and give false readings',['They read too slowly','Continuity needs AC','The law forbids ohmmeters'],'Treat resistance as a de-energized test: locate the suspect section live if you must, then lock out and prove the open or short. (Chapter 2)')},
+function(){return mk('A motor runs only while START is held and stops when it is released. What part of the rung do you check?','The seal-in path through the auxiliary contact',['The overload contact','The E-stop','The motor windings'],'The start button gets it running. The seal-in contact is supposed to hold it on after the button is released. (Chapter 3)')},
+function(){return mk('Several unrelated machines stopped at the same moment. What do you look for first?','A permission or supply they share',['The newest machine','The PLC with the most faults','Each machine one at a time'],'Look for the shared permission: one relay, one supply, one neutral or one feeder upstream. (Chapter 3)')},
+function(){return mk('A pilot lamp is lit. What does that prove?','That the lamp has voltage, and nothing more',['That the motor is running','That the circuit is healthy','That the contactor closed'],'Use a lamp as a clue, then prove the clue with the meter. (Chapter 4)')},
+function(){return mk('A contactor chatters only when a large compressor starts. What is the most likely cause?','Control voltage sagging during the start',['A bad contactor','A wrong timer setting','A loose motor lead'],'Chatter is often a coil voltage problem. Capture the minimum with min/max before you replace parts. (Chapters 4 and 7)')},
+function(){var s=pick(SYM);return mk('A branch breaker '+s[0]+'. What does that timing point to?',s[1],SYM.filter(function(x){return x!==s}).map(function(x){return x[1]}).concat(['A failed PLC']),'Protection operating is evidence. The timing tells you which kind of fault to look for. (Chapter 6)')},
+function(){return mk('A 2-ampere control transformer fuse keeps opening. What is the right fix?','Keep the 2-ampere fuse and find what is drawing too much',['Install a 5-ampere fuse','Jumper the fuse holder','Replace the transformer'],'A blown fuse is never a complete diagnosis by itself. Upsizing it hides the fault. (Chapters 4 and 6)')},
+function(){return mk('What is the correct check of a 480-volt motor supply?','Line-to-line on all three phases, under load if possible',['Each phase to ground','One phase to neutral','The pilot light'],'Phase-to-ground can read normal with a phase missing. The correct check for motor supply is line-to-line. (Chapter 6)')},
+function(){return mk('On a 120/240-volt high-leg Delta, what does the high leg read to neutral?','About 208 volts',['120 volts','240 volts','277 volts'],'Two phases read 120 to neutral. The high leg reads about 208. Never feed a 120-volt control transformer from it. (Chapter 6)')},
+function(){return mk('On an ungrounded Delta system, a ground detector lamp shows one phase grounded, and everything runs. What do you do?','Find and correct the fault before a second one causes a phase-to-phase fault',['Nothing, it can run forever','Reset the lamp','Ground another phase to balance it'],'The first ground fault is a warning. The second, on another phase, becomes violent. (Chapter 6)')},
+function(){return mk('Before you megger a motor on a VFD, what must you do?','Lock out and disconnect the motor leads from the drive',['Run the motor first','Set the drive to 30 hertz','Nothing, the drive is protected'],'A megger through a drive can destroy it. Isolate the motor, test, then discharge it. (Chapter 5)')},
+function(){return mk('A three-phase motor runs backward after a repair. What is the usual cause?','Two supply leads swapped, reversing the phase sequence',['A bad motor','A weak capacitor','Low voltage'],'Wrong direction is usually a wiring sequence problem. A phase rotation meter confirms it. (Chapter 5)')},
+function(){var p=pick(PLC);return mk('On a PLC, '+p[0]+'. Where do you look?',p[1],PLC.filter(function(x){return x!==p}).map(function(x){return x[1]}).concat(['The CPU firmware']),'Split field device from PLC perception. Check what the PLC sees, what it decides and what it drives. (Chapter 8)')},
+function(){return mk('Six PLC inputs went false at once. What do you suspect before the input card?','The common, fuse or 24-volt supply they share',['Six failed sensors','The program','The HMI'],'When several inputs fail together, look for what they share. (Chapter 8)')},
+function(){return mk('Is it acceptable to disable a safety input in the PLC to get a machine running?','No, never',['Yes, if production is waiting','Yes, for one shift','Yes, if a supervisor agrees'],'Testing must never become bypassing. Isolate the consequence, force deliberately and remove every force. (Chapter 8)')},
+function(){var d=pick(DRV);return mk('A drive trips on '+d[0]+'. What is the most likely cause?',d[1],DRV.filter(function(x){return x!==d}).map(function(x){return x[1]}),'Read the fault history and the context before you clear anything. The drive is protecting itself. (Chapter 9)')},
+function(){return mk('A drive keypad is dark after the disconnect is opened. May you touch the power terminals?','Not until the stated discharge time has passed and zero energy is verified',['Yes, a dark keypad means dead','Yes, if the motor has stopped','Only with one hand'],'The DC bus can stay charged long after the keypad goes dark. (Chapter 9)')},
+function(){return mk('Safe Torque Off is active on a drive. Is the drive’s input power removed?','No. STO removes torque, not input power',['Yes, completely','Only the control power','Only on 480-volt drives'],'Lock out the supply for any work on power terminals. (Chapter 9)')},
+function(){return mk('A thermal scan shows one lug of three much hotter at the same load. What does that suggest?','A loose or high-resistance connection on that phase',['Normal operation','A bad thermal camera','A low ambient temperature'],'Compare phase to phase. The comparison is the finding, not the absolute number. (Chapters 2 and 10)')},
+function(){var f=pick(['a neutral lug running warmer each month','a drive filter half clogged','a 24-volt supply reading lower each quarter']);return mk('A PM walk-through finds '+f+'. It is not failing yet. Which action fits best?','Plan the repair, or monitor with a recorded number',['Ignore it until it fails','Shut the plant down now','Replace every similar part'],'Every finding gets one of three: repair now, plan repair or monitor. (Chapter 10)')}
+];
+/* BETTER: the calculations */
+function wrongs(r,list){var s={};s[r]=1;var out=[];list.forEach(function(x){x=Math.round(x*100)/100;if(x>0&&!s[x]){s[x]=1;out.push(x)}});var k=1;while(out.length<3){var x=Math.round((r+k*(k%2?1:-1)*Math.max(1,r*.15))*100)/100;k++;if(x>0&&!s[x]){s[x]=1;out.push(x)}}return out.slice(0,3)}
+function n(x,u){return x.toLocaleString('en-US')+' '+u}
+var BETTER=[
+function(){var a=pick([460,470,475,480,485]),b=a+ri(2,12),c=b+ri(2,12);var av=(a+b+c)/3;var dev=Math.max(av-a,c-av);var p=Math.round(dev/av*1000)/10;return mk('Line-to-line voltages read '+a+', '+b+' and '+c+' volts. What is the voltage unbalance?',p+' percent',wrongs(p,[Math.round((c-a)/av*1000)/10,p*2,Math.round(dev*10)/10]).map(function(x){return x+' percent'}),'Average '+Math.round(av*10)/10+'. Largest deviation '+Math.round(dev*10)/10+' volts. '+Math.round(dev*10)/10+' ÷ '+Math.round(av*10)/10+' = '+p+' percent. (Chapter 5)')},
+function(){var a=ri(30,60),b=a+ri(-2,2),c=a+ri(8,20);var av=(a+b+c)/3;var dev=Math.max(Math.abs(av-a),Math.abs(av-b),Math.abs(c-av));var p=Math.round(dev/av*100);return mk('Phase currents read '+a+', '+b+' and '+c+' amperes. About what is the current unbalance?',p+' percent',wrongs(p,[Math.round((c-a)/av*100),p*2,Math.round(p/2)]).map(function(x){return x+' percent'}),'Average '+Math.round(av*10)/10+'. Largest deviation '+Math.round(dev*10)/10+'. Divide and you get about '+p+' percent. Check the supply and connections under load. (Chapter 5)')},
+function(){var one=pick([150,200,250,300,400,500]),r=pick([1.2,1.5,1.8,2,2.5,3,4]);var ten=Math.round(one*r);var pi=Math.round(ten/one*100)/100;var ok=pi>=2;return mk('An insulation test reads '+one+' megohms at 1 minute and '+ten+' at 10 minutes. What is the polarization index, and does it meet 2.0?','PI '+pi+': '+(ok?'meets 2.0':'below 2.0, look closer'),['PI '+Math.round(one/ten*100)/100+': '+(ok?'below 2.0, look closer':'meets 2.0'),'PI '+(ten-one)+': meets 2.0','PI '+pi+': '+(ok?'below 2.0, look closer':'meets 2.0')],'PI = 10-minute reading ÷ 1-minute reading = '+ten+' ÷ '+one+' = '+pi+'. IEEE 43 recommends 2.0 for most insulation. (Chapter 5)')},
+function(){var p=pick([2,4,6,8]),f=pick([30,40,45,50,60,70]);var s=120*f/p;return mk('A '+p+'-pole motor runs from a drive at '+f+' hertz. What is its synchronous speed?',n(s,'rpm'),wrongs(s,[120*f/(p/2),60*f/p*4,s+300]).map(function(x){return n(x,'rpm')}),'Synchronous speed = 120 × frequency ÷ poles = 120 × '+f+' ÷ '+p+' = '+s+' rpm. (Chapter 9)')},
+function(){var V=pick([230,460]),f=pick([15,20,30,40,45,50]);var o=Math.round(V/60*f);return mk('A '+V+'-volt, 60-hertz motor runs on a drive at '+f+' hertz with constant volts per hertz. About what voltage should the drive put out?',n(o,'volts'),wrongs(o,[V,V/2===o?V*0.75:V/2,o+40]).map(function(x){return n(Math.round(x),'volts')}),V+' ÷ 60 = '+Math.round(V/60*100)/100+' volts per hertz, × '+f+' = about '+o+' volts. The drive is doing its job. (Chapter 9)')},
+function(){var L=pick([208,240,400,480,600]);var lo=Math.round(L*1.35),hi=Math.round(L*1.41);return mk('A drive with a simple diode rectifier is fed '+L+' volts. About what should its DC bus read?','About '+lo+' to '+hi+' volts DC',['About '+L+' volts DC','About '+Math.round(L/2)+' volts DC','About '+Math.round(L*2)+' volts DC'],'The bus sits at about 1.35 to 1.41 times the line-to-line voltage: '+L+' × 1.35 = '+lo+', × 1.41 = '+hi+'. (Chapter 9)')},
+function(){var hz=pick([50,60]),t=pick([1,2,3,4]),t2=t*pick([2,3,4]);var r1=Math.round(hz/t*10)/10,r2=Math.round(hz/t2*10)/10;return mk('A drive decelerates from '+hz+' hertz to zero in '+t+' seconds and trips on overvoltage. The time is changed to '+t2+' seconds. What is the new deceleration rate?',r2+' hertz per second',wrongs(r2,[r1,r1*2,r2*2]).map(function(x){return x+' hertz per second'}),hz+' ÷ '+t2+' = '+r2+' hertz per second, down from '+r1+'. The drive has more time to handle the returned energy. (Chapter 9)')},
+function(){var R=pick([240,360,480,600,960,1200]);var V=pick([12,24]);var ma=Math.round(V/R*1000);return mk('A '+V+'-volt DC relay coil measures '+R+' ohms. How much current does it draw?',n(ma,'milliamperes'),wrongs(ma,[ma*2,Math.round(R/V),ma/2]).map(function(x){return n(Math.round(x),'milliamperes')}),'I = V ÷ R = '+V+' ÷ '+R+' = '+(ma/1000)+' ampere, or '+ma+' milliamperes. (Chapter 2)')},
+function(){var va=pick([100,150,250,350,500]),v=pick([120,24]);var a=Math.round(va/v*100)/100;return mk('A control transformer is rated '+va+' volt-amperes with a '+v+'-volt secondary. What is the most current the secondary can supply?',n(a,'amperes'),wrongs(a,[va/480,a*2,Math.round(va/v)]).map(function(x){return n(x,'amperes')}),va+' ÷ '+v+' = '+a+' amperes. (Chapter 4)')},
+function(){var plc=pick([0.8,1,1.2,1.5]),ns=pick([10,16,20,24]),ma=pick([25,35,50]),nv=pick([4,6,8]),va=pick([0.15,0.2,0.25]),cap=pick([5,10]);var tot=Math.round((plc+ns*ma/1000+nv*va)*100)/100;var p=Math.round(tot/cap*100);return mk('A '+cap+'-ampere, 24-volt supply feeds a PLC at '+plc+' A, '+ns+' sensors at '+ma+' mA each and '+nv+' valves at '+va+' A each. How loaded is it?',p+' percent ('+tot+' A)',wrongs(p,[Math.round(p*0.7),p+20,Math.round(p*1.4)]).map(function(x){return x+' percent'}),plc+' + '+Math.round(ns*ma)/1000+' + '+Math.round(nv*va*100)/100+' = '+tot+' amperes, which is '+p+' percent of '+cap+'. (Chapter 8)')},
+function(){var span=pick([100,150,200,250,300]),mA=pick([6,8,10,12,14,16,18]);var v=Math.round((mA-4)/16*span*10)/10;return mk('A 0-to-'+span+' psi transmitter sends 4 to 20 milliamperes. It reads '+mA+' mA. What is the pressure?',n(v,'psi'),wrongs(v,[mA/20*span,(mA/16)*span,v+span/8]).map(function(x){return n(Math.round(x*10)/10,'psi')}),'('+mA+' − 4) ÷ 16 = '+Math.round((mA-4)/16*1000)/1000+', × '+span+' = '+v+' psi. (Chapter 8)')},
+function(){var ft=pick([100,150,200,250]),a=pick([0.25,0.4,0.5]);var r=Math.round(ft*2*7.95/1000*100)/100;var d=Math.round(r*a*100)/100;var v=Math.round((24-d)*10)/10;return mk('A 24-volt sensor is '+ft+' feet from its supply on 18 AWG stranded copper (7.95 ohms per 1,000 feet) and draws '+a+' ampere. About what voltage reaches it?',n(v,'volts'),wrongs(v,[24-d/2,24,24-2*d]).map(function(x){return n(Math.round(x*10)/10,'volts')}),'Round trip '+(ft*2)+' feet = '+r+' ohms. '+r+' × '+a+' = '+d+' volts lost. 24 − '+d+' = about '+v+' volts. (Chapter 2)')}
+];
+/* SPLIT: half-splitting puzzles in a control circuit, used on the endless road (Chapters 1, 2, 3) */
+var DEV=['E-stop','guard switch','overload contact','stop button','pressure switch','level switch','door interlock','safety relay','limit switch','selector switch','temperature switch','flow switch'];
+var SPLIT=[
+function(){var N=ri(6,10);var d=shuffle(DEV).slice(0,N);var f=ri(0,N-1);var lines=d.map(function(x,i){return (i+1)+'. '+x+': '+(i===f?ri(117,120)+' V':(ri(0,3)/10)+' V')}).join('; ');return mk('A 120-volt control rung will not energize. Voltage across each series device during the command: '+lines+'. Which device is open?','The '+d[f],shuffle(d.filter(function(x,i){return i!==f})).slice(0,3).map(function(x){return 'The '+x}),'Closed contacts read near zero. The '+d[f]+' has nearly full control voltage across it, so it is the open permission. Now prove why: actuator, mounting or contact. (Chapters 2 and 3)')},
+function(){var N=ri(8,16);var lo=ri(1,N-3),hi=ri(lo+2,N);var m=Math.floor((lo+hi)/2);var u={};var w=shuffle([lo,hi,lo+1,hi-1,m+2,m-1,1,N].filter(function(x){return x!==m&&x>=1&&x<=N})).filter(function(x){if(u[x])return false;u[x]=1;return true}).slice(0,3);return mk('A rung has '+N+' series devices. Control voltage is present after device '+lo+' and missing after device '+hi+'. Where do you test next?','After device '+m,w.map(function(x){return 'After device '+x}),'Test in the middle of what is left. Each test cuts the search in half. (Chapter 1)')},
+function(){var k=pick([3,4,5,6]);var n=Math.pow(2,k);return mk('A permission chain has '+n+' terminals in series. How many measurements does half-splitting need, at most, to find one open?',k+' measurements',[n+' measurements',(n/2)+' measurements',(k+3)+' measurements'],n+' halves '+k+' times to reach 1. (Chapter 1)')},
+function(){var s=pick([['the coil reads 0 volts during START','Upstream, in the permission chain'],['the coil reads full voltage during START but does not pull in','At the coil or contactor itself'],['the coil pulls in but the motor does not turn','In the power path: contacts, overload heaters, leads or the motor']]);return mk('A conveyor will not run, and '+s[0]+'. Which half holds the fault?',s[1],['In the PLC program','At the main service','Nowhere, it is intermittent'].concat(['Upstream, in the permission chain','At the coil or contactor itself','In the power path: contacts, overload heaters, leads or the motor'].filter(function(x){return x!==s[1]})).slice(1,4),'One decisive measurement across the load tells you which side of the coil to search. (Chapters 2 and 3)')}
+];
+
+var tier=1,players=0,count=0,streak=0,hi=0,risk=0,lock=true,timer=null,tleft=0,tmax=0,fired=false,cur=null,last='',names=[],scores=[],turnIx=0,round=1,ROUNDS=5;
+function fire(){if(fired)return;fired=true;try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'trace-the-fault'}}))}catch(e){}}
+function make(){var c,g=0,pool=tier===1?GOOD:tier===2?BETTER:GOOD.concat(BETTER,BETTER,SPLIT,SPLIT,SPLIT);do{c=pick(pool)();}while(c.q===last&&g++<12);last=c.q;var right=c.o[0];c.o=shuffle(c.o);c.a=c.o.indexOf(right);return c}
+function sel(box,cls,d){Array.prototype.forEach.call(box.querySelectorAll(cls),function(x){x.classList.remove('on')});d.classList.add('on')}
+$('pcount').onclick=function(e){var b=e.target.closest('button');if(b){sel(this,'button',b);players=+b.dataset.p}};
+var tw=document.querySelector('#wp .tiers');function pt(e){var d=e.target.closest('.tier');if(d){sel(tw,'.tier',d);tier=+d.dataset.t}}
+tw.onclick=pt;tw.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pt(e)}};
+var KEY='aet-ttf-best';function bl(){var b=store(KEY);if(b)$('bestline').textContent='Your best run: '+b}bl();
+$('start').onclick=function(){fire();count=streak=hi=risk=0;round=1;turnIx=0;$('streak').textContent=$('hi').textContent=$('gal').textContent=0;
+ ['lobby','over'].forEach(function(i){$(i).classList.add('hide')});$('play').classList.remove('hide');$('tbox').classList.toggle('hide',tier!==3);
+ names=[];scores=[];for(var i=0;i<players;i++){names.push('Player '+(i+1));scores.push(0)}$('board').classList.toggle('hide',!players);if(players)board($('board'));deal()};
+$('quit').onclick=function(){clearInterval(timer);$('play').classList.add('hide');$('lobby').classList.remove('hide');bl()};
+$('again').onclick=function(){$('over').classList.add('hide');$('lobby').classList.remove('hide')};
+function board(t){var b=Math.min.apply(null,scores);t.innerHTML=names.map(function(n,i){return '<tr'+(scores[i]===b?' class="lead"':'')+'><td>'+n+'</td><td>'+scores[i]+' downtime minutes</td></tr>'}).join('')}
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function deal(){clearInterval(timer);cur=make();lock=false;$('sc').textContent=cur.q;$('why').classList.add('hide');$('next').classList.add('hide');
+ $('chips').innerHTML=cur.o.map(function(o,i){return '<button data-v="'+i+'"><b>'+'ABCD'.charAt(i)+'</b>'+esc(o)+'</button>'}).join('');
+ $('count').textContent=++count;$('turn').textContent=players?('Round '+round+' of '+ROUNDS+' — '+names[turnIx]):'';
+ if(tier===3){tmax=tleft=Math.max(10,28-Math.floor(streak/3));$('clock').textContent=tleft;$('clock').classList.remove('low');
+  timer=setInterval(function(){tleft--;$('clock').textContent=tleft;if(tleft<=5)$('clock').classList.add('low');if(tleft<=0)choose(null)},1000)}}
+function choose(k){if(lock)return;lock=true;clearInterval(timer);k=k===null?null:+k;var ok=k===cur.a,lost=ok?0:10;risk+=lost;$('gal').textContent=risk;
+ Array.prototype.forEach.call($('chips').querySelectorAll('button'),function(b){b.disabled=true;if(+b.dataset.v===cur.a)b.classList.add('right');else if(+b.dataset.v===k)b.classList.add('wrong')});
+ var m=ok?'Right. ':(k!==null?'Not that one. The right answer: '+cur.o[cur.a]+'. ':'Out of time. The right answer: '+cur.o[cur.a]+'. '),bd='';
+ if(players){scores[turnIx]+=lost;board($('board'))}
+ if(ok){streak++;hi=Math.max(hi,streak)}else streak=0;$('streak').textContent=streak;$('hi').textContent=hi;
+ if(!players){if(tier===3&&hi>+(store(KEY)||0))store(KEY,hi);if(ok&&tier===1&&streak===5)bd='You have earned the GOOD badge: you know the method. Try Better.';if(ok&&tier===2&&streak===8)bd='You have earned the BETTER badge: you can work the numbers. The endless road is waiting.';if(ok&&tier===3&&streak%10===0)bd='Ten more in a row. The road goes on, and the Ouroboros keeps count.'}
+ $('why').innerHTML='<b>'+m+'</b>'+esc(cur.w)+(bd?'<br><b>'+bd+'</b>':'');$('why').classList.remove('hide');$('next').classList.remove('hide');$('next').focus({preventScroll:true});$('why').scrollIntoView({block:'nearest'})}
+$('chips').onclick=function(e){var b=e.target.closest('[data-v]');if(b)choose(b.dataset.v)};
+$('next').onclick=function(){if(players){turnIx++;if(turnIx>=players){turnIx=0;round++}if(round>ROUNDS){var b=Math.min.apply(null,scores),w=names.filter(function(n,i){return scores[i]===b});$('overh').textContent=(w.length>1?w.join(' and ')+' tie':w[0]+' wins')+' with the fewest downtime minutes: '+b;board($('board2'));$('play').classList.add('hide');$('over').classList.remove('hide');return}}deal();$('sc').scrollIntoView({block:'nearest'})};
+window.__aet={make:function(){return make()},GOOD:GOOD,BETTER:BETTER,SPLIT:SPLIT};
+})();
+</script>
+
+<script src="/return-bar.js" defer></script>
+<script src="/gsu-footer.js" defer></script>
+</body>
+</html>
