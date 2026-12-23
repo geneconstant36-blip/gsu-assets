@@ -1,4 +1,4 @@
-/* gsuadsaccountsetup 1.5.29 (rail-and-lab 1.0.2) = 1.5.26 (Dec 22 2026: rail-and-lab 1.0.1) = 1.5.25 (Dec 22 2026, Claude) = 1.5.24 + GSU RAIL AND LAB LOADER at the bottom (book rail on reading pages, Change Order Lab and Night Class bands; the Chancellor, 6:51 pm). Loaded from here because the site is at its 15-script limit. Rollback: 1.5.24. */
+/* gsuadsaccountsetup 1.5.31 (rail-and-lab 1.0.2) = 1.5.26 (Dec 22 2026: rail-and-lab 1.0.1) = 1.5.25 (Dec 22 2026, Claude) = 1.5.24 + GSU RAIL AND LAB LOADER at the bottom (book rail on reading pages, Change Order Lab and Night Class bands; the Chancellor, 6:51 pm). Loaded from here because the site is at its 15-script limit. Rollback: 1.5.24. */
 /* gsuadsaccountsetup 1.5.22 (Dec 11 2026, book chat) = 1.5.21 + GSU RABBIT TOUR LINKS 1.0.0 at the bottom (Talk Without Towers and Offline GSU on the Take the Campus Tour menu; the Chancellor, 12:43 pm: 'add both rabbits to the tour'). Rollback: 1.5.21. */
 /* gsuadsaccountsetup 1.5.21 (Dec 11 2026, book chat) = 1.5.20 + GSU TOUR BALANCE 1.0.0 at the bottom (Campus Tour menu columns 20/20/20/rest; the Chancellor, 11:54 am). Folded in here because the footer block cannot be rewritten from this chat; the standalone copy is js/gsu-tour-balance-1.0.0.js. Rollback: 1.5.20. */
 /* gsuadsaccountsetup 1.5.20 (Dec 10 2026) = 1.5.19 + GSU AI VISIT COUNT 1.0.0 at the bottom. */
@@ -757,4 +757,4 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var n=0,t=setInterval(function(){if(add()||++n>60)clearInterval(t);},250);
 })();
 
-;(function(){try{if(window.top!==window.self||document.querySelector('script[src*="gsu-rail-and-lab"]'))return;var s=document.createElement('script');s.src='https://read.globalsovereignuniversity.org/js/gsu-rail-and-lab-1.0.4.js';s.integrity='sha384-mJRl1x1dq0yysr9kN5u5vaiFB6to4jf2pPGBoBLdAtB5Nvy478tQ9TL/LIlMxAhS';s.crossOrigin='anonymous';s.defer=true;document.head.appendChild(s)}catch(e){}})();
+;(function(){try{if(window.top!==window.self||document.querySelector('script[src*="gsu-rail-and-lab"]'))return;var s=document.createElement('script');s.src='https://read.globalsovereignuniversity.org/js/gsu-rail-and-lab-1.0.6.js';s.integrity='sha384-30fAXbXmk+X3TTFNH7obCtFqVINVobM3Q3RGPF3CRj4GX+xRJCo8OKmA9KlxGmm1';s.crossOrigin='anonymous';s.defer=true;document.head.appendChild(s)}catch(e){}})();
