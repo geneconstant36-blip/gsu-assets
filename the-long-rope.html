@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Long Rope: a Free Two-Player Learning Game | GSU</title>
+<meta name="description" content="Two learners, one rope. Every right answer pulls it your way. Play on two screens with a code, on one screen, or against GENO. Free, no sign-up.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/the-long-rope.html">
+<!-- GSU The Long Rope v1.0.0, Dec 23 2026: live two-player game (Cloudflare Worker gsu-live). Fires gsu:tool-used "the-long-rope" -->
+<link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/img/gsu-icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap">
+<meta property="og:title" content="The Long Rope: two learners, one rope"><meta property="og:description" content="Two learners, one rope. Every right answer pulls it your way. Play on two screens with a code, on one screen, or against GENO. Free, no sign-up.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://read.globalsovereignuniversity.org/the-long-rope.html"><meta property="og:image" content="https://read.globalsovereignuniversity.org/img/the-long-rope-share-1200x630.jpg"><meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18179257989"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-18179257989');
+document.addEventListener('gsu:tool-used',function(e){if(window.__gsuTU)return;window.__gsuTU=1;try{gtag('event','conversion',{send_to:'AW-18179257989/GvyZCKqGyLcdEIXtxdxD'})}catch(x){}});</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#F5F1E8;font:19px/1.55 Verdana,Arial,sans-serif}
+.w{max-width:1080px;margin:0 auto;padding:22px 16px 50px}h1,h2,h3{font-family:Oswald,'Arial Narrow',Impact,sans-serif;font-weight:500;line-height:1.15;margin:0;color:#FFF5B8}
+h1{font-size:48px}h2{font-size:31px;margin:34px 0 10px}p{margin:0 0 14px;max-width:68ch}a{color:#E2BA3D}
+button,.btn,select,input{font:600 18px/1.3 Verdana,Arial,sans-serif;min-height:48px;padding:10px 18px;border-radius:9px;border:2px solid #C9A84C;background:#000;color:#F5F1E8}button{cursor:pointer}
+button[aria-pressed=true],button.gold,a.gold{background:#C9A84C;color:#000}button:disabled{opacity:.55;cursor:default}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}.box{border:2px solid #C9A84C;border-radius:14px;padding:18px 20px;margin:16px 0}
+a.gold{display:inline-block;font-weight:700;padding:12px 18px;border-radius:9px;text-decoration:none;margin:0 10px 8px 0}
+.inf{display:flex;gap:16px;align-items:center;margin:26px 0}.inf img{width:92px;height:auto;border-radius:50%}.hide{display:none!important}
+#stage{position:relative}canvas{display:block;width:100%;border:2px solid #6b5a2a;border-radius:14px}
+.sides{display:grid;grid-template-columns:1fr;gap:16px;margin:14px 0}.sides.two{grid-template-columns:1fr 1fr}
+.side{border:2px solid #C9A84C;border-radius:14px;padding:16px 18px;background:#000}.side.r{border-color:#3FC1B0}.side h3{font-size:22px;color:#FFD97A}.side.r h3{color:#7FE3D6}
+.q{font-size:26px;line-height:1.35;margin:8px 0 12px;min-height:70px}.op{display:grid;grid-template-columns:1fr 1fr;gap:10px}.op button{font-size:20px;min-height:58px}.op button.y{background:#2f8f4e;border-color:#8BE0A4;color:#fff}.op button.x{background:#5a1f1f;border-color:#E58A8A}
+.op kbd{font:600 16px Verdana;color:#cfc7b0;margin-right:8px}.fb{min-height:54px;margin:10px 0 0;font-size:18px}
+#code{font:600 64px/1 Oswald,Impact,sans-serif;letter-spacing:.18em;color:#FFF5B8;margin:8px 0}#cin{text-transform:uppercase;width:170px;font-size:26px;letter-spacing:.15em}
+#score{font-size:20px}#win h2{margin:0 0 8px;font-size:36px}
+@media(max-width:700px){h1{font-size:37px}.w{padding:16px 12px 40px}.sides.two{grid-template-columns:1fr}.q{font-size:22px;min-height:58px}.side{padding:12px 13px}.bar button{padding:9px 12px;font-size:17px}#code{font-size:52px}}
+</style></head><body><main class="w">
+<h1>The Long Rope</h1>
+<p>Two learners. One rope. Every right answer pulls it your way. Get the gold flag to your side to win the pull.</p>
+<div id="setup">
+<h2 style="margin-top:14px">1. How will you play?</h2><div class="bar" id="mode" role="group" aria-label="How to play"><button data-m="live" class="hide">Two people, two screens</button><button data-m="one" aria-pressed="false">Two people, this screen</button><button data-m="geno" aria-pressed="true">Pull against GENO</button></div>
+<h2>2. What will you practice?</h2><div class="bar" id="subj" role="group" aria-label="Practice"><button data-s="math" aria-pressed="true">Numbers</button><button data-s="words" aria-pressed="false">Words</button></div>
+<h2>3. How hard?</h2><div class="bar" id="lev" role="group" aria-label="Level"><button data-l="0" aria-pressed="true">Good</button><button data-l="1" aria-pressed="false">Better</button><button data-l="2" aria-pressed="false">Best</button></div>
+<div id="livebox" class="box hide"><p><b>Start a rope</b> and tell your partner the four letters. Or type the letters your partner gave you.</p><div class="bar"><button class="gold" id="mk">Start a rope</button><label>Letters <input id="cin" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button id="jn">Join</button></div><p id="lmsg" role="status" aria-live="polite" style="margin:0"></p><p id="lk" class="hide"><button id="cp">Copy the link for my partner</button></p></div>
+<p><button class="gold" id="start" style="font-size:22px;padding:14px 30px">Start pulling</button></p></div>
+<div id="game" class="hide"><div class="bar"><span id="score"></span><button id="hear">Read it to me</button><button id="stop">Stop and change the game</button></div>
+<div id="stage"><canvas id="cv" role="img" aria-label="Two crews pulling one rope"></canvas></div>
+<div id="win" class="box hide" role="status" aria-live="polite"></div>
+<div class="sides" id="sides"></div></div>
+<div class="inf"><img src="/img/ouroboros-ring.jpg" alt="The Ouroboros, a snake in an endless ring" width="92" height="95"><p style="margin:0"><b>This rope has no last question.</b> The number questions are made new every time, and a word you miss comes back for another try.</p></div>
+<h2>How to play</h2><p>Tap the right answer. You take one step back and pull the flag with you. A wrong answer costs you two seconds, and you see the right one. First to ten steps wins the pull.</p>
+<p>On two screens, only a person with your four letters can join. There is no chat, no names are asked for, and nothing is saved. Playing with somebody you know is best. Younger learners: ask a parent first.</p>
+<p><a class="gold" href="/my-week.html">See My Week</a><a class="gold" href="/guide-for-a-day.html">Play Guide for a Day</a></p>
+<script>
+(function(){'use strict';var $=function(i){return document.getElementById(i)},API='https://gsu-live.geneconstant36.workers.dev',WIN=10;
+if(/^(localhost|127)/.test(location.hostname)&&/live=1/.test(location.search))API='http://localhost:8799';
+var ri=function(a,b){return a+Math.floor(Math.random()*(b-a+1))},pick=function(a){return a[ri(0,a.length-1)]},gcd=function(a,b){return b?gcd(b,a%b):a};
+function fr(n,d){var g=gcd(Math.abs(n),d);n/=g;d/=g;if(d===1)return''+n;var w=Math.floor(n/d),r=n%d;return(w?w+' ':'')+r+'/'+d}
+function money(c){return'$'+(c/100).toFixed(2)}
+/* number questions: [text, right answer, wrong answers], made new each time */
+var MATH=[[
+ function(){var a=ri(12,79),b=ri(11,99-a>11?99-a:11);return[a+' + '+b,a+b,[a+b+10,a+b-10,a+b+1,a+b-1]]},
+ function(){var b=ri(11,59),a=b+ri(6,40);return[a+' − '+b,a-b,[a-b+10,a-b+1,a-b-1,a-b+2]]},
+ function(){var a=ri(2,10),b=ri(2,10);return[a+' × '+b,a*b,[a*b+a,a*b-a,a*b+b,a*b+1,a+b]]},
+ function(){var h=ri(1,11);return['It is '+h+':00. What time is it in 45 minutes?',h+':45',[h+':15',h+':30',(h%12+1)+':45',(h%12+1)+':00']]},
+ function(){var q=ri(1,7),d=ri(1,9);return[q+' quarters and '+d+' dimes make how much?',money(q*25+d*10),[money(q*25+d*5),money(q*10+d*25===q*25+d*10?q*25+d*10+15:q*10+d*25),money(q*25+d*10+10),money(q*25+d*10+25)]]}
+],[
+ function(){var a=ri(6,12),b=ri(6,12);return[a+' × '+b,a*b,[a*b+a,a*b-a,a*b+b,a*b-b,a*b+10]]},
+ function(){var a=ri(3,12),b=ri(3,12);return[a*b+' ÷ '+a,b,[b+1,b-1,b+2,a===b?b+3:a]]},
+ function(){var d=pick([3,4,5,8]),n=ri(1,d-1),k=ri(2,9);return[n+'/'+d+' of '+d*k,n*k,[k,n*k+k,n*k+n,Math.max(1,n*k-1),d*k-n]]},
+ function(){var p=pick([10,20,25,50]),b=ri(1,12)*20;return[p+'% of '+b,b*p/100,[b*p/100+5,b*p/100*2,b/20===b*p/100?b/20+3:b/20,b*p/100+10]]},
+ function(){var a=ri(105,995),b=ri(105,995);return[money(a)+' + '+money(b),money(a+b),[money(a+b+100),money(a+b-10),money(a+b+10),money(a+b-100)]]},
+ function(){var f=ri(2,9),i=ri(1,11);return[f+' feet '+i+' inches is how many inches?',f*12+i,[f*10+i,f*12-i,f*12+i+12,f+i]]}
+],[
+ function(){var d=pick([8,16]),a=ri(1,d-1),b=pick([2,4]),c=ri(1,b-1),n=a+c*d/b;return[fr(a,d)+' inch + '+fr(c,b)+' inch',fr(n,d)+' in',[fr(n+1,d)+' in',fr(a+c,d+b)+' in',fr(n+d/8,d)+' in',fr(Math.max(1,n-1),d)+' in',fr(n+d/4,d)+' in']]},
+ function(){var a=ri(3,15),b=ri(a+1,24);return[a+' − '+b,'−'+(b-a),[b-a,'−'+(b+a),'−'+(b-a+1),b+a]]},
+ function(){var a=ri(2,12),b=ri(2,9),c=ri(2,9);return[a+' + '+b+' × '+c,a+b*c,[(a+b)*c,a+b+c,a*b+c,a+b*c+b]]},
+ function(){var w=ri(6,15),l=ri(w+1,20);return['A room is '+w+' feet by '+l+' feet. How many square feet?',w*l,[2*(w+l),w+l,w*l+w,w*l-l]]},
+ function(){var p=pick([15,30,35,40,60,75]),b=ri(2,12)*20;return[p+'% of '+b,b*p/100,[b*(p+5)/100,b*(p-5)/100,b*(p+10)/100,b*p/100+1]]},
+ function(){var h=ri(2,8),m=ri(35,68);return['You drive '+h*m+' miles in '+h+' hours. How many miles an hour?',m,[m+5,m-5,m+h,m+10]]},
+ function(){var x=ri(2,15),a=ri(2,9),b=ri(1,20);return[a+'x + '+b+' = '+(a*x+b)+'. What is x?',x,[x+1,x-1,x+b,x+2]]}
+]];
+var WORDS=['ancient|very old;brave|not afraid to do a hard thing;calm|quiet and at peace;damage|harm that makes a thing worse;eager|wanting very much to begin;fragile|easy to break;gather|bring together;harsh|rough and unkind;ignore|pay no attention to;journey|a long trip;labor|hard work;mend|fix something torn;narrow|not wide;observe|watch closely;plead|beg;quarrel|an angry argument;rapid|very fast;scarce|hard to find, not enough;tidy|neat and clean;unite|join as one;vacant|empty, with no one in it;weary|very tired;annual|once a year;border|the edge of a place;crop|plants a farmer grows;debt|money you owe;error|a mistake;flexible|able to bend;grateful|thankful;hollow|empty inside;include|make part of a group;loyal|faithful to a friend;moist|a little wet;nephew|the son of your brother or sister;option|a choice;purchase|buy;repair|make it work again;shallow|not deep;steep|rising sharply;tremble|shake from fear or cold;value|what a thing is worth',
+'accurate|correct in every detail;benefit|a good result or help;consequence|what happens because of an action;decline|say no, or go down;essential|needed, cannot do without;frequent|happening often;genuine|real, not fake;hesitate|stop before acting, unsure;identical|exactly the same;justify|give a good reason for;keen|sharp or very interested;lenient|not strict;maintain|keep in good condition;negotiate|talk to reach a deal;obstacle|something in the way;persuade|talk someone into it;qualify|meet the needed standard;reluctant|not wanting to;sufficient|enough;temporary|lasting a short time;urgent|needing action right now;verify|check that it is true;abundant|more than enough;brief|short in time;caution|care to avoid danger;deposit|money paid first;estimate|a careful guess of the amount;fatigue|great tiredness;gradual|little by little;hazard|a danger;inspect|look over carefully;lease|a contract to rent;minor|small, not serious;neutral|not on either side;overdue|past the time it should be done;permit|written permission;refund|money given back;symptom|a sign of an illness;tenant|a person who rents;unanimous|agreed to by everyone;witness|a person who saw it happen',
+'ambiguous|having more than one meaning;bias|a leaning to one side before the facts;candid|honest and direct;diligent|careful and hard-working;eloquent|speaking with grace and power;feasible|possible to do;gratuity|a tip for service;hypothesis|an idea to be tested;impartial|treating both sides the same;jeopardy|danger of loss or harm;liability|legal responsibility for a debt or harm;meticulous|careful about tiny details;notorious|famous for something bad;obsolete|no longer used, out of date;plausible|seems likely to be true;redundant|repeated when not needed;skeptical|slow to believe without proof;tangible|able to be touched;unprecedented|never having happened before;versatile|able to do many different things;warranty|a written promise to fix or replace;amend|change to improve, as a law;breach|breaking of a promise or contract;coherent|clear and easy to follow;deduct|take away from a total;equity|the part you own after the debt;fluctuate|go up and down;grievance|a formal complaint;inevitable|sure to happen;lucrative|making a lot of money;mitigate|make less severe;novice|a beginner;prudent|wise about the future;resilient|able to recover quickly;solvent|able to pay what you owe;tedious|long, slow and boring;ubiquitous|found everywhere;valid|sound and accepted, as an ID or a reason;waive|give up a right;arbitrary|based on whim, not on reason'].map(function(s){return s.split(';').map(function(x){return x.split('|')})});
+function mix(a){for(var i=a.length;i>1;){var j=Math.floor(Math.random()*i--),t=a[i];a[i]=a[j];a[j]=t}return a}
+function make(sub,lv,st){var q,a,w,key='';if(sub==='words'){var L=WORDS[lv],it;if(st&&st.miss.length&&Math.random()<.35)it=L[st.miss.shift()];else{do it=pick(L);while(st&&st.seen.indexOf(it[0])>=0)}if(st){st.seen.push(it[0]);if(st.seen.length>18)st.seen.shift()}key=L.indexOf(it);
+  if(Math.random()<.65){q='What does “'+it[0]+'” mean?';a=it[1];w=mix(L.filter(function(x){return x!==it})).slice(0,3).map(function(x){return x[1]})}else{q='Which word means “'+it[1]+'”?';a=it[0];w=mix(L.filter(function(x){return x!==it})).slice(0,3).map(function(x){return x[0]})}}
+ else{var r;do{r=pick(MATH[lv])()}while(st&&st.lastq===r[0]);if(st)st.lastq=r[0];q=r[0];a=''+r[1];w=[];mix(r[2]).forEach(function(x){x=''+x;if(x!==a&&w.indexOf(x)<0&&w.length<3)w.push(x)});var k=2;while(w.length<3){var z=''+(parseFloat(a)+k++);if(z!==a&&w.indexOf(z)<0)w.push(z)}if(/^[^=]*[\d%]$/.test(q)&&!/\?$/.test(q))q+=' = ?'}
+ return{q:q,a:a,o:mix(w.concat(a)),key:key}}
+/* picture */
+var cv=$('cv'),cx=cv.getContext('2d'),W=0,CH=0,flag=0,pos=0,tug=[0,0],hop=0,T=0,run=false,calmM=matchMedia('(prefers-reduced-motion:reduce)').matches,geno=new Image;geno.src='/img/geno-full-240.webp';
+function size(){W=$('stage').clientWidth;CH=Math.max(190,Math.min(330,W*.33));var d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=CH*d;cv.style.height=CH+'px';cx.setTransform(d,0,0,d,0,0)}
+var stars=Array.from({length:60},function(){return[Math.random(),Math.random()*.55,Math.random()*1.4+.4]});
+function person(x,y,h,c,dir,lean,ph,hat){var s=h/100;cx.save();cx.translate(x,y);cx.scale(dir*s,s);cx.rotate(-lean);cx.lineCap='round';cx.lineJoin='round';
+ cx.strokeStyle='#1d2b4a';cx.lineWidth=13;var k=Math.sin(ph)*5;cx.beginPath();cx.moveTo(-4,-42);cx.lineTo(-20+k,-20);cx.lineTo(-12+k,0);cx.moveTo(4,-42);cx.lineTo(18-k,-22);cx.lineTo(30-k,0);cx.stroke();
+ cx.strokeStyle='#5b3a1e';cx.lineWidth=10;cx.beginPath();cx.moveTo(-12+k,1);cx.lineTo(-3+k,1);cx.moveTo(30-k,1);cx.lineTo(39-k,1);cx.stroke();
+ cx.fillStyle=c;cx.beginPath();cx.roundRect(-17,-82,34,44,12);cx.fill();cx.strokeStyle=c;cx.lineWidth=11;cx.beginPath();cx.moveTo(4,-72);cx.lineTo(26,-56);cx.lineTo(44,-58);cx.stroke();
+ cx.fillStyle=hat[1];cx.beginPath();cx.arc(46,-58,7,0,7);cx.fill();cx.beginPath();cx.arc(2,-98,16,0,7);cx.fill();cx.fillStyle=hat[0];cx.beginPath();cx.arc(2,-101,17,Math.PI,0);cx.fill();cx.fillRect(2,-104,24,6);cx.fillStyle='#111';cx.beginPath();cx.arc(10,-97,2.2,0,7);cx.fill();cx.restore()}
+function draw(t){if(!run)return;requestAnimationFrame(draw);T=t/1000;flag+=(pos-flag)*.09;tug[0]*=.93;tug[1]*=.93;var g=CH*.8,mid=W/2,step=W*.021,fx=mid+flag*step;
+ var sk=cx.createLinearGradient(0,0,0,g);sk.addColorStop(0,'#050b1f');sk.addColorStop(1,'#27406e');cx.fillStyle=sk;cx.fillRect(0,0,W,CH);
+ stars.forEach(function(s){cx.globalAlpha=calmM?.8:.5+.5*Math.sin(T*1.5+s[0]*40);cx.fillStyle='#fff';cx.fillRect(s[0]*W,s[1]*CH,s[2],s[2])});cx.globalAlpha=1;
+ cx.fillStyle='#F6E7B4';cx.beginPath();cx.arc(W*.86,CH*.16,CH*.07,0,7);cx.fill();
+ cx.fillStyle='#13233f';cx.beginPath();cx.moveTo(0,g);for(var i=0;i<=8;i++)cx.lineTo(W*i/8,g-CH*(.12+.1*Math.abs(Math.sin(i*1.9))));cx.lineTo(W,g);cx.fill();
+ cx.fillStyle='#23512f';cx.fillRect(0,g,W,CH-g);var mw=W*.15;cx.fillStyle='#4a321c';cx.beginPath();cx.ellipse(mid,g+CH*.07,mw,CH*.075,0,0,7);cx.fill();cx.fillStyle='#6b4a2a';cx.beginPath();cx.ellipse(mid-mw*.2,g+CH*.055,mw*.5,CH*.026,0,0,7);cx.fill();
+ [-1,1].forEach(function(d){cx.fillStyle=d<0?'#C9A84C':'#3FC1B0';cx.fillRect(mid+d*WIN*step-2,g-CH*.02,4,CH*.2)});
+ var h=CH*.4,ry=g-h*.58,sp=Math.min(W*.115,h*.8),n=W<560?2:3,off=W*.2;
+ cx.strokeStyle='#B98B4E';cx.lineWidth=Math.max(5,CH*.024);cx.beginPath();var x0=fx-off-sp*(n-1)-h*.3,x1=fx+off+sp*(n-1)+h*.3;cx.moveTo(x0,ry+3);var sh=calmM?0:Math.sin(T*22)*(tug[0]+tug[1])*4;cx.quadraticCurveTo(fx,ry+sh+4,x1,ry+3);cx.stroke();cx.setLineDash([7,8]);cx.strokeStyle='#8a6230';cx.lineWidth=2;cx.stroke();cx.setLineDash([]);
+ cx.fillStyle='#FFD54A';cx.beginPath();cx.moveTo(fx-3,ry);cx.lineTo(fx+3,ry);cx.lineTo(fx+3,ry+CH*.17);cx.lineTo(fx-CH*.045,ry+CH*.13);cx.lineTo(fx-3,ry+CH*.1);cx.fill();
+ var C=[['#C4302B',['#E9B93B','#C98E63']],['#D9912B',['#7a2020','#7b4a2b']],['#A8242C',['#2a2a2a','#F0C9A0']]],E=[['#1E8F86',['#d8f3ef','#8a5a3a']],['#2F6FB5',['#123','#F0C9A0']],['#25A07A',['#e6c04a','#5e3a22']]];
+ for(var k=n-1;k>=0;k--){person(fx-off-sp*k,g+CH*.035,h,C[k][0],1,.2+tug[0]*.22,calmM?0:T*3+k,C[k][1]);if(M.mode!=='geno')person(fx+off+sp*k,g+CH*.035,h,E[k][0],-1,.2+tug[1]*.22,calmM?0:T*3+k+1,E[k][1])}
+ if(M.mode==='geno'&&geno.complete&&geno.naturalWidth){var gh=h*1.42,gw=gh*geno.naturalWidth/geno.naturalHeight;cx.save();cx.translate(fx+off+gw*.18,g+CH*.05);cx.rotate(.13+tug[1]*.18);cx.drawImage(geno,-gw/2,-gh,gw,gh);cx.restore()}
+}
+/* game */
+var M={mode:'geno',sub:'math',lv:0,on:false,wins:[0,0],seat:0},ST=[],ws=null,gt=0,used=false,times=[6];
+function press(box,at,v){[].forEach.call($(box).children,function(b){b.setAttribute('aria-pressed',b.getAttribute(at)===String(v))})}
+$('mode').onclick=function(e){var b=e.target.closest('[data-m]');if(!b)return;M.mode=b.dataset.m;press('mode','data-m',M.mode);var l=M.mode==='live';$('livebox').className='box'+(l?'':' hide');$('start').className='gold'+(l?' hide':'')};
+$('subj').onclick=function(e){var b=e.target.closest('[data-s]');if(!b)return;M.sub=b.dataset.s;press('subj','data-s',M.sub);tell()};
+$('lev').onclick=function(e){var b=e.target.closest('[data-l]');if(!b)return;M.lv=+b.dataset.l;press('lev','data-l',M.lv);tell()};
+function tell(){if(ws&&M.seat===0&&ws.readyState===1)ws.send(JSON.stringify({t:'set',lv:M.lv,sub:M.sub}))}
+function show(g){$('setup').className=g?'hide':'';$('game').className=g?'':'hide';if(g){size();if(!run){run=true;requestAnimationFrame(draw)}}else run=false}
+var NAME=function(i){return M.mode==='live'?(i===M.seat?'You':'Your partner'):M.mode==='geno'?(i?'GENO':'You'):(i?'Teal crew':'Red crew')};
+function score(){$('score').textContent=NAME(0)+' '+M.wins[0]+'  ·  '+NAME(1)+' '+M.wins[1]+'   pulls won'}
+function panels(){var two=M.mode==='one',ids=two?[0,1]:[M.mode==='live'?M.seat:0],K=[['1','2','3','4'],['7','8','9','0']];$('sides').className='sides'+(two?' two':'');
+ $('sides').innerHTML=ids.map(function(i){return'<section class="side'+(i?' r':'')+'" data-i="'+i+'"><h3>'+NAME(i)+(two?' (keys '+K[i].join(' ')+')':i?', the teal crew':', the red crew')+'</h3><p class="q" id="q'+i+'"></p><div class="op" id="o'+i+'"></div><p class="fb" id="f'+i+'" role="status" aria-live="polite"></p></section>'}).join('');ST=[];ids.forEach(function(i){ST[i]={miss:[],seen:[],lock:0};ask(i)})}
+function ask(i){var s=ST[i];if(!s||!M.on)return;s.c=make(M.sub,M.lv,s);s.t0=Date.now();s.lock=0;$('q'+i).textContent=s.c.q;$('o'+i).innerHTML='';s.c.o.forEach(function(o,k){var b=document.createElement('button');b.type='button';b.textContent=o;b.onclick=function(){ans(i,k)};$('o'+i).appendChild(b)})}
+function ans(i,k){var s=ST[i];if(!M.on||!s||s.lock||!s.c.o[k])return;s.lock=1;var ok=s.c.o[k]===s.c.a,b=$('o'+i).children;b[k].className=ok?'y':'x';if(!ok)b[s.c.o.indexOf(s.c.a)].className='y';
+ $('f'+i).textContent=ok?pick(['Good pull!','Yes!','Right. Heave!','That moved it.']):'It is '+s.c.a+'.';if(!ok&&s.c.key!=='')s.miss.push(s.c.key);
+ if(ok){times.push((Date.now()-s.t0)/1000);if(times.length>6)times.shift()}if(!used){used=true;document.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:'the-long-rope'}))}
+ if(M.mode==='live'){if(ws&&ws.readyState===1)ws.send(JSON.stringify({t:'a',ok:ok}))}else if(ok)pull(i);
+ var rd=M.round;setTimeout(function(){if(M.round===rd)ask(i)},ok?550:2300)}
+function pull(i){pos+=i?1:-1;tug[i]=1;if(Math.abs(pos)>=WIN){M.wins[i]++;won(i)}}
+function won(i){M.on=false;clearTimeout(gt);score();$('win').className='box';var me=M.mode==='live'?M.seat:0,mine=i===me;$('win').innerHTML='<h2></h2><p></p><button class="gold" id="ag">Pull again</button>';
+ $('win').firstChild.textContent=M.mode==='one'?'The '+NAME(i).toLowerCase()+' wins the pull!':mine?'You won the pull!':NAME(i)+' won this pull.';$('win').children[1].textContent=mine||M.mode==='one'?'The other side did not make it easy. Go again?':'That was close work. The next pull starts at the middle.';
+ $('ag').onclick=function(){if(M.mode==='live'){if(ws)ws.send('{"t":"again"}')}else begin()};$('ag').focus({preventScroll:true});var r=$('stage').getBoundingClientRect();if(r.top<0)$('stage').scrollIntoView({block:'center'})}
+function begin(){M.on=true;M.round=(M.round||0)+1;pos=0;tug=[0,0];$('win').className='box hide';score();panels();if(M.mode==='geno')bot()}
+/* GENO keeps pace with the learner, so the pull stays close */
+function bot(){clearTimeout(gt);var avg=times.reduce(function(a,b){return a+b},0)/times.length,lead=-pos,d=Math.max(1.8,Math.min(14,(avg+.6)*(1.12-lead*.035)*(.8+Math.random()*.5)));gt=setTimeout(function(){if(!M.on||M.mode!=='geno')return;if(!document.hidden&&Math.random()<.86)pull(1);if(M.on)bot()},d*1000)}
+$('start').onclick=function(){M.wins=[0,0];times=[6];show(true);begin();$('stage').scrollIntoView({block:'nearest'})};
+$('stop').onclick=function(){M.on=false;clearTimeout(gt);if(ws){var w=ws;ws=null;w.close()}$('lmsg').textContent='';$('lk').className='hide';show(false)};
+addEventListener('keydown',function(e){if(!M.on||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT/.test(e.target.tagName))return;var a='1234'.indexOf(e.key),b='7890'.indexOf(e.key);if(e.key.length!==1)return;if(M.mode==='one'){if(a>=0)ans(0,a);if(b>=0)ans(1,b)}else if(a>=0)ans(M.mode==='live'?M.seat:0,a)});
+addEventListener('resize',function(){if(run)size()});
+if('speechSynthesis'in window)$('hear').onclick=function(){speechSynthesis.cancel();var t=ST.filter(Boolean).map(function(s,i){return s.c.q.replace(/−/g,' minus ').replace(/×/g,' times ').replace(/÷/g,' divided by ').replace('= ?','')+'. '+s.c.o.join('. ').replace(/−/g,'negative ')}).join('. Teal crew: ');var u=new SpeechSynthesisUtterance(t);u.rate=.92;speechSynthesis.speak(u)};else $('hear').className='hide';
+/* two screens */
+function lm(t){$('lmsg').textContent=t}
+function join(code){code=code.toUpperCase().replace(/[^A-Z]/g,'');if(code.length!==4){lm('A rope has four letters.');return}lm('Finding the rope...');if(ws){var o=ws;ws=null;o.close()}var w=new WebSocket(API.replace(/^http/,'ws')+'/room/'+code),beat;ws=w;
+ w.onopen=function(){beat=setInterval(function(){if(w.readyState===1)w.send('ping')},25000)};
+ w.onmessage=function(e){if(e.data==='pong'||ws!==w)return;var m=JSON.parse(e.data);
+  if(m.t==='no'){ws=null;lm(m.why==='full'?'Two people are already on that rope.':'No rope has those letters. Check them with your partner.');return}
+  if(m.t==='you'){M.seat=m.seat;if(m.seat===0)tell();return}
+  if(m.t!=='s')return;M.lv=m.lv;M.sub=m.sub;press('lev','data-l',m.lv);press('subj','data-s',m.sub);M.wins=m.wins;
+  if(m.here<2){M.on=false;if(m.gone){show(false);$('livebox').className='box';lm('Your partner let go of the rope. It is still here. The letters are '+code+'.')}return}
+  if(m.on&&M.round!=='L'+m.round){M.round='L'+m.round;M.on=true;pos=0;flag=0;tug=[0,0];$('win').className='box hide';show(true);score();panels();$('stage').scrollIntoView({block:'nearest'})}
+  if(m.by!=null&&m.ok)tug[m.by]=1;pos=m.pos;score();if(m.win!=null)won(m.win)};
+ w.onclose=function(){clearInterval(beat);if(ws===w){ws=null;M.on=false;show(false);lm('The rope closed. Start a new one.')}};w.onerror=function(){if(ws===w)lm('The rope could not be reached. Please try again.')}}
+$('mk').onclick=function(){lm('Tying a rope...');fetch(API+'/room/new',{method:'POST'}).then(function(r){return r.json()}).then(function(j){if(!j.code)throw 0;join(j.code);$('lmsg').innerHTML='Tell your partner these letters:<br><span id="code">'+j.code+'</span><br>Waiting for your partner. Leave this page open.';lm=function(t){if(/^Finding/.test(t))return;$('lmsg').textContent=t};$('lk').className='';$('cp').onclick=function(){var u='https://read.globalsovereignuniversity.org/the-long-rope.html#'+j.code;navigator.clipboard.writeText(u).then(function(){$('cp').textContent='Copied. Send it to your partner.'}).catch(function(){prompt('Copy this link:',u)})}}).catch(function(){lm('A rope could not be started just now. Please try again.')})};
+$('jn').onclick=function(){$('lk').className='hide';join($('cin').value)};$('cin').onkeydown=function(e){if(e.key==='Enter')$('jn').click()};
+fetch(API+'/health').then(function(r){return r.json()}).then(function(j){if(!j.ok)return;var b=document.querySelector('[data-m=live]');b.className='';var h=location.hash.slice(1).toUpperCase();if(/^[A-Z]{4}$/.test(h)){b.click();$('cin').value=h;lm('Press Join to take hold of your partner’s rope.')}}).catch(function(){});
+window.__lr={make:make,WORDS:WORDS,MATH:MATH,M:M,ST:ST,get pos(){return pos},get st(){return ST},ans:ans};
+})();
+</script>
+</main>
+<script src="/return-bar.js" defer></script>
+<script src="/gsu-footer.js" defer></script>
+</body></html>

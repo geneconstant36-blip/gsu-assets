@@ -60,6 +60,18 @@ self.addEventListener('fetch', (e) => {
   );
 });
 
+/* THE BELL (Dec 23 2026): the reminder a learner asked for on /my-week.html. The message carries no data; the words are here. */
+self.addEventListener('push', (e) => {
+  e.waitUntil(self.registration.showNotification('Your lamp is waiting', {
+    body: 'Five minutes of learning lights today\'s lamp.', icon: '/img/gsu-icon-192.png', badge: '/img/gsu-icon-192.png', tag: 'gsu-bell', data: { url: '/my-week.html' }
+  }));
+});
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.url) || '/my-week.html', self.location.origin).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window' }).then((w) => { const o = w.find((c) => c.url.startsWith(url)); return o ? o.focus() : self.clients.openWindow(url); }));
+});
+
 /* TO TURN OFF OFFLINE GSU, replace everything in this file with:
    self.addEventListener('install',()=>self.skipWaiting());
    self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))).then(()=>self.registration.unregister())));
