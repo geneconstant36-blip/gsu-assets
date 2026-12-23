@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vent Nothing: A Free EPA 608 Practice Game | Global Sovereign University</title>
+<meta name="description" content="A free game for HVAC students and technicians. Practice the rules, the numbers and the leak repair rules of the new 2027 EPA Section 608 exam, from the EPA 608 Certification Study Guide by Global Sovereign University.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/vent-nothing.html">
+<link rel="icon" href="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/695f9e8f44a945b33f5bfa10_gsu%20logo%20square%2032x32.png">
+<style>
+html,body{margin:0;background:#000}
+.gtop{background:#000;border-bottom:1px solid rgba(201,168,76,.3);padding:12px 22px;font:600 14px Arial,sans-serif}
+.gtop a{color:#C9A84C;text-decoration:none}
+#wp{background:#000;color:#F5F1E8;font-family:Georgia,'Times New Roman',serif;padding:48px 0 90px}
+#wp *{box-sizing:border-box}
+#wp .wr{max-width:880px;margin:0 auto;padding:0 22px}
+#wp .kick{color:#C9A84C;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px}
+#wp h1{font-size:42px;font-weight:400;margin:0;line-height:1.08}
+#wp .lede{color:rgba(245,241,232,.75);font-size:17.5px;line-height:1.62;margin:16px 0 0}
+#wp h2{font-size:26px;font-weight:400;margin:34px 0 10px;color:#F5F1E8}
+#wp h2 small{display:block;color:#C9A84C;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+#wp .tiers{display:grid;gap:10px;margin-top:14px}
+#wp .tier{border:1px solid rgba(201,168,76,.3);padding:14px 16px;font-size:15.5px;line-height:1.55;cursor:pointer}
+#wp .tier b{color:#C9A84C;display:block;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+#wp .tier.on{border-color:#C9A84C;background:rgba(201,168,76,.08)}
+#wp .ouro{display:inline-flex;align-items:center;gap:10px}
+#wp .ouro img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+#wp .sub{color:rgba(245,241,232,.6);font-size:13.5px;font-family:Arial,sans-serif}
+#wp .go{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:13px 22px;border:1px solid #C9A84C;background:#C9A84C;color:#000;cursor:pointer}
+#wp .ghost{background:none;color:#C9A84C}
+#wp .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+#wp .hide{display:none}
+#wp .card{border:1px solid rgba(201,168,76,.4);background:rgba(201,168,76,.05);padding:22px 20px;margin-top:16px}
+#wp .card .sc{font-size:18.5px;line-height:1.6;margin:0 0 16px}
+#wp .opt{display:block;width:100%;text-align:left;border:1px solid rgba(245,241,232,.25);background:none;color:#F5F1E8;font-family:Georgia,serif;font-size:16.5px;line-height:1.5;padding:12px 14px;margin:8px 0;cursor:pointer}
+#wp .opt:hover{border-color:#C9A84C}
+#wp .opt.right{border-color:#2f8f4e;background:rgba(47,143,78,.14)}
+#wp .opt.wrong{border-color:#a33;background:rgba(170,51,51,.12)}
+#wp .why{margin-top:12px;font-size:15.5px;line-height:1.6;color:rgba(245,241,232,.85);border-left:3px solid #C9A84C;padding:8px 14px;background:rgba(201,168,76,.06)}
+#wp .why b{color:#C9A84C}
+#wp .hud{display:flex;gap:18px;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:13px;color:rgba(245,241,232,.7);margin-top:14px}
+#wp .hud b{color:#C9A84C;font-size:17px}
+#wp .turn{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#C9A84C;margin-top:10px}
+#wp .board{width:100%;border-collapse:collapse;margin-top:14px;font-family:Arial,sans-serif;font-size:15px}
+#wp .board td{border-top:1px solid rgba(245,241,232,.15);padding:8px 6px}
+#wp .board td:last-child{text-align:right;color:#C9A84C;font-weight:700}
+#wp .board tr.lead td{color:#C9A84C}
+#wp .pcount button{font-family:Arial,sans-serif;font-size:14px;padding:9px 16px;margin-right:8px;border:1px solid rgba(201,168,76,.4);background:none;color:#F5F1E8;cursor:pointer}
+#wp .pcount button.on{border-color:#C9A84C;background:rgba(201,168,76,.12);color:#C9A84C}
+#wp .timer b.low{color:#e05545}
+#wp .fine{font-size:12.5px;color:rgba(245,241,232,.5);font-family:Arial,sans-serif;line-height:1.6;margin-top:40px}
+#wp a{color:#C9A84C}
+@media(max-width:700px){#wp h1{font-size:32px}}
+
+#wp svg.house{width:100%;height:auto;display:block;margin-top:14px;touch-action:manipulation}
+#wp .v{cursor:pointer}#wp .v circle.hit{fill:#C8102E;stroke:#fff;stroke-width:2.5}#wp .v.right circle.hit{fill:#2f8f4e}#wp .v.wrong circle.hit{fill:#555}
+#wp .v text{fill:#fff;font:700 17px Arial,sans-serif;text-anchor:middle;pointer-events:none}
+#wp .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#wp .chips button{font:15px Arial,sans-serif;padding:11px 13px;min-height:44px;border:1px solid rgba(201,168,76,.5);background:none;color:#F5F1E8;cursor:pointer;text-align:left}
+#wp .chips button b{color:#C9A84C;margin-right:7px}#wp .chips button:hover,#wp .chips button:focus-visible{border-color:#C9A84C;background:rgba(201,168,76,.12)}#wp .chips .right{border-color:#2f8f4e;background:rgba(47,143,78,.25)}#wp .chips .wrong{border-color:#a33;background:rgba(170,51,51,.2)}
+#wp .rise{transition:y .6s,height .6s}@media(prefers-reduced-motion:reduce){#wp .rise{transition:none}}
+#wp .safe{font-family:Arial,sans-serif;font-size:14px;line-height:1.6;border:1px solid #C8102E;padding:12px 14px;margin-top:22px}
+#wp .legend{font:12px Arial,sans-serif;color:rgba(245,241,232,.75);margin-top:6px}
+</style>
+</head>
+<body>
+<!-- GSU EPA 608 CERTIFICATION STUDY GUIDE - VENT NOTHING v1.0.0 - Dec 23 2026
+     The book's game (The Practical Trades Series, Book 15). Chapter 1's printed QR code points here: never rename or remove this file.
+     Every question is generated by code from the book's own rules and tables. Endless Best tier (Trifurcation Road), Ouroboros beside it.
+     Fires gsu:tool-used 'vent-nothing' on first real use. -->
+<div class="gtop"><a href="https://www.globalsovereignuniversity.org/">&larr; Global Sovereign University</a></div>
+<section id="wp"><div class="wr">
+<p class="kick">A free game from the EPA 608 Certification Study Guide</p>
+<h1>Vent Nothing</h1>
+<p class="lede">Every job ends the same way: the refrigerant stays in the system or in a cylinder, never in the air. Know the rules, work the numbers and pick the rule that applies. A right answer keeps the charge; a wrong one counts as a release. Every question is new.</p>
+<div id="lobby">
+<h2><small>The Trifurcation Road</small>Pick your level</h2>
+<div class="tiers">
+ <div class="tier on" data-t="1" tabindex="0" role="button"><b>Good</b><span>The rules: refrigerant families, recover, recycle and reclaim, venting, cylinders, safety classes, A2Ls and the three equipment types. No clock. Get 5 right in a row to earn the Good badge.</span></div>
+ <div class="tier" data-t="2" tabindex="0" role="button"><b>Better</b><span>The numbers: psig and psia, the 80 percent fill, Type I recovery, the evacuation table, leak rates, thresholds and chiller limits. No clock. Get 8 in a row to earn the Better badge.</span></div>
+ <div class="tier" data-t="3" tabindex="0" role="button"><b>Best &mdash; the endless road</b><span>Everything at once, plus which-rule-applies puzzles (Section 608 or the 2026 ER&amp;R rule), against a clock that tightens as you improve. It does not stop. <span class="ouro"><img src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ab43c6865f7a71bbb4c3c7e_gsu-infinity-snake-jeweled.webp" alt="The GSU Ouroboros, the jeweled snake of endless learning"><span class="sub" id="bestline"></span></span></span></div>
+</div>
+<h2><small>Or play together</small>Pass and play, 2 to 4 players</h2>
+<p class="sub">Five rounds. Everyone gets a different question. The fewest releases wins.</p>
+<div class="pcount" id="pcount" style="margin-top:12px"><button data-p="0" class="on">Solo</button><button data-p="2">2 players</button><button data-p="3">3 players</button><button data-p="4">4 players</button></div>
+<div class="row"><button class="go" id="start">Start</button></div>
+</div>
+<div id="play" class="hide">
+ <div class="turn" id="turn"></div>
+ <div class="card"><p class="sc" id="sc" aria-live="polite"></p><p class="sub" style="margin:0">Choose the best answer.</p></div>
+ 
+ 
+ <div class="chips" id="chips"></div>
+ <div class="why hide" id="why" aria-live="polite"></div>
+ <div class="row"><button class="go hide" id="next">Next question</button><button class="go ghost" id="quit">Back to the levels</button></div>
+ <div class="hud"><span>Question <b id="count">0</b></span><span>Streak <b id="streak">0</b></span><span>Best streak <b id="hi">0</b></span><span>Releases <b id="gal">0</b></span><span class="timer hide" id="tbox">Clock <b id="clock"></b></span></div>
+ <table class="board hide" id="board"></table>
+</div>
+<div id="over" class="hide"><h2><small>Game over</small><span id="overh"></span></h2><table class="board" id="board2"></table><div class="row"><button class="go" id="again">Play again</button></div></div>
+<div class="safe"><b>Education, not permission:</b> this is a practice game. It does not replace EPA Section 608 certification, the regulations, or the equipment manufacturer’s instructions. The certification itself comes only from an EPA-approved certifying organization.</div>
+<p class="fine">Built from the <i>EPA 608 Certification Study Guide</i> by Dr. Gene A. Constant, Book 16 of The Practical Trades Series, written for the new 2027 exam. Releases are for scorekeeping. The game is free, needs no login, and keeps only your best streak, on your own device.<br>
+<a href="https://read.globalsovereignuniversity.org/my-week.html">My Week, your daily learning streak</a> &middot; <a href="https://www.globalsovereignuniversity.org/bookstore">The GSU Bookstore</a></p>
+</div></section>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=ri(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+/* a question: {q, o:[options], a:index of right answer, w:why} ; options are shuffled when dealt */
+function mk(q,right,wrong,w){return{q:q,o:[right].concat(wrong),a:0,w:w}}
+/* GOOD: rules, words and safe habits (Chapters 1 to 9). */
+var FAM=[['R-12','a CFC'],['R-11','a CFC'],['R-22','an HCFC'],['R-123','an HCFC'],['R-134a','an HFC'],['R-410A','an HFC'],['R-404A','an HFC'],['R-32','an HFC'],['R-1234yf','an HFO']];
+var SMALL=['a household refrigerator','a window air conditioner','a dehumidifier','a water cooler','a vending machine','a chest freezer'];
+var LOWP=['R-11','R-123','R-1233zd(E)','R-514A'];
+var HIGHP=['R-22','R-410A','R-134a','R-404A','R-32','R-454B'];
+var GOOD=[
+function(){var f=pick(FAM);var all=['a CFC','an HCFC','an HFC','an HFO'];return mk('Which refrigerant family is '+f[0]+'?',f[1].replace(/^an? /,'').toUpperCase(),all.filter(function(x){return x!==f[1]}).map(function(x){return x.replace(/^an? /,'').toUpperCase()}),f[0]+' is '+f[1]+'. (Chapter 2)')},
+function(){return mk('Which element in CFCs and HCFCs destroys ozone high in the atmosphere?','Chlorine',['Fluorine','Carbon','Hydrogen'],'One chlorine atom can destroy many ozone molecules. (Chapter 2)')},
+function(){return mk('What does the ozone layer protect us from?','Ultraviolet (UV-B) radiation from the sun',['Infrared heat','Radio waves','Visible light'],'More UV-B means more skin cancer, cataracts and crop damage. (Chapter 2)')},
+function(){return mk('A technician pumps refrigerant out of a system into a cylinder without cleaning or testing it. What is that called?','Recovering',['Recycling','Reclaiming','Retrofitting'],'Recovery removes refrigerant in any condition and stores it outside the system. (Chapter 3)')},
+function(){return mk('On site, refrigerant is run through an oil separator and filter-driers to use again. What is that called?','Recycling',['Recovering','Reclaiming','Venting'],'Recycling cleans refrigerant for reuse, usually on site. (Chapter 3)')},
+function(){return mk('Which job brings refrigerant back to the AHRI 700 purity standard, proved by chemical analysis?','Reclaiming, by a certified reclaimer',['Recycling on site','Recovering into a cylinder','Filtering through a drier'],'Only reclaiming meets AHRI 700, and only a certified reclaimer does it. (Chapter 3)')},
+function(){return mk('A contractor wants to sell recovered refrigerant to another company. What must happen first?','It must be reclaimed by an EPA-certified reclaimer',['It must be recycled once','It must be weighed and labeled','Nothing, if it is clean'],'Refrigerant that changes owners must be reclaimed first. (Chapter 3)')},
+function(){return mk('A hose puff escapes during careful recovery. How is that small release treated?','As a de minimis release, which is allowed',['As a venting violation','It must be reported in 30 days','It is allowed only for HFOs'],'Tiny releases during good-faith recovery are the de minimis exception. (Chapter 2)')},
+function(){return mk('A coworker says venting R-410A is fine because HFCs do not hurt ozone. Is he right?','No. Venting HFCs has been illegal since November 15, 1995',['Yes, only CFCs are covered','Yes, if the system is small','Only after 2026'],'The venting ban covers substitutes such as HFCs. (Chapter 2)')},
+function(){return mk('How full may a refillable recovery cylinder be filled?','No more than 80 percent by weight',['90 percent','100 percent','50 percent'],'Liquid expands as it warms. The space keeps the cylinder from bursting. (Chapter 4)')},
+function(){return mk('Which colors mark a refillable recovery cylinder?','Gray body with a yellow top',['Green body, white top','Red body, black top','Blue body, orange top'],'Gray with a yellow shoulder is the recovery cylinder. (Chapter 4)')},
+function(){return mk('Which gas is used to pressurize a system for a leak test?','Dry nitrogen, through a regulator and relief valve',['Oxygen','Compressed shop air','Acetylene'],'Never oxygen or compressed air: oxygen and oil can explode. (Chapter 4)')},
+function(){return mk('Why is a large refrigerant leak in a basement dangerous?','The heavy vapor pushes out the oxygen',['It makes the room too warm','It turns the walls to ice','It is harmless'],'Refrigerant is heavier than air and can suffocate a person in a low space. (Chapter 4)')},
+function(){return mk('What happens to refrigerant that meets an open flame?','It can break down into toxic acids and phosgene',['It becomes pure oxygen','Nothing happens','It turns into water'],'Decomposition products are poisonous. Ventilate and keep flames away. (Chapter 4)')},
+function(){var c=pick([['A1','lower toxicity, no flame spread'],['A2L','lower toxicity, lower flammability'],['A3','lower toxicity, higher flammability'],['B1','higher toxicity, no flame spread']]);var o=['lower toxicity, no flame spread','lower toxicity, lower flammability','lower toxicity, higher flammability','higher toxicity, no flame spread'].filter(function(x){return x!==c[1]});return mk('In ASHRAE Standard 34, what does safety class '+c[0]+' mean?',c[1],o,'The letter is toxicity. The number is flammability. (Chapter 9)')},
+function(){return mk('What marking does a cylinder of A2L refrigerant such as R-454B have to carry?','A red band or red top',['A green band','A black stripe','No special marking'],'Flammable refrigerant cylinders carry a red band by law. (Chapter 9)')},
+function(){return mk('Most A2L cylinders use a left-hand thread. Where does that come from?','An AHRI guideline, widely adopted, not a law',['The Clean Air Act','The Montreal Protocol','A DOT rule'],'Expect the reverse thread and carry the adapter. (Chapter 9)')},
+function(){return mk('An R-454B system is low and the truck only has R-410A. What do you do?','Never charge it with R-410A. Get R-454B',['Add R-410A','Add half and half','Add R-410A and relabel'],'Never mix refrigerants or charge an A2L system with R-410A. (Chapter 9)')},
+function(){var s=pick(SMALL);return mk('Is '+s+' a small appliance under Type I?','Yes, if it is factory sealed with 5 pounds or less',['No, never','Only if it is broken','Only if it uses R-22'],'A small appliance is factory charged and sealed with 5 pounds or less. (Chapter 6)')},
+function(){return mk('A refrigerator compressor will not run, and you are using passive recovery. Where do you connect?','To both the high side and the low side',['Only the low side','Only the high side','To the drain line'],'With a dead compressor, access both sides. (Chapter 6)')},
+function(){return mk('Why should a piercing valve not be left on a sealed system for good?','Piercing valves can leak',['They block airflow','They raise the charge','They void the card'],'Use them for access, not as a permanent fix. (Chapter 6)')},
+function(){var r=pick(LOWP);return mk(r+' is used in large chillers. Which type of certification covers it?','Type III, low-pressure',['Type I','Type II','Section 609'],'Low-pressure refrigerants boil above 10°C and run below atmospheric pressure. (Chapter 8)')},
+function(){var r=pick(HIGHP);return mk('A rooftop unit runs on '+r+'. Which certification covers it?','Type II, high-pressure',['Type I','Type III','Section 609'],r+' is a high-pressure refrigerant. (Chapter 7)')},
+function(){return mk('A low-pressure chiller runs below atmospheric pressure. What does a leak do?','Pulls air and moisture into the machine',['Pushes refrigerant out fast','Nothing at all','Raises the charge'],'That is why the purge unit runs more when a chiller leaks. (Chapter 8)')},
+function(){return mk('A chiller purge unit is running far more often than it used to. What does it suggest?','A leak is letting air in',['The charge is perfect','The oil is too warm','The tubes are clean'],'The purge removes air, so more purging means more air getting in. (Chapter 8)')},
+function(){return mk('Which job is a major repair?','Removing the compressor',['Tightening a flare nut','Changing a filter','Replacing a thermostat'],'Major repair: removing the compressor, condenser, evaporator or an auxiliary heat exchanger coil. (Chapter 7)')},
+function(){return mk('Who may buy most refrigerants?','A certified technician',['Anyone paying cash','Anyone over 18','Anyone with a ladder'],'The sales restriction requires certification. (Chapter 1)')},
+function(){return mk('A technician earned 608 certification in 2004. When does it expire?','It does not expire',['After 5 years','After 10 years','After 20 years'],'608 certifications do not expire. (Chapter 1)')},
+function(){return mk('A student passed Core open-book. Can it count toward Universal?','No. Core must be proctored for Universal',['Yes, any pass counts','Yes, over 84 percent','Universal has no Core'],'Open-book Core cannot be used for Universal. (Chapter 1)')},
+function(){return mk('Car air conditioning is covered by which section?','Section 609',['Section 608','Type I','Type III'],'Motor vehicle AC is Section 609, not 608. (Chapter 1)')},
+function(){return mk('A technician certified in 2015 hears about the new 2027 question bank. Must he retest?','No. Certified technicians do not retest',['Yes, before 2027','Only Core','Only for A2Ls'],'The new bank is for new test takers. (Chapter 1)')},
+function(){return mk('Which tool measures a deep dehydration vacuum?','A micron gauge',['A compound gauge','A clamp meter','A sling psychrometer'],'A vacuum pump pulls it; a micron gauge proves it. (Chapter 7)')},
+function(){return mk('Which standard calls for refrigerant sensors and alarms in equipment rooms?','ASHRAE Standard 15',['ASHRAE Standard 34','AHRI 700','The Montreal Protocol'],'Standard 15 covers equipment rooms. Standard 34 classifies refrigerants. (Chapter 7)')}
+];
+/* BETTER: the numbers the exam uses */
+function rint(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+var BETTER=[
+function(){var g=rint(5,300);var a=(g+14.7).toFixed(1);return mk('A gauge reads '+g+' psig. What is the absolute pressure?',a+' psia',[(g-14.7).toFixed(1)+' psia',g+'.0 psia',(g+29.9).toFixed(1)+' psia'],'Absolute pressure is gauge pressure plus 14.7. (Chapter 7)')},
+function(){var w=pick([20,30,40,50,60,100,125]);var m=Math.round(w*0.8);return mk('A recovery cylinder is rated to hold '+w+' pounds. What is the most refrigerant you should put in it?',m+' pounds',[w+' pounds',Math.round(w*0.9)+' pounds',Math.round(w*0.5)+' pounds'],'Fill to no more than 80 percent. '+w+' × 0.8 = '+m+'. (Chapter 4)')},
+function(){var dead=Math.random()<0.5,old=Math.random()<0.35;var ans=old?'80 percent':(dead?'80 percent':'90 percent');var yr=old?pick(['1990','1992']):pick(['2008','2015','2021']);return mk('A small appliance\u2019s compressor '+(dead?'will not run':'works')+'. Your recovery machine was made in '+yr+'. How much refrigerant must you recover?',ans,['70 percent','100 percent',ans==='80 percent'?'90 percent':'80 percent'],'Before Nov 15, 1993: 80%. After: 90% with a working compressor, 80% without. Or 4 inches Hg vacuum. (Chapter 6)')},
+function(){var rows=[['a very high-pressure appliance','0 inches'],['a high-pressure appliance holding 120 pounds','0 inches'],['a high-pressure appliance holding 250 pounds','10 inches'],['a medium-pressure appliance holding 150 pounds','10 inches'],['a medium-pressure appliance holding 300 pounds','15 inches']];var r=pick(rows);var o=['0 inches','4 inches','10 inches','15 inches'].filter(function(x){return x!==r[1]});return mk('Using recovery equipment made after November 15, 1993, how deep must you evacuate '+r[0]+' (inches of mercury vacuum)?',r[1],o,'From the EPA evacuation table, 40 CFR 82.156. (Chapter 7)')},
+function(){var fc=pick([60,80,100,150,200,300]);var add=pick([5,8,10,12,15,20]);var d=pick([30,60,90,120,180]);var r=Math.round(add/fc*365/d*100);var w=[],c=[Math.round(add/fc*100),r*2,Math.max(1,Math.round(r/3)),r+7,r+15,Math.max(1,r-5)];for(var i=0;i<c.length&&w.length<3;i++){if(c[i]!==r&&w.indexOf(c[i]+' percent')<0)w.push(c[i]+' percent')}return mk('A system with a full charge of '+fc+' pounds needed '+add+' pounds added '+d+' days after the last addition. What is the annualized leak rate?',r+' percent',w,'(pounds added ÷ full charge) × (365 ÷ days) × 100 = '+r+' percent. (Chapter 5)')},
+function(){var t=pick([['comfort cooling',10],['commercial refrigeration',20],['industrial process refrigeration',30]]);var lr=t[1]+pick([-4,-2,3,6,9]);var over=lr>t[1];return mk('A '+t[0]+' system covered by a leak repair rule is leaking at '+lr+' percent a year. Must it be repaired?',over?'Yes, within 30 days':'No, it is under the threshold',[over?'No, it is under the threshold':'Yes, within 30 days','Only if it reaches 125 percent','Only after one year'],'Thresholds: 10% comfort cooling, 20% commercial refrigeration, 30% industrial process. (Chapter 5)')},
+function(){return mk('A leak repair rule applies and the repair needs an industrial process shutdown. How long does the owner have?','120 days',['30 days','10 days','One year'],'Thirty days normally, 120 if a process shutdown is required. (Chapter 5)')},
+function(){var p=pick([130,140,160,200]);return mk('A store system leaked '+p+' percent of its full charge this year. What must the owner do?','Report it to EPA by March 1 of next year',['Nothing','Report it within 10 days','Retire the system today'],'Leaking 125 percent or more in a calendar year makes it a chronic leaker. (Chapter 5)')},
+function(){return mk('A low-pressure chiller charge begins. Up to what point do you add vapor before liquid?','Until saturation is above 32°F (about 16.9 inches Hg vacuum for R-123)',['Until 15 psig','Until 0 psig','Until the sight glass clears'],'Liquid too early can freeze the water in the tubes. (Chapter 8)')},
+function(){return mk('You raise a low-pressure chiller\u2019s pressure for a leak test. What is the limit?','No more than 10 psig',['25 psig','50 psig','15 inches Hg vacuum'],'The rupture disc relieves at about 15 psig. Stay at 10 or below. (Chapter 8)')},
+function(){return mk('To what temperature do you heat chiller oil before removing it?','130°F',['32°F','212°F','70°F'],'Heat drives dissolved refrigerant out of the oil. (Chapter 8)')},
+function(){return mk('What is the required recovery level for a low-pressure appliance with post-1993 equipment?','25 mm Hg absolute',['0 inches Hg vacuum','10 inches Hg vacuum','4 inches Hg vacuum'],'From the EPA evacuation table. (Chapter 8)')},
+function(){var c=pick([18,25,40]);return mk('May system-dependent recovery equipment be used on an appliance holding '+c+' pounds?','No. It is limited to 15 pounds or less',['Yes, always','Yes, if the compressor works','Only on weekends'],'System-dependent equipment may not be used over 15 pounds unless it is a permanent pump-out unit. (Chapter 7)')}
+];
+/* SPLIT: which rule applies? Scenario puzzles for the endless road (Chapter 5) */
+var SPLIT=[
+function(){var c=pick([60,80,120]);return mk('A supermarket case holds '+c+' pounds of R-22. Which leak repair rule covers it?','The Section 608 rule: 50 pounds or more of an HCFC',['The ER&R rule','No rule','Only state rules'],'R-22 is ozone-depleting, so the 50-pound Section 608 rule applies. (Chapter 5)')},
+function(){var c=pick([20,30,40]);return mk('In 2026, a walk-in cooler holds '+c+' pounds of R-404A. Which leak repair rule covers it?','The ER&R rule: 15 pounds or more of an HFC',['The Section 608 rule','No rule, HFCs have zero ODP','No rule, it is under 50 pounds'],'Since January 1, 2026, the AIM Act ER&R rule covers 15 pounds or more of HFC. (Chapter 5)')},
+function(){var c=pick([16,18,24]);return mk('A home heat pump holds '+c+' pounds of R-410A and leaks. Does the ER&R leak repair rule apply?','No. Residential and light commercial AC and heat pumps are exempt',['Yes, it is over 15 pounds','Yes, R-410A is an HFC','Only in summer'],'The ER&R rule exempts residential and light commercial AC and heat pumps. (Chapter 5)')},
+function(){return mk('A freezer holds 30 pounds of R-22. Does the Section 608 leak repair rule apply?','No. It is under 50 pounds',['Yes, R-22 is an HCFC','Yes, it is over 15 pounds','Only if it leaks 125 percent'],'The Section 608 rule starts at 50 pounds of CFC or HCFC. (Chapter 5)')},
+function(){return mk('A new 2,000-pound HFC supermarket system starts up in 2026. What does the ER&R rule add?','Automatic leak detection',['A purge unit','A rupture disc','Nothing'],'Commercial refrigeration with 1,500 pounds or more of HFC needs automatic leak detection. (Chapter 5)')},
+function(){return mk('An office chiller holds 400 pounds of R-1233zd(E), a refrigerant with a GWP far below 53. Does the ER&R leak rule apply?','No. It covers HFCs and substitutes with GWP above 53',['Yes, over 15 pounds','Yes, it is low-pressure','Only after 2030'],'Very low-GWP substitutes fall outside the ER&R leak repair rule. (Chapter 8)')}
+];
+
+var tier=1,players=0,count=0,streak=0,hi=0,risk=0,lock=true,timer=null,tleft=0,tmax=0,fired=false,cur=null,last='',names=[],scores=[],turnIx=0,round=1,ROUNDS=5;
+function fire(){if(fired)return;fired=true;try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'vent-nothing'}}))}catch(e){}}
+function make(){var c,g=0,pool=tier===1?GOOD:tier===2?BETTER:GOOD.concat(BETTER,BETTER,SPLIT,SPLIT,SPLIT);do{c=pick(pool)();}while(c.q===last&&g++<12);last=c.q;var right=c.o[0];c.o=shuffle(c.o);c.a=c.o.indexOf(right);return c}
+function sel(box,cls,d){Array.prototype.forEach.call(box.querySelectorAll(cls),function(x){x.classList.remove('on')});d.classList.add('on')}
+$('pcount').onclick=function(e){var b=e.target.closest('button');if(b){sel(this,'button',b);players=+b.dataset.p}};
+var tw=document.querySelector('#wp .tiers');function pt(e){var d=e.target.closest('.tier');if(d){sel(tw,'.tier',d);tier=+d.dataset.t}}
+tw.onclick=pt;tw.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pt(e)}};
+var KEY='epa-vn-best';function bl(){var b=store(KEY);if(b)$('bestline').textContent='Your best run: '+b}bl();
+$('start').onclick=function(){fire();count=streak=hi=risk=0;round=1;turnIx=0;$('streak').textContent=$('hi').textContent=$('gal').textContent=0;
+ ['lobby','over'].forEach(function(i){$(i).classList.add('hide')});$('play').classList.remove('hide');$('tbox').classList.toggle('hide',tier!==3);
+ names=[];scores=[];for(var i=0;i<players;i++){names.push('Player '+(i+1));scores.push(0)}$('board').classList.toggle('hide',!players);if(players)board($('board'));deal()};
+$('quit').onclick=function(){clearInterval(timer);$('play').classList.add('hide');$('lobby').classList.remove('hide');bl()};
+$('again').onclick=function(){$('over').classList.add('hide');$('lobby').classList.remove('hide')};
+function board(t){var b=Math.min.apply(null,scores);t.innerHTML=names.map(function(n,i){return '<tr'+(scores[i]===b?' class="lead"':'')+'><td>'+n+'</td><td>'+scores[i]+' releases</td></tr>'}).join('')}
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function deal(){clearInterval(timer);cur=make();lock=false;$('sc').textContent=cur.q;$('why').classList.add('hide');$('next').classList.add('hide');
+ $('chips').innerHTML=cur.o.map(function(o,i){return '<button data-v="'+i+'"><b>'+'ABCD'.charAt(i)+'</b>'+esc(o)+'</button>'}).join('');
+ $('count').textContent=++count;$('turn').textContent=players?('Round '+round+' of '+ROUNDS+' — '+names[turnIx]):'';
+ if(tier===3){tmax=tleft=Math.max(10,28-Math.floor(streak/3));$('clock').textContent=tleft;$('clock').classList.remove('low');
+  timer=setInterval(function(){tleft--;$('clock').textContent=tleft;if(tleft<=5)$('clock').classList.add('low');if(tleft<=0)choose(null)},1000)}}
+function choose(k){if(lock)return;lock=true;clearInterval(timer);k=k===null?null:+k;var ok=k===cur.a,lost=ok?0:10;risk+=lost;$('gal').textContent=risk;
+ Array.prototype.forEach.call($('chips').querySelectorAll('button'),function(b){b.disabled=true;if(+b.dataset.v===cur.a)b.classList.add('right');else if(+b.dataset.v===k)b.classList.add('wrong')});
+ var m=ok?'Right. ':(k!==null?'Not that one. The right answer: '+cur.o[cur.a]+'. ':'Out of time. The right answer: '+cur.o[cur.a]+'. '),bd='';
+ if(players){scores[turnIx]+=lost;board($('board'))}
+ if(ok){streak++;hi=Math.max(hi,streak)}else streak=0;$('streak').textContent=streak;$('hi').textContent=hi;
+ if(!players){if(tier===3&&hi>+(store(KEY)||0))store(KEY,hi);if(ok&&tier===1&&streak===5)bd='You have earned the GOOD badge: you know the rules. Try Better.';if(ok&&tier===2&&streak===8)bd='You have earned the BETTER badge: you can work the numbers. The endless road is waiting.';if(ok&&tier===3&&streak%10===0)bd='Ten more in a row. The road goes on, and the Ouroboros keeps count.'}
+ $('why').innerHTML='<b>'+m+'</b>'+esc(cur.w)+(bd?'<br><b>'+bd+'</b>':'');$('why').classList.remove('hide');$('next').classList.remove('hide');$('next').focus({preventScroll:true});$('why').scrollIntoView({block:'nearest'})}
+$('chips').onclick=function(e){var b=e.target.closest('[data-v]');if(b)choose(b.dataset.v)};
+$('next').onclick=function(){if(players){turnIx++;if(turnIx>=players){turnIx=0;round++}if(round>ROUNDS){var b=Math.min.apply(null,scores),w=names.filter(function(n,i){return scores[i]===b});$('overh').textContent=(w.length>1?w.join(' and ')+' tie':w[0]+' wins')+' with the fewest releases: '+b;board($('board2'));$('play').classList.add('hide');$('over').classList.remove('hide');return}}deal();$('sc').scrollIntoView({block:'nearest'})};
+window.__vn={make:function(){return make()},GOOD:GOOD,BETTER:BETTER,SPLIT:SPLIT};
+})();
+</script>
+
+<script src="/return-bar.js" defer></script>
+<script src="/gsu-footer.js" defer></script>
+</body>
+</html>
