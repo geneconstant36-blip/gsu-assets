@@ -163,8 +163,9 @@ function stopSpeak(){if(synth){synth.cancel()}speaking=false;pIdx=0;
   document.getElementById('listenBtn').innerHTML='&#9654; Listen';document.getElementById('stopBtn').disabled=true}
 function show(n){stopSpeak();cur=Math.max(1,Math.min(1,n));
   document.querySelectorAll('.chapter').forEach(function(s){s.classList.toggle('active',+s.dataset.ch===cur)});
-  document.getElementById('prevBtn').style.visibility=cur>1?'visible':'hidden';
-  document.getElementById('nextBtn').textContent='Buy the plumbing book \u2192';
+  var pb=document.getElementById('prevBtn'),nb=document.getElementById('nextBtn');
+  if(pb)pb.style.visibility=cur>1?'visible':'hidden';
+  if(nb)nb.textContent='Buy the plumbing book \u2192';
   save();window.scrollTo({top:document.getElementById('toc').offsetTop,behavior:'auto'})}
 function speakFrom(i){var ps=document.querySelectorAll('#ch'+cur+' .rp');if(i>=ps.length){stopSpeak();return}
   pIdx=i;var el=ps[i];
@@ -184,8 +185,8 @@ document.getElementById('listenBtn').onclick=function(){
 document.getElementById('stopBtn').onclick=stopSpeak;
 document.getElementById('fMinus').onclick=function(){fs=Math.max(.85,fs-.08);applyFs();save()};
 document.getElementById('fPlus').onclick=function(){fs=Math.min(1.6,fs+.08);applyFs();save()};
-document.getElementById('prevBtn').onclick=function(){show(cur-1)};
-document.getElementById('nextBtn').onclick=function(){location.href='https://constantgene.gumroad.com/l/principles-of-professional-plumbing'};
+if(document.getElementById('prevBtn'))document.getElementById('prevBtn').onclick=function(){show(cur-1)};
+if(document.getElementById('nextBtn'))document.getElementById('nextBtn').onclick=function(){location.href='https://constantgene.gumroad.com/l/how-to-become-a-plumber'};
 document.querySelectorAll('.tocb').forEach(function(b){b.onclick=function(){show(+b.dataset.go)}});
 window.addEventListener('beforeunload',function(){if(synth)synth.cancel()});
 applyFs();show(cur);
