@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charge It Right: A Free EV Charging and Home Battery Game | Global Sovereign University</title>
+<meta name="description" content="A free game for electricians, apprentices and homeowners. Practice the Code rules, the safety habits and the math of EV charging, home batteries and solar from EV Charging & Home Battery Storage. Good, Better and the endless Best road, for one to four players. No login.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/charge-it-right.html">
+<link rel="icon" href="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/695f9e8f44a945b33f5bfa10_gsu%20logo%20square%2032x32.png">
+<style>
+html,body{margin:0;background:#000}
+.gtop{background:#000;border-bottom:1px solid rgba(201,168,76,.3);padding:12px 22px;font:600 14px Arial,sans-serif}
+.gtop a{color:#C9A84C;text-decoration:none}
+#wp{background:#000;color:#F5F1E8;font-family:Georgia,'Times New Roman',serif;padding:48px 0 90px}
+#wp *{box-sizing:border-box}
+#wp .wr{max-width:880px;margin:0 auto;padding:0 22px}
+#wp .kick{color:#C9A84C;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px}
+#wp h1{font-size:42px;font-weight:400;margin:0;line-height:1.08}
+#wp .lede{color:rgba(245,241,232,.75);font-size:17.5px;line-height:1.62;margin:16px 0 0}
+#wp h2{font-size:26px;font-weight:400;margin:34px 0 10px;color:#F5F1E8}
+#wp h2 small{display:block;color:#C9A84C;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+#wp .tiers{display:grid;gap:10px;margin-top:14px}
+#wp .tier{border:1px solid rgba(201,168,76,.3);padding:14px 16px;font-size:15.5px;line-height:1.55;cursor:pointer}
+#wp .tier b{color:#C9A84C;display:block;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+#wp .tier.on{border-color:#C9A84C;background:rgba(201,168,76,.08)}
+#wp .ouro{display:inline-flex;align-items:center;gap:10px}
+#wp .ouro img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+#wp .sub{color:rgba(245,241,232,.6);font-size:13.5px;font-family:Arial,sans-serif}
+#wp .go{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:13px 22px;border:1px solid #C9A84C;background:#C9A84C;color:#000;cursor:pointer}
+#wp .ghost{background:none;color:#C9A84C}
+#wp .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+#wp .hide{display:none}
+#wp .card{border:1px solid rgba(201,168,76,.4);background:rgba(201,168,76,.05);padding:22px 20px;margin-top:16px}
+#wp .card .sc{font-size:18.5px;line-height:1.6;margin:0 0 16px}
+#wp .opt{display:block;width:100%;text-align:left;border:1px solid rgba(245,241,232,.25);background:none;color:#F5F1E8;font-family:Georgia,serif;font-size:16.5px;line-height:1.5;padding:12px 14px;margin:8px 0;cursor:pointer}
+#wp .opt:hover{border-color:#C9A84C}
+#wp .opt.right{border-color:#2f8f4e;background:rgba(47,143,78,.14)}
+#wp .opt.wrong{border-color:#a33;background:rgba(170,51,51,.12)}
+#wp .why{margin-top:12px;font-size:15.5px;line-height:1.6;color:rgba(245,241,232,.85);border-left:3px solid #C9A84C;padding:8px 14px;background:rgba(201,168,76,.06)}
+#wp .why b{color:#C9A84C}
+#wp .hud{display:flex;gap:18px;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:13px;color:rgba(245,241,232,.7);margin-top:14px}
+#wp .hud b{color:#C9A84C;font-size:17px}
+#wp .turn{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#C9A84C;margin-top:10px}
+#wp .board{width:100%;border-collapse:collapse;margin-top:14px;font-family:Arial,sans-serif;font-size:15px}
+#wp .board td{border-top:1px solid rgba(245,241,232,.15);padding:8px 6px}
+#wp .board td:last-child{text-align:right;color:#C9A84C;font-weight:700}
+#wp .board tr.lead td{color:#C9A84C}
+#wp .pcount button{font-family:Arial,sans-serif;font-size:14px;padding:9px 16px;margin-right:8px;border:1px solid rgba(201,168,76,.4);background:none;color:#F5F1E8;cursor:pointer}
+#wp .pcount button.on{border-color:#C9A84C;background:rgba(201,168,76,.12);color:#C9A84C}
+#wp .timer b.low{color:#e05545}
+#wp .fine{font-size:12.5px;color:rgba(245,241,232,.5);font-family:Arial,sans-serif;line-height:1.6;margin-top:40px}
+#wp a{color:#C9A84C}
+@media(max-width:700px){#wp h1{font-size:32px}}
+
+#wp svg.house{width:100%;height:auto;display:block;margin-top:14px;touch-action:manipulation}
+#wp .v{cursor:pointer}#wp .v circle.hit{fill:#C8102E;stroke:#fff;stroke-width:2.5}#wp .v.right circle.hit{fill:#2f8f4e}#wp .v.wrong circle.hit{fill:#555}
+#wp .v text{fill:#fff;font:700 17px Arial,sans-serif;text-anchor:middle;pointer-events:none}
+#wp .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#wp .chips button{font:15px Arial,sans-serif;padding:11px 13px;min-height:44px;border:1px solid rgba(201,168,76,.5);background:none;color:#F5F1E8;cursor:pointer;text-align:left}
+#wp .chips button b{color:#C9A84C;margin-right:7px}#wp .chips button:hover,#wp .chips button:focus-visible{border-color:#C9A84C;background:rgba(201,168,76,.12)}#wp .chips .right{border-color:#2f8f4e;background:rgba(47,143,78,.25)}#wp .chips .wrong{border-color:#a33;background:rgba(170,51,51,.2)}
+#wp .rise{transition:y .6s,height .6s}@media(prefers-reduced-motion:reduce){#wp .rise{transition:none}}
+#wp .safe{font-family:Arial,sans-serif;font-size:14px;line-height:1.6;border:1px solid #C8102E;padding:12px 14px;margin-top:22px}
+#wp .legend{font:12px Arial,sans-serif;color:rgba(245,241,232,.75);margin-top:6px}
+</style>
+</head>
+<body>
+<!-- GSU EV CHARGING & HOME BATTERY STORAGE - CHARGE IT RIGHT v1.0.0 - Dec 23 2026
+     The book's game (The Practical Trades Series, Book 15). Chapter 1's printed QR code points here: never rename or remove this file.
+     Every question is generated by code from the book's own rules and tables. Endless Best tier (Trifurcation Road), Ouroboros beside it.
+     Fires gsu:tool-used 'charge-it-right' on first real use. -->
+<div class="gtop"><a href="https://www.globalsovereignuniversity.org/">&larr; Global Sovereign University</a></div>
+<section id="wp"><div class="wr">
+<p class="kick">A free game from EV Charging &amp; Home Battery Storage</p>
+<h1>Charge It Right</h1>
+<p class="lede">A homeowner wants a charger, a battery and solar that work together. Make it safe, size it right and find the fault when something goes wrong. A right answer passes inspection; a wrong one earns callback trips. Every question is new.</p>
+<div id="lobby">
+<h2><small>The Trifurcation Road</small>Pick your level</h2>
+<div class="tiers">
+ <div class="tier on" data-t="1" tabindex="0" role="button"><b>Good</b><span>The rules: lockout, the 2026 Code, listed equipment, battery limits, backfeed and the pilot signal. No clock. Get 5 right in a row to earn the Good badge.</span></div>
+ <div class="tier" data-t="2" tabindex="0" role="button"><b>Better</b><span>Breakers at 125 percent, charging energy and time, load audits, the 120 percent rule, surplus solar, battery sizing and blackout runtime. No clock. Get 8 in a row to earn the Better badge.</span></div>
+ <div class="tier" data-t="3" tabindex="0" role="button"><b>Best &mdash; the endless road</b><span>Everything at once, plus fault-finding puzzles, against a clock that tightens as you improve. It does not stop. <span class="ouro"><img src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ab43c6865f7a71bbb4c3c7e_gsu-infinity-snake-jeweled.webp" alt="The GSU Ouroboros, the jeweled snake of endless learning"><span class="sub" id="bestline"></span></span></span></div>
+</div>
+<h2><small>Or play together</small>Pass and play, 2 to 4 players</h2>
+<p class="sub">Five rounds. Everyone gets a different question. The fewest callback trips wins.</p>
+<div class="pcount" id="pcount" style="margin-top:12px"><button data-p="0" class="on">Solo</button><button data-p="2">2 players</button><button data-p="3">3 players</button><button data-p="4">4 players</button></div>
+<div class="row"><button class="go" id="start">Start</button></div>
+</div>
+<div id="play" class="hide">
+ <div class="turn" id="turn"></div>
+ <div class="card"><p class="sc" id="sc" aria-live="polite"></p><p class="sub" style="margin:0">Choose the best answer.</p></div>
+ 
+ 
+ <div class="chips" id="chips"></div>
+ <div class="why hide" id="why" aria-live="polite"></div>
+ <div class="row"><button class="go hide" id="next">Next question</button><button class="go ghost" id="quit">Back to the levels</button></div>
+ <div class="hud"><span>Question <b id="count">0</b></span><span>Streak <b id="streak">0</b></span><span>Best streak <b id="hi">0</b></span><span>Callback trips <b id="gal">0</b></span><span class="timer hide" id="tbox">Clock <b id="clock"></b></span></div>
+ <table class="board hide" id="board"></table>
+</div>
+<div id="over" class="hide"><h2><small>Game over</small><span id="overh"></span></h2><table class="board" id="board2"></table><div class="row"><button class="go" id="again">Play again</button></div></div>
+<div class="safe"><b>Education, not permission:</b> this is a practice game. It does not replace a license, the codes your area enforces, the manufacturer’s instructions, a permit or a licensed electrician. Every repair is done with every source locked out and zero voltage proven.</div>
+<p class="fine">Built from <i>EV Charging &amp; Home Battery Storage: The Complete Field Reference</i> by Dr. Gene A. Constant, Book 15 of The Practical Trades Series. Callback trips are for scorekeeping. The game is free, needs no login, and keeps only your best streak, on your own device.<br>
+<a href="https://read.globalsovereignuniversity.org/my-week.html">My Week, your daily learning streak</a> &middot; <a href="https://www.globalsovereignuniversity.org/bookstore">The GSU Bookstore</a></p>
+</div></section>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=ri(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+/* a question: {q, o:[options], a:index of right answer, w:why} ; options are shuffled when dealt */
+function mk(q,right,wrong,w){return{q:q,o:[right].concat(wrong),a:0,w:w}}
+/* GOOD: rules and safe habits (Chapters 1 to 9). */
+var SRCS=['a home battery','a solar inverter','a bidirectional car on a V2H system','a backup subpanel fed by the battery inverter'];
+var WHERE=[['utility closets, basements and storage spaces','40 kilowatt-hours'],['an attached garage','80 kilowatt-hours'],['an exterior wall','80 kilowatt-hours'],['outdoors on the ground','80 kilowatt-hours']];
+var CONN=[['J1772','the long-standing North American Level 1 and Level 2 AC connector'],['NACS','the connector standardized by SAE as J3400'],['CCS1','a J1772 plug with two added DC fast-charging pins']];
+var GOOD=[
+function(){var s=pick(SRCS);return mk('The main breaker is locked open. Could '+s+' still keep conductors in the house energized?','Yes. Lock out every source and prove zero voltage',['No, the main breaker kills everything','Only during the day','Only if the car is plugged in'],'In a home with solar, storage or a bidirectional car, the main breaker is not the only source. (Chapter 4)')},
+function(){return mk('When the grid goes down, what must every source in the house be prevented from doing?','Feeding power onto the utility lines',['Charging the car','Running the refrigerator','Starting the furnace fan'],'A backfeed can energize a line a worker believes is dead. Listed inverters and transfer equipment prevent it. (Chapter 1)')},
+function(){return mk('A homeowner asks for a cord with a plug on both ends to power the house from the car. What do you tell them?','Never. It can kill a line worker, a family member or you',['Fine, if the main breaker is off','Fine, if the cord is heavy enough','Fine, for short outages'],'Never backfeed a house through a receptacle. Use listed V2H or transfer equipment. (Chapter 7)')},
+function(){return mk('Why does charging count as a continuous load?','The car can draw its maximum current for three hours or more',['Because it uses 240 volts','Because the cable is long','Because it charges at night'],'Continuous loads are sized at 125 percent. (Chapter 3)')},
+function(){return mk('For Level 1 and Level 2 charging, where is the device that turns AC into DC for the battery?','Inside the car: the onboard charger',['In the wall unit','In the panel','In the meter'],'The wall unit is supply equipment: a smart, protected switch. (Chapter 1)')},
+function(){return mk('Who decides the most current a car will accept on Level 2?','The car’s onboard charger',['The size of the breaker alone','The length of the cable','The utility'],'A car with a 7.2 kW onboard charger will never draw more than about 30 A, whatever the wall unit can supply. (Chapter 3)')},
+function(){var c=pick(CONN);return mk('What is '+c[0]+'?',c[1].charAt(0).toUpperCase()+c[1].slice(1),CONN.filter(function(x){return x!==c}).map(function(x){return x[1].charAt(0).toUpperCase()+x[1].slice(1)}).concat(['A home battery standard']),'Connector standards change which charger and adapter fit. The circuit follows the same rules. (Chapter 3)')},
+function(){return mk('Which column of the ampacity table is used for nonmetallic-sheathed house cable?','The 60°C column',['The 75°C column','The 90°C column','Whichever is largest'],'That is why a 50 A charger circuit may need 6 AWG cable but only 8 AWG THHN in conduit. (Chapter 3)')},
+function(){return mk('Why do hardwired chargers usually beat plug-in chargers?','They remove two connections that can heat up, and avoid GFCI conflicts',['They charge faster','They need no breaker','They are not covered by the Code'],'Hours of continuous current through a plug and receptacle test every contact. (Chapter 3)')},
+function(){return mk('Under the 2026 Code, what must a 50 A receptacle that supplies a portable charger be?','Listed for electric vehicle charging use',['Any range receptacle','A 20 A duplex receptacle','Unprotected by GFCI'],'Section 625.44 requires 30, 50 and 60 A charging receptacles to be listed for the job. (Chapters 3 and 8)')},
+function(){return mk('What does the 2026 Code require to tighten a terminal that has a specified torque?','An approved means such as a calibrated torque tool',['The feel of your wrist','A quarter turn past snug','Nothing in particular'],'Torque it, mark it, write it down. Section 110.14(D). (Chapter 4)')},
+function(){return mk('What is a torque stripe?','A paint-pen line across a torqued screw that shows if it moves',['A label on the breaker','A colored wire','A warning sticker'],'It lets anyone see later whether a connection has loosened. (Chapter 4)')},
+function(){return mk('A charger on a 40 A breaker should be set to draw no more than what?','32 amperes, 80 percent of the breaker',['40 amperes','48 amperes','20 amperes'],'Set the maximum current to 80 percent of the breaker and protect the setting. (Chapter 4)')},
+function(){return mk('Under the 2026 Code, where did the load calculation rules move?','From Article 220 to Article 120',['From Article 625 to Article 706','From Article 210 to Article 130','They did not move'],'Most section numbers carried over: 220.57 is now 120.57. (Chapters 2 and 8)')},
+function(){return mk('Under the 2026 Code, what general lighting load per square foot does a dwelling carry?','2 volt-amperes per square foot',['3 volt-amperes per square foot','1 volt-ampere per square foot','5 volt-amperes per square foot'],'Section 120.41 dropped it from 3 to 2. Section 120.13 keeps the branch-circuit count up. (Chapter 2)')},
+function(){return mk('Under the 2026 Code, at what load may a charger set to 24 A be counted?','Its nameplate, even below 7,200 watts',['Always 7,200 watts','Always 10,000 watts','Zero, if it charges at night'],'Section 120.57 lets a charger count at its nameplate rating. (Chapter 2)')},
+function(){return mk('What is a power control system?','An energy management system that prevents overloading of conductors and equipment',['A surge protector','A solar inverter','A smart thermostat'],'Its rules are in Article 130, Part II, of the 2026 Code. (Chapter 2)')},
+function(){return mk('Under the 2026 Code, outdoor outlets at dwellings need GFCI protection up to what rating?','60 amperes',['50 amperes','30 amperes','100 amperes'],'Section 210.8(F) raised the threshold from 50 to 60 amperes. (Chapter 8)')},
+function(){return mk('To what safety standard must a complete residential energy storage system be listed?','UL 9540',['UL 9540A','UL 2594','UL 1973'],'UL 9540A is a test method, not a listing. (Chapters 5 and 8)')},
+function(){return mk('What is the most a single residential battery unit may store under the fire-code rules?','20 kilowatt-hours',['10 kilowatt-hours','40 kilowatt-hours','80 kilowatt-hours'],'Larger units need UL 9540A data and approval. (Chapter 8)')},
+function(){var w=pick(WHERE);return mk('What is the most total battery energy allowed in '+w[0]+'?',w[1],['20 kilowatt-hours','120 kilowatt-hours'].concat(w[1]==='40 kilowatt-hours'?['80 kilowatt-hours']:['40 kilowatt-hours']),'The residential rules set 40 kWh for closets and utility spaces, and 80 kWh for garages, exterior walls and outdoors. (Chapter 8)')},
+function(){return mk('A battery is mounted on the back wall of a garage, in line with the door, 30 inches above the floor. What does it need?','Vehicle impact protection, such as a bollard',['Nothing','A bigger breaker','A second battery'],'The normal driving path runs the width of the door, up to 48 inches high. (Chapter 8)')},
+function(){return mk('Why is LiFePO4 the leading chemistry for home batteries?','It is more thermally stable and lasts thousands of cycles',['It is the lightest','It is fireproof','It stores the most energy per pound'],'It stores less per pound than NMC, but weight matters little on a garage wall. (Chapter 5)')},
+function(){return mk('A battery with 80 percent charge shuts down the moment the well pump starts. What is missing?','Power: the inverter cannot supply the starting surge',['Energy','A smaller pump','More solar panels'],'Energy is how long. Power is how much at once. (Chapter 5)')},
+function(){return mk('A homeowner already has grid-tied solar and wants storage. Which coupling usually fits?','AC-coupled, so the solar inverter stays',['DC-coupled, replacing everything','No storage is possible','Only a generator'],'AC coupling adds a battery with its own inverter. (Chapter 5)')},
+function(){return mk('Surplus charging shows the car charging on free solar, but the bill went up. What do you check first?','The CT direction and placement, against a clamp meter',['The car’s tires','The breaker size','The Wi-Fi password'],'A reversed CT makes import look like export. (Chapter 6)')},
+function(){return mk('Why set a backup reserve on a home battery?','So the daily program never empties the battery before an outage',['To charge the car faster','To raise the export credit','It is required for solar'],'A reserve of 20 to 30 percent is common. Raise it in storm season. (Chapter 6)')},
+function(){return mk('Should a 48 A charger be on the battery backup circuits?','Usually not. It can empty a 13.5 kWh battery in about an hour',['Yes, always','Only in summer','Only on Level 1'],'Keep the charger off the backup circuits, or control it. (Chapter 6)')},
+function(){return mk('What does dark start let a V2H system do?','Start supplying the house after the grid is already down',['Charge the car at night','Export to the grid','Run without transfer equipment'],'Without it, the system cannot begin once the house is dark. (Chapter 7)')},
+function(){return mk('What does a V2G system need from the utility?','An interconnection agreement',['Nothing','A bigger meter only','A new service'],'It also needs certified grid-support equipment and a careful read of the battery warranty. (Chapter 7)')},
+function(){var st=pick([['+12 volts','No vehicle is connected'],['+9 volts','A vehicle is connected but not ready'],['+6 volts','The vehicle is ready and charging']]);return mk('The control pilot reads '+st[0]+'. What does it mean?',st[1],['A ground fault','The breaker is open','The car is full'],'The pilot voltage tells the charging state. (Chapter 9)')},
+function(){return mk('A charger slows down only on hot afternoons. What should you look for?','A hot termination, with a thermal camera after full-current charging',['A weak car battery','A bad Wi-Fi signal','Nothing, it is normal'],'Many chargers reduce current when they overheat. Find out what is hot. (Chapter 9)')},
+function(){return mk('A charger reports a ground fault only with one of two cars. What does that suggest?','The fault is probably in that car or its inlet',['The breaker is too small','The panel is full','The charger is set too low'],'Split the problem: the fault follows the part that has it. (Chapter 9)')},
+function(){return mk('A battery management system has shut the battery down. What do you do?','Follow the manufacturer’s diagnostics. Never defeat the BMS',['Bypass it to restore power','Jumper the battery terminals','Reset it repeatedly'],'The BMS is protecting a battery that could otherwise enter thermal runaway. (Chapter 9)')},
+function(){return mk('What is the only way to prove a backup system works?','Make the grid go away in a planned blackout test',['Read the brochure','Check the app','Wait for a storm'],'Commission it like the power is out, because someday it will be. (Chapter 9)')}
+];
+/* BETTER: the calculations */
+function wrongs(r,list){var s={};s[r]=1;var out=[];list.forEach(function(x){x=Math.round(x*100)/100;if(x>0&&!s[x]){s[x]=1;out.push(x)}});var k=1;while(out.length<3){var x=Math.round((r+k*(k%2?1:-1)*Math.max(1,r*.15))*100)/100;k++;if(x>0&&!s[x]){s[x]=1;out.push(x)}}return out.slice(0,3)}
+function n(x,u){return x.toLocaleString('en-US')+' '+u}
+var STD=[15,20,25,30,35,40,45,50,60,70,80,90,100];
+function nextStd(a){for(var i=0;i<STD.length;i++)if(STD[i]>=a)return STD[i];return 125}
+var BETTER=[
+function(){var a=pick([16,24,30,32,40,48,64,80]);var b=nextStd(a*1.25);return mk('A charger is set to draw '+a+' amperes. What is the smallest standard breaker that may supply it?',n(b,'amperes'),wrongs(b,[a,nextStd(a*1.25+1),a+10]).map(function(x){return n(x,'amperes')}),a+' × 1.25 = '+(a*1.25)+', so a '+b+'-ampere breaker. (Chapter 3)')},
+function(){var b=pick([20,30,40,50,60,70,80,100]);var a=b*0.8;return mk('A charger circuit has a '+b+'-ampere breaker. What is the most the charger may be set to draw?',n(a,'amperes'),wrongs(a,[b,b*0.9,b*0.7]).map(function(x){return n(x,'amperes')}),b+' × 0.8 = '+a+' amperes. (Chapter 4)')},
+function(){var a=pick([16,24,32,40,48]),v=pick([208,240]),h=pick([4,6,8,10]);var kw=Math.round(a*v/10)/100;var e=Math.round(kw*h*10)/10;return mk('A charger delivers '+a+' A at '+v+' V for '+h+' hours. How much energy is that?',n(e,'kWh'),wrongs(e,[kw,a*h/10,e*1.25]).map(function(x){return n(Math.round(x*10)/10,'kWh')}),a+' × '+v+' = '+(a*v)+' W = '+kw+' kW. × '+h+' h = '+e+' kWh. (Chapter 3)')},
+function(){var need=pick([30,40,45,50,60,70]),kw=pick([7.2,7.7,9.6,11.5]);var t=Math.round(need/kw*10)/10;return mk('A car needs '+need+' kWh. The charger delivers '+kw+' kW. About how long does it take, before losses?',n(t,'hours'),wrongs(t,[need/10,kw,t*1.5]).map(function(x){return n(Math.round(x*10)/10,'hours')}),need+' ÷ '+kw+' = about '+t+' hours. Losses add some time. (Chapter 3)')},
+function(){var pk=pick([9.6,11,12.4,13.2,15,16.8]),svc=pick([100,125,150,200]),ch=pick([24,32,40,48]);var a=Math.round(pk*1.25*1000/240*100)/100;var tot=Math.round((a+ch)*100)/100;var ok=tot<=svc;return mk('A house on a '+svc+' A, 240 V service had a peak demand of '+pk+' kW. A '+ch+' A charger is added. What is the new total, and does it fit?',tot+' A: '+(ok?'it fits':'over, so manage it or upgrade'),[tot+' A: '+(ok?'over, so manage it or upgrade':'it fits'),Math.round((pk*1000/240+ch)*100)/100+' A: it fits',Math.round((a+ch*1.25)*100)/100+' A: '+(ok?'it fits':'over')],pk+' × 1.25 = '+Math.round(pk*125)/100+' kW = '+a+' A. + '+ch+' = '+tot+' A against '+svc+' A. (Chapter 2)')},
+function(){var ft=pick([1600,1800,2000,2400,2800,3200]);var v26=ft*2,v23=ft*3;return mk('Under the 2026 Code, what general lighting load does a '+ft.toLocaleString('en-US')+'-square-foot house carry?',n(v26,'VA'),wrongs(v26,[v23,ft,ft*5]).map(function(x){return n(x,'VA')}),ft+' × 2 VA = '+v26+' VA. Under 2023 it was '+v23+'. (Chapter 2)')},
+function(){var bus=pick([100,125,150,200,225]),mainD=pick([0,25,50]);var main=bus-mainD;var room=bus*1.2-main;var inv=Math.round(room/1.25*10)/10;return mk('A panel has a '+bus+' A busbar and a '+main+' A main. Under the 120 percent rule, what is the largest inverter output current that may backfeed it at the opposite end?',n(inv,'amperes'),wrongs(inv,[room,bus*0.2,inv+8]).map(function(x){return n(x,'amperes')}),'1.2 × '+bus+' = '+(bus*1.2)+'. − '+main+' = '+room+' A of breaker. ÷ 1.25 = '+inv+' A. (Chapter 6)')},
+function(){var p=pick([5.6,6.4,7.2,8.4,9.6]),h=pick([0.8,1.2,1.4,2.1,2.6]);var s=Math.round((p-h)*100)/100;var a=Math.round(s*1000/240*10)/10;return mk('The array makes '+p+' kW and the house uses '+h+' kW. What current can surplus charging send at 240 V?',n(a,'amperes'),wrongs(a,[p*1000/240,s*10,a*1.25]).map(function(x){return n(Math.round(x*10)/10,'amperes')}),p+' − '+h+' = '+s+' kW. ÷ 240 = '+a+' A. (Chapter 6)')},
+function(){var d=pick([10,16,20,25,30,40,50,53.3,60,66.7,80]);var a=Math.round(d*0.6*10)/10;return mk('The control pilot duty cycle is '+d+' percent. What current may the car draw?',n(a,'amperes'),wrongs(a,[d,d/2,d*0.8]).map(function(x){return n(Math.round(x*10)/10,'amperes')}),d+' × 0.6 = '+a+' A, for 6 to 51 A. (Chapter 9)')},
+function(){var m=pick([2,3,4,5,6]),ah=pick([50,100,200]);var e=Math.round(51.2*ah*m/10)/100;return mk('Server-rack modules are 51.2 V and '+ah+' Ah each. How much energy do '+m+' modules store?',n(e,'kWh'),wrongs(e,[48*ah*m/1000,51.2*ah/1000,e*2]).map(function(x){return n(Math.round(x*100)/100,'kWh')}),'51.2 × '+ah+' = '+(51.2*ah)+' Wh each. × '+m+' = '+e+' kWh. (Chapter 5)')},
+function(){var load=pick([8,10,12,14,16]),days=pick([1,1.5,2]),dod=pick([0.9,0.95,1]),eff=pick([0.9,0.95]);var r=Math.round(load*days/dod/eff*10)/10;return mk('Critical loads use '+load+' kWh a day. Autonomy: '+days+' days. Depth of discharge '+Math.round(dod*100)+'%, inverter '+Math.round(eff*100)+'% efficient. What capacity is needed?',n(r,'kWh'),wrongs(r,[load*days,load*days*dod*eff,load/dod]).map(function(x){return n(Math.round(x*10)/10,'kWh')}),load+' × '+days+' ÷ '+dod+' ÷ '+eff+' = '+r+' kWh. (Chapter 5)')},
+function(){var cap=pick([60,70,75,80,98]),keep=pick([0.2,0.25,0.3]),eff=0.9,day=pick([8,10,11,12,15]);var e=Math.round(cap*(1-keep)*eff*10)/10;var d=Math.round(e/day*10)/10;return mk('A car holds '+cap+' usable kWh. The owner keeps '+Math.round(keep*100)+'% for driving. V2H is 90% efficient, and critical loads use '+day+' kWh a day. About how many days of backup?',n(d,'days'),wrongs(d,[cap/day,cap*(1-keep)/day,d*0.5]).map(function(x){return n(Math.round(x*10)/10,'days')}),cap+' × '+(1-keep)+' × 0.9 = '+e+' kWh. ÷ '+day+' = '+d+' days. (Chapter 7)')},
+function(){var ft=pick([60,80,100,120,150]),a=pick([32,40]),awg=pick([['8',0.778],['6',0.491]]);var r=Math.round(ft*2*awg[1]/1000*1000)/1000;var v=Math.round(r*a*10)/10;var p=Math.round(v/240*1000)/10;return mk('A '+a+' A charger is '+ft+' ft away on '+awg[0]+' AWG copper ('+awg[1]+' ohm per 1,000 ft). What is the voltage drop at 240 V?',p+' percent ('+v+' V)',wrongs(p,[p/2,p*2,p+1.5]).map(function(x){return x+' percent'}),'Round trip '+(ft*2)+' ft = '+r+' ohm. × '+a+' = '+v+' V. ÷ 240 = '+p+'%. (Chapter 3)')}
+];
+/* SPLIT: fault-finding puzzles for the endless road (Chapter 9) */
+var SPLIT=[
+function(){var s=pick([['The charger faults with both cars, in any weather','The charger or its supply circuit'],['The charger faults with one car only','That car or its inlet'],['The charger faults only in rain, with one car','Water in that car’s inlet or the connector']]);return mk('Split the fault: '+s[0]+'. Where is it most likely?',s[1],['The utility transformer','The PLC','The solar array'],'Change one thing at a time: another car, another charger, another condition. The fault follows the part that has it. (Chapter 9)')},
+function(){var s=pick([['Backup carries the lights, then shuts down when the pump starts. The log shows overload','Inverter power: the pump’s starting surge'],['Backup runs two hours, then stops. The battery shows 5% charge','Battery energy: the reserve or capacity is too small'],['Backup never starts, and the log shows a BMS cell over-temperature','A protective BMS shutdown: follow the manufacturer’s diagnostics']]);return mk(s[0]+'. What is the cause?',s[1],['A loose charger lug','A reversed solar panel','The utility meter'],'Read the logs first. Energy is how long, power is how much at once, and the BMS is never defeated. (Chapters 5 and 9)')},
+function(){var a=pick([32,40,48]);var g=Math.round(a*0.6);return mk('A '+a+' A charger delivers only '+g+' A on hot afternoons and full current at night. A scan shows one terminal 40 degrees warmer. What is the fix?','De-energize, lock out, clean and retorque the terminal, mark and record it',['Add shade and leave it','Raise the breaker size','Set the charger higher'],'The charger was protecting itself from a loose connection. (Chapters 4 and 9)')},
+function(){var v=pick([[120,121,240,'Normal: legs balanced'],[132,108,240,'Unbalanced legs: check load balance and the system’s rating'],[0,120,120,'One leg dead: check the backup panel feed and breakers']]);return mk('During a blackout test, the backup panel reads '+v[0]+' V on L1, '+v[1]+' V on L2 and '+v[2]+' V between them. What does it tell you?',v[3],['The utility is back','The car is charging','The CTs are reversed'],'Measure each leg and the voltage between them under load. (Chapter 9)')}
+];
+
+var tier=1,players=0,count=0,streak=0,hi=0,risk=0,lock=true,timer=null,tleft=0,tmax=0,fired=false,cur=null,last='',names=[],scores=[],turnIx=0,round=1,ROUNDS=5;
+function fire(){if(fired)return;fired=true;try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'charge-it-right'}}))}catch(e){}}
+function make(){var c,g=0,pool=tier===1?GOOD:tier===2?BETTER:GOOD.concat(BETTER,BETTER,SPLIT,SPLIT,SPLIT);do{c=pick(pool)();}while(c.q===last&&g++<12);last=c.q;var right=c.o[0];c.o=shuffle(c.o);c.a=c.o.indexOf(right);return c}
+function sel(box,cls,d){Array.prototype.forEach.call(box.querySelectorAll(cls),function(x){x.classList.remove('on')});d.classList.add('on')}
+$('pcount').onclick=function(e){var b=e.target.closest('button');if(b){sel(this,'button',b);players=+b.dataset.p}};
+var tw=document.querySelector('#wp .tiers');function pt(e){var d=e.target.closest('.tier');if(d){sel(tw,'.tier',d);tier=+d.dataset.t}}
+tw.onclick=pt;tw.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pt(e)}};
+var KEY='ev-cir-best';function bl(){var b=store(KEY);if(b)$('bestline').textContent='Your best run: '+b}bl();
+$('start').onclick=function(){fire();count=streak=hi=risk=0;round=1;turnIx=0;$('streak').textContent=$('hi').textContent=$('gal').textContent=0;
+ ['lobby','over'].forEach(function(i){$(i).classList.add('hide')});$('play').classList.remove('hide');$('tbox').classList.toggle('hide',tier!==3);
+ names=[];scores=[];for(var i=0;i<players;i++){names.push('Player '+(i+1));scores.push(0)}$('board').classList.toggle('hide',!players);if(players)board($('board'));deal()};
+$('quit').onclick=function(){clearInterval(timer);$('play').classList.add('hide');$('lobby').classList.remove('hide');bl()};
+$('again').onclick=function(){$('over').classList.add('hide');$('lobby').classList.remove('hide')};
+function board(t){var b=Math.min.apply(null,scores);t.innerHTML=names.map(function(n,i){return '<tr'+(scores[i]===b?' class="lead"':'')+'><td>'+n+'</td><td>'+scores[i]+' callback trips</td></tr>'}).join('')}
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function deal(){clearInterval(timer);cur=make();lock=false;$('sc').textContent=cur.q;$('why').classList.add('hide');$('next').classList.add('hide');
+ $('chips').innerHTML=cur.o.map(function(o,i){return '<button data-v="'+i+'"><b>'+'ABCD'.charAt(i)+'</b>'+esc(o)+'</button>'}).join('');
+ $('count').textContent=++count;$('turn').textContent=players?('Round '+round+' of '+ROUNDS+' — '+names[turnIx]):'';
+ if(tier===3){tmax=tleft=Math.max(10,28-Math.floor(streak/3));$('clock').textContent=tleft;$('clock').classList.remove('low');
+  timer=setInterval(function(){tleft--;$('clock').textContent=tleft;if(tleft<=5)$('clock').classList.add('low');if(tleft<=0)choose(null)},1000)}}
+function choose(k){if(lock)return;lock=true;clearInterval(timer);k=k===null?null:+k;var ok=k===cur.a,lost=ok?0:10;risk+=lost;$('gal').textContent=risk;
+ Array.prototype.forEach.call($('chips').querySelectorAll('button'),function(b){b.disabled=true;if(+b.dataset.v===cur.a)b.classList.add('right');else if(+b.dataset.v===k)b.classList.add('wrong')});
+ var m=ok?'Right. ':(k!==null?'Not that one. The right answer: '+cur.o[cur.a]+'. ':'Out of time. The right answer: '+cur.o[cur.a]+'. '),bd='';
+ if(players){scores[turnIx]+=lost;board($('board'))}
+ if(ok){streak++;hi=Math.max(hi,streak)}else streak=0;$('streak').textContent=streak;$('hi').textContent=hi;
+ if(!players){if(tier===3&&hi>+(store(KEY)||0))store(KEY,hi);if(ok&&tier===1&&streak===5)bd='You have earned the GOOD badge: you know the rules. Try Better.';if(ok&&tier===2&&streak===8)bd='You have earned the BETTER badge: you can work the numbers. The endless road is waiting.';if(ok&&tier===3&&streak%10===0)bd='Ten more in a row. The road goes on, and the Ouroboros keeps count.'}
+ $('why').innerHTML='<b>'+m+'</b>'+esc(cur.w)+(bd?'<br><b>'+bd+'</b>':'');$('why').classList.remove('hide');$('next').classList.remove('hide');$('next').focus({preventScroll:true});$('why').scrollIntoView({block:'nearest'})}
+$('chips').onclick=function(e){var b=e.target.closest('[data-v]');if(b)choose(b.dataset.v)};
+$('next').onclick=function(){if(players){turnIx++;if(turnIx>=players){turnIx=0;round++}if(round>ROUNDS){var b=Math.min.apply(null,scores),w=names.filter(function(n,i){return scores[i]===b});$('overh').textContent=(w.length>1?w.join(' and ')+' tie':w[0]+' wins')+' with the fewest callback trips: '+b;board($('board2'));$('play').classList.add('hide');$('over').classList.remove('hide');return}}deal();$('sc').scrollIntoView({block:'nearest'})};
+window.__ev={make:function(){return make()},GOOD:GOOD,BETTER:BETTER,SPLIT:SPLIT};
+})();
+</script>
+
+<script src="/return-bar.js" defer></script>
+<script src="/gsu-footer.js" defer></script>
+</body>
+</html>
