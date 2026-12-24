@@ -36,4 +36,4 @@ function flush(){if(!pend)return;var o=get();o.s+=pend;pend=0;if(o.s>=NEED&&!(o.
 addEventListener('pagehide',flush);document.addEventListener('visibilitychange',function(){if(document.hidden)flush();else last=Date.now()});
 })();
 /* GSU MICRO MEASURES loader (Dec 23 2026): one line here covers both GSU sites. To switch it off, delete this line. */
-(function(){try{if(window.GSU_MICRO||window.top!==window.self||document.querySelector('script[src*="gsu-micro-"]'))return;var s=document.createElement('script');s.src='https://read.globalsovereignuniversity.org/js/gsu-micro-1.0.0.js';s.async=true;document.head.appendChild(s)}catch(e){}})();
+(function(){try{if(window.GSU_MICRO||window.top!==window.self||document.querySelector('script[src*="gsu-micro-"]'))return;var s=document.createElement('script');s.src='https://read.globalsovereignuniversity.org/js/gsu-micro-1.0.1.js';s.async=true;document.head.appendChild(s)}catch(e){}})();
