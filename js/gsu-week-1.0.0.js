@@ -49,3 +49,5 @@ var s=document.createElement('style');s.textContent='#geno-dock.gd-said .gd-note
 var n=0,t=setInterval(function(){var d=document.getElementById('geno-dock');if(!d){if(++n>60)clearInterval(t);return}clearInterval(t);
  if(said){d.classList.add('gd-said');return}
  (function wait(ms){setTimeout(function(){var b=d.querySelector('.gd-note');if(b&&(b.matches(':hover')||b.contains(document.activeElement)))return wait(2000);d.classList.add('gd-said');try{sessionStorage.setItem(K,'1')}catch(e){}},ms)})(innerWidth<=700?6000:10000)},500)}catch(e){}})();
+/* STEP ASIDE loader (Dec 24 2026): on phones, one small GENO head in place of the figure, the language button and the call bar. Main site only. Delete this line to undo. */
+(function(){try{if(window.GSU_ASIDE||window.top!==window.self||location.hostname.indexOf('read.')===0||!matchMedia('(max-width:900px)').matches)return;var s=document.createElement('script');s.src='https://read.globalsovereignuniversity.org/js/gsu-step-aside-1.0.0.js';s.async=true;document.head.appendChild(s)}catch(e){}})();
