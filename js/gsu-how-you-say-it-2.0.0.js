@@ -1,4 +1,4 @@
-/* GSU HOW YOU SAY IT 1.0.0 (Dec 23 2026). A daytime talk show about how people send a message: voice, face, eyes, hands, distance, touch, silence,
+/* GSU HOW YOU SAY IT 2.0.0 (Dec 23 2026). 2.0.0: eight talks. The Learner picks what is talked about, the two talk, then take turns explaining what was not said; many choices, one lesson. A daytime talk show about how people send a message: voice, face, eyes, hands, distance, touch, silence,
    writing, pictures, music, other languages, deeds. The Chancellor: "deploy all or almost all of the methods humans use to communicate, including speech",
    and "working together like you see on any daytime news or talk show, not all powerful". Two invented co-hosts, Maya and Ben, talk to the Learner.
    No sound until a visitor presses. Nothing typed leaves the device. Media: /img/howsay (3 x 3 sheets: w, wo Maya; m, mo Ben; two; ges),
@@ -52,7 +52,8 @@ function Cam(el,who){var o={el:el,who:who,n:6};el.classList.add('cam');el.innerH
  o.mouth=function(v){o.o.style.opacity=v?1:0};o.cast(who);return o}
 var CM=Cam($('cm'),'m'),CB=Cam($('cb'),'b'),SC={m:CM,b:CB},LC1,live=CM;
 /* shot: 'split' (two close-ups), 'm' or 'b' (the desk, that host talking to the Learner) */
-function shot(k){$('stage').dataset.shot=k}
+function shot(k){if(k.charAt(0)==='t'){$('bod').innerHTML=cell('two',+k.slice(1),'How they stand or sit together','bd')+'';k='body'}$('stage').dataset.shot=k}
+function pic(id,x){$('pc').style.backgroundImage='url(/img/howsay/talk-'+id+'-'+x+'.webp)';shot('pic')}
 function mouth(v){live.mouth(v>.5)}
 function face(n){shot('split');SC[st.who].set(n)}
 function cap3(who,t){$('cap').innerHTML=t?'<b>'+NAME[who]+'</b> '+esc(t):''}
@@ -98,6 +99,9 @@ var X=function(){return W[st.m]};
 var WAYS=[
  ['The voice',[
   ['tone','Tone of voice',function(){return chips(TONES,st.t,'tone')+'<p class="q">'+(st.own?'You typed your own words, so your device reads them. Its voice can only bend a little. Pick one of the six ready sentences to hear real feeling.':NAME[st.who]+' means: <b>'+esc(MEAN[st.m][st.t])+'</b>')+'</p><p class="sm">Same words every time. Only the voice and face change.</p>'},function(){line(st.t)}],
+  ['pace','How fast you talk',function(){return chips(['Too fast','Slow'],-1,'pc')+'<p class="q" id="pcm">Hear the two of them.</p><p class="sm">Fast can mean nervous, excited or late. Slow can mean sad, careful or sure. Listen for a change from how that person usually talks.</p>'}],
+  ['words','The words you pick',function(){return chips(['Would you close the door, please?','Door.','Were you raised in a barn?'],-1,'wd')+'<p class="q" id="wdm">One open door. Three ways to ask.</p><p class="sm">Listen for a change of name, too. When "Ben" turns into "sir," something happened.</p>'}],
+  ['turns','Taking turns',function(){return'<p class="q">Who talks, who waits, and who cuts in.</p><p>Waiting until someone is finished says: you matter. Cutting in can say: I matter more. In some families everybody talks at once, and it means love.</p>'}],
   ['stress','The word you lean on',function(){return'<p class="q" id="mny">I never said she took the money.</p>'+chips(['I','never','said','she','took','money'],-1,'st')+'<p id="stm" class="q"></p><p class="sm">Seven plain words. Lean on a different one and the meaning moves.</p>'}],
   ['loud','Loud and soft',function(){return chips(['Whispered','Said','Shouted'],-1,'ld')+'<p>A whisper says: this is only for you. A shout says: this cannot wait. The words did not change.</p>'}],
   ['sound','Sounds with no words',function(){return chips(['a laugh','a sigh','a gasp','crying','hmmm','tsk, tsk','shhh','ahem'],-1,'sd')+'<p id="sdm" class="q"></p><p class="sm">No dictionary needed. Babies send and read many of these long before they have words.</p>'}],
@@ -105,6 +109,9 @@ var WAYS=[
  ['The face and body',[
   ['face','The face',function(){return chips(FACES,SC[st.who].n,'fc')+'<p class="q" id="fcm">'+FSAY[SC[st.who].n]+'</p><p class="sm">A face is a clue, not proof. One person\'s angry look is another person\'s thinking look. When it matters, ask.</p>'}],
   ['eyes','The eyes',function(){return chips(['Looking at you','Looking away'],-1,'ey')+'<p class="q" id="eym"></p><p>In some families and countries, looking straight at an elder is honest. In others, it is rude. Looking away does not prove a lie.</p>'}],
+  ['head','The head',function(){return chips(['A nod','A shake','A tilt','Head down'],-1,'hd')+'<p class="q" id="hdm">Small moves, big answers.</p><p class="sm">In most places a nod means yes. In Bulgaria, and some places near it, a nod can mean no.</p>'}],
+  ['move','How you move',function(){return'<p class="q">Rushing in. Dragging your feet. Stopping at the door.</p><p>A person can tell you the news before opening his mouth. Look at where the feet are pointing and how fast they came.</p>'}],
+  ['mirror','Copying each other',function(){return'<p class="q">One smiles, and so does the other.</p><p>Friends often fall into the same smile, the same lean and the same speed of talk without knowing it. When it stops, one of them may have left the talk.</p>'},function(){hush();shot('split');cap3(0,'');CM.set(8);CB.set(8)}],
   ['hands','The hands',function(){return'<div class="show">'+cell('ges',X().g,GEST[X().g],'gs')+'</div>'+chips(['wave','heart','stop','thumb up','shrug','point','crossed arms','quiet','open arms'],X().g,'gs')+'<p class="q" id="gsm">'+GEST[X().g]+'</p><p class="sm" id="gsb">'+GBAD[X().g]+'</p>'}],
   ['space','Distance',function(){return'<div class="show">'+cell('two',1,'Two people a comfortable distance apart','tw')+'</div>'+chips(['Far apart','A friendly distance','Too close','Turned away'],1,'sp')+'<p class="q" id="spm">Close enough to talk, far enough to breathe.</p>'}],
   ['touch','Touch',function(){var k=X().t==='none'?'handshake':X().t;return'<div class="show">'+cell('two',BODY[k],k,'tw')+'</div>'+chips(['Handshake','Hug','Hand on the shoulder'],['handshake','hug','shoulder'].indexOf(k),'tc')+'<p class="q" id="tcm"></p><p class="sm">Touch is the first language we learn and the easiest to misuse. If you are not sure it is welcome, ask, or leave it out.</p>'}],
@@ -121,13 +128,17 @@ var WAYS=[
   ['music','Music',function(){return'<button class="gold" data-tn="1">Play it as a tune</button><p>Rising notes tend to sound hopeful to many listeners, and falling ones sad. What a tune means also depends on the songs you grew up with.</p>'}],
   ['noVoice','When you cannot be heard',function(){return'<p class="q">Hands, flags, lights, taps and dots.</p><p>Braille, Morse code, ship\'s flags and more, for the times and people a voice cannot reach.</p><a class="gold" href="/when-you-cannot-be-heard.html">See them all</a>'}]]],
  ['Without saying it',[
+  ['wear','What you wear',function(){return chips(['Muddy work boots','A suit','A uniform','A wedding ring'],-1,'wr')+'<p class="q" id="wrm">You were read before you spoke.</p><p class="sm">Clothes tell people a story. It may be the wrong story, so check it before you believe it.</p>'}],
+  ['room','Your things and your room',function(){return'<p class="q">A chair pulled up close. A desk left in between. A blue cup nobody else may use.</p><p>The things we keep, and how we set a room, say who is welcome and who is missed.</p>'}],
+  ['smell','Smell',function(){return'<p class="q">Warm bread says: stay. Smoke says: go, now.</p><p>A smell can bring back a person or a kitchen from fifty years ago, with no words at all.</p>'}],
   ['deed','Something you do',function(){return'<p class="q">'+esc(st.own?'You do it instead of saying it.':X().deed)+'</p><p>Some people never say the words. Look at what they do.</p>'}],
   ['gift','Something you give',function(){return'<p class="q">'+esc(st.own?'You leave it on the porch, with no card.':X().gift)+'</p><p>The price is the smallest part of the message.</p>'}],
   ['time','When you answer',function(){return'<p class="q">'+esc(st.own?'You answer in one minute, or in one week. That is a message too.':X().late)+'</p><p>Waiting has a meaning, even when none was intended.</p>'}]]]];
 var BY={},COUNT=0;WAYS.forEach(function(g){g[1].forEach(function(w){BY[w[0]]=w;COUNT++})});
 $('wn').textContent=COUNT;
 $('ways').innerHTML=WAYS.map(function(g){return'<div class="grp"><h3>'+g[0]+'</h3>'+g[1].map(function(w){return'<button data-w="'+w[0]+'">'+w[1]+'</button>'}).join('')+'</div>'}).join('');
-function way(k,go){var w=BY[k];st.way=k;[].forEach.call($('ways').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.w===k)});$('wt').textContent=w[1];$('wb').innerHTML=w[2]();$('wm').textContent='"'+text()+'"';if(go&&w[3])w[3]();else if(go)hush();seen(k)}
+function side(k){$('talks').hidden=k!=='t';$('onew').hidden=k==='t';[].forEach.call($('tabs').children,function(b){b.setAttribute('aria-pressed',b.dataset.s===k)})}
+function way(k,go){if(go)side('w');var w=BY[k];st.way=k;[].forEach.call($('ways').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.w===k)});$('wt').textContent=w[1];$('wb').innerHTML=w[2]();$('wm').textContent='"'+text()+'"';if(go&&w[3])w[3]();else if(go)hush();seen(k)}
 var SEEN={};function seen(k){SEEN[k]=1;$('wc').textContent=Object.keys(SEEN).length}
 var used=0;function tool(){if(used)return;used=1;try{d.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'how-you-say-it'}}))}catch(e){}}
 function press(box,b){[].forEach.call(b.parentNode.children,function(x){x.setAttribute('aria-pressed',x===b)})}
@@ -144,6 +155,10 @@ var SDM=['Joy, or nerves. The face tells you which.','Tired, or giving up, or gl
 $('wb').onclick=function(e){var b=e.target.closest('button');if(!b)return;var D=b.dataset,i;tool();ac();
  if(D.tone){st.t=+D.tone;turn();way('tone',true)}
  else if(D.st){i=+D.st;press(0,b);$('stm').textContent=STM[i];$('mny').innerHTML=['I','never','said','she','took','the','money.'].map(function(w,j){return j===(i===5?6:i)?'<b class="hot">'+w.toUpperCase()+'</b>':w}).join(' ');shot('split');CM.set([6,1,5,5,6,5][i]);CB.set([4,6,5,4,6,5][i]);cap3('m','I never said she took the money.');say('money',i+1,'m')}
+ else if(D.pc){i=+D.pc;press(0,b);shot('split');if(i){CM.set(3);CB.set(0);cap3('m',"You can't buy that one. She drank her tea in it every morning.");$('pcm').textContent='Slow. She is remembering.';say('cup',2,'m')}else{CB.set(7);CM.set(5);cap3('b',"Huh. That's odd. It's probably the bank. They mix things up all the time.");$('pcm').textContent='Too fast. He is nervous.';say('money',0,'b')}}
+ else if(D.wd){i=+D.wd;press(0,b);$('wdm').textContent=['It says: I am asking, and I respect you.','It says: do it. It may also say: my hands are full.','It says: I am annoyed, and I am hiding it inside a joke.'][i]}
+ else if(D.hd){i=+D.hd;press(0,b);$('hdm').textContent=['Yes. Or only: I hear you, go on.','No. Or: I cannot believe it.','I am listening. Or: I am not sure.','Shame, respect or a long day. Ask which.'][i]}
+ else if(D.wr){i=+D.wr;press(0,b);$('wrm').textContent=['I have been working. Or I came in a hurry.','Today matters to me.','I have a job to do, and you can ask me for help.','I made a promise to somebody.'][i]}
  else if(D.ld){i=+D.ld;press(0,b);line([6,0,2][i])}
  else if(D.sd){i=+D.sd;press(0,b);$('sdm').textContent=SDM[i];shot('split');CM.set([8,3,4,3,6,1,6,6][i]);CB.set([8,3,4,3,6,4,6,6][i]);cap3('m','('+['a laugh','a sigh','a gasp','crying','hmmm','tsk, tsk','shhh','ahem'][i]+')');say('sound',i,'m')}
  else if(D.fc){hush();face(+D.fc);SC[OTHER[st.who]].set([0,4,4,3,4,5,6,5,8][+D.fc]);press(0,b);$('fcm').textContent=FSAY[SC[st.who].n]}
@@ -213,11 +228,59 @@ $('gq').onclick=function(e){var b=e.target.closest('button');if(!b||G.done)retur
 $('gr').onclick=function(e){if(e.target.id!=='gag')return;var q=G.q;G.done=false;$('gr').innerHTML='';q.c={};[].forEach.call($('gq').querySelectorAll('[data-c]'),function(x){x.setAttribute('aria-pressed','false')});$('gsay').disabled=true;$('gq').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};
 $('lv').onclick=function(e){var b=e.target.closest('button');if(b){tool();G.l=b.dataset.l;next()}};$('gx').onclick=function(){tool();next()};
 
+/* ---------- THE EIGHT TALKS ---------- */
+var TK=window.GSU_HYS_TALKS||[],TH={m:['You choose what we talk about.','So. What did you catch?','You caught it.',"That's what the words said. Now look at the faces.","Here it is again. This time, we'll show you what we were thinking."],b:["We'll have the talk. Then we'll tell you what we didn't say.",'What do you think was really going on?',"That's it. That's it exactly.",'Close. Watch what we did, not what we said.']};
+var T0=null,DONE={};try{DONE=JSON.parse(localStorage.getItem('gsu_hys_talks')||'{}')||{}}catch(e){DONE={}}
+function cards(){$('tl').innerHTML=TK.map(function(t,i){return'<button data-t="'+i+'"'+(DONE[t.id]?' class="dn"':'')+'><img src="/img/howsay/card-'+t.id+'.webp" width="480" height="270" alt="" loading="lazy"><b>'+esc(t.card)+(DONE[t.id]?' ✓':'')+'</b><span>'+esc(cap(t.feel))+'</span></button>'}).join('');var n=TK.filter(function(t){return DONE[t.id]}).length;$('tn').textContent=n?n+' of '+TK.length+' lessons learned.':''}
+function back(){hush();$('top').classList.remove('on');T0=null;$('tp').hidden=true;$('pick').hidden=false;$('hid').textContent='';$('badge').textContent='';side('t');cards()}
+/* keep the stage in view; on a phone, bring a part of the panel up under it */
+function look(el){var ph=innerWidth<=900,st0=$('stage').getBoundingClientRect(),to=null;if(el&&ph)to=scrollY+el.getBoundingClientRect().top-(innerWidth*.56+70);else{var y=scrollY+$('top').getBoundingClientRect().top-60;if(ph||scrollY>y+30||st0.bottom>innerHeight)to=y}if(to!==null)scrollTo({top:Math.max(0,to),behavior:RM?'auto':'smooth'})}
+function set2(l){CM.set(l[3]);CB.set(l[4])}
+function think(l,on){$('hid').textContent=on&&l?(l[0]==='s'?'':NAME[l[0]]+' is thinking: ')+l[6]:''}
+/* one spoken line, with its pictures. ok(false) when stopped */
+function beat(t,l,k,see){var id=run;$('stop').hidden=false;$('prog').style.width=Math.round((k+1)/t.L.length*100)+'%';
+ function speakIt(){if(id!==run)return Promise.resolve(false);if(l[5]!=='t8'||l[0]!=='s')shot('split');set2(l);cap3(l[0],l[2]);think(l,see);return say(t.id,l[1],l[0],null,1)}
+ if(l[0]==='s'){shot(l[5]);$('cap').textContent=l[2];think(l,see);return still(3600,id)}
+ var p;if(l[5]==='a'){pic(t.id,'a');cap3(0,'');$('hid').textContent='';p=still(1900,id).then(function(ok){return ok&&speakIt()})}
+ else if(l[5].charAt(0)==='t'){shot(l[5]);cap3(0,'');p=still(1500,id).then(function(ok){return ok&&speakIt()})}
+ else p=speakIt();
+ return p.then(function(ok){if(!ok)return false;if(l[5]==='z'){pic(t.id,'z');return still(2300,id)}return still(see?1500:quiet?1100:320,id)})}
+function playTalk(t,see,done){hush();setTimeout(look,60);var id=run,k=0;T0={t:t,on:1,see:see};$('tb').innerHTML='<p class="sm">'+(see?'Now the hidden talk is showing.':'Watch their faces. Listen to how they say it.')+'</p>';$('badge').textContent=see?'With the hidden talk':t.card;
+ function go(ok){if(ok===false||id!==run)return;if(k>=t.L.length){T0.on=0;$('hid').textContent='';done();return}var i=k++;beat(t,t.L[i],i,see).then(go)}
+ if(see){shot('split');CM.set(0);CB.set(0);cap3('m',TH.m[4]);say('host',4,'m',null,1).then(go)}else go()}
+function paused(){var t=T0.t;T0.on=0;$('tb').innerHTML='<p>Stopped.</p><div class="bar"><button class="gold" data-go="play">Start this talk again</button><button data-go="ask">Go to the question</button></div>'}
+function talk(i){var t=typeof i==='number'?TK[i]:i;tool();ac();side('t');$('pick').hidden=true;$('tp').hidden=false;$('top').classList.add('on');$('tt').textContent=t.card;$('tw').innerHTML='<b>'+esc(t.who)+'.</b> '+esc(t.set);T0={t:t,on:0};playTalk(t,false,function(){ask(t)})}
+function ask(t){hush();T0={t:t,on:0};shot('split');CM.set(0);CB.set(5);$('badge').textContent='Your turn';var w=Math.random()<.5?'m':'b';cap3(w,TH[w][1]);say('host',1,w);
+ $('tb').innerHTML='<p class="q">'+esc(t.ask)+'</p><div class="opt">'+mix(t.O.map(function(o,i){return i})).map(function(i){return'<button data-o="'+i+'">'+esc(t.O[i][0])+'</button>'}).join('')+'</div><div id="or" role="status" aria-live="polite"></div>';if(innerWidth<=900)look($('tt'))}
+function answer(b){var t=T0.t,o=t.O[+b.dataset.o],w=Math.random()<.5?'m':'b';hush();b.disabled=true;b.classList.add(o[1]?'ok':'bad');$('or').innerHTML='<p class="q">'+esc(o[2])+'</p>';shot('split');
+ if(!o[1]){CM.set(0);CB.set(0);cap3(w,TH[w][3]);say('host',3,w);return}
+ [].forEach.call($('tb').querySelectorAll('.opt button'),function(x){x.disabled=true});$('or').insertAdjacentHTML('beforeend','<button class="gold" data-go="tell">Let them explain</button>');CM.set(8);CB.set(8);cap3(w,TH[w][2]);var id0;say('host',2,w).then(function(ok){if(ok){id0=run;still(500,id0).then(function(ok){if(ok&&T0&&T0.t===t)tell(t)})}})}
+/* they take turns: the moment again, then what was not said */
+function tell(t){hush();var id=run,k=0;T0={t:t,on:1};$('stop').hidden=false;$('tb').innerHTML='<h3>What they did not say</h3><ol id="xl"></ol>';
+ (function go(ok){if(ok===false||id!==run)return;if(k>=t.X.length){lesson(t);return}var x=t.X[k++],l=t.L[x[3]];
+  $('badge').textContent='The moment';shot('split');set2(l);if(l[0]==='s'){shot(l[5]);$('cap').textContent=l[2]}else cap3(l[0],l[2]);
+  still(quiet?2200:1700,id).then(function(ok){if(!ok)return false;$('badge').textContent='What it meant';shot('split');(x[0]==='m'?CM:CB).set(0);(x[0]==='m'?CB:CM).set(6);cap3(x[0],x[2]);seen(x[4]);
+   $('xl').insertAdjacentHTML('beforeend','<li><b>'+NAME[x[0]]+':</b> '+esc(x[2])+' <button class="lk" data-way="'+x[4]+'">'+BY[x[4]][1]+'</button></li>');return say(t.id,x[1],x[0],null,1)}).then(function(ok){return ok?still(quiet?1800:500,id):false}).then(go)})()}
+function lesson(t){var id=run,first=!DONE[t.id],ws=[];t.L.forEach(function(l){l[7].forEach(function(w){if(ws.indexOf(w)<0)ws.push(w)})});ws.forEach(seen);DONE[t.id]=1;try{localStorage.setItem('gsu_hys_talks',JSON.stringify(DONE))}catch(e){}if(first)try{d.dispatchEvent(new Event('gsu:finish'))}catch(e){}
+ $('badge').textContent='The lesson';shot('split');CM.set(0);CB.set(0);cap3(t.les[0],t.les[2]);
+ var nx=TK.filter(function(x){return!DONE[x.id]})[0];
+ $('tb').insertAdjacentHTML('beforeend','<div class="les"><span>The lesson</span>'+esc(t.les[2])+'</div>'+(t.link?'<p><a class="gold" href="'+t.link[0]+'">'+esc(t.link[1])+'</a></p>':'')+'<div class="bar"><button class="gold" data-go="see">Watch again with the hidden talk showing</button>'+(nx?'<button data-go="next">Next: '+esc(nx.card)+'</button>':'')+'</div><p class="sm">This talk used '+ws.length+' of the '+COUNT+' ways: '+ws.map(function(w){return'<button class="lk" data-way="'+w+'">'+BY[w][1]+'</button>'}).join(' ')+'</p><details><summary>Read this talk</summary><div class="rd">'+t.L.map(function(l){return'<p>'+(l[0]==='s'?'<i>'+esc(l[2])+'</i>':'<b>'+NAME[l[0]]+':</b> '+esc(l[2]))+'<span>'+esc(l[6])+'</span></p>'}).join('')+'</div></details>');
+ say(t.id,t.les[1],t.les[0],null,1).then(function(ok){if(ok&&id===run){T0.on=0;$('stop').hidden=true;$('badge').textContent=''}})}
+$('tl').onclick=function(e){var b=e.target.closest('button');if(b)talk(+b.dataset.t)};
+$('tr').onclick=function(){var L=TK.filter(function(t){return!DONE[t.id]});talk(pick(L.length?L:TK))};$('tk').onclick=back;
+$('tabs').onclick=function(e){var b=e.target.closest('button');if(!b)return;hush();$('hid').textContent='';$('badge').textContent='';if(b.dataset.s==='t')back();else{T0=null;way(st.way,true)}};
+$('tp').onclick=function(e){var b=e.target.closest('button');if(!b||!T0)return;var t=T0.t,D=b.dataset;tool();ac();
+ if(D.o!==undefined)answer(b);else if(D.way){hush();$('badge').textContent='';way(D.way,true)}
+ else if(D.go==='play')playTalk(t,false,function(){ask(t)});else if(D.go==='ask')ask(t);else if(D.go==='tell')tell(t);
+ else if(D.go==='see')playTalk(t,true,function(){$('badge').textContent='';lessonEnd(t)});
+ else if(D.go==='next'){var nx=TK.filter(function(x){return!DONE[x.id]})[0];if(nx)talk(nx)}};
+function lessonEnd(t){$('tb').innerHTML='<h3>Now you can hear both talks.</h3>';lesson(t)}
+
 /* ---------- THE STAGE ---------- */
-$('meet').onclick=function(){tool();ac();$('meet').textContent='Play the opening again';scene([M(0,0,8,'m'),B(0,0,0,'b'),M(1,0,6,'split'),B(1,1,0,'split'),M(2,5,7,'split'),M(3,0,0,'split')],function(){shot('split');CM.set(0);CB.set(0);cap3(0,'')})};
+$('meet').onclick=function(){tool();ac();$('meet').textContent='Play the opening again';back();scene([M(0,0,8,'m'),B(0,0,0,'b'),['m','host',0,TH.m[0],0,0,'split'],['b','host',0,TH.b[0],0,0,'split']],function(){shot('split');CM.set(8);CB.set(0);cap3(0,'')})};
 $('gh').onclick=function(){tool();$('stage').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});scene([M(13,0,0,'split'),B(11,0,0,'split')])};
-$('stop').onclick=hush;$('snd').onclick=function(){quiet=!quiet;hush();$('snd').textContent=quiet?'Sound is off':'Sound is on';$('snd').setAttribute('aria-pressed',quiet);if(G.l==='better')next()};
+$('stop').onclick=function(){hush();if(T0&&T0.on)paused()};$('snd').onclick=function(){quiet=!quiet;hush();$('snd').textContent=quiet?'Sound is off':'Sound is on';$('snd').setAttribute('aria-pressed',quiet);if(G.l==='better')next()};
 shot('m');CM.set(0);CB.set(0);
-mk();way('tone',false);shot('m');labgo(0);$('gb').textContent=G.best;next();
-window.GSU_HOWSAY={version:'1.0.0',G:G,judge:judge,EV:EV,agree:agree,scene:scene,shot:shot,WAYS:WAYS,CUES:CUES};
+mk();way('tone',false);side('t');cards();shot('m');labgo(0);$('gb').textContent=G.best;next();
+window.GSU_HOWSAY={version:'2.0.0',G:G,judge:judge,EV:EV,agree:agree,scene:scene,shot:shot,WAYS:WAYS,CUES:CUES,TK:TK,talk:talk};
 })();
