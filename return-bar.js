@@ -155,7 +155,7 @@
 
 /* GSU BOOK RAIL loader (added Dec 22 2026, return-bar 3.4.0; the Chancellor: "vertical auto-scrolling carousels containing published books that link to our buttons"
    on the reading pages). The file decides which pages are reading pages and where the box is safe. TO UNDO: delete this block. */
-(function(){try{if(window.GSU_BOOK_RAIL||window.top!==window.self||document.querySelector('script[src*="gsu-book-rail"]'))return;var s=document.createElement('script');s.src='/js/gsu-book-rail-1.1.0.js';s.defer=true;document.head.appendChild(s)}catch(e){}})();
+(function(){try{if(window.GSU_BOOK_RAIL||window.top!==window.self||document.querySelector('script[src*="gsu-book-rail"]'))return;var s=document.createElement('script');s.src='/js/gsu-book-rail-1.2.0.js';s.defer=true;document.head.appendChild(s)}catch(e){}})();
 
 /* GSU MY WEEK loader (added Dec 23 2026, return-bar 3.5.0): the weekly streak. Five minutes of learning lights the day's lamp. TO UNDO: delete this block and the My Week line in LINKS. */
 (function(){try{if(window.GSU_WEEK||window.top!==window.self||document.querySelector('script[src*="gsu-week-"]'))return;var s=document.createElement('script');s.src='/js/gsu-week-1.0.0.js';s.defer=true;document.head.appendChild(s)}catch(e){}})();
