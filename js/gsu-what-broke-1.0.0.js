@@ -3,7 +3,7 @@
    Saved on the visitor's own device only (gsu-wb-v1). Counts, never people: tool-used "what-broke"; micro finish "worked <id>" / "notyet <id>";
    print "<id>"; nothing "what broke not listed". A link can open one problem: /appliance-repair-class#fix-dryer-heat */
 (function(){'use strict';
-var D=window.GSU_WB,R=document.getElementById('gsu-wb');if(!D||!R||R.dataset.on)return;R.dataset.on=1;
+var D=window.GSU_WB,R=document.getElementById('gsu-wb');if(!D||!R||R.dataset.on)return;R.dataset.on=1;R.removeAttribute('style');
 var KEY='gsu-wb-v1',CLS='https://www.globalsovereignuniversity.org/appliance-repair-class',RING='https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6afcd946ea95d46e48cda92c_gsu-ouroboros-144.webp';
 var IC={washer:'<rect x="10" y="6" width="44" height="52" rx="3"/><path d="M10 17h44M16 11.500h10"/><circle cx="47" cy="11.500" r="2"/><circle cx="32" cy="37" r="14"/><path d="M20 39c4-4 8 3 12 0s8-3 12 0"/>',
 dryer:'<rect x="10" y="6" width="44" height="52" rx="3"/><path d="M10 17h44M16 11.500h10"/><circle cx="47" cy="11.500" r="2"/><circle cx="32" cy="37" r="14"/><path d="M26 44c-3-4 3-6 0-11M33 44c-3-4 3-6 0-11M40 44c-3-4 3-6 0-11"/>',
