@@ -1,4 +1,4 @@
-// GSU LIVE v1.2.0 (Dec 23 2026: adds the hourly IndexNow notice for the reading site; 1.1.0 added /hit, the nameless micro tally; rooms and bell unchanged) - Global Sovereign University
+// GSU LIVE v1.2.0 (Dec 23 2026: adds the IndexNow notice, every ten minutes, for the reading site; 1.1.0 added /hit, the nameless micro tally; rooms and bell unchanged) - Global Sovereign University
 // Room: two learners, one rope. Bell: the learner's own reminder. Free plan. No names, no chat, no accounts.
 import { DurableObject } from 'cloudflare:workers';
 
@@ -31,7 +31,7 @@ async function tally(req, env) {
 }
 
 /* ---------- INDEXNOW FOR THE READING SITE ----------
-   Once an hour: read the sitemap, find pages whose date is new since last time, tell the search engines once. The main site has its own Worker (gsu-indexnow).
+   Every ten minutes: read the sitemap, find pages whose date is new since last time, tell the search engines once. The main site has its own Worker (gsu-indexnow).
    Table indexnow(url, lastmod, sent): what was already told. Table indexnow_log(ts, pages, engine, status, tried): what the engines answered. */
 const RHOST = 'read.globalsovereignuniversity.org', RKEY = 'e5dfb359e91bc5a9941d77ba7278cb7c'; // public by design: search engines read it at /<key>.txt
 const ENGINES = ['https://www.bing.com/indexnow', 'https://api.indexnow.org/indexnow', 'https://yandex.com/indexnow', 'https://search.seznam.cz/indexnow', 'https://searchadvisor.naver.com/indexnow'];
