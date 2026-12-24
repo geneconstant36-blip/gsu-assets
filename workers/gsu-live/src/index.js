@@ -1,4 +1,4 @@
-// GSU LIVE v1.1.0 (Dec 23 2026: adds /hit, the nameless micro tally; rooms and bell unchanged) - Global Sovereign University
+// GSU LIVE v1.2.0 (Dec 23 2026: adds the hourly IndexNow notice for the reading site; 1.1.0 added /hit, the nameless micro tally; rooms and bell unchanged) - Global Sovereign University
 // Room: two learners, one rope. Bell: the learner's own reminder. Free plan. No names, no chat, no accounts.
 import { DurableObject } from 'cloudflare:workers';
 
@@ -30,11 +30,38 @@ async function tally(req, env) {
   return json(req, { ok: true });
 }
 
+/* ---------- INDEXNOW FOR THE READING SITE ----------
+   Once an hour: read the sitemap, find pages whose date is new since last time, tell the search engines once. The main site has its own Worker (gsu-indexnow).
+   Table indexnow(url, lastmod, sent): what was already told. Table indexnow_log(ts, pages, engine, status, tried): what the engines answered. */
+const RHOST = 'read.globalsovereignuniversity.org', RKEY = 'e5dfb359e91bc5a9941d77ba7278cb7c'; // public by design: search engines read it at /<key>.txt
+const ENGINES = ['https://www.bing.com/indexnow', 'https://api.indexnow.org/indexnow', 'https://yandex.com/indexnow', 'https://search.seznam.cz/indexnow', 'https://searchadvisor.naver.com/indexnow'];
+async function tellSearch(env) {
+  const r = await fetch(`https://${RHOST}/sitemap.xml?t=${Date.now()}`); if (!r.ok) return;
+  const now = new Map(); for (const m of (await r.text()).matchAll(/<url>([\s\S]*?)<\/url>/g)) { const u = (m[1].match(/<loc>\s*([^<\s]+)/) || [])[1], d = (m[1].match(/<lastmod>\s*([^<\s]+)/) || [])[1] || ''; if (u && u.startsWith(`https://${RHOST}/`)) now.set(u, d); }
+  if (!now.size) return;
+  const had = new Map((await env.DB.prepare('SELECT url, lastmod FROM indexnow').all()).results.map((x) => [x.url, x.lastmod]));
+  const put = env.DB.prepare('INSERT INTO indexnow (url, lastmod, sent) VALUES (?, ?, ?) ON CONFLICT(url) DO UPDATE SET lastmod=excluded.lastmod, sent=excluded.sent');
+  if (!had.size) { // first run: pages older than Dec 20 2026 are noted, not sent (IndexNow asks for new and changed pages only)
+    const old = [...now].filter(([, d]) => d < '2026-12-20'); for (let i = 0; i < old.length; i += 50) await env.DB.batch(old.slice(i, i + 50).map(([u, d]) => put.bind(u, d, '')));
+    old.forEach(([u, d]) => had.set(u, d));
+  }
+  const fresh = [...now].filter(([u, d]) => had.get(u) !== d); if (!fresh.length) return;
+  const list = fresh.slice(0, 500), tried = []; let won = '', status = 0;
+  for (const ep of ENGINES) {
+    try { const a = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' }, body: JSON.stringify({ host: RHOST, key: RKEY, keyLocation: `https://${RHOST}/${RKEY}.txt`, urlList: list.map((x) => x[0]) }) }); status = a.status; tried.push(new URL(ep).hostname + ' ' + status); if (status === 200 || status === 202) { won = new URL(ep).hostname; break; } }
+    catch (e) { tried.push(new URL(ep).hostname + ' no answer'); }
+  }
+  const ts = new Date().toISOString();
+  await env.DB.prepare('INSERT INTO indexnow_log (ts, pages, engine, status, tried) VALUES (?, ?, ?, ?, ?)').bind(ts, list.length, won, status, tried.join(', ')).run();
+  if (won) for (let i = 0; i < list.length; i += 50) await env.DB.batch(list.slice(i, i + 50).map(([u, d]) => put.bind(u, d, ts)));
+}
+
 export default {
+  async scheduled(ev, env, ctx) { ctx.waitUntil(tellSearch(env).catch((e) => console.log('indexnow', String(e)))); },
   async fetch(req, env) {
     const u = new URL(req.url), p = u.pathname;
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(req) });
-    if (p === '/' || p === '/health') return json(req, { ok: true, name: 'gsu-live', version: '1.1.0', tally: !!env.DB });
+    if (p === '/' || p === '/health') return json(req, { ok: true, name: 'gsu-live', version: '1.2.0', tally: !!env.DB });
     if (p === '/hit') return tally(req, env);
     if (p === '/room/new' && req.method === 'POST') {
       for (let k = 0; k < 6; k++) {

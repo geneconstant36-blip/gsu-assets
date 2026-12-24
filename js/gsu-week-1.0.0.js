@@ -37,3 +37,5 @@ addEventListener('pagehide',flush);document.addEventListener('visibilitychange',
 })();
 /* GSU MICRO MEASURES loader (Dec 23 2026): one line here covers both GSU sites. To switch it off, delete this line. */
 (function(){try{if(window.GSU_MICRO||window.top!==window.self||document.querySelector('script[src*="gsu-micro-"]'))return;var s=document.createElement('script');s.src='https://read.globalsovereignuniversity.org/js/gsu-micro-1.0.1.js';s.async=true;document.head.appendChild(s)}catch(e){}})();
+/* GSU TOUR 101 loader (Dec 23 2026): How You Say It in the Campus Tour menu. Main site only. Delete this line to take it out. */
+(function(){try{if(window.GSU_T101||window.top!==window.self||location.hostname.indexOf('read.')===0)return;var s=document.createElement('script');s.src='https://read.globalsovereignuniversity.org/js/gsu-tour-101-1.0.0.js';s.async=true;document.head.appendChild(s)}catch(e){}})();
