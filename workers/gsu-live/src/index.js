@@ -1,4 +1,4 @@
-// GSU LIVE v1.0.0 (Dec 23 2026) - Global Sovereign University
+// GSU LIVE v1.1.0 (Dec 23 2026: adds /hit, the nameless micro tally; rooms and bell unchanged) - Global Sovereign University
 // Room: two learners, one rope. Bell: the learner's own reminder. Free plan. No names, no chat, no accounts.
 import { DurableObject } from 'cloudflare:workers';
 
@@ -9,11 +9,33 @@ const okOrigin = (o) => ORIGINS.includes(o) || /^http:\/\/(localhost|127\.0\.0\.
 const cors = (req) => { const o = req.headers.get('Origin') || ''; return { 'Access-Control-Allow-Origin': okOrigin(o) ? o : ORIGINS[0], 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Cache-Control': 'no-store', 'Vary': 'Origin' }; };
 const json = (req, body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors(req), 'Content-Type': 'application/json' } });
 
+/* ---------- THE MICRO TALLY: what happened on a page, never who did it ---------- */
+const WORDS = ['view', 'real', 'try', 'half', 'end', 'stay', 'back', 'print', 'buy', 'finish', 'nothing', 'friend', 'broken'];
+const DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' });
+const hits = new Map(); // flood guard: in memory for one minute, never saved
+function flooded(ip) { const t = Date.now(); let r = hits.get(ip); if (!r || t - r.t > 60e3) { if (hits.size > 5000) hits.clear(); r = { t, n: 0 }; hits.set(ip, r); } return ++r.n > 60; }
+async function tally(req, env) {
+  const o = req.headers.get('Origin');
+  if (req.method !== 'POST' || !okOrigin(o)) return json(req, { error: 'not allowed' }, 403);
+  if (!env.DB) return json(req, { error: 'no table' }, 503);
+  if (flooded(req.headers.get('CF-Connecting-IP') || 'x')) return json(req, { error: 'slow down' }, 429);
+  let b; try { const t = await req.text(); if (t.length > 3000) throw 0; b = JSON.parse(t); } catch (e) { return json(req, { error: 'bad json' }, 400); }
+  let page = String(b.p || '/').split(/[?#]/)[0].toLowerCase().replace(/[^a-z0-9/_.-]/g, '').replace(/\/+$/, '').slice(0, 120) || '/';
+  if (page[0] !== '/') page = '/' + page;
+  page = (o === ORIGINS[0] ? 'read' : /localhost|127\.0/.test(o) ? 'test' : 'www') + page;
+  const ev = (Array.isArray(b.e) ? b.e : []).slice(0, 12).filter((x) => Array.isArray(x) && WORDS.includes(x[0]));
+  if (!ev.length) return json(req, { error: 'nothing to count' }, 400);
+  const day = DAY.format(new Date()), q = env.DB.prepare('INSERT INTO micro (day, page, what, detail, n) VALUES (?, ?, ?, ?, 1) ON CONFLICT(day, page, what, detail) DO UPDATE SET n = n + 1');
+  try { await env.DB.batch(ev.map((x) => q.bind(day, page, x[0], String(x[1] || '').toLowerCase().replace(/[^a-z0-9 ./_-]/g, ' ').trim().slice(0, 80)))); } catch (e) { return json(req, { error: 'table' }, 500); }
+  return json(req, { ok: true });
+}
+
 export default {
   async fetch(req, env) {
     const u = new URL(req.url), p = u.pathname;
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(req) });
-    if (p === '/' || p === '/health') return json(req, { ok: true, name: 'gsu-live', version: '1.0.0' });
+    if (p === '/' || p === '/health') return json(req, { ok: true, name: 'gsu-live', version: '1.1.0', tally: !!env.DB });
+    if (p === '/hit') return tally(req, env);
     if (p === '/room/new' && req.method === 'POST') {
       for (let k = 0; k < 6; k++) {
         const b = crypto.getRandomValues(new Uint8Array(4)), code = [...b].map((x) => LETTERS[x % LETTERS.length]).join('');
