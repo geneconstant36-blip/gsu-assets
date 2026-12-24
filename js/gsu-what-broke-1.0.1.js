@@ -1,4 +1,4 @@
-/* WHAT BROKE? 1.0.0 (GSU, Dec 24 2026, approved by the Chancellor). Top of /appliance-repair-class. Needs gsu-what-broke-data-1.0.0.js first.
+/* WHAT BROKE? 1.0.1 (GSU, Dec 24 2026, approved by the Chancellor). Top of /appliance-repair-class. Needs gsu-what-broke-data-1.0.0.js first.
    Pick the machine, pick the trouble, one check at a time, a card to print, and the next visit asks "Did it work?"
    Saved on the visitor's own device only (gsu-wb-v1). Counts, never people: tool-used "what-broke"; micro finish "worked <id>" / "notyet <id>";
    print "<id>"; nothing "what broke not listed". A link can open one problem: /appliance-repair-class#fix-dryer-heat */
@@ -18,7 +18,8 @@ function ic(k){return'<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" st
 function e(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function blank(s){return e(s).replace(/_{4,}/g,'<span class="wb-bl"></span>')}
 var P={};D.a.forEach(function(a){a.p.forEach(function(p){P[p[0]]={id:p[0],a:a,t:p[1],off:p[2],c:p[3],stop:p[4],next:p[5],say:p[6]}})});
-var css='#gsu-wb{background:#000;color:#F5F1E8;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.5;padding:34px 0 40px;border-bottom:1px solid rgba(201,168,76,.35);text-align:left}'+
+var css='#geno-dock .gd-note{display:none!important}@media(max-width:900px){.gsu-wb-near #geno-dock,.gsu-wb-near .MC{display:none!important}}'+
+'#gsu-wb{background:#000;color:#F5F1E8;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.5;padding:34px 0 40px;border-bottom:1px solid rgba(201,168,76,.35);text-align:left}'+
 '#gsu-wb *{box-sizing:border-box}#gsu-wb .wb-w{max-width:1060px;margin:0 auto;padding:0 24px}'+
 '#gsu-wb h2{font:400 46px/1.05 Georgia,serif;color:#C9A84C;margin:0 0 8px;text-align:left}#gsu-wb h3{font:400 28px/1.2 Georgia,serif;color:#F5F1E8;margin:0 0 8px}#gsu-wb p{margin:0 0 12px;color:#F5F1E8;font-size:18px;line-height:1.5}'+
 '#gsu-wb .wb-lead{font-size:20px;max-width:720px;margin-bottom:20px}#gsu-wb .wb-k{color:#C9A84C;font:700 14px/1.3 Arial,sans-serif;letter-spacing:.06em;margin:0 0 8px}'+
@@ -82,6 +83,8 @@ PB.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b
  document.getElementById('wb-fb').innerHTML='<p><b class="'+(ok?'wb-ok':'wb-no')+'">'+(ok?'Right.':'Not this time.')+'</b> '+e(Q.q.w)+'</p><button class="wb-go" data-n="1">Next one</button>';document.getElementById('wb-sc').textContent=Q.ok+' right out of '+Q.all+'. It never runs out.';return}if(d.n)ques()});
 function hash(){var m=location.hash.match(/^#fix-([a-z-]+)$/);if(!m)return false;if(P[m[1]]){A.innerHTML='';start(m[1]);return true}if(IC[m[1]]){pick(m[1]);return true}return false}
 addEventListener('hashchange',hash);
+/* on a phone, the floating GENO figure and language button step aside while this tool is on the screen; they return below it */
+if(window.IntersectionObserver)new IntersectionObserver(function(x){document.documentElement.classList.toggle('gsu-wb-near',x[0].isIntersecting)},{rootMargin:'0px 0px -45% 0px'}).observe(R);
 var sv=get();home();if(!hash()&&sv&&P[sv.id]&&Date.now()-sv.t<9e9)ask(sv);
-window.GSU_WHATBROKE={version:'1.0.0',ids:Object.keys(P)};
+window.GSU_WHATBROKE={version:'1.0.1',ids:Object.keys(P)};
 })();
