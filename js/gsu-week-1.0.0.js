@@ -41,3 +41,11 @@ addEventListener('pagehide',flush);document.addEventListener('visibilitychange',
 (function(){try{if(window.GSU_T101||window.top!==window.self||location.hostname.indexOf('read.')===0)return;var s=document.createElement('script');s.src='https://read.globalsovereignuniversity.org/js/gsu-tour-101-1.0.0.js';s.async=true;document.head.appendChild(s)}catch(e){}})();
 /* FROM THE AUTHOR loader (Dec 24 2026): his short note on a book's own page. Main site /books/ only. Delete this line to take it out. */
 (function(){try{if(window.GSU_ANOTE||window.top!==window.self||location.hostname.indexOf('read.')===0||location.pathname.indexOf('/books/')!==0)return;var s=document.createElement('script');s.src='https://read.globalsovereignuniversity.org/js/gsu-author-note-1.0.0.js';s.async=true;document.head.appendChild(s)}catch(e){}})();
+/* GENO'S GREETING STEPS ASIDE (Dec 24 2026, approved by the Chancellor: "GENO is blocking a lot of real estate"). The bubble shows once per visit, then closes by itself:
+   6 seconds on a phone, 10 on a computer. GENO himself stays where he is, and a tap still opens him. Never closes under a finger, a mouse or the keyboard. Delete these lines to undo. */
+(function(){try{if(window.GSU_GENO_NOTE||window.top!==window.self)return;window.GSU_GENO_NOTE=1;
+var K='gsu_geno_said',said=false;try{said=sessionStorage.getItem(K)==='1'}catch(e){}
+var s=document.createElement('style');s.textContent='#geno-dock.gd-said .gd-note{display:none!important}';document.head.appendChild(s);
+var n=0,t=setInterval(function(){var d=document.getElementById('geno-dock');if(!d){if(++n>60)clearInterval(t);return}clearInterval(t);
+ if(said){d.classList.add('gd-said');return}
+ (function wait(ms){setTimeout(function(){var b=d.querySelector('.gd-note');if(b&&(b.matches(':hover')||b.contains(document.activeElement)))return wait(2000);d.classList.add('gd-said');try{sessionStorage.setItem(K,'1')}catch(e){}},ms)})(innerWidth<=700?6000:10000)},500)}catch(e){}})();
