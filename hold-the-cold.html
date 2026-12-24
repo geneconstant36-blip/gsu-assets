@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hold the Cold: A Free Commercial Refrigeration and VRF Practice Game | Global Sovereign University</title>
+<meta name="description" content="A free game for HVAC/R students and technicians. Practice superheat and subcooling, walk-ins, supermarket racks, CO2 systems, VRF and the 2027 refrigerant rules, from Commercial Refrigeration and VRF Systems by Global Sovereign University.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/hold-the-cold.html">
+<link rel="icon" href="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/695f9e8f44a945b33f5bfa10_gsu%20logo%20square%2032x32.png">
+<style>
+html,body{margin:0;background:#000}
+.gtop{background:#000;border-bottom:1px solid rgba(201,168,76,.3);padding:12px 22px;font:600 14px Arial,sans-serif}
+.gtop a{color:#C9A84C;text-decoration:none}
+#wp{background:#000;color:#F5F1E8;font-family:Georgia,'Times New Roman',serif;padding:48px 0 90px}
+#wp *{box-sizing:border-box}
+#wp .wr{max-width:880px;margin:0 auto;padding:0 22px}
+#wp .kick{color:#C9A84C;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px}
+#wp h1{font-size:42px;font-weight:400;margin:0;line-height:1.08}
+#wp .lede{color:rgba(245,241,232,.75);font-size:17.5px;line-height:1.62;margin:16px 0 0}
+#wp h2{font-size:26px;font-weight:400;margin:34px 0 10px;color:#F5F1E8}
+#wp h2 small{display:block;color:#C9A84C;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+#wp .tiers{display:grid;gap:10px;margin-top:14px}
+#wp .tier{border:1px solid rgba(201,168,76,.3);padding:14px 16px;font-size:15.5px;line-height:1.55;cursor:pointer}
+#wp .tier b{color:#C9A84C;display:block;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+#wp .tier.on{border-color:#C9A84C;background:rgba(201,168,76,.08)}
+#wp .ouro{display:inline-flex;align-items:center;gap:10px}
+#wp .ouro img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+#wp .sub{color:rgba(245,241,232,.6);font-size:13.5px;font-family:Arial,sans-serif}
+#wp .go{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:13px 22px;border:1px solid #C9A84C;background:#C9A84C;color:#000;cursor:pointer}
+#wp .ghost{background:none;color:#C9A84C}
+#wp .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+#wp .hide{display:none}
+#wp .card{border:1px solid rgba(201,168,76,.4);background:rgba(201,168,76,.05);padding:22px 20px;margin-top:16px}
+#wp .card .sc{font-size:18.5px;line-height:1.6;margin:0 0 16px}
+#wp .opt{display:block;width:100%;text-align:left;border:1px solid rgba(245,241,232,.25);background:none;color:#F5F1E8;font-family:Georgia,serif;font-size:16.5px;line-height:1.5;padding:12px 14px;margin:8px 0;cursor:pointer}
+#wp .opt:hover{border-color:#C9A84C}
+#wp .opt.right{border-color:#2f8f4e;background:rgba(47,143,78,.14)}
+#wp .opt.wrong{border-color:#a33;background:rgba(170,51,51,.12)}
+#wp .why{margin-top:12px;font-size:15.5px;line-height:1.6;color:rgba(245,241,232,.85);border-left:3px solid #C9A84C;padding:8px 14px;background:rgba(201,168,76,.06)}
+#wp .why b{color:#C9A84C}
+#wp .hud{display:flex;gap:18px;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:13px;color:rgba(245,241,232,.7);margin-top:14px}
+#wp .hud b{color:#C9A84C;font-size:17px}
+#wp .turn{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#C9A84C;margin-top:10px}
+#wp .board{width:100%;border-collapse:collapse;margin-top:14px;font-family:Arial,sans-serif;font-size:15px}
+#wp .board td{border-top:1px solid rgba(245,241,232,.15);padding:8px 6px}
+#wp .board td:last-child{text-align:right;color:#C9A84C;font-weight:700}
+#wp .board tr.lead td{color:#C9A84C}
+#wp .pcount button{font-family:Arial,sans-serif;font-size:14px;padding:9px 16px;margin-right:8px;border:1px solid rgba(201,168,76,.4);background:none;color:#F5F1E8;cursor:pointer}
+#wp .pcount button.on{border-color:#C9A84C;background:rgba(201,168,76,.12);color:#C9A84C}
+#wp .timer b.low{color:#e05545}
+#wp .fine{font-size:12.5px;color:rgba(245,241,232,.5);font-family:Arial,sans-serif;line-height:1.6;margin-top:40px}
+#wp a{color:#C9A84C}
+@media(max-width:700px){#wp h1{font-size:32px}}
+
+#wp svg.house{width:100%;height:auto;display:block;margin-top:14px;touch-action:manipulation}
+#wp .v{cursor:pointer}#wp .v circle.hit{fill:#C8102E;stroke:#fff;stroke-width:2.5}#wp .v.right circle.hit{fill:#2f8f4e}#wp .v.wrong circle.hit{fill:#555}
+#wp .v text{fill:#fff;font:700 17px Arial,sans-serif;text-anchor:middle;pointer-events:none}
+#wp .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#wp .chips button{font:15px Arial,sans-serif;padding:11px 13px;min-height:44px;border:1px solid rgba(201,168,76,.5);background:none;color:#F5F1E8;cursor:pointer;text-align:left}
+#wp .chips button b{color:#C9A84C;margin-right:7px}#wp .chips button:hover,#wp .chips button:focus-visible{border-color:#C9A84C;background:rgba(201,168,76,.12)}#wp .chips .right{border-color:#2f8f4e;background:rgba(47,143,78,.25)}#wp .chips .wrong{border-color:#a33;background:rgba(170,51,51,.2)}
+#wp .rise{transition:y .6s,height .6s}@media(prefers-reduced-motion:reduce){#wp .rise{transition:none}}
+#wp .safe{font-family:Arial,sans-serif;font-size:14px;line-height:1.6;border:1px solid #C8102E;padding:12px 14px;margin-top:22px}
+#wp .legend{font:12px Arial,sans-serif;color:rgba(245,241,232,.75);margin-top:6px}
+</style>
+</head>
+<body>
+<!-- GSU COMMERCIAL REFRIGERATION AND VRF SYSTEMS - HOLD THE COLD v1.0.0 - Dec 24 2026
+     The book's game (The Practical Trades Series, Book 15). Chapter 1's printed QR code points here: never rename or remove this file.
+     Every question is generated by code from the book's own rules and tables. Endless Best tier (Trifurcation Road), Ouroboros beside it.
+     Fires gsu:tool-used 'hold-the-cold' on first real use. -->
+<div class="gtop"><a href="https://www.globalsovereignuniversity.org/">&larr; Global Sovereign University</a></div>
+<section id="wp"><div class="wr">
+<p class="kick">A free game from Commercial Refrigeration and VRF Systems</p>
+<h1>Hold the Cold</h1>
+<p class="lede">Every store, kitchen and office counts on you to keep it cold, or comfortable, without wasting refrigerant. Read the gauges, know the parts, work the numbers and pick the rule that applies. A right answer holds the cold; a wrong one costs a load. Every question is new.</p>
+<div id="lobby">
+<h2><small>The Trifurcation Road</small>Pick your level</h2>
+<div class="tiers">
+ <div class="tier on" data-t="1" tabindex="0" role="button"><b>Good</b><span>The parts and habits: superheat and subcooling, TXVs, walk-in doors, racks, defrost, CO₂, VRF, brazing, A2L safety. No clock. Get 5 right in a row to earn the Good badge.</span></div>
+ <div class="tier" data-t="2" tabindex="0" role="button"><b>Better</b><span>The numbers: superheat, subcooling, psig and psia, leak rates, charge by pipe length, subcritical or transcritical. No clock. Get 8 in a row to earn the Better badge.</span></div>
+ <div class="tier" data-t="3" tabindex="0" role="button"><b>Best &mdash; the endless road</b><span>Everything at once, plus which-rule and which-fix puzzles, against a clock that tightens as you improve. It does not stop. <span class="ouro"><img src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ab43c6865f7a71bbb4c3c7e_gsu-infinity-snake-jeweled.webp" alt="The GSU Ouroboros, the jeweled snake of endless learning"><span class="sub" id="bestline"></span></span></div>
+</div>
+<h2><small>Or play together</small>Pass and play, 2 to 4 players</h2>
+<p class="sub">Five rounds. Everyone gets a different question. The fewest loads lost wins.</p>
+<div class="pcount" id="pcount" style="margin-top:12px"><button data-p="0" class="on">Solo</button><button data-p="2">2 players</button><button data-p="3">3 players</button><button data-p="4">4 players</button></div>
+<div class="row"><button class="go" id="start">Start</button></div>
+</div>
+<div id="play" class="hide">
+ <div class="turn" id="turn"></div>
+ <div class="card"><p class="sc" id="sc" aria-live="polite"></p><p class="sub" style="margin:0">Choose the best answer.</p></div>
+ 
+ 
+ <div class="chips" id="chips"></div>
+ <div class="why hide" id="why" aria-live="polite"></div>
+ <div class="row"><button class="go hide" id="next">Next question</button><button class="go ghost" id="quit">Back to the levels</button></div>
+ <div class="hud"><span>Question <b id="count">0</b></span><span>Streak <b id="streak">0</b></span><span>Best streak <b id="hi">0</b></span><span>Loads lost <b id="gal">0</b></span><span class="timer hide" id="tbox">Clock <b id="clock"></b></span></div>
+ <table class="board hide" id="board"></table>
+</div>
+<div id="over" class="hide"><h2><small>Game over</small><span id="overh"></span></h2><table class="board" id="board2"></table><div class="row"><button class="go" id="again">Play again</button></div></div>
+<div class="safe"><b>Education, not permission:</b> this is a practice game. It does not replace EPA Section 608 certification, the regulations, local codes or the equipment manufacturer’s instructions.</div>
+<p class="fine">Built from <i>Commercial Refrigeration and VRF Systems</i> by Dr. Gene A. Constant, Book 17 of The Practical Trades Series, written to the 2027 rules. Loads lost are for scorekeeping. The game is free, needs no login, and keeps only your best streak on this device.<br><a href="https://read.globalsovereignuniversity.org/my-week.html">My Week, your daily learning streak</a> &middot; <a href="https://www.globalsovereignuniversity.org/bookstore">The GSU Bookstore</a></p>
+</div></section>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=ri(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+/* a question: {q, o:[options], a:index of right answer, w:why} ; options are shuffled when dealt */
+function mk(q,right,wrong,w){return{q:q,o:[right].concat(wrong),a:0,w:w}}
+/* GOOD: parts, rules and safe habits (Chapters 1 to 10). */
+var GOOD=[
+function(){return mk('Under the FDA Food Code, cold-held food must stay at or below what temperature?','41 °F',['45 °F','32 °F','50 °F'],'Cold holding means 41 °F or below. (Chapter 1)')},
+function(){return mk('Which kind of case usually runs colder: a dairy case or an ice cream case?','The ice cream case (low temperature)',['The dairy case','They run the same','Neither is refrigerated'],'Dairy is medium temperature; frozen food and ice cream are low temperature. (Chapter 1)')},
+function(){return mk('Which reading tells you how the evaporator is being fed?','Superheat',['Subcooling','Discharge pressure','Ambient temperature'],'Superheat tells you about the evaporator, and subcooling tells you about the condenser. (Chapter 2)')},
+function(){return mk('Which reading tells you how much liquid is backed up in the condenser?','Subcooling',['Superheat','Suction pressure','Box temperature'],'Subcooling is measured on the liquid line and reflects the condenser. (Chapter 2)')},
+function(){return mk('What does a thermostatic expansion valve (TXV) try to hold steady?','Evaporator superheat',['Head pressure','Box humidity','Compressor amps'],'A TXV meters refrigerant to keep superheat at its setting. (Chapter 2)')},
+function(){return mk('On a zeotropic blend with glide, which saturation point do you use to figure superheat?','The dew point',['The bubble point','The average of the two','Either one'],'Superheat is measured from dew; subcooling from bubble. (Chapter 2)')},
+function(){return mk('On a zeotropic blend with glide, which saturation point do you use to figure subcooling?','The bubble point',['The dew point','The midpoint','Room temperature'],'Subcooling is figured from the bubble point. (Chapter 2)')},
+function(){return mk('A walk-in freezer door is hard to open right after it closes. What part prevents that vacuum lock?','A pressure relief port',['A strip curtain','A door closer','A defrost heater'],'Freezers need a relief port so cold air shrinking does not lock the door. (Chapter 3)')},
+function(){return mk('Ice is building up around a walk-in freezer door. What should you check first?','The door gasket and frame heater',['The compressor oil','The condenser fan','The suction filter'],'A walk-in is only as cold as its worst door. (Chapter 3)')},
+function(){return mk('On a supermarket rack, what does an evaporator pressure regulator (EPR) do?','Holds a warmer circuit above the rack\u2019s common suction pressure',['Raises head pressure in winter','Returns oil to the compressors','Stops refrigerant flow during a leak'],'EPRs let warmer cases share a rack with colder ones. (Chapter 4)')},
+function(){return mk('What do all the compressors on a parallel rack share?','The same oil, suction and discharge headers',['Nothing; each is separate','Only the electrical panel','Only the condenser fan'],'Every compressor on a rack shares the same oil, so watch the oil. (Chapter 4)')},
+function(){return mk('In cold weather, an air-cooled rack\u2019s head pressure falls too low. What is a common fix?','Head-pressure control, such as flooding the condenser or cycling fans',['Adding refrigerant until it rises','Shutting off the compressors','Removing the receiver'],'Too little head pressure starves the metering devices. (Chapter 4)')},
+function(){return mk('Which defrost method simply stops refrigeration and lets the box air melt the frost?','Off-cycle defrost',['Electric defrost','Hot-gas defrost','Reverse-cycle defrost'],'Off-cycle defrost works only above freezing, so it suits medium-temperature boxes. (Chapter 5)')},
+function(){return mk('Why does a freezer drain line often have a heater?','So defrost water does not refreeze in the line',['To warm the box','To dry the refrigerant','To boost the compressor'],'A frozen drain sends water back into the box as ice. (Chapter 5)')},
+function(){return mk('What is the GWP of CO\u2082 (R-744)?','1',['700','1,400','150'],'CO\u2082 is the reference gas, so its GWP is 1. (Chapter 6)')},
+function(){return mk('What is the critical point of CO\u2082?','About 87.8 °F',['About 32 °F','About 150 °F','About 212 °F'],'Above 87.8 °F, CO\u2082 cannot condense; the system runs transcritical. (Chapter 6)')},
+function(){return mk('In a CO\u2082 transcritical booster system, where do the low-temperature compressors discharge?','Into the suction of the medium-temperature compressors',['Straight to the gas cooler','Into the flash tank','Into the receiver'],'That is why it is called a booster system. (Chapter 6)')},
+function(){return mk('What is the rooftop heat exchanger on a transcritical CO\u2082 system called?','A gas cooler',['An evaporator','A receiver','A flash tank'],'Above the critical point the gas is cooled, not condensed. (Chapter 6)')},
+function(){return mk('Charging liquid CO\u2082 into a system in deep vacuum can form what?','Dry ice',['Oil sludge','Acid','Ice in the drain'],'Below about 75 psia CO\u2082 turns solid. Break the vacuum with vapor first. (Chapter 6)')},
+function(){return mk('Why is a CO\u2082 leak in a closed room dangerous even though CO\u2082 is not toxic in small amounts?','It displaces oxygen',['It is flammable','It is corrosive','It freezes the air'],'Room detectors and ventilation protect people. (Chapter 6)')},
+function(){return mk('What lets a VRF outdoor unit change its capacity smoothly?','An inverter-driven compressor',['A larger receiver','A bigger fan blade','A hot-gas bypass only'],'The inverter changes compressor speed to match the load. (Chapter 7)')},
+function(){return mk('Which VRF type can heat some rooms and cool others at the same time?','Heat recovery',['Heat pump','Cooling only','Ductless mini-split'],'Heat recovery moves heat from rooms being cooled to rooms being heated. (Chapter 7)')},
+function(){return mk('What controls refrigerant flow at each VRF indoor unit?','An electronic expansion valve (EEV)',['A capillary tube','A hand valve','A fixed orifice'],'Each EEV opens and closes in small steps on command. (Chapter 7)')},
+function(){return mk('What gas should flow through copper while you braze VRF piping?','Dry nitrogen',['Oxygen','Compressed air','Refrigerant'],'Nitrogen keeps scale from forming inside the pipe. (Chapter 8)')},
+function(){return mk('What do you use to pressure test new VRF piping?','Dry nitrogen through a regulator',['Oxygen','Compressed shop air','Refrigerant vapor'],'Never use oxygen or air. Always use a regulator. (Chapter 8)')},
+function(){return mk('Whose limits decide the longest pipe run and height difference on a VRF job?','The equipment manufacturer\u2019s',['The building owner\u2019s','The electrician\u2019s','There are no limits'],'Each VRF system has its own piping limits in the installation manual. (Chapter 8)')},
+function(){return mk('A VRF controller shows an error code for a sensor. What comes next?','Prove it with a measurement, such as a resistance check',['Replace the outdoor unit','Clear the code and leave','Add refrigerant'],'Read the code, then prove the code. (Chapter 9)')},
+function(){return mk('Several VRF indoor units drop off line at once. What is a likely cause?','A communication wiring fault',['A dirty filter','Low superheat','A bad drain pan'],'Check polarity, shield grounding and loose terminals. (Chapter 9)')},
+function(){return mk('What safety class are R-32 and R-454B?','A2L (lower toxicity, mildly flammable)',['A1 (not flammable)','A3 (highly flammable)','B2'],'A2L refrigerants need ignition-source care and, often, leak detection. (Chapter 10)')},
+function(){return mk('Under ASHRAE Standard 15, what kind of system is a VRF system with indoor units in occupied rooms?','A high-probability system',['A low-probability system','An indirect system','A machinery-room system'],'Leaked refrigerant would likely reach people, so A2L safeguards apply. (Chapter 10)')},
+function(){return mk('Which safety standard covers commercial refrigerating appliances and their flammable refrigerant charges?','UL 60335-2-89',['AHRI 700','ASHRAE 34 only','The FDA Food Code'],'UL 60335-2-89 sets charge limits for commercial refrigeration. (Chapter 10)')},
+function(){return mk('A rule date in a book may have changed. What should a technician do?','Check the current rule before relying on the date',['Trust the book','Ask a customer','Ignore the rule'],'Check the current rule before you rely on a date. (Chapter 10)')}
+];
+/* BETTER: the numbers */
+function rint(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function uniq(r,c,u){var w=[];for(var i=0;i<c.length&&w.length<3;i++){var s=c[i]+u;if(c[i]!==r&&w.indexOf(s)<0)w.push(s)}var k=1;while(w.length<3){var s2=(r+k*3)+u;if(w.indexOf(s2)<0&&r+k*3!==r)w.push(s2);k++}return w}
+var BETTER=[
+function(){var sat=rint(15,30),sl=sat+rint(6,14),sh=sl-sat;return mk('A medium-temperature case: saturated suction temperature '+sat+' °F, suction line temperature at the evaporator outlet '+sl+' °F. What is the superheat?',sh+' °F',uniq(sh,[sl+sat,sat,sh+10,sl],' °F'),'Superheat = line temperature minus saturation: '+sl+' \u2212 '+sat+' = '+sh+' °F. (Chapter 2)')},
+function(){var sc=rint(95,120),ll=sc-rint(5,15),s=sc-ll;return mk('Condensing (bubble) temperature '+sc+' °F, liquid line temperature '+ll+' °F. What is the subcooling?',s+' °F',uniq(s,[sc+ll,ll,s+10,sc],' °F'),'Subcooling = saturation minus liquid line temperature: '+sc+' \u2212 '+ll+' = '+s+' °F. (Chapter 2)')},
+function(){var g=rint(10,1400);var a=g+15;return mk('A CO\u2082 gauge reads '+g+' psig. About what is the absolute pressure?',a+' psia',uniq(a,[g-15,g,g+30],' psia'),'psia = psig + about 14.7, so about '+g+' + 15 = '+a+' psia. (Chapter 6)')},
+function(){var fc=pick([200,300,400,600,800,1200]);var add=pick([20,30,40,60,80]);var d=pick([30,60,90,120,180]);var r=Math.round(add/fc*365/d*100);return mk('A supermarket rack with a full charge of '+fc+' pounds needed '+add+' pounds added. The last charge was '+d+' days ago. Using the annualizing method, what is the leak rate?',r+' percent per year',uniq(r,[Math.round(add/fc*100),r*2,Math.max(1,Math.round(r/2)),r+15],' percent per year'),'('+add+' ÷ '+fc+') × (365 ÷ '+d+') × 100 = '+r+' percent. (Chapter 10)')},
+function(){var lr=pick([12,16,22,25,31,40]);var over=lr>20;return mk('A commercial refrigeration system covered by a leak repair rule is leaking at '+lr+' percent a year. Must it be repaired?',over?'Yes, within 30 days':'No, it is under the 20 percent trigger',[over?'No, it is under the 20 percent trigger':'Yes, within 30 days','Only if it holds over 1,500 pounds','Only after a year'],'The trigger for commercial refrigeration is 20 percent. (Chapter 10)')},
+function(){var ft=pick([40,60,80,100,120,150,200]);var z=pick([['3/8-inch',0.036],['1/2-inch',0.074],['5/8-inch',0.114],['3/4-inch',0.168]]);var r=z[1];var lb=Math.round(ft*r*10)/10;return mk('A VRF manual calls for '+r+' pounds of added refrigerant per foot of '+z[0]+' liquid line. The run is '+ft+' feet. How much do you add for this run?',lb+' pounds',uniq(lb,[Math.round(ft*r*20)/10,Math.round(ft*r*5)/10,Math.round((ft*r+2)*10)/10,Math.round((ft*r*1.5)*10)/10],' pounds'),ft+' × '+r+' = '+lb+' pounds (example rate; always use the manual), then weigh it in. (Chapter 8)')},
+function(){var t=pick([70,80,85,90,95,100]);var trans=t>=75;return mk('A CO\u2082 booster store sees '+t+' °F outside air at the gas cooler. Is the system most likely running subcritical or transcritical?',trans?'Transcritical':'Subcritical',[trans?'Subcritical':'Transcritical','It must shut down','It runs on HFC backup'],'Above about 75 °F ambient the gas cooler outlet nears the 87.8 °F critical point. (Chapter 6)')},
+function(){var cap=pick([100,200,400,600]);var pct=pick([10,15,20,25]);var ok=pct<=15;return mk('A supermarket system rated '+cap+' tons is being expanded by '+pct+' percent. Under EPA\u2019s 2026 change, is that a new installation?',ok?'No; up to 15 percent is allowed':'Yes; over 15 percent counts as new',[ok?'Yes; any increase counts as new':'No; up to 30 percent is allowed','Only if it uses CO\u2082','Only after 2032'],'Capacity may grow up to 15 percent without counting as new. Check the current rule. (Chapter 10)')}
+];
+/* SPLIT: which rule or which fix? */
+var SPLIT=[
+function(){var y=pick(['December 2026','January 2027','March 2027']);var after=y!=='December 2026';return mk('A brand-new VRF system using R-410A (GWP above 700), with components made in 2025, is installed in '+y+'. Is that allowed?',after?'No; from January 1, 2027 new VRF needs GWP under 700':'Yes; the extension runs through December 31, 2026',[after?'Yes; old components are always allowed':'No; it ended January 1, 2026','Only for heat recovery systems','Only in cold climates'],'The extension covered only components made before 2026, and only until January 1, 2027. (Chapter 10)')},
+function(){var g=pick([['R-22 (an HCFC)','Section 608 at 50 pounds or more'],['R-404A (an HFC)','the AIM Act ER&R rule at 15 pounds or more'],['R-448A (an HFC blend)','the AIM Act ER&R rule at 15 pounds or more']]);return mk('A store\u2019s 120-pound system runs on '+g[0]+'. Which leak repair rule applies?',g[1],[g[1].indexOf('608')>=0?'the AIM Act ER&R rule at 15 pounds or more':'Section 608 at 50 pounds or more','No leak rule applies','Only the FDA Food Code'],'Ozone-depleting refrigerants fall under Section 608; HFCs under ER&R. (Chapter 10)')},
+function(){var s=pick([['a supermarket system installed in 2027','1,400'],['a remote condensing unit installed in late 2026','1,400'],['a cold storage warehouse system installed in late 2026','700']]);return mk('Under EPA\u2019s May 2026 change, what is the interim GWP limit for '+s[0]+'?',s[1],['150',s[1]==='700'?'1,400':'700','No limit'],'Interim limits run to January 1, 2032, then drop to 150 or 300. Check the current rule. (Chapter 10)')},
+function(){var f=pick([['High superheat and low subcooling','Low refrigerant charge (a leak)'],['Low superheat and high subcooling','Overcharge or an overfeeding metering device'],['High superheat and high subcooling','A restriction before the metering device']]);var all=['Low refrigerant charge (a leak)','Overcharge or an overfeeding metering device','A restriction before the metering device','A dirty evaporator filter only'];return mk(f[0]+' on a TXV system usually points to what?',f[1],all.filter(function(x){return x!==f[1]}),'Read superheat and subcooling together to narrow the cause. (Chapter 2)')},
+function(){var s=pick([['the box warms only after defrost and frost stays on the coil','defrost is ending too soon'],['water drips from the coil and refreezes on the floor','the drain line heater has failed'],['a freezer door frosts and sticks','the door gasket or frame heater has failed']]);var all=['defrost is ending too soon','the drain line heater has failed','the door gasket or frame heater has failed','the condenser fan is reversed'];return mk('A walk-in freezer: '+s[0]+'. What is the most likely cause?',s[1],all.filter(function(x){return x!==s[1]}),'Match the symptom to the part before replacing anything. (Chapters 3 and 5)')}
+];
+
+
+var tier=1,players=0,count=0,streak=0,hi=0,risk=0,lock=true,timer=null,tleft=0,tmax=0,fired=false,cur=null,last='',names=[],scores=[],turnIx=0,round=1,ROUNDS=5;
+function fire(){if(fired)return;fired=true;try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'hold-the-cold'}}))}catch(e){}}
+function make(){var c,g=0,pool=tier===1?GOOD:tier===2?BETTER:GOOD.concat(BETTER,BETTER,SPLIT,SPLIT,SPLIT);do{c=pick(pool)();}while(c.q===last&&g++<12);last=c.q;var right=c.o[0];c.o=shuffle(c.o);c.a=c.o.indexOf(right);return c}
+function sel(box,cls,d){Array.prototype.forEach.call(box.querySelectorAll(cls),function(x){x.classList.remove('on')});d.classList.add('on')}
+$('pcount').onclick=function(e){var b=e.target.closest('button');if(b){sel(this,'button',b);players=+b.dataset.p}};
+var tw=document.querySelector('#wp .tiers');function pt(e){var d=e.target.closest('.tier');if(d){sel(tw,'.tier',d);tier=+d.dataset.t}}
+tw.onclick=pt;tw.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pt(e)}};
+var KEY='crv-htc-best';function bl(){var b=store(KEY);if(b)$('bestline').textContent='Your best run: '+b}bl();
+$('start').onclick=function(){fire();count=streak=hi=risk=0;round=1;turnIx=0;$('streak').textContent=$('hi').textContent=$('gal').textContent=0;
+ ['lobby','over'].forEach(function(i){$(i).classList.add('hide')});$('play').classList.remove('hide');$('tbox').classList.toggle('hide',tier!==3);
+ names=[];scores=[];for(var i=0;i<players;i++){names.push('Player '+(i+1));scores.push(0)}$('board').classList.toggle('hide',!players);if(players)board($('board'));deal()};
+$('quit').onclick=function(){clearInterval(timer);$('play').classList.add('hide');$('lobby').classList.remove('hide');bl()};
+$('again').onclick=function(){$('over').classList.add('hide');$('lobby').classList.remove('hide')};
+function board(t){var b=Math.min.apply(null,scores);t.innerHTML=names.map(function(n,i){return '<tr'+(scores[i]===b?' class="lead"':'')+'><td>'+n+'</td><td>'+scores[i]+' loads lost</td></tr>'}).join('')}
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function deal(){clearInterval(timer);cur=make();lock=false;$('sc').textContent=cur.q;$('why').classList.add('hide');$('next').classList.add('hide');
+ $('chips').innerHTML=cur.o.map(function(o,i){return '<button data-v="'+i+'"><b>'+'ABCD'.charAt(i)+'</b>'+esc(o)+'</button>'}).join('');
+ $('count').textContent=++count;$('turn').textContent=players?('Round '+round+' of '+ROUNDS+' — '+names[turnIx]):'';
+ if(tier===3){tmax=tleft=Math.max(10,28-Math.floor(streak/3));$('clock').textContent=tleft;$('clock').classList.remove('low');
+  timer=setInterval(function(){tleft--;$('clock').textContent=tleft;if(tleft<=5)$('clock').classList.add('low');if(tleft<=0)choose(null)},1000)}}
+function choose(k){if(lock)return;lock=true;clearInterval(timer);k=k===null?null:+k;var ok=k===cur.a,lost=ok?0:1;risk+=lost;$('gal').textContent=risk;
+ Array.prototype.forEach.call($('chips').querySelectorAll('button'),function(b){b.disabled=true;if(+b.dataset.v===cur.a)b.classList.add('right');else if(+b.dataset.v===k)b.classList.add('wrong')});
+ var m=ok?'Right. ':(k!==null?'Not that one. The right answer: '+cur.o[cur.a]+'. ':'Out of time. The right answer: '+cur.o[cur.a]+'. '),bd='';
+ if(players){scores[turnIx]+=lost;board($('board'))}
+ if(ok){streak++;hi=Math.max(hi,streak)}else streak=0;$('streak').textContent=streak;$('hi').textContent=hi;
+ if(!players){if(tier===3&&hi>+(store(KEY)||0))store(KEY,hi);if(ok&&tier===1&&streak===5)bd='You have earned the GOOD badge: you know the rules. Try Better.';if(ok&&tier===2&&streak===8)bd='You have earned the BETTER badge: you can work the numbers. The endless road is waiting.';if(ok&&tier===3&&streak%10===0)bd='Ten more in a row. The road goes on, and the Ouroboros keeps count.'}
+ $('why').innerHTML='<b>'+m+'</b>'+esc(cur.w)+(bd?'<br><b>'+bd+'</b>':'');$('why').classList.remove('hide');$('next').classList.remove('hide');$('next').focus({preventScroll:true});$('why').scrollIntoView({block:'nearest'})}
+$('chips').onclick=function(e){var b=e.target.closest('[data-v]');if(b)choose(b.dataset.v)};
+$('next').onclick=function(){if(players){turnIx++;if(turnIx>=players){turnIx=0;round++}if(round>ROUNDS){var b=Math.min.apply(null,scores),w=names.filter(function(n,i){return scores[i]===b});$('overh').textContent=(w.length>1?w.join(' and ')+' tie':w[0]+' wins')+' with the fewest loads lost: '+b;board($('board2'));$('play').classList.add('hide');$('over').classList.remove('hide');return}}deal();$('sc').scrollIntoView({block:'nearest'})};
+window.__htc={make:function(){return make()},GOOD:GOOD,BETTER:BETTER,SPLIT:SPLIT};
+})();
+</script>
+
+<script src="/return-bar.js" defer></script>
+<script src="/gsu-footer.js" defer></script>
+</body>
+</html>
