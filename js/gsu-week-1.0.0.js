@@ -51,3 +51,8 @@ var n=0,t=setInterval(function(){var d=document.getElementById('geno-dock');if(!
  (function wait(ms){setTimeout(function(){var b=d.querySelector('.gd-note');if(b&&(b.matches(':hover')||b.contains(document.activeElement)))return wait(2000);d.classList.add('gd-said');try{sessionStorage.setItem(K,'1')}catch(e){}},ms)})(innerWidth<=700?6000:10000)},500)}catch(e){}})();
 /* STEP ASIDE loader (Dec 24 2026): on phones, one small GENO head in place of the figure, the language button and the call bar. Main site only. Delete this line to undo. */
 (function(){try{if(window.GSU_ASIDE||window.top!==window.self||location.hostname.indexOf('read.')===0||!matchMedia('(max-width:900px)').matches)return;var s=document.createElement('script');s.src='https://read.globalsovereignuniversity.org/js/gsu-step-aside-1.0.0.js';s.async=true;document.head.appendChild(s)}catch(e){}})();
+/* THE TOP OF EVERY PAGE (Dec 24 2026): the space kept for the menu was 32 px too short, so the menu hid the top of the "Help me! Anyone! Please!" strip at every screen size. This keeps the space exactly as tall as the menu. Main site only. */
+(function(){try{var h=document.documentElement,n=document.querySelector('nav.gn'),s=document.querySelector('.gn-spacer');if(!n||!s||window.GSU_TOPFIT)return;window.GSU_TOPFIT=1;
+var c=document.createElement('style');c.textContent='.gn-spacer.gn-spacer.gn-spacer{height:var(--gsu-nav-h)!important}';
+function fit(){if(getComputedStyle(n).position!=='fixed')return;var v=n.getBoundingClientRect().height;if(v>40&&v<innerHeight*.6)h.style.setProperty('--gsu-nav-h',v+'px')}
+fit();if(h.style.getPropertyValue('--gsu-nav-h'))document.head.appendChild(c);if(window.ResizeObserver)new ResizeObserver(fit).observe(n);addEventListener('resize',fit)}catch(e){}})();
