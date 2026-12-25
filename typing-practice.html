@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- GSU Typing Practice v1.1.0, Dec 25 2026 (v1.0.0 Dec 21 2026). Treasure No. 8, built on Gene's word (Dec 21 6:26 pm: "I am okay with the typing practice"; 6:50 pm: "Yes the practice sessions should come from a visible chapter 1"). Every passage is a paragraph from the free Chapter 1 of a GSU book (data/typing-passages.json), shown with the book's title and a link to read that chapter free. Host: Dr. Gene. Trifurcation Road: Good (short lines, no clock), Better (timed test 1/2/3 min, earns the printable certificate), Best (the Typing Ladder: target speed climbs 2 wpm each clean passage, never ends, Ouroboros). Live finger keyboard. Pass-the-phone race. Measured with gsu:tool-used (tool 'typing-practice'). -->
+<!-- GSU Typing Practice v1.2.0, Dec 25 2026 (v1.0.0 Dec 21 2026). Treasure No. 8, built on Gene's word (Dec 21 6:26 pm: "I am okay with the typing practice"; 6:50 pm: "Yes the practice sessions should come from a visible chapter 1"). Every passage is a paragraph from the free Chapter 1 of a GSU book (data/typing-passages.json), shown with the book's title and a link to read that chapter free. Host: Dr. Gene. Trifurcation Road: Good (short lines, no clock), Better (timed test 1/2/3 min, earns the printable certificate), Best (the Typing Ladder: target speed climbs 2 wpm each clean passage, never ends, Ouroboros). Live finger keyboard. Pass-the-phone race. Measured with gsu:tool-used (tool 'typing-practice'). -->
 <title>Free Typing Practice for Adults: Typing Test, WPM and Certificate | Global Sovereign University</title>
 <meta name="description" content="Free typing practice and typing speed test for adults. Type real paragraphs, see your words per minute and accuracy live, learn which finger hits each key, and print a typing certificate. No signup.">
 <link rel="canonical" href="https://read.globalsovereignuniversity.org/typing-practice.html">
@@ -76,6 +76,7 @@ p{margin:8px 0}a{color:var(--gl)}
 .small{font-size:15px;color:var(--m)}
 .certform{display:none;border:2px dashed var(--g);border-radius:12px;padding:12px;margin:10px 0}
 .certform input{font:700 20px Arial,sans-serif;padding:8px;border-radius:8px;border:2px solid var(--g);background:#000;color:var(--gl);width:min(420px,100%)}
+/* v1.2.0 */.wide{display:block;width:100%;margin:10px 0;font:800 19px Arial,sans-serif;border-radius:10px;padding:12px 8px;cursor:pointer;border:2px solid var(--g);background:#000;color:var(--gl)}.wide small{display:block;font:600 14px Arial,sans-serif;color:var(--m);margin-top:2px}.wide.on{background:var(--g);color:#000}.wide.on small{color:#000}.k.off{opacity:.18}#lastline{display:none;color:var(--ok);font:800 19px Arial,sans-serif}.hardbox{display:none;margin:8px 0}
 /* v1.1.0 */.bookbox{border-top:1px solid #4a3f22;margin-top:12px;padding-top:12px}.bookbox p{margin:0 0 6px}
 #cert{display:none}
 @media(max-width:600px){h1{font-size:31px}.cards{grid-template-columns:1fr}.roads button{font-size:15px}.stat b{font-size:24px}.text{font-size:19px}.k{height:34px;font-size:12px;border-radius:5px}.kr{gap:3px}}
@@ -97,16 +98,19 @@ p{margin:8px 0}a{color:var(--gl)}
 <div><b>DR. GENE SAYS</b><br>Job applications, email, forms at the clinic and the county: almost all of it happens at a keyboard now. If you type with two fingers and hunt for every letter, that is not a flaw in you. Nobody showed you. Fifteen minutes a day on this page will change that faster than you think. Start slow, stay accurate, and the speed comes on its own.</div></div>
 
 <h2>Practice: pick your road</h2>
+<button class="wide" id="fk" data-r="3">New to the keyboard? Start here<small id="fkn">12 short lessons. Begin with eight keys. No clock.</small></button>
 <div class="roads" id="roads">
  <button data-r="0" class="on">Good<small>short lines, no clock</small></button>
  <button data-r="1">Better<small>timed test, earns a certificate</small></button>
  <button data-r="2">Best<small>the Typing Ladder, never ends</small></button>
 </div>
+<button class="wide" id="rl" data-r="5">Real life typing<small>an email to a teacher, a job application, a clinic form</small></button>
 <div class="panel" id="game">
  <div class="opts">
-  <label>Book <select id="book" aria-label="Which book to type from"><option value="">Any book, surprise me</option></select></label>
+  <label id="pickwrap" style="display:none"><span id="picklab">Lesson</span> <select id="pick" aria-label="Which one to type"></select></label>
+  <label id="bookwrap">Book <select id="book" aria-label="Which book to type from"><option value="">Any book, surprise me</option></select></label>
   <label id="lenwrap" style="display:none">Test <select id="len" aria-label="Test length"><option value="60">1 minute</option><option value="120">2 minutes</option><option value="180">3 minutes</option></select></label>
-  <label><input type="checkbox" id="two"> Pass the phone: two-player race</label>
+  <label id="twowrap"><input type="checkbox" id="two"> Pass the phone: two-player race</label>
  </div>
  <div class="stats"><div class="stat"><b id="wpm">0</b><span>Net wpm</span></div><div class="stat"><b id="acc">100%</b><span>Accuracy</span></div><div class="stat"><b id="clock">0:00</b><span id="clocklab">Time</span></div><div class="stat"><b id="goal">-</b><span id="goallab">Goal</span></div></div>
  <div class="who" id="who"></div>
@@ -121,7 +125,8 @@ p{margin:8px 0}a{color:var(--gl)}
  <p class="small" style="text-align:center">The glowing key is the next one to press. Its color tells you which finger.</p>
  <div class="ring" id="ring"><img src="/img/ouroboros-ring.jpg" alt="The Ouroboros: the Typing Ladder never ends"><div><b id="bestline">Highest rung: 0</b><br><span class="small">Each clean passage at your goal speed raises the goal 2 words per minute. The ladder has no top.</span></div></div>
 </div>
-<div class="result" id="result"><div class="big" id="rbig"></div><p id="rtext"></p>
+<div class="result" id="result"><div class="big" id="rbig"></div><p id="rtext"></p><p id="lastline"></p>
+ <div class="hardbox" id="hardbox"><span id="hardtext"></span><br><button class="btn alt" id="hardgo">Practice these keys</button></div>
  <div class="certform" id="certform"><p><b>Your certificate is ready.</b> Type your name the way you want it printed.</p><input id="cname" maxlength="40" placeholder="Your full name" aria-label="Your name for the certificate"><br><button class="btn" id="printcert">Print my certificate</button></div>
  <button class="btn" id="again">Go again</button><button class="btn alt" id="up">Take the next road</button>
  <div class="bookbox" id="bookbox"></div></div>
@@ -135,7 +140,7 @@ p{margin:8px 0}a{color:var(--gl)}
  <div class="card"><b>Sit like you mean it.</b><br>Feet flat, back against the chair, wrists floating just above the keys, the screen at eye level. Your hands should not bend up or down.</div>
  <div class="card"><b>Little and often.</b><br>Fifteen minutes every day beats two hours on Sunday. Your fingers learn the keys while you sleep between sessions.</div>
  <div class="card"><b>How speed is counted.</b><br>Every 5 characters, spaces included, is one word. <b>Net wpm</b> takes off one word per minute for each mistake you leave unfixed. Most daily typists land between 35 and 45.</div>
- <div class="card"><b>Every passage is a real book.</b><br>You are typing paragraphs from Chapter 1 of books by Dr. Gene A. Constant. If one grabs you, the link under it opens that whole chapter, free.</div>
+ <div class="card"><b>The sentences come from real books.</b><br>On the Good, Better and Best roads you are typing paragraphs from Chapter 1 of books by Dr. Gene A. Constant. If one grabs you, the link under it opens that whole chapter, free.</div>
 </div>
 
 <h2>Keep going</h2>
@@ -169,8 +174,59 @@ var KEY={},LEFT={};
 function glow(ch){for(var k in KEY)KEY[k].classList.remove('next');if(ch==null)return;var base=ch,sh=false;
  if(/[A-Z]/.test(ch)){base=ch.toLowerCase();sh=true}else if(SHIFT[ch]){base=SHIFT[ch];sh=true}
  if(KEY[base])KEY[base].classList.add('next');if(sh&&KEY[base]){KEY[LEFT[base]?'RSH':'LSH'].classList.add('next')}}
+/* v1.2.0 (Dec 25 2026, Gene: "Yes", then "Build them all"): First Keys lessons (road 3), the keys-you-miss drill (road 4), Real Life typing (road 5), and last-time scores kept on the visitor's own device. */
+var LES=[
+ {k:'asdfjkl;',n:'Home keys',tip:'Left fingers on A S D F, right fingers on J K L ; and thumbs on the space bar. Feel the bumps on F and J.',l:['ff jj ff jj dd kk ss ll aa ;;','asdf jkl; asdf jkl; fj dk sl a;','a sad lad; a sad dad; ask dad','all lads fall; a fad; a flask']},
+ {k:'ei',n:'E and I',tip:'Reach up from D to E. Reach up from K to I.',l:['ded kik ded kik fed kid lie','a kid likes a slide; dad fed a seal','a safe idea; a leaf falls; a file is filed']},
+ {k:'gh',n:'G and H',tip:'Pointers reach in: F over to G, J over to H.',l:['fgf jhj fgf jhj gas has hag','she has a glass dish; he had a flag','he is glad she has a high shelf']},
+ {k:'ru',n:'R and U',tip:'Pointers reach up: F to R, J to U.',l:['frf juj frf juj rug fur sure','he hurried here; her hair is red','a full jar; a fair share; a hard rule']},
+ {k:'ty',n:'T and Y',tip:'Pointers reach up and in: F to T, J to Y.',l:['ftf jyj ftf jyj try yet they','they start the day at eight; that is great','try this first; it is really easy']},
+ {k:'wo',n:'W and O',tip:'Ring fingers reach up: S to W, L to O.',l:['sws lol sws lol who two how','how do you do; tell us your two goals today','good work shows; we are too far to walk']},
+ {k:'nm',n:'N and M',tip:'The right pointer reaches down: J to N, and J to M.',l:['jnj jmj jnj jmj men name nine','my name is on the form; sign on the line','a mother and son went home in the morning rain']},
+ {k:'cv',n:'C and V',tip:'Reach down: D to C, F to V.',l:['dcd fvf dcd fvf cove vice','the clinic is very close to my office','give the teacher a nice card; it is never too late']},
+ {k:'bp',n:'B and P',tip:'The left pointer reaches down to B. The right pinky reaches up to P.',l:['fbf ;p; fbf ;p; pub bump','please bring the paper back by supper','a job begins with a phone number and a plan']},
+ {k:'qxz',n:'Q, X and Z',tip:'Left hand: A up to Q, S down to X, A down to Z.',l:['aqa sxs aza aqa sxs aza','the next quiz is six questions long','mix the dough for the extra size pizza']},
+ {k:",.'",n:'Capitals, comma and period',tip:'Hold Shift with one hand and press the letter with the other. K reaches down to the comma, L down to the period.',l:['k,k l.l k,k l.l Jan Kim Sam Lee','My name is Rosa. I live in Ohio, and I like to cook.','Thank you for the job, Mr. Lee. I can start on Monday.']},
+ {k:'1234567890',n:'Numbers',tip:'Each finger reaches up to the top row and comes back home.',l:['a1a s2s d3d f4f f5f j6j j7j k8k l9l ;0;','My room is 214. The bus comes at 7 or 8.','We need 3 eggs, 10 apples, and 5 pounds of rice.']}];
+var REAL=[
+ {n:'An email to a teacher',l:['Dear Mrs. Alvarez,','My son Daniel was home sick on Tuesday and Wednesday.','Could you please send me the homework he missed?','He will be back in class on Thursday.','Thank you for your help,','Maria Lopez']},
+ {n:'A job application answer',l:['I am looking for steady work, and I like to be on time.','At my last job I opened the store, stocked shelves, and helped customers.','I can work mornings, evenings, and weekends.','I learn fast, and I ask when I am not sure.','I can start on Monday.']},
+ {n:'A clinic form',l:['Name: James Carter','Phone: 555-0142','Reason for visit: My left knee hurts when I climb stairs.','It started about two weeks ago.','Allergies: none that I know of']},
+ {n:'A message to a landlord',l:['Hello Mr. Reed, this is Angela in apartment 12.','The kitchen sink has been leaking since Friday.','I put a bucket under it, but the floor is getting wet.','Could someone come and look at it this week?','I am home after 4:00 most days. Thank you.']},
+ {n:'A thank-you after an interview',l:['Dear Ms. Brooks,','Thank you for meeting with me this morning.','I enjoyed hearing about the work your team does.','I would be glad to join you, and I can start right away.','Sincerely,','Robert Hill']}];
+var WORDS='a sad dad ask all fall glass flag had hall shall like life side idea field safe said high right light night eight great fire friend rule sure her hair hard their they try day year yes year stay two who how work word world would could good food book look room moon now know new name nine men mine money month morning mother home come some time my make made many call can card nice voice very give have never even move live love be big back baby bring brother number job paper people please help happy open stop shop supper quiz quick question quiet next six box fix mix extra tax size zero pizza lazy dozen just join judge jar enjoy just week well water window we was with what when where why which want walk talk took take keep key kitchen thank think thing the them then there than that this three through visit value drive river seven over every even phone problem plan plate pay price possible problem before better between begin bus but'.split(' ').filter(function(w,i,a){return a.indexOf(w)===i});
+var les=Math.min(store('gsuTypeLes')||0,LES.length-1),real=0,LL=null,li=0,MISS={},hard=[],lastRoad=0;
+function known(i){return LES.slice(0,i+1).map(function(x){return x.k}).join('')}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function kn(k){return k===','?'comma':k==='.'?'period':k===';'?'semicolon':k==="'"?'apostrophe':k==='-'?'dash':k.toUpperCase()}
+function list(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
+function drill(){var ok=lastRoad===3?known(les):null,out=[hard.map(function(k){return k+k+k+' '+k+k+k}).join(' ')+' '+hard.map(function(k){return k+'j'+k+' '+k+'f'+k}).join(' ')];
+ var w=shuffle(WORDS.filter(function(x){return hard.some(function(k){return x.indexOf(k)>=0})&&(!ok||x.split('').every(function(c){return ok.indexOf(c)>=0}))}));
+ if(w.length>=3){out.push(w.slice(0,6).join(' '));if(w.length>=9)out.push(w.slice(6,12).join(' '))}else out.push(hard.map(function(k){return 'f'+k+'f j'+k+'j'}).join(' '));return out}
+function setLines(){li=0;LL=road===3?LES[les].l:road===5?REAL[real].l:road===4?drill():null;
+ for(var k in KEY)KEY[k].classList.toggle('off',road===3&&k.length===1&&k!==' '&&known(les).indexOf(k)<0)}
+function lineInfo(){if(road===3)return '<b>Lesson '+(les+1)+' of '+LES.length+': '+esc(LES[les].n)+'.</b> '+esc(LES[les].tip)+' (Line '+(li+1)+' of '+LL.length+')';
+ if(road===5)return '<b>'+esc(REAL[real].n)+'</b>, line '+(li+1)+' of '+LL.length+'. The names are made up.';
+ return '<b>Your keys: '+esc(list(hard.map(kn)))+'.</b> Slow and right. (Line '+(li+1)+' of '+LL.length+')'}
+function missed(v){for(var i=typed.length;i<v.length;i++){var c=P.t[i];if(v[i]!==c&&(i===0||v[i-1]===P.t[i-1])){c=c.toLowerCase();if(/[a-z0-9,.;'-]/.test(c))MISS[c]=(MISS[c]||0)+1}}}
+function lastTime(r){if(two||road===4||r.acc<80||r.ms<2000||r.net<1)return '';var all=store('gsuTypeLast')||{},id=road+(road===1?'-'+$('len').value:road===3?'-'+les:road===5?'-'+real:''),o=all[id],s='';
+ if(o){s=r.net>o.best?'Last time '+o.last+', today '+r.net+' words a minute. That is your best yet.':r.net>o.last?'Last time '+o.last+', today '+r.net+' words a minute. You are getting faster.':'Last time '+o.last+', today '+r.net+' words a minute. Your best is '+o.best+'. Keep at it.'}
+ all[id]={last:r.net,best:Math.max(r.net,o?o.best:0)};store('gsuTypeLast',all);return s}
+function extras(r){var s=lastTime(r);$('lastline').textContent=s;$('lastline').style.display=s?'block':'none';
+ if(road!==4){hard=two?[]:Object.keys(MISS).sort(function(a,b){return MISS[b]-MISS[a]}).slice(0,3)}
+ $('hardbox').style.display=hard.length&&road!==4?'block':'none';$('hardtext').textContent=hard.length===1?'The key that gave you trouble: '+kn(hard[0])+'.':'The keys that gave you trouble: '+list(hard.map(kn))+'.';
+ var up=$('up');up.style.display='inline-block';
+ if(road===3){var good=r.acc>=85,end=les===LES.length-1;$('rbig').textContent='Lesson '+(les+1)+(good?' done':'');
+  $('rtext').textContent='Accuracy '+r.acc+'%. '+(!good?'Go again, slower. Look at the screen, not your hands. Speed does not matter yet.':end?'You have met every key. You are ready for real sentences.':'You know '+known(les).length+' keys now.');
+  up.textContent=end?'Go on to real sentences':'Next lesson';if(good&&(store('gsuTypeLes')||0)<=les)store('gsuTypeLes',les+1);startLabel()}
+ else if(road===5){$('rbig').textContent=r.net+' wpm';$('rtext').textContent='Accuracy '+r.acc+'%. You just typed '+REAL[real].n.replace(/^A/,'a')+'. You can write your own now.';up.textContent='Type the next one'}
+ else if(road===4){$('rbig').textContent=r.acc+'%';$('rtext').textContent=r.acc>=95?'Those keys are coming along. Go back and try them in real typing.':'Good practice. Go again, or go back to where you were.';up.textContent='Back to where I was'}
+ else{up.textContent='Take the next road';up.style.display=road<2?'inline-block':'none'}
+ try{if(window.GSU_MICRO)window.GSU_MICRO.count('finish',road===3?'typing lesson '+(les+1):road===4?'typing hard keys':road===5?'typing real life '+(real+1):'typing road '+(road+1))}catch(x){}}
+function startLabel(){var n=store('gsuTypeLes')||0;$('fkn').textContent=n>=LES.length?'You finished all '+LES.length+' lessons. Come back any time.':n?'You finished '+n+' of '+LES.length+' lessons. Go on to lesson '+(n+1)+'.':LES.length+' short lessons. Begin with eight keys. No clock.'}
+function fillPick(){var a=road===3?LES:REAL,h='';a.forEach(function(x,i){h+='<option value="'+i+'">'+(road===3?(i+1)+'. ':'')+esc(x.n)+'</option>'});$('pick').innerHTML=h;$('pick').value=road===3?les:real;$('picklab').textContent=road===3?'Lesson':'Type'}
 /* passages */
-function pickPassage(){var sel=$('book').value,bi;if(sel!==''){bi=+sel}else{do{bi=Math.floor(Math.random()*BOOKS.length)}while(BOOKS.length>1&&bi===lastBook)}lastBook=bi;
+function pickPassage(){if(LL)return {b:null,t:LL[li]};var sel=$('book').value,bi;if(sel!==''){bi=+sel}else{do{bi=Math.floor(Math.random()*BOOKS.length)}while(BOOKS.length>1&&bi===lastBook)}lastBook=bi;
  var b=BOOKS[bi],t=b.p[Math.floor(Math.random()*b.p.length)];
  if(road===0){var pool=[];b.p.forEach(function(x){(x.match(/[^.!?]+[.!?]+["']?(?=\s|$)/g)||[]).forEach(function(z){z=z.trim();if(z.length>=30&&z.length<=150&&/^[A-Z"']/.test(z)&&(z.split('"').length%2))pool.push(z)})});
   if(pool.length)t=pool[Math.floor(Math.random()*pool.length)]}
@@ -194,10 +250,10 @@ function hud(){var r=calc();$('wpm').textContent=r.net;$('acc').textContent=r.ac
  $('who').textContent=two?'Player '+(turn+1)+(race[0]&&turn===1?' (Player 1 got '+race[0].net+' wpm)':'')+', your turn':''}
 function tick(){if(done)return;hud();if(road===1&&elapsed()>=limit())finish()}
 function newPassage(keepTotals){P=pickPassage();typed='';$('ti').value='';
- $('src').innerHTML='From Chapter 1 of <i>'+esc(P.b.t)+'</i> by Dr. Gene A. Constant. <a href="/'+P.b.u+'">Read the whole chapter free</a>';
+ $('src').innerHTML=!P.b?lineInfo():'From Chapter 1 of <i>'+esc(P.b.t)+'</i> by Dr. Gene A. Constant. <a href="/'+P.b.u+'">Read the whole chapter free</a>';
  if(!keepTotals){T={chars:0,correct:0,errs:0,ms:0};start=0;done=false;clearInterval(timer);timer=null;$('fb').textContent='';$('fb').className='fb'}
  render();hud()}
-function begin(){$('result').style.display='none';$('game').style.display='block';newPassage(false)}
+function begin(){MISS={};setLines();$('result').style.display='none';$('game').style.display='block';newPassage(false)}
 function focusT(){$('ti').focus({preventScroll:true});$('text').classList.add('focus');window.__hintGone=1;var h=$('hint');if(h)h.remove()}
 $('text').addEventListener('click',focusT);$('text').addEventListener('keydown',function(e){if(document.activeElement!==$('ti')){focusT()}});
 $('ti').addEventListener('blur',function(){$('text').classList.remove('focus')});
@@ -207,10 +263,11 @@ document.addEventListener('keydown',function(e){var t=e.target,tag=t&&t.tagName;
  if(!P||done||$('game').style.display==='none')return;var r=$('text').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
  e.preventDefault();var ti=$('ti');ti.focus({preventScroll:true});ti.value=typed+e.key;ti.dispatchEvent(new Event('input'))});
 $('ti').addEventListener('paste',function(e){e.preventDefault()});
-$('ti').addEventListener('input',function(){if(done){this.value=typed;return}var v=this.value.replace(/\r?\n/g,' ');
+$('ti').addEventListener('input',function(){if(done){this.value=typed;return}var v=this.value.replace(/\r?\n/g,' ').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"');
  if(v.length>P.t.length)v=v.slice(0,P.t.length);if(!start&&v.length){start=Date.now();tu();timer=setInterval(tick,250);var h=$('hint');if(h)h.remove()}
- typed=v;this.value=v;render();hud();if(typed.length===P.t.length)passageDone()});
+ missed(v);typed=v;this.value=v;render();hud();if(typed.length===P.t.length)passageDone()});
 function passageDone(){var c=cur();
+ if(LL){if(li>=LL.length-1){finish();return}T.chars+=c.chars;T.correct+=c.correct;T.errs+=c.errs;T.ms=elapsed();li++;newPassage(true);start=Date.now();return}
  if(road===0){finish();return}
  if(road===2){var r=calcPassage(c);var clean=r.acc>=95&&r.net>=ladder.goal;
   if(clean){ladder.rung++;ladder.goal+=2;if(ladder.rung>(store('gsuTypeRung')||0)){store('gsuTypeRung',ladder.rung)}$('fb').className='fb good';$('fb').textContent='Clean! '+r.net+' wpm at '+r.acc+'%. Up a rung. New goal: '+ladder.goal+' wpm.'}
@@ -221,7 +278,7 @@ function passageDone(){var c=cur();
 function calcPassage(c){var ms=Math.max(elapsed(),1),min=ms/60000,gross=(c.chars/5)/min,net=Math.max(0,gross-c.errs/min);return {net:Math.round(net),acc:c.chars?Math.round(100*c.correct/c.chars):100}}
 /* v1.1.0 (Dec 25 2026, Gene's yes): the result box shows the book just typed from, linked to its book page. A book without a page shows Computer Literacy Unlocked instead. */
 var BP={"the-14000-hour-apprenticeship-reader.html":"the-14-000-hour-apprenticeship","the-architecture-of-sovereignty-reader.html":"the-architecture-of-sovereignty","asymmetrical-local-marketing-reader.html":"asymmetrical-local-marketing","biology-reader.html":"biology-how-life-works","the-complete-homeschool-starter-guide-reader.html":"the-complete-homeschool-starter-guide","computer-literacy-unlocked-reader.html":"computer-literacy-unlocked","digitification-reader.html":"digitification","the-disruption-engine-reader.html":"the-disruption-engine","financial-literacy-for-teens-reader.html":"financial-literacy-for-teens","foundations-of-repair-reader.html":"foundations-of-repair","genetics-reader.html":"genetics-homeschool-edition","high-on-ai-reader.html":"high-on-ai","how-to-talk-to-geno-reader.html":"how-to-talk-to-geno","the-little-economists-handbook-reader.html":"the-little-economists-handbook","the-little-economy-reader.html":"the-little-economy","living-in-two-languages-reader.html":"living-in-two-languages","morals-character-values-reader.html":"morals-character-values","old-glory-reader.html":"old-glory","raising-a-little-economist-reader.html":"raising-a-little-economist","reading-at-the-speed-of-thought-reader.html":"reading-at-the-speed-of-thought","the-reading-revolution-reader.html":"the-reading-revolution","reading-to-question-reader.html":"reading-to-question","the-sovereign-electrician-reader.html":"sovereign-electrician","self-reliant-magazine-reader.html":"self-reliant-magazine-issue-1","the-sounds-you-never-made-reader.html":"the-sounds-youve-never-made","stonemasons-reader.html":"the-stonemasons-discipline","teaching-moral-values-to-kids-reader.html":"teaching-moral-values-to-kids","trades-geometry-reader.html":"trades-geometry"};
-function showBook(){var s=BP[P.b.u],t=s?P.b.t:'Computer Literacy Unlocked';
+function showBook(){var s=P.b&&BP[P.b.u],t=s?P.b.t:'Computer Literacy Unlocked';
  $('bookbox').innerHTML='<p>'+(s?'You just typed from':'A good next book:')+' <b>'+esc(t)+'</b>'+(s?' by Dr. Gene A. Constant.':', by Dr. Gene A. Constant.')+'</p><a class="btn" href="https://www.globalsovereignuniversity.org/books/'+(s||'computer-literacy-unlocked')+'">See this book</a>'}
 function finish(){done=true;clearInterval(timer);timer=null;var r=calc(road===1?Math.min(elapsed(),limit()):elapsed(),true);glow(null);
  if(two){race[turn]=r;if(turn===0){turn=1;$('fb').className='fb good';$('fb').textContent='Player 1: '+r.net+' wpm at '+r.acc+'%. Pass the phone to Player 2.';
@@ -232,7 +289,7 @@ function finish(){done=true;clearInterval(timer);timer=null;var r=calc(road===1?
   if(road===1&&!ok)$('rtext').textContent+=' Finish a full timed test with 90% accuracy or better to earn the certificate.';
   window.__lastTest=r}
  showBook();
- $('game').style.display='none';$('result').style.display='block';$('up').style.display=road<2?'inline-block':'none'}
+ $('game').style.display='none';$('result').style.display='block';extras(r)}
 $('printcert').onclick=function(){var r=window.__lastTest,n=$('cname').value.trim();if(!n){$('cname').focus();return}
  var d=new Date(),ds=d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
  $('cn').textContent=n;$('cs').textContent=r.net+' words per minute at '+r.acc+'% accuracy';
@@ -240,18 +297,22 @@ $('printcert').onclick=function(){var r=window.__lastTest,n=$('cname').value.tri
  var h=0,s=n+r.net+r.acc+ds;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;$('cno').textContent='Certificate no. GSU-T-'+h.toString(36).toUpperCase();
  window.print()};
 $('again').onclick=function(){ladder={goal:ladder.goal,rung:0};begin()};
-$('up').onclick=function(){setRoad(Math.min(2,road+1))};
+$('up').onclick=function(){if(road===3){if(les<LES.length-1){les++;setRoad(3)}else setRoad(0)}else if(road===5){real=(real+1)%REAL.length;setRoad(5)}else if(road===4)setRoad(lastRoad);else setRoad(Math.min(2,road+1))};
+$('hardgo').onclick=function(){lastRoad=road;setRoad(4)};
+$('pick').onchange=function(){if(road===3)les=+this.value;else real=+this.value;begin()};
+$('fk').onclick=function(){if(road!==3)les=Math.min(store('gsuTypeLes')||0,LES.length-1);setRoad(3)};$('rl').onclick=function(){setRoad(5)};
 $('restart').onclick=function(){if(road===2){T={chars:0,correct:0,errs:0,ms:0};start=0;clearInterval(timer);timer=null;newPassage(true);hud()}else begin()};
-function setRoad(r){road=r;[].forEach.call($('roads').children,function(b){b.className=(+b.dataset.r===r)?'on':''});
+function setRoad(r){road=r;$('fk').className='wide'+(r===3?' on':'');$('rl').className='wide'+(r===5?' on':'');$('pickwrap').style.display=r===3||r===5?'flex':'none';$('bookwrap').style.display=$('twowrap').style.display=r>2?'none':'flex';$('how').style.display=r===3?'none':'';document.querySelector('.stats').style.display=r===3?'none':'';if(r>2){two=false;$('two').checked=false;if(r!==4)fillPick()}
+ [].forEach.call($('roads').children,function(b){b.className=(+b.dataset.r===r)?'on':''});
  $('lenwrap').style.display=r===1?'flex':'none';$('ring').style.display=r===2?'flex':'none';turn=0;race=[null,null];
  if(r===2){ladder={goal:15,rung:0};$('bestline').textContent='Highest rung: '+(store('gsuTypeRung')||0)}begin()}
 [].forEach.call($('roads').children,function(b){b.onclick=function(){setRoad(+b.dataset.r)}});
 $('two').onchange=function(){two=this.checked;turn=0;race=[null,null];begin()};
 $('book').onchange=begin;$('len').onchange=begin;
 fetch('/data/typing-passages.json').then(function(r){return r.json()}).then(function(d){BOOKS=d.books;
- BOOKS.forEach(function(b,i){var o=document.createElement('option');o.value=i;o.textContent=b.t;$('book').appendChild(o)});setRoad(0)})
+ BOOKS.forEach(function(b,i){var o=document.createElement('option');o.value=i;o.textContent=b.t;$('book').appendChild(o)});startLabel();setRoad(0)})
  .catch(function(){$('text').textContent='The passages did not load. Please refresh the page.'});
-window.__gsuType={calc:calc,get:function(){return {P:P,typed:typed,road:road,done:done,ladder:ladder}}};
+window.__gsuType={calc:calc,LES:LES,REAL:REAL,WORDS:WORDS,known:known,get:function(){return {les:les,li:li,hard:hard,MISS:MISS,P:P,typed:typed,road:road,done:done,ladder:ladder}}};
 })();
 </script>
 <script src="/js/gsu-shelf.js" defer></script>
