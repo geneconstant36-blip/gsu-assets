@@ -18,7 +18,8 @@
     ['feather-the-seam.html', 'Feather the Seam', 'Fixing Drywall: How to Install Drywall'],
     ['mind-the-gap.html', 'Mind the Gap', 'Professional Flooring: Installing and Repairing Wood, Tile, and Carpet'],
     ['shingle-lap.html', 'Shingle Lap', 'The Clear View: A Master Guide to Window Installation and Repair'],
-    ['draft-hunter.html', 'Draft Hunter', 'Installing Window Screens and Window Insulation']
+    ['draft-hunter.html', 'Draft Hunter', 'Installing Window Screens and Window Insulation'],
+    ['running-bond.html', 'Running Bond', 'From Earth to Edifice']
   ];
   function run() {
     var hub = document.querySelector('.al');
