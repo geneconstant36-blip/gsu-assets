@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Running Bond: A Free Bricklaying and Masonry Game | Global Sovereign University</title>
+<meta name="description" content="Running Bond is a free 2D masonry game. Lay brick in half bond, keep it level and plumb, pick the right mortar type and answer masonry questions, from a DIY brickmaking and masonry book by Global Sovereign University.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/running-bond.html">
+<link rel="icon" href="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/695f9e8f44a945b33f5bfa10_gsu%20logo%20square%2032x32.png">
+<style>
+html,body{margin:0;background:#000}
+.gtop{background:#000;border-bottom:1px solid rgba(201,168,76,.3);padding:12px 22px;font:600 14px Arial,sans-serif}
+.gtop a{color:#C9A84C;text-decoration:none}
+#wp{background:#000;color:#F5F1E8;font-family:Georgia,'Times New Roman',serif;padding:48px 0 90px}
+#wp *{box-sizing:border-box}
+#wp .wr{max-width:880px;margin:0 auto;padding:0 22px}
+#wp .kick{color:#C9A84C;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px}
+#wp h1{font-size:42px;font-weight:400;margin:0;line-height:1.08}
+#wp .lede{color:rgba(245,241,232,.75);font-size:17.5px;line-height:1.62;margin:16px 0 0}
+#wp .bookline{font-family:Arial,sans-serif;font-size:14.5px;line-height:1.6;color:rgba(245,241,232,.8);margin:14px 0 0}
+#wp h2{font-size:26px;font-weight:400;margin:34px 0 10px;color:#F5F1E8}
+#wp h2 small{display:block;color:#C9A84C;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+#wp .tiers{display:grid;gap:10px;margin-top:14px}
+#wp .tier{border:1px solid rgba(201,168,76,.3);padding:14px 16px;font-size:15.5px;line-height:1.55;cursor:pointer}
+#wp .tier b{color:#C9A84C;display:block;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+#wp .tier.on{border-color:#C9A84C;background:rgba(201,168,76,.08)}
+#wp .ouro{display:inline-flex;align-items:center;gap:10px}
+#wp .ouro img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+#wp .sub{color:rgba(245,241,232,.6);font-size:13.5px;font-family:Arial,sans-serif}
+#wp .geno{display:flex;gap:14px;align-items:center;margin-top:22px;border:1px solid rgba(201,168,76,.3);padding:12px 14px;font-size:15.5px;line-height:1.55}
+#wp .geno img{width:56px;height:56px;border-radius:50%;flex:0 0 56px}
+#wp .geno b{color:#C9A84C;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:2px}
+#wp .go{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:13px 22px;border:1px solid #C9A84C;background:#C9A84C;color:#000;cursor:pointer}
+#wp .ghost{background:none;color:#C9A84C}
+#wp .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+#wp .hide{display:none}
+#wp .card{border:1px solid rgba(201,168,76,.4);background:rgba(201,168,76,.05);padding:22px 20px;margin-top:16px}
+#wp .card .sc{font-size:18.5px;line-height:1.6;margin:0 0 16px}
+#wp .why{margin-top:12px;font-size:15.5px;line-height:1.6;color:rgba(245,241,232,.85);border-left:3px solid #C9A84C;padding:8px 14px;background:rgba(201,168,76,.06)}
+#wp .why b{color:#C9A84C}
+#wp .hud{display:flex;gap:18px;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:13px;color:rgba(245,241,232,.7);margin-top:14px}
+#wp .hud b{color:#C9A84C;font-size:17px}
+#wp .turn{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#C9A84C;margin-top:10px}
+#wp .board{width:100%;border-collapse:collapse;margin-top:14px;font-family:Arial,sans-serif;font-size:15px}
+#wp .board td{border-top:1px solid rgba(245,241,232,.15);padding:8px 6px}
+#wp .board td:last-child{text-align:right;color:#C9A84C;font-weight:700}
+#wp .board tr.lead td{color:#C9A84C}
+#wp .pcount button{font-family:Arial,sans-serif;font-size:14px;padding:9px 16px;margin-right:8px;border:1px solid rgba(201,168,76,.4);background:none;color:#F5F1E8;cursor:pointer}
+#wp .pcount button.on{border-color:#C9A84C;background:rgba(201,168,76,.12);color:#C9A84C}
+#wp .timer b.low{color:#e05545}
+#wp .fine{font-size:12.5px;color:rgba(245,241,232,.5);font-family:Arial,sans-serif;line-height:1.6;margin-top:40px}
+#wp a{color:#C9A84C}
+@media(max-width:700px){#wp h1{font-size:32px}}
+#wp .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#wp .chips button{font:15px Arial,sans-serif;padding:11px 13px;min-height:44px;border:1px solid rgba(201,168,76,.5);background:none;color:#F5F1E8;cursor:pointer;text-align:left}
+#wp .chips button b{color:#C9A84C;margin-right:7px}#wp .chips button:hover,#wp .chips button:focus-visible{border-color:#C9A84C;background:rgba(201,168,76,.12)}#wp .chips .right{border-color:#2f8f4e;background:rgba(47,143,78,.25)}#wp .chips .wrong{border-color:#a33;background:rgba(170,51,51,.2)}
+#wp .safe{font-family:Arial,sans-serif;font-size:14px;line-height:1.6;border:1px solid #C8102E;padding:12px 14px;margin-top:22px}
+#wp .wallbox{margin-top:12px;border:1px solid rgba(201,168,76,.4);background:#000;padding:8px}
+#wp #wall{display:block;width:100%;height:auto;touch-action:pan-y}#wp #wall #nb{cursor:grab;touch-action:none}
+#wp .gauges{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;font:13px Arial,sans-serif;color:rgba(245,241,232,.75)}
+#wp .vial{position:relative;height:26px;border:1px solid #C9A84C;border-radius:13px;margin-top:4px;overflow:hidden}
+#wp .vial:before,#wp .vial:after{content:"";position:absolute;top:0;bottom:0;width:1px;background:#F5F1E8;left:calc(50% - 14px)}#wp .vial:after{left:calc(50% + 14px)}
+#wp .vial i{position:absolute;top:3px;width:22px;height:18px;border-radius:9px;background:#9fd36a;transform:translateX(-50%)}
+#wp .line{position:relative;height:26px;margin-top:4px;border:1px solid rgba(201,168,76,.5)}
+#wp .line:before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:2px dashed #C9A84C}
+#wp .line i{position:absolute;top:5px;width:12px;height:14px;background:#d0663f;border:1px solid #F5F1E8;transform:translateX(-50%)}
+#wp .ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+#wp .ctl button,#wp .piece button{font:14px Arial,sans-serif;min-height:44px;padding:8px;border:1px solid rgba(201,168,76,.5);background:none;color:#F5F1E8;cursor:pointer;touch-action:manipulation}
+#wp .ctl button:hover,#wp .ctl button:focus-visible{border-color:#C9A84C;background:rgba(201,168,76,.12)}
+#wp .piece{display:flex;gap:8px;margin-top:10px}#wp .piece.hide{display:none}#wp .piece button{flex:1}#wp .piece button.on{border-color:#C9A84C;background:rgba(201,168,76,.18);color:#C9A84C}
+#wp #read{min-height:20px;margin:8px 0 0}
+</style>
+</head>
+<body>
+<!-- GSU FROM EARTH TO EDIFICE - RUNNING BOND v1.0.0 - Dec 25 2026
+     The book's game (The Practical Trades Series, Book 27). Treat the address as permanent: never rename or remove this file.
+     A 2D wall (half bond, level, plumb) alternates with questions generated by code (new numbers each time),
+     hand-written rules and judgment calls, plus the dictionary terms and quiz questions of the finished chapters.
+     Endless Best tier (Trifurcation Road), Ouroboros beside it. Fires gsu:tool-used 'running-bond' on first real use.
+     Best streak saved on this device under 'fe-rb-best'. -->
+<div class="gtop"><a href="https://www.globalsovereignuniversity.org/">&larr; Global Sovereign University</a></div>
+<section id="wp"><div class="wr">
+<p class="kick">The free game of From Earth to Edifice</p>
+<h1>Running Bond</h1>
+<p class="lede">A wall is built one true brick at a time. Stagger the head joints, keep each course level and each face plumb, choose the mortar that suits the job and keep your lungs and skin safe while you work. A right answer lays clean; a wrong one is a flaw. The wall and the questions never run out.</p>
+<p class="bookline">From <a href="https://www.globalsovereignuniversity.org/bookstore"><i>From Earth to Edifice: The Complete Guide to DIY Brickmaking and Masonry</i>, Book 27 of The Practical Trades Series</a>, by Dr. Gene A. Constant.</p>
+<div id="lobby">
+<h2><small>The Trifurcation Road</small>Pick your level</h2>
+<div class="tiers">
+ <div class="tier on" data-t="1" tabindex="0" role="button"><b>Good</b><span>Lay brick with a dotted outline and a plain reading to guide you, then answer on the words and rules of masonry. No clock. Get 5 right in a row to earn the Good badge.</span></div>
+ <div class="tier" data-t="2" tabindex="0" role="button"><b>Better</b><span>No outline. Read your own level and line, choose a whole or half brick, pick mortar types and work the numbers: brick and block counts, courses, sizes and concrete. No clock. Get 8 in a row to earn the Better badge.</span></div>
+ <div class="tier" data-t="3" tabindex="0" role="button"><b>Best &mdash; the endless road</b><span>Everything at once, with &ldquo;what should you do?&rdquo; safety and judgment calls, against a clock that tightens as you improve. It does not stop. <span class="ouro"><img src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ab43c6865f7a71bbb4c3c7e_gsu-infinity-snake-jeweled.webp" alt="The GSU Ouroboros, the jeweled snake of endless learning"><span class="sub" id="bestline"></span></span></span></div>
+</div>
+<h2><small>Or play together</small>Pass and play, 2 to 4 players</h2>
+<p class="sub">Five rounds on one shared wall. A round of bricks, then a round of questions. The fewest flaws wins.</p>
+<div class="pcount" id="pcount" style="margin-top:12px"><button data-p="0" class="on">Solo</button><button data-p="2">2 players</button><button data-p="3">3 players</button><button data-p="4">4 players</button></div>
+<div class="row"><button class="go" id="start">Start</button></div>
+<div class="geno"><img src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/69768f7aaae58ca85c3ce25e_Geno%20head-round.png" alt="GENO, the GSU tutor"><div><b>GENO&rsquo;s tip</b>Each head joint belongs over the middle of the brick below. Set it, check level, check plumb, and only then reach for the next one.</div></div>
+</div>
+<div id="play" class="hide">
+ <div class="turn" id="turn"></div>
+ <div id="lay">
+  <div class="card"><p class="sc" id="task" aria-live="polite" style="margin:0"></p></div>
+  <div class="wallbox"><svg id="wall" viewBox="-4 0 40 18.6" role="img" aria-label="A brick wall in half bond with the next brick waiting to be set"></svg></div>
+  <div class="gauges"><div>Level: center the bubble (it floats to the high end)<div class="vial"><i id="bubble"></i></div></div><div>Plumb: face on the line (left is behind, right is proud)<div class="line"><i id="face"></i></div></div></div>
+  <p class="sub" id="read" aria-live="polite"></p>
+  <div class="piece" id="piece"><button type="button" data-len="8">Whole brick</button><button type="button" data-len="4">Half brick</button></div>
+  <div class="ctl" id="ctl"><button type="button" data-m="l">Slide left</button><button type="button" data-m="tl">Lower right end</button><button type="button" data-m="in">Tap face in</button><button type="button" data-m="r">Slide right</button><button type="button" data-m="tr">Raise right end</button><button type="button" data-m="out">Pull face out</button></div>
+  <p class="sub">You can also drag the brick. Keys: left and right arrows slide, A and D tilt, up and down arrows set the face.</p>
+  <div class="row"><button class="go" id="set">Set the brick</button></div>
+ </div>
+ <div id="qbox" class="hide">
+  <div class="card"><p class="sc" id="sc" aria-live="polite"></p><p class="sub" style="margin:0">Choose the best answer.</p></div>
+  <div class="chips" id="chips"></div>
+ </div>
+ <div class="why hide" id="why" aria-live="polite"></div>
+ <div class="row"><button class="go hide" id="next">Next turn</button><button class="go ghost" id="quit">Back to the levels</button></div>
+ <div class="hud"><span>Turn <b id="count">0</b></span><span>Streak <b id="streak">0</b></span><span>Best streak <b id="hi">0</b></span><span>Flaws <b id="gal">0</b></span><span class="timer hide" id="tbox">Clock <b id="clock"></b></span></div>
+ <table class="board hide" id="board"></table>
+</div>
+<div id="over" class="hide"><h2><small>Game over</small><span id="overh"></span></h2><table class="board" id="board2"></table><div class="row"><button class="go" id="again">Play again</button></div></div>
+<div class="safe"><b>Safety note:</b> this game teaches. Cut masonry wet or with vacuum dust collection and wear the required respirator. Wet cement and lime burn skin and eyes. Lift with care. Call 811 before you dig, stay out of unprotected trenches, and never fire a kiln indoors. Structural walls, tall retaining walls and chimneys need code checks and often an engineer and a permit.</div>
+<p class="fine">A companion to <i>From Earth to Edifice: The Complete Guide to DIY Brickmaking and Masonry</i> by Dr. Gene A. Constant, The Practical Trades Series, Book 27. The wall and its adjustment steps are a simplified picture for practice; counts are estimates before waste, and your drawings, the product maker and your local code govern. The game is free, needs no login, and keeps only your best streak on this device.<br><a href="https://read.globalsovereignuniversity.org/my-week.html">My Week, your daily learning streak</a> &middot; <a href="https://www.globalsovereignuniversity.org/bookstore">The GSU Bookstore</a></p>
+</div></section>
+<script id="rb-pools">
+/* RUNNING BOND question pools and wall rules. Pure functions: every call returns a new question.
+   A question: {q, o:[right, wrong, wrong, wrong], a:0, w:why, k:kind, v:values used (for the self-check)} */
+(function(root){
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=ri(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i})}
+function num(n){return (Math.round(n*100)/100).toLocaleString('en-US')}
+function wr(right,cands){var w=[];cands.forEach(function(c){if(w.length<3&&c!==right&&w.indexOf(c)<0)w.push(c)});return w}
+function mk(q,right,wrong,w,k,v){return{q:q,o:[right].concat(wrong),a:0,w:w,k:k||'hand',v:v||null}}
+
+/* ---------- the dictionary terms and chapter quiz questions, written in from the chapter JSON files ---------- */
+var TERMS=[["adobe", "Sun-dried mudbrick, as it is called in certain regional traditions.", 1],
+ ["voussoir", "A wedge-shaped stone or brick that forms part of an arch.", 1],
+ ["thermal mass", "A material’s ability to soak up, store, and slowly release heat.", 1],
+ ["hydration", "The chemical reaction between cement and water that hardens concrete.", 1],
+ ["Ashlar", "Masonry of stones cut into fairly regular blocks with precise joints.", 1],
+ ["respirable crystalline silica", "Very fine silica particles that can be breathed deep into the lungs.", 2],
+ ["plan view", "A drawing that looks straight down on the project.", 2],
+ ["benchmark", "A fixed reference point from which heights are measured.", 2],
+ ["frost heave", "Uneven lifting of the ground, and walls, when saturated soil freezes.", 2],
+ ["surcharge", "Extra load on the soil behind a retaining wall, such as a driveway or slope.", 2],
+ ["brick trowel", "The pointed hand tool used to spread, cut, and place mortar.", 3],
+ ["plumb bob", "A pointed weight on a string that shows a true vertical line.", 3],
+ ["mortar board", "A small raised platform that holds mortar near the wall.", 3],
+ ["mortar mixer", "A machine with a fixed trough and rotating paddles for mixing mortar.", 3],
+ ["retemper", "To add a little water to mortar to replace what has evaporated.", 3],
+ ["Clay", "The fine, plastic part of soil that binds particles and shrinks as it dries.", 4],
+ ["Silt", "Particles between clay and sand in size, with little binding ability.", 4],
+ ["aggregate", "Granular material such as sand, gravel, or crushed stone that is combined with a binder.", 4],
+ ["jar test", "Settling soil in water to estimate the shares of sand, silt, and clay.", 4],
+ ["ribbon test", "Working moist soil between thumb and finger to judge how much clay it holds.", 4],
+ ["form mold", "An open-bottomed, open-topped box used to shape a block by hand.", 5],
+ ["compressed earth block", "A block made by pressing slightly damp soil in a rigid steel chamber.", 5],
+ ["stabilizer", "Cement or lime added to earth to reduce water damage.", 5],
+ ["curing", "Keeping a cement or lime mix moist and protected while it gains strength.", 5],
+ ["tempering", "Adjusting clay with sand, grog, or other nonplastic material to control shrinkage and cracking.", 6],
+ ["Grog", "Previously fired clay that is crushed and screened for use as temper.", 6],
+ ["green brick", "A shaped brick that has not yet been fired.", 6],
+ ["clamp kiln", "A temporary kiln built from stacked bricks with fuel tunnels and an insulating cover.", 6],
+ ["lime popping", "Pieces breaking from a brick face when fired lime particles later take up water and swell.", 6],
+ ["Face shells", "The outer walls of a hollow block.", 7],
+ ["webs", "The inner crosspieces that join the face shells and divide the cores.", 7],
+ ["form-release agent", "A thin coating that lets the mold separate cleanly from fresh concrete.", 7],
+ ["screeding", "Striking off extra concrete with a straightedge to level the mold top.", 7],
+ ["spalling", "Flaking or breaking away of the face of a brick, block, or stone.", 8],
+ ["compressive strength", "The squeezing load a material can carry, measured in pounds per square inch.", 8],
+ ["retempering", "Adding a little water and remixing to replace water lost to evaporation.", 8],
+ ["Initial set", "The point when mortar starts losing its fresh, workable character.", 8],
+ ["carbonation", "The slow reaction of lime with carbon dioxide to form calcium carbonate.", 8],
+ ["course", "One horizontal row of masonry units.", 9],
+ ["wythe", "A vertical thickness of masonry, usually one unit wide.", 9],
+ ["bed joint", "The horizontal mortar layer beneath a masonry unit.", 9],
+ ["head joint", "The vertical mortar joint between the ends of neighboring units.", 9],
+ ["cavity wall", "A wall of two wythes separated by an intentional air space.", 9],
+ ["story pole", "A straight board marked with each course height, used to keep courses even.", 10],
+ ["Dry-lay", "To set units without mortar to test the layout and spacing.", 10],
+ ["buttering", "Spreading mortar on the end of a unit to form its head joint.", 10],
+ ["leads", "Corner or end sections built up first to guide the rest of the wall.", 11],
+ ["Plumb", "Perfectly vertical.", 11],
+ ["racking back", "Stepping each course back from the one below at an unfinished end.", 11],
+ ["infill", "The masonry laid between two completed leads.", 11],
+ ["tooling", "Shaping and compacting mortar joints after the mortar has partly stiffened.", 12],
+ ["striking", "Cutting away excess mortar while it is still soft.", 12],
+ ["thumbprint test", "Pressing a joint with your thumb to judge when to tool it.", 12],
+ ["jointer", "A hand tool that shapes and compacts a mortar joint.", 12],
+ ["efflorescence", "White, powdery salt deposits left on masonry as moisture evaporates.", 12],
+ ["Concrete masonry units", "Manufactured concrete blocks, usually hollow, laid in mortar; often called CMUs.", 13],
+ ["dunnage", "Lumber, pallets, or other supports that keep stored materials off the ground.", 13],
+ ["ladder wire", "Horizontal joint reinforcement made of two long wires joined by straight cross wires.", 14],
+ ["control joint", "A planned joint that allows movement and directs where cracking occurs.", 14],
+ ["lap splice", "An overlap of reinforcing steel that lets force pass from one piece to the next.", 14],
+ ["Grout", "A fluid cement mixture that fills block cells and surrounds reinforcing steel.", 14],
+ ["Consolidation", "Working fresh grout, usually by vibration, to remove voids and surround the steel.", 14],
+ ["retaining wall", "A wall that holds back soil where ground levels differ.", 15],
+ ["batter boards", "Horizontal boards on stakes, set outside the digging, that hold layout strings.", 15],
+ ["filter fabric", "Permeable cloth that separates drainage stone from soil so fine particles do not clog it.", 15],
+ ["coping", "A protective top course or cap that sheds water from a wall.", 15],
+ ["Firebrick", "Refractory brick made to withstand high heat in fire-facing masonry.", 16],
+ ["Insulating firebrick", "A light, porous firebrick that slows heat loss but is too soft for abrasion.", 16],
+ ["refractory mortar", "High-temperature mortar used in thin joints between firebricks.", 16],
+ ["expansion gap", "A planned space that lets a hot liner expand without pushing the outer wall.", 16],
+ ["curing fires", "Small, gradual fires that drive moisture out of new masonry.", 16],
+ ["waste allowance", "Extra units added to cover breakage, cuts, defects, and future repairs.", 17],
+ ["contingency fund", "Money held in reserve for surprises during a project.", 17],
+ ["repointing", "Removing failed mortar to sound depth and packing in compatible new mortar.", 17],
+ ["practice panel", "A small trial wall built to practice and check masonry skills.", 18],
+ ["apprenticeship", "Paid trade training that combines supervised jobsite work with instruction.", 18],
+ ["mentor", "An experienced person who shares knowledge and guides a learner.", 18],
+ ["portfolio", "A collection of photos and notes showing the quality of your work.", 18],
+ ["project log", "A private record of materials, conditions, problems, and lessons for each job.", 18]];
+var QUIZ=[["How does a concrete block mainly gain its strength?", ["Firing in a kiln", "Sun drying until it is bone dry", "Cement reacting with water during moist curing", "Friction between dry-stacked stones"], 2, 1],
+ ["A drawing’s scaled length disagrees with its written dimension. What should you do?", ["Follow the scaled length", "Average the two", "Use the written dimension and query any conflict", "Choose whichever uses fewer blocks"], 2, 2],
+ ["Under ASTM C270, about how long after mixing should unused mortar be discarded?", ["30 minutes", "2.5 hours", "6 hours", "24 hours"], 1, 3],
+ ["In a jar test, which material usually settles last?", ["Gravel", "Sand", "Silt", "Clay"], 3, 4],
+ ["How does a compressed earth block mix usually compare with an adobe mix?", ["It is wetter and runs easily", "It is only damp enough to compact under pressure", "It contains no clay", "It must be completely dry"], 1, 5],
+ ["Why must green bricks be completely dry before firing?", ["So they weigh more", "So the fire burns colder", "So trapped water does not turn to steam and crack them", "So they need no temper"], 2, 6],
+ ["What is the right consistency for many cast CMU mixes?", ["Soupy, so it pours easily", "Stiff and damp, holding together when squeezed", "Completely dry and dusty", "Glossy, with water on the surface"], 1, 7],
+ ["Which mortar type has the lowest C270 minimum strength of these four?", ["Type M", "Type S", "Type N", "Type O"], 3, 8],
+ ["Which pattern alternates whole courses of headers with whole courses of stretchers?", ["Running bond", "Flemish bond", "English bond", "Stack bond"], 2, 9],
+ ["Where is the mason’s line normally set for a course of brick?", ["Touching the face of every brick", "Level with the top of the course, about 1/16 inch out from the face", "One inch above the top of the course", "At the bottom of the bed joint, behind the wall"], 1, 10],
+ ["Why should an unfinished lead be racked back?", ["So later courses can bond into it without a straight vertical seam", "So the mortar dries faster", "So the mason’s line can be removed", "So fewer head joints need mortar"], 0, 11],
+ ["Which joint profiles best resist water in exterior brickwork?", ["Raked and struck", "Flush and raked", "Concave and V", "Weathered and extruded"], 2, 12],
+ ["Which is the correct way to lift a heavy block?", ["Keep legs straight and bend your back", "Bend knees and hips and hold the block close", "Hold it at arm's length so you can see", "Twist at the waist while carrying it"], 1, 13],
+ ["What should ladder wire normally do at a control joint?", ["Run straight through it", "Be doubled across it", "Stop short of it unless the design says otherwise", "Be welded across it"], 2, 14],
+ ["Why should a retaining wall have drainage behind it?", ["To make the wall heavier", "To relieve water pressure on the wall", "To keep the mortar wet", "To replace the footing"], 1, 15],
+ ["How is the firebrick cooking floor of an oven usually laid?", ["Dry, over an approved insulation layer", "In a thick bed of ordinary mortar", "On loose gravel", "On wood boards covered with foil"], 0, 16],
+ ["What should you do first when white deposits keep returning on a wall?", ["Find and reduce the source of moisture", "Paint over the deposits", "Wash with strong acid every week", "Coat the face with thick mortar"], 0, 17],
+ ["Which entry belongs in an honest portfolio?", ["Laid block under a mason's supervision", "Engineered the wall, when you only mixed mortar", "Photos angled to hide crooked joints", "A client's address posted without permission"], 0, 18]];
+function tkey(t){return t.toLowerCase().replace(/s$/,'')}
+function termDef(){var t=pick(TERMS);var w=shuffle(uniq(TERMS.filter(function(x){return tkey(x[0])!==tkey(t[0])&&x[1]!==t[1]}).map(function(x){return x[1]}))).slice(0,3);return mk('What does \u201c'+t[0]+'\u201d mean?',t[1],w,'\u201c'+t[0]+'\u201d is in the dictionary for Chapter '+t[2]+'.','term-def')}
+function defTerm(){var t=pick(TERMS);var w=shuffle(uniq(TERMS.filter(function(x){return tkey(x[0])!==tkey(t[0])&&x[1]!==t[1]}).map(function(x){return x[0]}))).filter(function(x){return tkey(x)!==tkey(t[0])}).slice(0,3);return mk('Which word means this? \u201c'+t[1]+'\u201d',t[0],w,'That is the book\u2019s meaning of \u201c'+t[0]+'\u201d (Chapter '+t[2]+').','def-term')}
+
+/* ---------- true and false rules: [true form, false form] ---------- */
+var FACTS=[
+ ['In a running bond, head joints are staggered from one course to the next','In a running bond, head joints line up straight from bottom to top'],
+ ['A course is one horizontal row of masonry units','A course is one vertical stack of masonry units'],
+ ['A head joint is the upright mortar joint between two units in a course','A head joint is the flat mortar bed under a whole course'],
+ ['Level describes a surface that is true horizontally','Level describes a face that is true vertically'],
+ ['Plumb describes a face that is true vertically','Plumb describes a course that is true horizontally'],
+ ['A nominal 8 x 8 x 16 block actually measures less than that, to leave room for the joint','A nominal 8 x 8 x 16 block measures exactly 8 x 8 x 16 inches'],
+ ['Under ASTM C270, Type M has a higher property strength than Type S','Under ASTM C270, Type O has a higher property strength than Type N'],
+ ['The strongest mortar is not automatically the right mortar for a job','The strongest mortar is always the right mortar for a job'],
+ ['Mortar should be used within about 2 1/2 hours of mixing','Mortar stays good all day if you keep adding water'],
+ ['Wet cement and lime are strongly alkaline and can burn skin','Wet cement is harmless to skin until it hardens'],
+ ['Cutting masonry wet or with vacuum collection helps control silica dust','A dry cut with no dust control is fine if the cut is short'],
+ ['Fire pits and ovens call for firebrick with refractory mortar or fireclay','Ordinary concrete block is a good liner for a fire pit'],
+ ['Wet or river rock can crack or spall when heated','River rock is the safest stone to ring a fire'],
+ ['Call 811 before you dig for a footing','Utility lines are too deep to matter for a small footing'],
+ ['A footing belongs below the local frost depth','A footing belongs above the frost line so it can move'],
+ ['A tall or surcharged retaining wall needs an engineer and often a permit','Any retaining wall can be built by eye if the block is heavy'],
+ ['A kiln is never fired indoors or close to a building','A small kiln is safe to fire in a closed garage'],
+ ['Weep holes let water get out of a masonry wall','Weep holes should be filled solid to keep water out']];
+function tfTrue(){var i=ri(0,FACTS.length-1),f=FACTS[i];var w=shuffle(FACTS.filter(function(x,j){return j!==i})).slice(0,3).map(function(x){return x[1]+'.'});return mk('Which of these is TRUE?',f[0]+'.',w,'True: '+f[0]+'.','tf-true')}
+function tfFalse(){var i=ri(0,FACTS.length-1),f=FACTS[i];var w=shuffle(FACTS.filter(function(x,j){return j!==i})).slice(0,3).map(function(x){return x[0]+'.'});return mk('Three of these are true. Which one is FALSE?',f[1]+'.',w,'The sound rule is: '+f[0]+'.','tf-false')}
+
+/* ---------- ASTM C270 mortar ---------- */
+var PSI={M:'2,500 psi',S:'1,800 psi',N:'750 psi',O:'350 psi'};
+var TYPES=['M','S','N','O'];
+function T(t){return 'Type '+t}
+var JOBS=[
+ ['M','a heavily loaded wall below grade, where the job calls for the highest compressive strength of the four'],
+ ['M','a buried foundation wall that must carry heavy loads, with a specification of at least 2,500 psi'],
+ ['S','a wall that must resist strong sideways loads such as wind, where the specification calls for 1,800 psi'],
+ ['S','a garden wall exposed to high wind, needing good bond and a specified 1,800 psi mortar'],
+ ['N','an ordinary exterior brick wall above grade, with normal loads'],
+ ['N','a general-purpose brick veneer above grade, where nothing calls for extra strength'],
+ ['O','an interior wall that carries no load and stays dry'],
+ ['O','a low-strength interior job where the specification asks for only 350 psi']];
+function mortarJob(){var j=pick(JOBS),place=pick(['Your neighbor','A homeowner','An apprentice','A homesteader','Your crew lead']);return mk(place+' asks which mortar suits '+j[1]+'. What do you pick?',T(j[0]),TYPES.filter(function(t){return t!==j[0]}).map(T),T(j[0])+' has a property strength of '+PSI[j[0]]+'. Match the mortar to the job, and let the engineer\u2019s drawings and local code govern.','mortar-job',{t:j[0]})}
+function mortarPsi(){var t=pick(TYPES);return mk('Under ASTM C270 property requirements, what is the minimum average compressive strength of Type '+t+' mortar?',PSI[t],TYPES.filter(function(x){return x!==t}).map(function(x){return PSI[x]}),'M 2,500, S 1,800, N 750, O 350 psi.','mortar-psi',{t:t})}
+function psiMortar(){var t=pick(TYPES);return mk('Which ASTM C270 mortar type carries a property strength of '+PSI[t]+'?',T(t),TYPES.filter(function(x){return x!==t}).map(T),'M 2,500, S 1,800, N 750, O 350 psi.','psi-mortar',{t:t})}
+
+/* ---------- BETTER: fresh numbers every time ---------- */
+function count(kind){var L=ri(6,40),H=ri(3,8),A=L*H,per=kind==='brick'?6.75:1.125,n=Math.ceil(A*per-1e-9),u=kind==='brick'?'modular bricks':'concrete blocks (8 x 8 x 16)',f=function(x){return num(x)+' '+(kind==='brick'?'bricks':'blocks')};
+ var other=Math.ceil(A*(kind==='brick'?1.125:6.75)-1e-9);
+ return mk('A wall is '+L+' feet long and '+H+' feet high, with no openings. Before waste, about how many '+u+' does it take?',f(n),wr(f(n),[f(other),f(A),f(n*2),f(Math.ceil(n/2)),f(n+L)]),L+' x '+H+' = '+A+' square feet. '+A+' x '+per+' = '+num(A*per)+', rounded up to '+num(n)+'.',kind+'-count',{L:L,H:H})}
+function brickCount(){return count('brick')}
+function cmuCount(){return count('cmu')}
+function waste(){var n=ri(3,40)*100,p=pick([5,10]),r=Math.round(n*(100+p)/100),f=function(x){return num(x)+' bricks'};
+ return mk('A wall takes '+num(n)+' bricks before waste. You allow '+p+' percent for breakage and cuts. How many do you order?',f(r),wr(f(r),[f(n+p),f(Math.round(n*(100-p)/100)),f(Math.round(n*(100+p*2)/100)),f(n)]),p+' percent of '+num(n)+' is '+num(n*p/100)+'. Add it on: '+num(r)+'.','waste',{n:n,p:p})}
+function courses(){var k=ri(3,18),inches=k*8,f=function(x){return x+' courses'};
+ return mk('With nominal 8 inch high block courses, how many courses make a wall '+inches+' inches high?',f(k),wr(f(k),[f(k*2),f(k+1),f(k*3),f(k-1)]),inches+' divided by 8 is '+k+'.','cmu-courses',{in:inches})}
+function brickCourses(){var k=ri(2,16),inches=k*8,f=function(x){return x+' courses'};
+ return mk('Three courses of modular brick, with their joints, make 8 inches of height. How many courses make '+inches+' inches?',f(3*k),wr(f(3*k),[f(k),f(2*k),f(4*k),f(3*k+1)]),inches+' divided by 8 is '+k+', and '+k+' x 3 = '+3*k+' courses.','brick-courses',{in:inches})}
+function perCourse(){var cmu=ri(0,1),mod=cmu?16:8,n=ri(5,24),feet=n*mod/12;while(feet%1){n++;feet=n*mod/12}var f=function(x){return x+' units'};
+ return mk('One course is '+feet+' feet long, laid with '+(cmu?'blocks that take 16 inches each, joint included':'modular bricks that take 8 inches each, joint included')+'. How many units are in the course?',f(n),wr(f(n),[f(feet),f(n*2),f(n+2),f(Math.ceil(n/2))]),feet+' feet is '+feet*12+' inches. Divide by '+mod+': '+n+'.','per-course',{feet:feet,mod:mod})}
+var SIZES=[['8 x 8 x 16 concrete block','7-5/8 x 7-5/8 x 15-5/8 inches',['8 x 8 x 16 inches','7-1/2 x 7-1/2 x 15-1/2 inches','8-3/8 x 8-3/8 x 16-3/8 inches']],
+ ['modular brick','3-5/8 x 2-1/4 x 7-5/8 inches',['4 x 4 x 8 inches','3-5/8 x 3-5/8 x 11-5/8 inches','4 x 2-1/4 x 9 inches']]];
+function size(){var s=pick(SIZES);return mk('What is the usual actual size of a '+s[0]+'?',s[1],s[2].slice(),'The actual unit is smaller than its nominal size so the 3/8 inch joint brings it up to the module.','size',{s:s[0]})}
+function offset(){var u=pick([['modular bricks',8],['concrete blocks (8 x 8 x 16)',16]]),n=ri(2,12),r=(u[1]/2)+' inches',f=function(x){return x+' inches'};
+ return mk('You are laying '+n+' courses of '+u[0]+' in a half bond. About how far do the head joints shift from one course to the next?',r,wr(r,[f(u[1]),f(u[1]/4),'3/8 inch',f(u[1]*2)]),'Half of the '+u[1]+' inch module is '+u[1]/2+' inches.','offset',{m:u[1]})}
+function footing(){var L=ri(2,12)*9,W=pick([1,2]),D=pick([1,1.5]),cf=L*W*D,y=cf/27,f=function(x){return num(x)+' cubic yards'},r=f(y);
+ return mk('A footing is '+L+' feet long, '+W+(W>1?' feet':' foot')+' wide and '+D+' feet deep. About how much concrete is that, before waste?',r,wr(r,[f(cf),f(cf/9),f(y*2),f(y/2),f(y*3)]),L+' x '+W+' x '+D+' = '+num(cf)+' cubic feet. Divide by 27: '+num(y)+' cubic yards.','footing',{L:L,W:W,D:D})}
+function clock(){var h=ri(6,11),m=pick([0,15,30,45]),t=function(mins){var H=Math.floor(mins/60)%24,M=mins%60;return ((H+11)%12+1)+':'+(M<10?'0':'')+M+(H<12?' a.m.':' p.m.')},s=h*60+m,r=t(s+150);
+ return mk('A batch of mortar is mixed at '+t(s)+'. Going by the usual 2 1/2 hour limit, by about what time must it be used?',r,[t(s+60),t(s+270),t(s+480)],'Two and a half hours after '+t(s)+' is '+r+'. Throw out what is left; do not revive it late.','clock',{s:s})}
+
+var HAND=[
+ ['You add water to stiffening mortar that is still within its working time. What is this called?','Retempering',['Curing','Tuckpointing','Battering'],'Retempering replaces water lost to evaporation, and only that.'],
+ ['What tool checks that a wall face is straight up and down?','A level held upright, or a plumb bob',['A tape measure alone','A mason\u2019s hammer','A jointer'],'Plumb means true vertically.'],
+ ['What keeps the top of each course straight as you lay it?','A mason\u2019s line stretched between the ends',['A wet sponge','A second trowel','A bucket of sand'],'Set the corners, stretch the line, lay to the line.'],
+ ['At the end of a half-bond wall, what piece starts every other course?','A half brick, often called a bat',['A whole brick turned flat','A lump of mortar','A double-length brick'],'The half piece shifts the head joints.'],
+ ['Which material lines the hot face of a brick oven?','Firebrick',['Ordinary concrete block','River rock','Drywall'],'Refractory firebrick is made for heat.'],
+ ['How should wet mortar on your skin be handled?','Wash it off promptly with plenty of clean water',['Let it dry and brush it off later','Rub it in','Cover it with a glove'],'Cement burns can build up before they hurt.'],
+ ['What is efflorescence?','A white salt deposit left on masonry by moving water',['A crack caused by frost','A type of mortar','A kiln temperature'],'Find the water source, then clean.'],
+ ['Why are control joints placed in block walls?','To give shrinkage cracking a planned place to happen',['To drain the footing','To make the wall taller','To hold the scaffold'],'Concrete masonry shrinks as it dries.']];
+var GOODH=HAND.map(function(h){return function(){return mk(h[0],h[1],h[2].slice(),h[3],'hand')}});
+
+var JUDGE=[
+ ['A dry cut is about to start on a block with a masonry saw, and dust control is not set up.','Stop and set up wet cutting or vacuum dust collection, and wear the required respirator',['Cut quickly and hold your breath','Cut indoors so the dust stays put','Put on sunglasses and carry on']],
+ ['Your boots filled with wet concrete an hour ago and your skin feels only a little warm.','Get the boots off now and wash the skin with plenty of water',['Wait until the pour is finished','Dry the boots in the sun','Dust your feet with cement to absorb the water']],
+ ['A friend wants to ring a fire pit with smooth rocks from the creek.','Say no: use firebrick rated for the heat, because wet rock can burst or spall',['Use the biggest creek rocks','Soak the rocks first','Paint the rocks with mortar']],
+ ['You plan to dig a footing tomorrow morning.','Call 811 first and wait for the utility lines to be marked',['Dig gently and watch for wires','Ask a neighbor where the pipes are','Dig only at night']],
+ ['A trench for a foundation repair has reached 5 feet deep.','Do not enter until a proper protective system is in place',['Enter quickly and work fast','Stack the spoil at the very edge','Enter if the soil looks firm']],
+ ['A homeowner wants a 6 foot retaining wall holding up a driveway.','Get an engineer\u2019s design and check the permit rules before any work',['Stack heavier block and hope','Skip drainage to save money','Build it plumb and call it done']],
+ ['Someone wants to fire a small brick kiln inside a closed shed for warmth.','Refuse: fire only outdoors, clear of structures, with local burn rules checked',['Crack the door a little','Fire it only overnight','Use less wood']],
+ ['Your string line shows the last brick sitting high at one end.','Tap it down while the mortar is still fresh, then check level again',['Leave it and fix it in the next course','Hammer it after the mortar sets','Add more mortar on top of the low end']],
+ ['A brick has stiffened and you want to shift it a full inch.','Lift it, remove the old mortar and lay it again in fresh mortar',['Twist it into place','Wet the joint and push','Leave a gap under it']],
+ ['Pallets of block must go up to a scaffold platform.','Check the scaffold\u2019s rating and set-up, load it evenly and lift with help',['Stack all the block in the middle','Climb the cross braces with a block in one hand','Add a ladder on top of the platform']],
+ ['A block weighs more than you can lift comfortably from a twisted position.','Turn your feet, keep the load close and get help or use a lift',['Twist from the waist and swing it','Throw it onto the wall','Lift with a straight-leg bend']],
+ ['White crust keeps coming back on a new brick wall.','Find and stop the water getting in, then clean the salts',['Seal it tight with thick paint','Ignore it forever','Plug the weep holes']]];
+function judge(){var j=pick(JUDGE);return mk('What should you do? '+j[0],j[1],j[2].slice(),'Safety and sound work come first. When a wall holds weight or earth, check the code and get help.','judge')}
+function quiz(){var z=pick(QUIZ),r=z[2];return mk('Chapter '+z[3]+' quiz: '+z[0],z[1][r],z[1].filter(function(x,i){return i!==r}),'From the end of Chapter '+z[3]+'.','quiz')}
+
+var GOOD=GOODH.concat([tfTrue,tfTrue,tfTrue,tfTrue,tfTrue,tfFalse,tfFalse,tfFalse,tfFalse,tfFalse,mortarPsi,size,offset]);
+if(TERMS.length>3)GOOD.push(termDef,termDef,termDef,termDef,defTerm,defTerm,defTerm,defTerm);
+var BETTER=[mortarJob,mortarJob,mortarJob,mortarJob,mortarPsi,psiMortar,brickCount,brickCount,cmuCount,cmuCount,waste,courses,brickCourses,perCourse,size,offset,footing,clock];
+var SPLIT=QUIZ.length?[judge,judge,judge,quiz,quiz]:[judge];
+
+/* ---------- THE WALL: a 32 inch run of modular brick in half bond ----------
+   Even courses: four whole bricks. Odd courses: half, three whole, half.  Each piece is [left edge, nominal length] in inches. */
+function course(c){return c%2===0?[[0,8],[8,8],[16,8],[24,8]]:[[0,4],[4,8],[12,8],[20,8],[28,4]]}
+/* a new brick to set: dx inches off its bond position, tilt steps (+ means right end high), lean steps (+ means proud of the line) */
+function deal(c,i,tier){var p=course(c)[i],max=tier===1?3:4;var dx,t,l;do{dx=ri(-max,max);t=ri(-2,2);l=ri(-2,2);if(tier===1&&Math.random()<.5){if(Math.random()<.5)t=0;else l=0}}while(dx===0&&t===0&&l===0);var have=tier===1?p[1]:8;if(p[0]+dx+have>36)dx=-dx;return{c:c,i:i,x:p[0],len:p[1],dx:dx,t:t,l:l,have:have}}
+function faults(b){var f=[];if(b.have!==b.len)f.push(b.len===4?'This spot takes a half brick (a bat), so the head joints stay staggered.':'This spot takes a whole brick, not a half.');
+ if(b.dx)f.push('The brick was '+Math.abs(b.dx)+' inch'+(Math.abs(b.dx)>1?'es':'')+' too far '+(b.dx>0?'right':'left')+', so the head joint missed its place over the course below.');
+ if(b.t)f.push('It was out of level: the '+(b.t>0?'right':'left')+' end was high.');
+ if(b.l)f.push('It was out of plumb: the face was '+(b.l>0?'proud of':'behind')+' the line.');return f}
+
+root.RB={GOOD:GOOD,GOODH:GOODH,BETTER:BETTER,SPLIT:SPLIT,TERMS:TERMS,FACTS:FACTS,JUDGE:JUDGE,QUIZ:QUIZ,HAND:HAND,JOBS:JOBS,course:course,deal:deal,faults:faults};
+})(window);
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=ri(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+var GOOD=RB.GOOD,BETTER=RB.BETTER,SPLIT=RB.SPLIT;
+var tier=1,players=0,count=0,streak=0,hi=0,risk=0,lock=true,timer=null,tleft=0,fired=false,cur=null,brick=null,last='',names=[],scores=[],turnIx=0,round=1,ROUNDS=5,wc=1,wi=0;
+function fire(){if(fired)return;fired=true;try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'running-bond'}}))}catch(e){}}
+function make(){var c,g=0,pool=tier===1?GOOD:tier===2?BETTER:GOOD.concat(BETTER,BETTER,SPLIT,SPLIT,SPLIT);do{c=pick(pool)();}while(c.q===last&&g++<12);last=c.q;var right=c.o[0];c.o=shuffle(c.o);c.a=c.o.indexOf(right);return c}
+function sel(box,cls,d){Array.prototype.forEach.call(box.querySelectorAll(cls),function(x){x.classList.remove('on')});d.classList.add('on')}
+$('pcount').onclick=function(e){var b=e.target.closest('button');if(b){sel(this,'button',b);players=+b.dataset.p}};
+var tw=document.querySelector('#wp .tiers');function pt(e){var d=e.target.closest('.tier');if(d){sel(tw,'.tier',d);tier=+d.dataset.t}}
+tw.onclick=pt;tw.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pt(e)}};
+var KEY='fe-rb-best';function bl(){var b=store(KEY);if(b)$('bestline').textContent='Your best run: '+b}bl();
+
+/* ---------- drawing the wall (SVG, one unit = one inch) ---------- */
+var H=2+2/3,ROWS=6,NS='http://www.w3.org/2000/svg';
+function el(p,n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+function baseRow(){return Math.max(0,wc-(ROWS-2))}
+function rowY(c){return (ROWS-1-(c-baseRow()))*H+1}
+function unit(svg,x,len,y,extra){var a={x:x+.19,y:y+.19,width:len-.375,height:H-.42,fill:'#a5482d',stroke:'#d9825c','stroke-width':.12};for(var k in extra)a[k]=extra[k];return el(svg,'rect',a)}
+function draw(){var s=$('wall');while(s.firstChild)s.removeChild(s.firstChild);var base=baseRow();
+ el(s,'rect',{x:-4,y:ROWS*H+1,width:40,height:1.4,fill:'#6f6a60'});
+ for(var c=base;c<=wc;c++){var P=RB.course(c),n=c<wc?P.length:wi;
+  el(s,'rect',{x:0,y:rowY(c),width:c<wc?32:(wi?P[wi-1][0]+P[wi-1][1]:0),height:H,fill:'#8d877b'});
+  for(var i=0;i<n;i++)unit(s,P[i][0],P[i][1],rowY(c),{})}
+ var y=rowY(wc);el(s,'line',{x1:-3.5,x2:35.5,y1:y,y2:y,stroke:'#C9A84C','stroke-width':.14,'stroke-dasharray':'.8 .5'});
+ if(brick){if(tier===1&&!lock)el(s,'rect',{x:brick.x+.19,y:y+.19,width:brick.len-.375,height:H-.42,fill:'none',stroke:'#F5F1E8','stroke-width':.14,'stroke-dasharray':'.5 .35',id:'ghost'});
+  var bx=brick.x+brick.dx;
+  var r=unit(s,bx,brick.have,y,{id:'nb',fill:'#d0663f',stroke:'#F5F1E8','stroke-width':.18});
+  r.setAttribute('transform','rotate('+(-brick.t*3)+' '+(bx+brick.have/2)+' '+(y+H/2)+')')}}
+function gauges(){if(!brick){return}
+ $('bubble').style.left=(50+brick.t*17)+'%';
+ $('face').style.left=(50+brick.l*14)+'%';
+ var say='';if(tier===1){var d=brick.dx,p=[d?'Head joint: '+Math.abs(d)+' inch'+(Math.abs(d)>1?'es':'')+' too far '+(d>0?'right':'left'):'Head joint: on its mark',brick.t?(brick.t>0?'Right':'Left')+' end high':'Level',brick.l?(brick.l>0?'Face proud of the line':'Face behind the line'):'Plumb'];say=p.join('. ')+'.'}
+ $('read').textContent=say;
+ Array.prototype.forEach.call($('piece').querySelectorAll('button'),function(b){b.classList.toggle('on',+b.dataset.len===brick.have)})}
+/* the brick stays on the drawing */
+function slide(v){brick.dx=Math.max(-4-brick.x,Math.min(36-brick.have-brick.x,v))}
+function move(m){if(lock||!brick)return;var cl=function(v,n){return Math.max(-n,Math.min(n,v))};
+ if(m==='l')slide(brick.dx-1);if(m==='r')slide(brick.dx+1);
+ if(m==='tl')brick.t=cl(brick.t-1,3);if(m==='tr')brick.t=cl(brick.t+1,3);
+ if(m==='in')brick.l=cl(brick.l-1,3);if(m==='out')brick.l=cl(brick.l+1,3);draw();gauges()}
+$('ctl').onclick=function(e){var b=e.target.closest('[data-m]');if(b)move(b.dataset.m)};
+$('piece').onclick=function(e){var b=e.target.closest('[data-len]');if(b&&!lock&&brick){brick.have=+b.dataset.len;slide(brick.dx);draw();gauges()}};
+document.addEventListener('keydown',function(e){if(lock||!brick||$('play').classList.contains('hide'))return;var m={ArrowLeft:'l',ArrowRight:'r',a:'tl',d:'tr',ArrowUp:'in',ArrowDown:'out'}[e.key];if(m){e.preventDefault();move(m)}});
+/* drag the brick sideways, one inch at a time */
+var drag=null;
+$('wall').addEventListener('pointerdown',function(e){if(lock||!brick||e.target.id!=='nb')return;drag={x:e.clientX,dx:brick.dx};e.preventDefault()});
+window.addEventListener('pointermove',function(e){if(!drag||lock||!brick)return;var px=$('wall').getBoundingClientRect().width/40;var v=drag.dx+Math.round((e.clientX-drag.x)/px);if(v!==brick.dx){slide(v);draw();gauges()}});
+window.addEventListener('pointerup',function(){drag=null});
+window.addEventListener('pointercancel',function(){drag=null});
+
+/* ---------- turns ---------- */
+$('start').onclick=function(){fire();count=streak=hi=risk=0;round=1;turnIx=0;wc=1;wi=0;$('streak').textContent=$('hi').textContent=$('gal').textContent=0;
+ ['lobby','over'].forEach(function(i){$(i).classList.add('hide')});$('play').classList.remove('hide');$('tbox').classList.toggle('hide',tier!==3);
+ names=[];scores=[];for(var i=0;i<players;i++){names.push('Player '+(i+1));scores.push(0)}$('board').classList.toggle('hide',!players);if(players)board($('board'));deal()};
+$('quit').onclick=function(){clearInterval(timer);lock=true;$('play').classList.add('hide');$('lobby').classList.remove('hide');bl()};
+$('again').onclick=function(){$('over').classList.add('hide');$('lobby').classList.remove('hide')};
+function board(t){var b=Math.min.apply(null,scores);t.innerHTML=names.map(function(n,i){return '<tr'+(scores[i]===b?' class="lead"':'')+'><td>'+n+'</td><td>'+scores[i]+' flaw'+(scores[i]===1?'':'s')+'</td></tr>'}).join('')}
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+/* odd turns lay a brick, even turns ask; in pass and play everyone gets the same kind in a round */
+function deal(){clearInterval(timer);lock=false;++count;var lay=(players?round:count)%2===1;
+ $('why').classList.add('hide');$('next').classList.add('hide');$('count').textContent=count;$('turn').textContent=players?('Round '+round+' of '+ROUNDS+' \u2014 '+names[turnIx]):'';
+ $('qbox').classList.toggle('hide',lay);$('lay').classList.toggle('hide',!lay);$('set').disabled=false;
+ if(lay){cur=null;brick=RB.deal(wc,wi,tier);$('piece').classList.toggle('hide',tier===1);
+  $('task').textContent='Set the bright brick in course '+(wc+1)+': head joints in half bond, level and plumb.'+(tier===1?' Match the dotted outline.':' Choose a whole or half brick.');draw();gauges()}
+ else{brick=null;cur=make();$('sc').textContent=cur.q;$('chips').innerHTML=cur.o.map(function(o,i){return '<button data-v="'+i+'"><b>'+'ABCD'.charAt(i)+'</b>'+esc(o)+'</button>'}).join('')}
+ if(tier===3){tleft=Math.max(lay?15:14,(lay?40:34)-Math.floor(streak/3));$('clock').textContent=tleft;$('clock').classList.remove('low');
+  timer=setInterval(function(){tleft--;$('clock').textContent=tleft;if(tleft<=5)$('clock').classList.add('low');if(tleft<=0){if(brick)setBrick(true);else choose(null)}},1000)}}
+function settle(ok,msg,why){var lost=ok?0:1,bd='';risk+=lost;$('gal').textContent=risk;
+ if(players){scores[turnIx]+=lost;board($('board'))}
+ if(ok){streak++;hi=Math.max(hi,streak)}else streak=0;$('streak').textContent=streak;$('hi').textContent=hi;
+ if(!players){if(tier===3&&hi>+(store(KEY)||0))store(KEY,hi);if(ok&&tier===1&&streak===5)bd='You have earned the GOOD badge: you know the bond and the words. Try Better.';if(ok&&tier===2&&streak===8)bd='You have earned the BETTER badge: you can lay it and figure it. The endless road is waiting.';if(ok&&tier===3&&streak%10===0)bd='Ten more in a row. The road goes on, and the Ouroboros keeps count.'}
+ $('why').innerHTML='<b>'+msg+'</b>'+esc(why)+(bd?'<br><b>'+bd+'</b>':'');$('why').classList.remove('hide');$('next').classList.remove('hide');$('next').focus({preventScroll:true});$('why').scrollIntoView({block:'nearest'})}
+function choose(k){if(lock||!cur)return;lock=true;clearInterval(timer);k=k===null?null:+k;var ok=k===cur.a;
+ Array.prototype.forEach.call($('chips').querySelectorAll('button'),function(b){b.disabled=true;if(+b.dataset.v===cur.a)b.classList.add('right');else if(+b.dataset.v===k)b.classList.add('wrong')});
+ settle(ok,ok?'Right. ':(k!==null?'Not that one. The right answer: '+cur.o[cur.a]+'. ':'Out of time. The right answer: '+cur.o[cur.a]+'. '),cur.w)}
+function setBrick(late){if(lock||!brick)return;lock=true;clearInterval(timer);var f=RB.faults(brick),ok=!f.length&&!late;
+ var why=ok?'Head joint in bond, course level, face plumb.':(f.join(' ')||'The brick was true, but it was not set before the clock ran out.')+' The brick has been reset true so the wall can go on.';
+ brick=null;wi++;var done=wi>=RB.course(wc).length;if(done){wc++;wi=0;why+=' Course '+wc+' is complete.'}
+ $('set').disabled=true;draw();settle(ok,ok?'Well laid. ':(late?'Out of time. ':'Not true yet. '),why)}
+$('set').onclick=function(){setBrick(false)};
+$('chips').onclick=function(e){var b=e.target.closest('[data-v]');if(b)choose(b.dataset.v)};
+$('next').onclick=function(){if(players){turnIx++;if(turnIx>=players){turnIx=0;round++}if(round>ROUNDS){var b=Math.min.apply(null,scores),w=names.filter(function(n,i){return scores[i]===b});$('overh').textContent=(w.length>1?w.join(' and ')+' tie':w[0]+' wins')+' with the fewest flaws: '+b;board($('board2'));$('play').classList.add('hide');$('over').classList.remove('hide');return}}deal();$('turn').parentNode.scrollIntoView({block:'start'})};
+window.__rb={make:function(){return make()},cur:function(){return cur},brick:function(){return brick},wall:function(){return[wc,wi]},GOOD:GOOD,BETTER:BETTER,SPLIT:SPLIT};
+})();
+</script>
+
+<script src="/return-bar.js" defer></script>
+<script src="/gsu-footer.js" defer></script>
+</body>
+</html>
