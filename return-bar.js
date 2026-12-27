@@ -165,5 +165,5 @@
    when a game or lesson is finished, and the world count. TO UNDO: put 1.0.0 back in the line below. */
 (function () {
   try { if (window.top !== window.self || document.querySelector('script[src*="gsu-pass-it-on"]')) return; } catch (e) { return; }
-  var s = document.createElement('script'); s.src = '/js/gsu-pass-it-on-2.0.1.js'; s.defer = true; document.head.appendChild(s);
+  var s = document.createElement('script'); s.src = '/js/gsu-pass-it-on-2.0.2.js'; s.defer = true; document.head.appendChild(s);
 })();
