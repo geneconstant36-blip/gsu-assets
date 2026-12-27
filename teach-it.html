@@ -150,6 +150,8 @@ function draw(){if(!cur)return;const c=cur,n=$('#who').value.replace(/\s+/g,' ')
  const li=add(C,'div',null,'lines');['I taught','On this day','They will teach','What we will do next'].forEach(x=>add(li,'span',x));
  add(C,'p','Someone taught you. Now it is your turn. Global Sovereign University, a tuition-free nonprofit.','foot')}
 $('#print').onclick=()=>{used('teach-it-print');fin('lesson card printed');try{window.GSU_MICRO&&window.GSU_MICRO.count('print','lesson card')}catch(e){}window.print()};
+/* arriving from an ad or a link with a topic: /teach-it.html?q=math */
+(()=>{const v=(new URLSearchParams(location.search).get('q')||'').replace(/[^A-Za-z0-9 ]+/g,' ').trim().slice(0,40);if(v){$('#q').value=v;look().then(()=>{$('#pick').scrollIntoView({block:'start'})})}})();
 /* arriving from a card on a game, lesson or book page */
 (()=>{const q=new URLSearchParams(location.search),t=(q.get('t')||'').replace(/\s+/g,' ').trim().slice(0,110),u=q.get('u')||'',k=q.get('k')||'';
  if(t&&OK.test(u)&&/^(game|lesson)$/.test(k)){fin('arrived from a card');choose({k:'lesson',t:t,u:u,g:k==='game'?'A GSU game':'A GSU lesson'})}})();
