@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>GSU book film template (a tool for Claude, not a page for visitors)</title><body style="margin:0;background:#000"><canvas id="c" width="1280" height="720"></canvas><script>
+// GSU BOOK FILM 1.0.0 (Dec 27 2026): a 40-second silent film of one book, drawn frame by frame. Open as bookfilm.html?spec=NAME.json
+// Rules kept: nothing under 50 px (capitals at least 34 px tall on a 720 px frame), the real GENO head only, GSU addresses only, no sound.
+const W=1280,H=720,c=document.getElementById('c').getContext('2d'),GOLD=[201,168,76],LIGHT=[255,231,168],TXT=[243,238,227],DIMBAR=[60,50,24];
+const rgba=(k,a)=>`rgba(${k.map(Math.round).join()},${a})`,ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+const geno=new Image();geno.src='geno.webp';const cover=new Image();let S=null;
+const ready=fetch(new URLSearchParams(location.search).get('spec')).then(r=>r.json()).then(j=>{S=j;cover.src=j.cover;return Promise.all([geno.decode(),cover.decode()])});
+const X0=570,MAXW=W-30-X0;
+function fit(s,size,maxw){for(let z=size;z>=50;z-=2){c.font=`bold ${z}px "Liberation Sans"`;if(c.measureText(s).width<=maxw)return z}throw Error('too wide at 50 px: '+s)}
+function text(s,x,y,size,col,a,maxw,center){const z=fit(s,size,maxw);c.font=`bold ${z}px "Liberation Sans"`;const w=c.measureText(s).width;if(center)x-=w/2;c.fillStyle=rgba(col,a);c.fillText(s,x,y)}
+const CH=580,CY0=56;
+function book(t){const cw=CH*cover.width/cover.height,cx=60;c.drawImage(cover,cx,CY0,cw,CH);c.lineWidth=3;c.strokeStyle=rgba(GOLD,1);c.strokeRect(cx,CY0,cw,CH);
+ const n=S.scenes.length,gap=10,bw=(cw-gap*(n-1))/n,T0=3.5,T1=34,d=(T1-T0)/n;
+ for(let i=0;i<n;i++){const x=cx+i*(bw+gap),p=Math.max(0,Math.min(1,(t-T0-i*d)/d));c.fillStyle=rgba(DIMBAR,1);c.fillRect(x,CY0+CH+22,bw,16);c.fillStyle=rgba(GOLD,1);c.fillRect(x,CY0+CH+22,bw*p,16)}}
+function draw(t){c.globalAlpha=1;c.fillStyle='#000';c.fillRect(0,0,W,H);if(t<34){c.globalAlpha=1-ease((t-33.6)/.4);book(t);c.globalAlpha=1}
+ const n=S.scenes.length,T0=3.5,T1=34,d=(T1-T0)/n;
+ if(t<T0){const a=Math.min(ease((t+.2)/.4),1-ease((t-3.2)/.3));c.globalAlpha=a;c.drawImage(geno,X0,70,96,96*geno.height/geno.width);c.globalAlpha=1;
+  text(S.kicker,X0,250,54,LIGHT,a,MAXW);S.title.forEach((s,i)=>text(s,X0,350+i*92,84,GOLD,a,MAXW))}
+ else if(t<T1){const k=Math.min(n-1,Math.floor((t-T0)/d)),s=T0+k*d,e=s+d,sc=S.scenes[k],out=1-ease((t-e+.3)/.3);
+  text(sc.h,X0,190,66,GOLD,Math.min(ease((t-s)/.4),out),MAXW);
+  sc.lines.forEach((w,i)=>text(w,X0,300+i*78,56,i===sc.accent?LIGHT:TXT,Math.min(ease((t-s-.35-.3*i)/.4),out),MAXW))}
+ else{const b=ease((t-35.2)/.5),M=W-60;text(S.end.head,640,150,92,TXT,ease((t-34.1)/.5),M,1);
+  S.end.url.forEach((u,i)=>text(u,640,270+i*76,62,LIGHT,ease((t-34.6)/.5),M,1));
+  (S.end.notes||[]).forEach((u,i)=>text(u,640,470+i*66,52,TXT,b,M,1));
+  c.globalAlpha=b;c.drawImage(geno,590,600,100,100*geno.height/geno.width);c.globalAlpha=1}}
+const frame=t=>{draw(t);return document.getElementById('c').toDataURL('image/jpeg',.95).split(',')[1]};
+</script>
