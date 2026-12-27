@@ -41,6 +41,7 @@
     ['/library', 'Library'],
     ['/open-my-book', 'Open My Book'],
     ['/certification', 'Certificates'],
+    ['https://read.globalsovereignuniversity.org/teach-it.html', 'Teach It'],
     ['/campus-tour', 'Campus Tour'],
     ['https://read.globalsovereignuniversity.org/my-week.html', 'My Week']
   ];
@@ -162,8 +163,9 @@
 
 /* READ IT. TEACH IT. PASS IT ON. (Dec 26 2026): one quiet line under a page's lesson-plan link, to /pass-it-on.html.
    Dec 27 2026: 2.0.0 adds the story and lesson card above the footer of every game, book and lesson page, "Now teach it"
-   when a game or lesson is finished, and the world count. TO UNDO: put 1.0.0 back in the line below. */
+   when a game or lesson is finished, and the world count. TO UNDO: put 1.0.0 back in the line below.
+   Dec 27 2026, later: 2.1.0 (the book's own lesson plan on the card, certificate tests, one line on pages with no path), and 'Teach It' in LINKS. TO UNDO: 2.0.2. */
 (function () {
   try { if (window.top !== window.self || document.querySelector('script[src*="gsu-pass-it-on"]')) return; } catch (e) { return; }
-  var s = document.createElement('script'); s.src = '/js/gsu-pass-it-on-2.0.2.js'; s.defer = true; document.head.appendChild(s);
+  var s = document.createElement('script'); s.src = '/js/gsu-pass-it-on-2.1.0.js'; s.defer = true; document.head.appendChild(s);
 })();
