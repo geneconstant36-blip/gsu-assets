@@ -75,6 +75,10 @@ details{border-bottom:1px solid #3a2f0c;padding:8px 0}summary{cursor:pointer;fon
 <div id="hour"></div><p><button class="btn main" id="hp">Print my lesson plan</button><a class="btn" id="hb">About this book</a><button class="btn" id="hx">Choose a different book</button></p><p class="mut">What you type stays on your screen.</p></div>
 <p class="mut" id="nb">No GSU book yet? <a href="https://www.globalsovereignuniversity.org/library">Find one worth teaching</a>.</p></section>
 
+<section class="box" id="did"><h2>Did you teach somebody?</h2>
+<p>Then you are part of this. Press the button and we add one light to the count. No name, no account.</p>
+<p><button class="btn main" id="one">I taught one person</button></p><p id="dm" aria-live="polite"></p></section>
+
 <section class="box" id="song"><h2>Sing it: &ldquo;Read It, Teach It, Pass It On&rdquo;</h2>
 <p>A short song to learn the idea by heart, about two and a half minutes. The words light up in gold as they are sung.</p>
 <div><button class="btn main" id="play">Play</button><button class="btn" id="slow" aria-pressed="false">Slower</button><button class="btn" id="hide" aria-pressed="false">Hide some words</button><button class="btn" id="again">Start over</button></div>
@@ -103,6 +107,8 @@ document.documentElement.classList.add("js");
 const $=s=>document.querySelector(s),R=n=>Math.floor(Math.random()*n),P=a=>a[R(a.length)],mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 function used(t){try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:t}}))}catch(e){}}
 function fin(d){try{window.GSU_MICRO&&window.GSU_MICRO.count('finish',d)}catch(e){}}
+let CC='';fetch('https://www.globalsovereignuniversity.org/cdn-cgi/trace').then(r=>r.text()).then(t=>{const m=/^loc=([A-Z]{2})$/m.exec(t);if(m)CC=' '+m[1].toLowerCase()}).catch(()=>{});
+document.addEventListener('DOMContentLoaded',()=>{const o=document.getElementById('one');if(o)o.onclick=e=>{e.target.disabled=true;used('taught-one-person');fin('taught one person'+CC);document.getElementById('dm').textContent='Thank you. Your light is counted. Now ask them one question: \u201cWho will you teach?\u201d'}});
 /* the sky: one light becomes a thousand as the story is read */
 (()=>{const c=$('#sky'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,N=1000,L=[];let W,H,D,cur=1,goal=1,name='',nt=0,sp,on=true;
  let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let i=0;i<N;i++)L.push(i?{x:rnd(),y:rnd(),s:.35+rnd()*rnd()*1.1,p:rnd()*6.28}:{x:.5,y:.2,s:2.6,p:0});
