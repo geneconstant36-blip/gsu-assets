@@ -77,7 +77,8 @@ details{border-bottom:1px solid #3a2f0c;padding:8px 0}summary{cursor:pointer;fon
 
 <section class="box" id="did"><h2>Did you teach somebody?</h2>
 <p>Then you are part of this. Press the button and we add one light to the count. No name, no account.</p>
-<p><button class="btn main" id="one">I taught one person</button></p><p id="dm" aria-live="polite"></p></section>
+<p><button class="btn main" id="one">I taught one person</button></p><p id="dm" aria-live="polite"></p><p class="mut" id="wn" aria-live="polite"></p>
+<p class="mut">Teaching a free lesson, a game or something you already know? <a href="/teach-it.html">Make a one-hour lesson card</a>.</p></section>
 
 <section class="box" id="song"><h2>Sing it: &ldquo;Read It, Teach It, Pass It On&rdquo;</h2>
 <p>A short song to learn the idea by heart, about two and a half minutes. The words light up in gold as they are sung.</p>
@@ -107,8 +108,13 @@ document.documentElement.classList.add("js");
 const $=s=>document.querySelector(s),R=n=>Math.floor(Math.random()*n),P=a=>a[R(a.length)],mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 function used(t){try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:t}}))}catch(e){}}
 function fin(d){try{window.GSU_MICRO&&window.GSU_MICRO.count('finish',d)}catch(e){}}
-let CC='';fetch('https://www.globalsovereignuniversity.org/cdn-cgi/trace').then(r=>r.text()).then(t=>{const m=/^loc=([A-Z]{2})$/m.exec(t);if(m)CC=' '+m[1].toLowerCase()}).catch(()=>{});
-document.addEventListener('DOMContentLoaded',()=>{const o=document.getElementById('one');if(o)o.onclick=e=>{e.target.disabled=true;used('taught-one-person');fin('taught one person'+CC);document.getElementById('dm').textContent='Thank you. Your light is counted. Now ask them one question: \u201cWho will you teach?\u201d'}});
+document.addEventListener('DOMContentLoaded',()=>{const o=document.getElementById('one'),m=document.getElementById('dm'),w=document.getElementById('wn');
+ const say=d=>{if(w&&window.GSU_LIGHTS)w.textContent=d.total?window.GSU_LIGHTS.line(d)+'.':''};
+ const wait=(n=0)=>{if(window.GSU_LIGHTS)window.GSU_LIGHTS.get().then(say);else if(n<40)setTimeout(()=>wait(n+1),150)};wait();
+ if(o)o.onclick=e=>{e.target.disabled=true;const done='Thank you. Your light is counted. Now ask them one question: \u201cWho will you teach?\u201d';
+  if(!window.GSU_LIGHTS){used('taught-one-person');fin('taught one person');m.textContent=done;return}
+  m.textContent='Thank you. Counting your light\u2026';window.GSU_LIGHTS.light().then(d=>{say(d);m.textContent=done}).catch(()=>{m.textContent=done})};
+ const b=new URLSearchParams(location.search).get('b');if(b){document.getElementById('bq').value=b.replace(/\s+/g,' ').trim().slice(0,110);look()}});
 /* the sky: one light becomes a thousand as the story is read */
 (()=>{const c=$('#sky'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,N=1000,L=[];let W,H,D,cur=1,goal=1,name='',nt=0,sp,on=true;
  let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let i=0;i<N;i++)L.push(i?{x:rnd(),y:rnd(),s:.35+rnd()*rnd()*1.1,p:rnd()*6.28}:{x:.5,y:.2,s:2.6,p:0});

@@ -160,8 +160,10 @@
 /* GSU MY WEEK loader (added Dec 23 2026, return-bar 3.5.0): the weekly streak. Five minutes of learning lights the day's lamp. TO UNDO: delete this block and the My Week line in LINKS. */
 (function(){try{if(window.GSU_WEEK||window.top!==window.self||document.querySelector('script[src*="gsu-week-"]'))return;var s=document.createElement('script');s.src='/js/gsu-week-1.0.0.js';s.defer=true;document.head.appendChild(s)}catch(e){}})();
 
-/* READ IT. TEACH IT. PASS IT ON. (Dec 26 2026): one quiet line under a page's lesson-plan link, to /pass-it-on.html */
+/* READ IT. TEACH IT. PASS IT ON. (Dec 26 2026): one quiet line under a page's lesson-plan link, to /pass-it-on.html.
+   Dec 27 2026: 2.0.0 adds the story and lesson card above the footer of every game, book and lesson page, "Now teach it"
+   when a game or lesson is finished, and the world count. TO UNDO: put 1.0.0 back in the line below. */
 (function () {
   try { if (window.top !== window.self || document.querySelector('script[src*="gsu-pass-it-on"]')) return; } catch (e) { return; }
-  var s = document.createElement('script'); s.src = '/js/gsu-pass-it-on-1.0.0.js'; s.defer = true; document.head.appendChild(s);
+  var s = document.createElement('script'); s.src = '/js/gsu-pass-it-on-2.0.0.js'; s.defer = true; document.head.appendChild(s);
 })();
