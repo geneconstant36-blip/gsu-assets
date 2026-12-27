@@ -12,6 +12,7 @@
    on every page" box is left out here, because read-site pages do not carry the call button.
    Does nothing inside an iframe, nothing when <body data-gsu-nofooter> is set, nothing in print.
    Dec 22 2026: 'Check a Certificate' (/verify) added to Foundation, matching www footer v3.2.
+   Dec 26 2026: 'Read it. Teach it. Pass it on.' under the name.
    Idempotent. No counting, no cookies, nothing sent.
    ============================================================ */
 (function () {
@@ -47,6 +48,7 @@
     var h = '<div class="f-in"><div class="f-top"><div>' +
       '<p class="f-name">Global Sovereign University</p>' +
       '<p class="f-tag">Free Education for All</p>' +
+      '<p><a href="/pass-it-on.html"><b>Read it. Teach it. Pass it on.</b></a><br>A book with a lesson plan makes a teacher.</p>' +
       '<p>Building a Bridge to Freedom Through Education — Not Handouts. Free curriculum for grades 4-8 plus the trades. No login. No paywall. Always.</p>' +
       '<p>The Foundation for Global Instruction operates Global Sovereign University (GSU).<br>501(c)(3) Nonprofit · EIN 39-2716552<br>4075 Aerial Way #147<br>Eugene, Oregon 97402-8740, USA</p>' +
       '<a class="f-btn" href="' + W + '/quid-pro-quo">Donate · Get Books</a></div>';
