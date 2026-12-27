@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- GSU Typing Practice v1.2.0, Dec 25 2026 (v1.0.0 Dec 21 2026). Treasure No. 8, built on Gene's word (Dec 21 6:26 pm: "I am okay with the typing practice"; 6:50 pm: "Yes the practice sessions should come from a visible chapter 1"). Every passage is a paragraph from the free Chapter 1 of a GSU book (data/typing-passages.json), shown with the book's title and a link to read that chapter free. Host: Dr. Gene. Trifurcation Road: Good (short lines, no clock), Better (timed test 1/2/3 min, earns the printable certificate), Best (the Typing Ladder: target speed climbs 2 wpm each clean passage, never ends, Ouroboros). Live finger keyboard. Pass-the-phone race. Measured with gsu:tool-used (tool 'typing-practice'). -->
+<!-- GSU Typing Practice v1.3.0, Dec 27 2026: adds the typing game, Light the Street (Gene, Dec 27: "Yes. Build the typing game."). v1.2.0 Dec 25, v1.0.0 Dec 21 2026. Treasure No. 8, built on Gene's word (Dec 21 6:26 pm: "I am okay with the typing practice"; 6:50 pm: "Yes the practice sessions should come from a visible chapter 1"). Every passage is a paragraph from the free Chapter 1 of a GSU book (data/typing-passages.json), shown with the book's title and a link to read that chapter free. Host: Dr. Gene. Trifurcation Road: Good (short lines, no clock), Better (timed test 1/2/3 min, earns the printable certificate), Best (the Typing Ladder: target speed climbs 2 wpm each clean passage, never ends, Ouroboros). Live finger keyboard. Pass-the-phone race. Measured with gsu:tool-used (tool 'typing-practice'). -->
 <title>Free Typing Practice for Adults: Typing Test, WPM and Certificate | Global Sovereign University</title>
-<meta name="description" content="Free typing practice and typing speed test for adults. Type real paragraphs, see your words per minute and accuracy live, learn which finger hits each key, and print a typing certificate. No signup.">
+<meta name="description" content="Free typing practice and typing speed test for adults. Type real paragraphs, see your words per minute live, play a typing game, and print a typing certificate. No signup.">
 <link rel="canonical" href="https://read.globalsovereignuniversity.org/typing-practice.html">
 <meta property="og:title" content="Free Typing Practice and Typing Test - with a Certificate">
 <meta property="og:description" content="Type real paragraphs from GSU books, watch your speed climb, and print a certificate. Free.">
@@ -77,6 +77,15 @@ p{margin:8px 0}a{color:var(--gl)}
 .certform{display:none;border:2px dashed var(--g);border-radius:12px;padding:12px;margin:10px 0}
 .certform input{font:700 20px Arial,sans-serif;padding:8px;border-radius:8px;border:2px solid var(--g);background:#000;color:var(--gl);width:min(420px,100%)}
 /* v1.2.0 */.wide{display:block;width:100%;margin:10px 0;font:800 19px Arial,sans-serif;border-radius:10px;padding:12px 8px;cursor:pointer;border:2px solid var(--g);background:#000;color:var(--gl)}.wide small{display:block;font:600 14px Arial,sans-serif;color:var(--m);margin-top:2px}.wide.on{background:var(--g);color:#000}.wide.on small{color:#000}.k.off{opacity:.18}#lastline{display:none;color:var(--ok);font:800 19px Arial,sans-serif}.hardbox{display:none;margin:8px 0}
+/* v1.3.0 */#lts{display:none;scroll-margin-top:56px}#lts .opts{margin:4px 0 8px}#lts .roads{margin:8px 0}.street{display:block;width:100%;height:auto;background:#070b18;border-radius:10px}.street .w{fill:#1d2233}.street .lit .w{fill:#FFD65A}.street .b{fill:#2b3350}.street .lit .b{fill:#5a4a2a}.street .h{fill:#FFD65A;opacity:0}.street .lit .h{opacity:.16}
+.ghud{display:flex;justify-content:space-between;gap:8px;font:800 17px Arial,sans-serif;color:var(--gl);margin:8px 2px}
+.gcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.gc{border:2px solid #4a3f22;border-radius:12px;background:#0b0b0b;padding:14px 4px 10px;text-align:center;cursor:text;min-width:0}.gc.on{border-color:#fff;box-shadow:0 0 0 2px #fff}.gc.no{border-color:#ff6b6b;background:#2a0b10}
+.gw{font:700 28px/1.2 'Courier New',Courier,monospace;color:#fff;white-space:nowrap}.gw i{font-style:normal;color:var(--ok)}.gw u{text-decoration-thickness:3px;text-underline-offset:4px;color:var(--gl)}
+.gt{height:8px;border-radius:4px;background:#2b2b2b;margin:10px 8px 0;overflow:hidden}.gt b{display:block;height:100%;width:100%;background:var(--g)}.gt b.low{background:#ff6b6b}.gt.none{visibility:hidden}
+#gi{position:fixed;opacity:0;left:50%;top:40%;width:1px;height:1px;border:0;padding:0;pointer-events:none;font-size:16px}
+.gmsg{text-align:center;font:800 19px/1.35 Arial,sans-serif;color:var(--gl);min-height:27px;margin:6px 0}
+@media(max-width:600px){.gw{font-size:min(19px,4.7vw)}.gc{padding:10px 2px 8px}.gcards{gap:6px}#lts .kb,#lts .legend{display:none}#lts .panelh{font-size:19px}}
 /* v1.1.0 */.bookbox{border-top:1px solid #4a3f22;margin-top:12px;padding-top:12px}.bookbox p{margin:0 0 6px}
 #cert{display:none}
 @media(max-width:600px){h1{font-size:31px}.cards{grid-template-columns:1fr}.roads button{font-size:15px}.stat b{font-size:24px}.text{font-size:19px}.k{height:34px;font-size:12px;border-radius:5px}.kr{gap:3px}}
@@ -98,6 +107,7 @@ p{margin:8px 0}a{color:var(--gl)}
 <div><b>DR. GENE SAYS</b><br>Job applications, email, forms at the clinic and the county: almost all of it happens at a keyboard now. If you type with two fingers and hunt for every letter, that is not a flaw in you. Nobody showed you. Fifteen minutes a day on this page will change that faster than you think. Start slow, stay accurate, and the speed comes on its own.</div></div>
 
 <h2>Practice: pick your road</h2>
+<button class="wide" id="gb" data-r="6">Play the typing game: Light the Street<small>type a word, light a window. Words from real books.</small></button>
 <button class="wide" id="fk" data-r="3">New to the keyboard? Start here<small id="fkn">12 short lessons. Begin with eight keys. No clock.</small></button>
 <div class="roads" id="roads">
  <button data-r="0" class="on">Good<small>short lines, no clock</small></button>
@@ -120,10 +130,25 @@ p{margin:8px 0}a{color:var(--gl)}
  <div class="src" id="src"></div>
  <div class="fb" id="fb"></div>
  <div style="text-align:center"><button class="btn alt" id="restart">New passage</button></div>
- <div class="kb" id="kb" aria-hidden="true"></div>
- <div class="legend"><span><i class="f0"></i>Left pinky</span><span><i class="f1"></i>Left ring</span><span><i class="f2"></i>Left middle</span><span><i class="f3"></i>Left pointer</span><span><i class="f4"></i>Right pointer</span><span><i class="f5"></i>Right middle</span><span><i class="f6"></i>Right ring</span><span><i class="f7"></i>Right pinky</span><span><i class="f8"></i>Thumbs</span></div>
+ <div id="kbhome"><div class="kb" id="kb" aria-hidden="true"></div>
+ <div class="legend"><span><i class="f0"></i>Left pinky</span><span><i class="f1"></i>Left ring</span><span><i class="f2"></i>Left middle</span><span><i class="f3"></i>Left pointer</span><span><i class="f4"></i>Right pointer</span><span><i class="f5"></i>Right middle</span><span><i class="f6"></i>Right ring</span><span><i class="f7"></i>Right pinky</span><span><i class="f8"></i>Thumbs</span></div></div>
  <p class="small" style="text-align:center">The glowing key is the next one to press. Its color tells you which finger.</p>
  <div class="ring" id="ring"><img src="/img/ouroboros-ring.jpg" alt="The Ouroboros: the Typing Ladder never ends"><div><b id="bestline">Highest rung: 0</b><br><span class="small">Each clean passage at your goal speed raises the goal 2 words per minute. The ladder has no top.</span></div></div>
+</div>
+<div class="panel" id="lts">
+ <svg class="street" id="street" viewBox="0 0 600 84" role="img" aria-label="A dark street of ten houses. Each word you type lights one."></svg>
+ <div class="ghud"><span id="glit">0 of 10 lit</span><span id="gst"></span><span id="gma"></span></div>
+ <div class="gmsg" id="gmsg" role="status">Pick a road to start.</div>
+ <div class="gcards" id="gcards"></div>
+ <input id="gi" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Type the words here">
+ <div id="gmenu">
+  <p>The street is dark. Type any word you see, and a window lights up. You choose which word to type first. On Better and Best, a word whose clock runs out costs you one of your three matches.</p>
+  <div class="roads" id="glev"><button data-l="0">Good<small>no clock, one street</small></button><button data-l="1">Better<small>beat the clock, three streets</small></button><button data-l="2">Best<small>faster and faster, never ends</small></button></div>
+  <div class="opts"><label>Book <select id="gbook" aria-label="Which book the game words come from"><option value="">Any book, surprise me</option></select></label></div>
+ </div>
+ <div class="src" id="gsrc"></div>
+ <div id="gkb"></div>
+ <div style="text-align:center"><button class="btn alt" id="gquit" style="display:none">Stop the game</button></div>
 </div>
 <div class="result" id="result"><div class="big" id="rbig"></div><p id="rtext"></p><p id="lastline"></p>
  <div class="hardbox" id="hardbox"><span id="hardtext"></span><br><button class="btn alt" id="hardgo">Practice these keys</button></div>
@@ -253,7 +278,7 @@ function newPassage(keepTotals){P=pickPassage();typed='';$('ti').value='';
  $('src').innerHTML=!P.b?lineInfo():'From Chapter 1 of <i>'+esc(P.b.t)+'</i> by Dr. Gene A. Constant. <a href="/'+P.b.u+'">Read the whole chapter free</a>';
  if(!keepTotals){T={chars:0,correct:0,errs:0,ms:0};start=0;done=false;clearInterval(timer);timer=null;$('fb').textContent='';$('fb').className='fb'}
  render();hud()}
-function begin(){MISS={};setLines();$('result').style.display='none';$('game').style.display='block';newPassage(false)}
+function begin(){if(road===6){gMenu();return}MISS={};setLines();$('result').style.display='none';$('game').style.display='block';newPassage(false)}
 function focusT(){$('ti').focus({preventScroll:true});$('text').classList.add('focus');window.__hintGone=1;var h=$('hint');if(h)h.remove()}
 $('text').addEventListener('click',focusT);$('text').addEventListener('keydown',function(e){if(document.activeElement!==$('ti')){focusT()}});
 $('ti').addEventListener('blur',function(){$('text').classList.remove('focus')});
@@ -296,13 +321,13 @@ $('printcert').onclick=function(){var r=window.__lastTest,n=$('cname').value.tri
  $('cd').textContent='Net speed on a '+Math.round(+$('len').value/60)+'-minute test of real book text, '+ds;
  var h=0,s=n+r.net+r.acc+ds;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;$('cno').textContent='Certificate no. GSU-T-'+h.toString(36).toUpperCase();
  window.print()};
-$('again').onclick=function(){ladder={goal:ladder.goal,rung:0};begin()};
-$('up').onclick=function(){if(road===3){if(les<LES.length-1){les++;setRoad(3)}else setRoad(0)}else if(road===5){real=(real+1)%REAL.length;setRoad(5)}else if(road===4)setRoad(lastRoad);else setRoad(Math.min(2,road+1))};
+$('again').onclick=function(){if(road===6){gStart(glev);return}ladder={goal:ladder.goal,rung:0};begin()};
+$('up').onclick=function(){if(road===6){gStart(Math.min(2,glev+1));return}if(road===3){if(les<LES.length-1){les++;setRoad(3)}else setRoad(0)}else if(road===5){real=(real+1)%REAL.length;setRoad(5)}else if(road===4)setRoad(lastRoad);else setRoad(Math.min(2,road+1))};
 $('hardgo').onclick=function(){lastRoad=road;setRoad(4)};
 $('pick').onchange=function(){if(road===3)les=+this.value;else real=+this.value;begin()};
-$('fk').onclick=function(){if(road!==3)les=Math.min(store('gsuTypeLes')||0,LES.length-1);setRoad(3)};$('rl').onclick=function(){setRoad(5)};
+function gOpen(){setRoad(6);$('lts').scrollIntoView({block:'start'})}$('gb').onclick=gOpen;$('fk').onclick=function(){if(road!==3)les=Math.min(store('gsuTypeLes')||0,LES.length-1);setRoad(3)};$('rl').onclick=function(){setRoad(5)};
 $('restart').onclick=function(){if(road===2){T={chars:0,correct:0,errs:0,ms:0};start=0;clearInterval(timer);timer=null;newPassage(true);hud()}else begin()};
-function setRoad(r){road=r;$('fk').className='wide'+(r===3?' on':'');$('rl').className='wide'+(r===5?' on':'');$('pickwrap').style.display=r===3||r===5?'flex':'none';$('bookwrap').style.display=$('twowrap').style.display=r>2?'none':'flex';$('how').style.display=r===3?'none':'';document.querySelector('.stats').style.display=r===3?'none':'';if(r>2){two=false;$('two').checked=false;if(r!==4)fillPick()}
+function setRoad(r){gStop();road=r;$('gb').className='wide'+(r===6?' on':'');$('lts').style.display=r===6?'block':'none';if(r===6){two=false;$('two').checked=false;$('gkb').appendChild($('kb'));$('gkb').appendChild(KBL);for(var kk in KEY)KEY[kk].classList.remove('off')}else{$('kbhome').appendChild($('kb'));$('kbhome').appendChild(KBL)}$('fk').className='wide'+(r===3?' on':'');$('rl').className='wide'+(r===5?' on':'');$('pickwrap').style.display=r===3||r===5?'flex':'none';$('bookwrap').style.display=$('twowrap').style.display=r>2?'none':'flex';$('how').style.display=r===3?'none':'';document.querySelector('.stats').style.display=r===3?'none':'';if(r>2){two=false;$('two').checked=false;if(r!==4)fillPick()}
  [].forEach.call($('roads').children,function(b){b.className=(+b.dataset.r===r)?'on':''});
  $('lenwrap').style.display=r===1?'flex':'none';$('ring').style.display=r===2?'flex':'none';turn=0;race=[null,null];
  if(r===2){ladder={goal:15,rung:0};$('bestline').textContent='Highest rung: '+(store('gsuTypeRung')||0)}begin()}
@@ -310,9 +335,68 @@ function setRoad(r){road=r;$('fk').className='wide'+(r===3?' on':'');$('rl').cla
 $('two').onchange=function(){two=this.checked;turn=0;race=[null,null];begin()};
 $('book').onchange=begin;$('len').onchange=begin;
 fetch('/data/typing-passages.json').then(function(r){return r.json()}).then(function(d){BOOKS=d.books;
- BOOKS.forEach(function(b,i){var o=document.createElement('option');o.value=i;o.textContent=b.t;$('book').appendChild(o)});startLabel();setRoad(0)})
+ BOOKS.forEach(function(b,i){var o=document.createElement('option');o.value=i;o.textContent=b.t;$('book').appendChild(o);$('gbook').appendChild(o.cloneNode(true))});startLabel();if(location.hash==='#game')gOpen();else setRoad(0)})
  .catch(function(){$('text').textContent='The passages did not load. Please refresh the page.'});
-window.__gsuType={calc:calc,LES:LES,REAL:REAL,WORDS:WORDS,known:known,get:function(){return {les:les,li:li,hard:hard,MISS:MISS,P:P,typed:typed,road:road,done:done,ladder:ladder}}};
+/* v1.3.0 LIGHT THE STREET. Three words show at once, each starting with a different letter. The first letter picks the word. A wrong letter is not taken, so there is nothing to erase.
+   Good: no clock, one street. Better: each word has a clock, three streets, three matches. Best: never ends, each street is faster. Words are plain lower-case words from Chapter 1 of the chosen book. */
+var KBL=document.querySelector('.legend'),glev=0,G=null,gT=null,gRaw='',NOPE=/^(kill|killed|killing|dead|death|deaths|die|died|dies|dying|murder|rape|raped|sex|sexual|suicide|drug|drugs|gun|guns|slave|slaves|slavery|abuse|abused|hell|damn|nazi|bomb|blood|bloody|corpse|whore|bitch|naked|porn|weapon|weapons)$/;
+var LV=['good','better','best'];
+(function(){var h='<circle cx="560" cy="16" r="8" fill="#e9e2c8"/>',i,x,y,H=[34,42,30,46,36,40,32,44,34,40];for(i=0;i<10;i++){x=8+i*59;y=78-H[i];
+ h+='<g><ellipse class="h" cx="'+(x+26)+'" cy="'+(y+16)+'" rx="38" ry="34"/><path class="b" d="M'+x+' 78V'+y+'l26 -16l26 16V78z"/><rect class="w" x="'+(x+8)+'" y="'+(y+6)+'" width="14" height="14" rx="1"/><rect class="w" x="'+(x+30)+'" y="'+(y+6)+'" width="14" height="14" rx="1"/></g>'}
+ $('street').innerHTML=h+'<path d="M0 81h600" stroke="#4a3f22" stroke-width="4"/>'})();
+function gHouses(n){[].forEach.call($('street').querySelectorAll('g'),function(g,i){g.setAttribute('class',i<n?'lit':'')})}
+function gWords(b){var s={},o=[];b.p.join(' ').split(/\s+/).forEach(function(w){w=w.replace(/^["'(\u201c\u2018]+|["').,;:!?\u201d\u2019]+$/g,'');if(/^[a-z]{3,9}$/.test(w)&&!NOPE.test(w)&&!s[w]){s[w]=1;o.push(w)}});return o}
+function gBook(){var s=$('gbook').value,i=0,b;if(s!=='')return BOOKS[+s];do{b=BOOKS[Math.floor(Math.random()*BOOKS.length)]}while(++i<30&&(b===(G&&G.b)||gWords(b).length<60));return b}
+function gDeck(){var a=gWords(G.b),lo=3,hi=glev===0?6:Math.min(9,5+G.street),d=a.filter(function(w){return w.length>=lo&&w.length<=hi});if(d.length<25)d=a;if(d.length<25)d=d.concat(WORDS.filter(function(w){return w.length>2&&d.indexOf(w)<0}));return shuffle(d.slice())}
+function gStop(){clearInterval(gT);gT=null;if(G)G.on=false}
+function gMenu(){gStop();G=null;$('result').style.display='none';$('game').style.display='none';$('lts').style.display='block';$('gmenu').style.display='block';$('gcards').innerHTML='';$('gquit').style.display='none';$('gsrc').textContent='';gHouses(0);glow(null);
+ $('glit').textContent='0 of 10 lit';$('gst').textContent='';$('gma').textContent='';var s=(store('gsuTypeGame')||{}).best;$('gmsg').textContent=s?'Your best run on the Best road: '+s+' windows.':'Pick a road to start.'}
+function gStart(l){glev=l;gStop();MISS={};$('result').style.display='none';$('lts').style.display='block';$('gmenu').style.display='none';$('gquit').style.display='inline-block';
+ G={on:true,l:l,street:1,lit:0,all:0,chars:0,errs:0,ms:0,match:3,cards:[null,null,null],sel:-1,wait:0,lost:[],b:null,started:false};gRaw=$('gi').value='';gStreet();
+ $('gmsg').textContent=l?'Start typing. The clocks start on your first key.':'Start typing. No clock. Take your time.';
+ $('gi').focus({preventScroll:true});$('lts').scrollIntoView({block:'start'});G.last=Date.now();gT=setInterval(gTick,100)}
+function gStreet(){G.b=gBook();G.deck=gDeck();G.lit=0;G.sel=-1;G.cards=[null,null,null];P={b:G.b,t:''};typed='';$('gsrc').innerHTML='These words come from Chapter 1 of <i>'+esc(G.b.t)+'</i> by Dr. Gene A. Constant.';for(var i=0;i<3;i++)gDeal(i);gHouses(0);gDraw()}
+function gDeal(i){var need=10-G.lit,open=G.cards.filter(function(c,j){return c&&j!==i}).length;if(open>=need){G.cards[i]=null;return}
+ if(!G.deck.length)G.deck=gDeck();var used=G.cards.map(function(c,j){return c&&j!==i?c.w[0]:''}),k=-1,n;for(n=0;n<G.deck.length;n++)if(used.indexOf(G.deck[n][0])<0){k=n;break}
+ if(k<0){G.deck=G.deck.concat(gDeck(),shuffle(WORDS.filter(function(w){return w.length>2})));for(n=0;n<G.deck.length;n++)if(used.indexOf(G.deck[n][0])<0){k=n;break}}
+ var w=G.deck.splice(k,1)[0],f=Math.pow(glev===2?.86:.88,G.street-1),t=glev?Math.max(2500,(14000+1300*w.length)*f):0;G.cards[i]={w:w,at:0,t:t,left:t}}
+function gDraw(){$('gcards').innerHTML=G.cards.map(function(c,i){if(!c)return '<div class="gc"><div class="gw">&nbsp;</div><div class="gt none"></div></div>';
+  return '<div class="gc'+(i===G.sel?' on':'')+'"><div class="gw">'+(c.at?'<i>'+c.w.slice(0,c.at)+'</i>':'')+'<u>'+c.w[c.at]+'</u>'+c.w.slice(c.at+1)+'</div><div class="gt'+(c.t?'':' none')+'"><b></b></div></div>'}).join('');gBars();gHud();
+ var g=G.sel>=0?G.cards[G.sel]:G.cards.filter(Boolean)[0];glow(g?g.w[g.at]:null)}
+function gBars(){var e=$('gcards').children;G.cards.forEach(function(c,i){if(!c||!c.t)return;var b=e[i].querySelector('b'),f=Math.max(0,c.left/c.t);b.style.width=100*f+'%';b.className=f<.3?'low':''})}
+function gHud(){$('glit').textContent=G.lit+' of 10 lit';$('gst').textContent=glev===0?'':'Street '+G.street+(glev===1?' of 3':'');$('gma').textContent=glev?'Matches: '+G.match:'No clock'}
+function gAway(){return document.hidden||document.activeElement!==$('gi')}
+function gTick(){if(!G||!G.on)return;var n=Date.now(),d=Math.min(n-G.last,400);G.last=n;if(!G.started)return;
+ if(gAway()){if(!G.pause){G.pause=true;$('gmsg').textContent='Paused. Tap a word, or press any key, to go on.'}return}
+ if(G.pause){G.pause=false;$('gmsg').textContent='Go.'}
+ if(G.wait>0){G.wait-=d;if(G.wait<=0){G.street++;if(glev===2||glev===1)G.match=Math.min(3,G.match+1);gStreet();$('gmsg').textContent='Street '+G.street+'. A little faster now.'}return}
+ G.ms+=d;if(!glev)return;var hit=false;G.cards.forEach(function(c,i){if(!c||hit)return;c.left-=d;if(c.left<=0){hit=true;G.lost.push(c.w);G.match--;if(G.sel===i)G.sel=-1;$('gmsg').textContent='"'+c.w+'" got away. '+(G.match===1?'One match left.':G.match>1?G.match+' matches left.':'');if(G.match>0)gDeal(i)}});
+ if(hit){if(G.match<=0){gOver(false);return}gDraw()}else gBars()}
+function gKey(ch){if(!G||!G.on)return;ch=ch.toLowerCase();if(!/^[a-z]$/.test(ch)||G.wait>0)return;if(!G.started){G.started=true;G.last=Date.now();tu();$('gmsg').textContent=''}
+ var c,i;if(G.sel<0){i=G.cards.map(function(x){return x?x.w[0]:''}).indexOf(ch);if(i<0){G.errs++;$('gmsg').textContent='No word starts with '+ch.toUpperCase()+'. Look at the first letters.';return}G.sel=i}
+ c=G.cards[G.sel];if(c.w[c.at]!==ch){G.errs++;var k=c.w[c.at];MISS[k]=(MISS[k]||0)+1;var el=$('gcards').children[G.sel];el.classList.add('no');setTimeout(function(){el.classList.remove('no')},220);$('gmsg').textContent='The next letter is '+k.toUpperCase()+'.';return}
+ c.at++;G.chars++;if(c.at<c.w.length){gDraw();return}
+ G.chars++;G.lit++;G.all++;i=G.sel;G.sel=-1;gHouses(G.lit);$('gmsg').textContent='';
+ if(G.lit>=10){G.cards=[null,null,null];gDraw();if(glev===0||glev===1&&G.street>=3){gOver(true);return}$('gmsg').textContent='The whole street is lit!';G.wait=1800;return}
+ gDeal(i);gDraw()}
+function gOver(won){gStop();glow(null);$('gi').blur();var m=Math.max(G.ms,1000)/60000,w=Math.round(G.chars/5/m),a=G.chars+G.errs?Math.round(100*G.chars/(G.chars+G.errs)):100,s='',o=store('gsuTypeGame')||{};
+ $('rbig').textContent=G.all+(G.all===1?' window lit':' windows lit');
+ $('rtext').textContent=(won?(glev?'All three streets are lit. ':'The whole street is lit. '):'')+(G.all?w+' words a minute, '+a+'% of your keys were right. ':'')+(G.lost.length?'Words that got away: '+G.lost.slice(-6).join(', ')+'.':'');
+ if(glev===2&&G.all){s=o.best?(G.all>o.best?'Your best was '+o.best+'. Now it is '+G.all+'.':'Your best is '+o.best+' windows. Try again.'):'That is your first mark. Come back and beat it.';o.best=Math.max(o.best||0,G.all);store('gsuTypeGame',o)}
+ $('lastline').textContent=s;$('lastline').style.display=s?'block':'none';$('certform').style.display='none';
+ hard=Object.keys(MISS).sort(function(x,y){return MISS[y]-MISS[x]}).slice(0,3);$('hardbox').style.display=hard.length?'block':'none';$('hardtext').textContent=hard.length===1?'The key that gave you trouble: '+kn(hard[0])+'.':'The keys that gave you trouble: '+list(hard.map(kn))+'.';
+ $('up').style.display=glev<2?'inline-block':'none';$('up').textContent='Play '+(glev?'Best: it never ends':'Better: beat the clock');P={b:G.b,t:''};showBook();$('bookbox').querySelector('p').innerHTML=$('bookbox').querySelector('p').innerHTML.replace('You just typed from','Your last words came from');
+ $('lts').style.display='none';$('result').style.display='block';$('result').scrollIntoView({block:'center'});
+ if(G.all)try{if(window.GSU_MICRO)window.GSU_MICRO.count('finish','typing game '+LV[glev])}catch(x){}}
+/* Phone keyboards may resend the whole word, so only what was added since the last look is read. */
+$('gi').addEventListener('input',function(){var v=this.value,n=0;while(n<gRaw.length&&n<v.length&&gRaw[n]===v[n])n++;var add=v.length>gRaw.length?v.slice(n):'';if(v.length<gRaw.length&&G&&G.sel>=0){G.cards[G.sel].at=0;G.sel=-1;gDraw()}gRaw=v;for(var i=0;i<add.length;i++)gKey(add[i])});
+$('gi').addEventListener('paste',function(e){e.preventDefault()});
+document.addEventListener('keydown',function(e){if(road!==6||!G||!G.on||e.target===$('gi')||e.ctrlKey||e.metaKey||e.altKey||e.key.length!==1)return;var g=e.target&&e.target.tagName;if(g==='INPUT'||g==='SELECT'||g==='TEXTAREA'||(g==='BUTTON'||g==='A')&&e.key===' ')return;e.preventDefault();$('gi').focus({preventScroll:true});gKey(e.key)});
+$('gcards').addEventListener('click',function(){if(G&&G.on)$('gi').focus({preventScroll:true})});
+[].forEach.call($('glev').children,function(b){b.onclick=function(){if(BOOKS.length)gStart(+b.dataset.l)}});
+$('gquit').onclick=function(){if(G&&G.all)gOver(false);else gMenu()};
+addEventListener('hashchange',function(){if(location.hash==='#game'&&road!==6)gOpen()});
+window.__gsuType={game:function(){return G},gWords:gWords,books:function(){return BOOKS},calc:calc,LES:LES,REAL:REAL,WORDS:WORDS,known:known,get:function(){return {les:les,li:li,hard:hard,MISS:MISS,P:P,typed:typed,road:road,done:done,ladder:ladder}}};
 })();
 </script>
 <script src="/js/gsu-shelf.js" defer></script>
