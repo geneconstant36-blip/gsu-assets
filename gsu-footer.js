@@ -13,6 +13,7 @@
    Does nothing inside an iframe, nothing when <body data-gsu-nofooter> is set, nothing in print.
    Dec 22 2026: 'Check a Certificate' (/verify) added to Foundation, matching www footer v3.2.
    Dec 26 2026: 'Read it. Teach it. Pass it on.' under the name.
+   Dec 27 2026: 'Teach It: free lesson plans' first in Learn; 'Free class: How to Teach One Person' under Check a Certificate.
    Idempotent. No counting, no cookies, nothing sent.
    ============================================================ */
 (function () {
@@ -21,11 +22,11 @@
   function go() {
     if (document.getElementById('gsu-site-footer')) return;
     if (document.body.hasAttribute('data-gsu-nofooter')) return;
-    var W = 'https://www.globalsovereignuniversity.org';
+    var W = 'https://www.globalsovereignuniversity.org', R = 'https://read.globalsovereignuniversity.org';
     var cols = [
-      ['Learn', [['/homeschool','Homeschool'],['/tradification','Trades'],['/readification','Reading'],['/writification','Writing'],['/mathification','Math'],['/science','Science'],['/historification','The American Story'],['/civics','Civics'],['/financification','Financial Literacy'],['/humanics','Humanics'],['/critical-thinking','Critical Thinking'],['/digitification','Computer Literacy'],['/language-lab','Language Lab'],['/comprehension-bridge','Comprehension Bridge'],['/phonics','Phonics & Adult Literacy'],['/budget-master','Budget Master']]],
+      ['Learn', [[R+'/lesson-plans.html','Teach It: free lesson plans'],['/homeschool','Homeschool'],['/tradification','Trades'],['/readification','Reading'],['/writification','Writing'],['/mathification','Math'],['/science','Science'],['/historification','The American Story'],['/civics','Civics'],['/financification','Financial Literacy'],['/humanics','Humanics'],['/critical-thinking','Critical Thinking'],['/digitification','Computer Literacy'],['/language-lab','Language Lab'],['/comprehension-bridge','Comprehension Bridge'],['/phonics','Phonics & Adult Literacy'],['/budget-master','Budget Master']]],
       ['Library', [['/library','Browse the Full Library'],['/disruption-series','The Disruption Trilogy'],['/library#sovereign-trades','Sovereign Trades Series'],['/library#sovereign-intelligence','Sovereign Intelligence Series'],['/library#history-americans','History of the Americans'],['/library#digital-farm','Digital Farm Series'],['/library#behavior','Behavior Series'],['/library#healthy-republic','Healthy Republic Series'],['/library#trivium','Sovereign Mind Trivium'],['/library#you-series','You Series'],['/library#standalone','Standalone Titles'],['https://constantgene.gumroad.com','GSU Bookstore ↗']]],
-      ['Foundation', [['/about','About GSU'],['/verify','Check a Certificate'],['/quid-pro-quo','Donations · Books for Books'],['/about#founder','Founder · Dr. Gene A. Constant'],['/mission','Mission'],['/deep-research','Deep Research'],['/contact','Contact'],['/about#nonprofit','501(c)(3) Status']]],
+      ['Foundation', [['/about','About GSU'],['/verify','Check a Certificate'],[R+'/teach-one-person.html','Free class: How to Teach One Person'],['/quid-pro-quo','Donations · Books for Books'],['/about#founder','Founder · Dr. Gene A. Constant'],['/mission','Mission'],['/deep-research','Deep Research'],['/contact','Contact'],['/about#nonprofit','501(c)(3) Status']]],
       ['Connect', [['/contact','Talk to GSU'],['/contact','Contact Form'],['https://www.tiktok.com/@drgeneaconstantdba','Dr. Gene on TikTok ↗'],['https://www.youtube.com/@GSUGlobalSovereignUniversity','GSU on YouTube ↗']]]
     ];
     function href(h) { return h.indexOf('http') === 0 ? h : W + h; }
@@ -54,7 +55,7 @@
       '<a class="f-btn" href="' + W + '/quid-pro-quo">Donate · Get Books</a></div>';
     cols.forEach(function (c) {
       h += '<div><h4>' + c[0] + '</h4><ul>' + c[1].map(function (l) {
-        var ext = l[0].indexOf('http') === 0 && l[0].indexOf(W) !== 0;
+        var ext = l[0].indexOf('http') === 0 && l[0].indexOf(W) !== 0 && l[0].indexOf(R + '/') !== 0;
         return '<li><a href="' + href(l[0]) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(l[1]) + '</a></li>';
       }).join('') + '</ul></div>';
     });
