@@ -1365,3 +1365,34 @@ try{
     if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
   } catch (e) {}
 })();
+
+/* GSU EBOOK SALE PRICE TEXT - Dec 28 2026: during the sale, visible "$3.99" ebook prices on main-site pages read "$1.99 (50% off, was $3.99)".
+   Stops after Jan 26 2027 (Pacific). TO UNDO EARLY: delete this block. */
+(function () {
+  try {
+    if (window.GSU_SALE_TEXT || Date.now() > Date.parse('2027-01-27T08:00:00Z')) return;
+    window.GSU_SALE_TEXT = 1;
+    var NEW = '$1.99 (50% off, was $3.99)';
+    function fix(root) {
+      var w = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, null), n, list = [];
+      while ((n = w.nextNode())) {
+        var v = n.nodeValue;
+        if (v.indexOf('$3.99') < 0 || v.indexOf('$1.99') >= 0) continue;
+        var p = n.parentNode; if (!p) continue;
+        var tag = p.nodeName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA' || tag === 'S') continue;
+        if (p.closest && p.closest('#gsu-sale-ribbon')) continue;
+        list.push(n);
+      }
+      list.forEach(function (t) { t.nodeValue = t.nodeValue.split('$3.99').join(NEW); });
+    }
+    function start() {
+      fix();
+      var busy = false;
+      var mo = new MutationObserver(function () { if (busy) return; busy = true; setTimeout(function () { fix(); busy = false; }, 120); });
+      mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+      setTimeout(function () { mo.disconnect(); fix(); }, 15000);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  } catch (e) {}
+})();
