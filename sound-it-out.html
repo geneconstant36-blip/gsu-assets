@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sound It Out: A Free Reading Game for Parents and Children | Global Sovereign University</title>
+<meta name="description" content="Sound It Out is a free reading game for a parent and child or a class: count sounds, blend, swap a sound, sort syllables and tell guessing from decoding.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/sound-it-out.html">
+<link rel="icon" href="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/695f9e8f44a945b33f5bfa10_gsu%20logo%20square%2032x32.png">
+<style>
+html,body{margin:0;background:#000}
+.gtop{background:#000;border-bottom:1px solid rgba(201,168,76,.3);padding:12px 22px;font:600 14px Arial,sans-serif}
+.gtop a{color:#C9A84C;text-decoration:none}
+#wp{background:#000;color:#F5F1E8;font-family:Georgia,'Times New Roman',serif;padding:48px 0 90px}
+#wp *{box-sizing:border-box}
+#wp .wr{max-width:880px;margin:0 auto;padding:0 22px}
+#wp .kick{color:#C9A84C;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px}
+#wp h1{font-size:42px;font-weight:400;margin:0;line-height:1.08}
+#wp .lede{color:rgba(245,241,232,.75);font-size:17.5px;line-height:1.62;margin:16px 0 0}
+#wp .bookline{font-family:Arial,sans-serif;font-size:14.5px;line-height:1.6;color:rgba(245,241,232,.8);margin:14px 0 0}
+#wp h2{font-size:26px;font-weight:400;margin:34px 0 10px;color:#F5F1E8}
+#wp h2 small{display:block;color:#C9A84C;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+#wp .tiers{display:grid;gap:10px;margin-top:14px}
+#wp .tier{border:1px solid rgba(201,168,76,.3);padding:14px 16px;font-size:15.5px;line-height:1.55;cursor:pointer}
+#wp .tier b{color:#C9A84C;display:block;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+#wp .tier.on{border-color:#C9A84C;background:rgba(201,168,76,.08)}
+#wp .ouro{display:inline-flex;align-items:center;gap:10px}
+#wp .ouro img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+#wp .sub{color:rgba(245,241,232,.6);font-size:13.5px;font-family:Arial,sans-serif}
+#wp .geno{display:flex;gap:14px;align-items:center;margin-top:22px;border:1px solid rgba(201,168,76,.3);padding:12px 14px;font-size:15.5px;line-height:1.55}
+#wp .geno img{width:56px;height:56px;border-radius:50%;flex:0 0 56px}
+#wp .geno b{color:#C9A84C;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:2px}
+#wp .go{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:13px 22px;border:1px solid #C9A84C;background:#C9A84C;color:#000;cursor:pointer}
+#wp .ghost{background:none;color:#C9A84C}
+#wp .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+#wp .hide{display:none}
+#wp .card{border:1px solid rgba(201,168,76,.4);background:rgba(201,168,76,.05);padding:22px 20px;margin-top:16px}
+#wp .card .sc{font-size:18.5px;line-height:1.6;margin:0 0 16px}
+#wp .why{margin-top:12px;font-size:15.5px;line-height:1.6;color:rgba(245,241,232,.85);border-left:3px solid #C9A84C;padding:8px 14px;background:rgba(201,168,76,.06)}
+#wp .why b{color:#C9A84C}
+#wp .hud{display:flex;gap:18px;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:13px;color:rgba(245,241,232,.7);margin-top:14px}
+#wp .hud b{color:#C9A84C;font-size:17px}
+#wp .turn{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#C9A84C;margin-top:10px}
+#wp .board{width:100%;border-collapse:collapse;margin-top:14px;font-family:Arial,sans-serif;font-size:15px}
+#wp .board td{border-top:1px solid rgba(245,241,232,.15);padding:8px 6px}
+#wp .board td:last-child{text-align:right;color:#C9A84C;font-weight:700}
+#wp .board tr.lead td{color:#C9A84C}
+#wp .pcount button{font-family:Arial,sans-serif;font-size:14px;padding:9px 16px;margin-right:8px;border:1px solid rgba(201,168,76,.4);background:none;color:#F5F1E8;cursor:pointer}
+#wp .pcount button.on{border-color:#C9A84C;background:rgba(201,168,76,.12);color:#C9A84C}
+#wp .timer b.low{color:#e05545}
+#wp .fine{font-size:12.5px;color:rgba(245,241,232,.5);font-family:Arial,sans-serif;line-height:1.6;margin-top:40px}
+#wp a{color:#C9A84C}
+@media(max-width:700px){#wp h1{font-size:32px}}
+#wp .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#wp .chips button{font:15px Arial,sans-serif;padding:11px 13px;min-height:44px;border:1px solid rgba(201,168,76,.5);background:none;color:#F5F1E8;cursor:pointer;text-align:left}
+#wp .chips button b{color:#C9A84C;margin-right:7px}#wp .chips button:hover,#wp .chips button:focus-visible{border-color:#C9A84C;background:rgba(201,168,76,.12)}#wp .chips .right{border-color:#2f8f4e;background:rgba(47,143,78,.25)}#wp .chips .wrong{border-color:#a33;background:rgba(170,51,51,.2)}
+#wp .safe{font-family:Arial,sans-serif;font-size:14px;line-height:1.6;border:1px solid #C8102E;padding:12px 14px;margin-top:22px}
+#wp .ctl.c-count{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}#wp .ctl.c-blend button[data-m],#wp .ctl.c-swap button[data-m]{font-size:20px}#wp .ctl button[aria-pressed=true]{border:2px solid #fff;background:#1f4f86}#wp .ctl button.right{border:2px solid #C9A84C;background:#1f6b3c;opacity:1}#wp .ctl .hear{grid-column:1/-1;border-style:dashed}#wp .ctl.c-count .hear{grid-column:auto}
+#wp .benchbox{margin-top:12px;border:1px solid rgba(201,168,76,.4);background:#000;padding:6px}
+#wp #bench{display:block;width:100%;height:auto;max-width:520px;margin:0 auto;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#wp .ctl{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}#wp .ctl:empty{display:none}
+#wp .ctl button{font:14px Arial,sans-serif;min-height:44px;padding:8px;border:1px solid rgba(201,168,76,.5);background:none;color:#F5F1E8;cursor:pointer;touch-action:manipulation}
+#wp .ctl button:hover,#wp .ctl button:focus-visible{border-color:#C9A84C;background:rgba(201,168,76,.12)}#wp .ctl button:disabled{opacity:.4}
+#wp #bench [role=button]:focus-visible rect{stroke:#fff;stroke-width:3}
+#wp #read{min-height:20px;margin:8px 0 0}
+#wp .links{display:flex;flex-wrap:wrap;gap:8px}#wp .links .plan{margin-top:14px}
+#wp .plan{display:inline-block;margin-top:14px;border:2px solid #C9A84C;padding:12px 16px;font:700 14px Arial,sans-serif;text-decoration:none;min-height:44px}
+@media(max-width:400px){#wp .wr{padding:0 12px}#wp .card{padding:16px 12px}}
+#ghost{position:fixed;z-index:200;pointer-events:none;background:#000;color:#F5F1E8;border:2px solid #C9A84C;padding:8px 12px;font:14px Arial,sans-serif;max-width:80vw}#ghost.hide{display:none}
+</style>
+</head>
+<body>
+<!-- GSU THE READING REVOLUTION - SOUND IT OUT v1.0.0 - Dec 27 2026
+     The book's game (Homeschool & Alternative Education Series, Book 4). Treat the address as permanent: never rename or remove this file.
+     2D boards (count the sounds, blend it, swap a sound, syllable sort, guess or read) alternate with
+     the quiz questions and dictionary terms of the 20 chapters. Voice (optional) says whole words only.
+     Endless Best tier (Trifurcation Road), Ouroboros beside it.
+     Fires gsu:tool-used 'sound-it-out' on first real use. Best streak saved on this device under 'gsu-sounditout-best'. -->
+<div class="gtop"><a href="https://www.globalsovereignuniversity.org/">&larr; Global Sovereign University</a></div>
+<section id="wp"><div class="wr">
+<p class="kick">A free game from The Reading Revolution</p>
+<h1>Sound It Out</h1>
+<p class="lede">Sit down together, a grown-up and a child, or a whole class. Count the sounds, blend them into words, swap one sound for another, sort syllables and catch the difference between a guess and real reading. The boards and the questions keep coming.</p>
+<p class="bookline">From <a href="https://read.globalsovereignuniversity.org/the-reading-revolution-book.html"><i>The Reading Revolution: A Parent&rsquo;s Field Manual for the Science of Reading</i></a>, by Dr. Gene A. Constant, Homeschool &amp; Alternative Education Series, Book 4.</p>
+<div class="links"><a class="plan" href="https://read.globalsovereignuniversity.org/the-reading-revolution-lesson-plan.pdf">Free lesson plan for parents and teachers</a><a class="plan" href="https://read.globalsovereignuniversity.org/the-reading-revolution-book.html">The book: The Reading Revolution</a></div>
+<p id="gsu-pio"><a href="https://read.globalsovereignuniversity.org/pass-it-on.html">Read it. Teach it. Pass it on.</a></p>
+<div id="lobby">
+<h2><small>The Trifurcation Road</small>Pick your level</h2>
+<div class="tiers">
+ <div class="tier on" data-t="1" tabindex="0" role="button"><b>Good</b><span>Short words, few cards and helps shown, then questions from the book. No clock. Get 5 right in a row to earn the Good badge.</span></div>
+ <div class="tier" data-t="2" tabindex="0" role="button"><b>Better</b><span>Longer words, more cards and fewer helps. No clock. Get 8 in a row to earn the Better badge.</span></div>
+ <div class="tier" data-t="3" tabindex="0" role="button"><b>Best &mdash; the endless road</b><span>The longest words, the fewest helps and a clock that tightens as you improve. It does not stop. <span class="ouro"><img src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ab43c6865f7a71bbb4c3c7e_gsu-infinity-snake-jeweled.webp" alt="The GSU Ouroboros, the jeweled snake of endless learning"><span class="sub" id="bestline"></span></span></span></div>
+</div>
+<h2><small>Or play together</small>Pass and play, 2 to 4 players</h2>
+<p class="sub">Five rounds at one shared screen, taking turns. A round of boards, then a round of questions. The fewest misses wins. With a young child, play Solo on Good and take it as a team, with no clock and no score to beat.</p>
+<div class="pcount" id="pcount" style="margin-top:12px"><button data-p="0" class="on">Solo</button><button data-p="2">2 players</button><button data-p="3">3 players</button><button data-p="4">4 players</button></div>
+<div class="row"><button class="go" id="start">Start</button></div>
+<div class="geno"><img src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/69768f7aaae58ca85c3ce25e_Geno%20head-round.png" alt="GENO, the GSU tutor"><div><b>GENO&rsquo;s tip</b>Say the sounds, not the letter names. Keep it short and friendly, and stop before anyone is upset. A miss just shows what to practise next.</div></div>
+</div>
+<div id="play" class="hide">
+ <div class="turn" id="turn"></div>
+ <div id="lay">
+  <div class="card"><p class="sc" id="task" aria-live="polite" style="margin:0"></p></div>
+  <div class="benchbox" id="bb"><svg id="bench" viewBox="0 0 300 150" role="group" aria-label="The game board for this task" tabindex="-1"></svg></div>
+  <p class="sub" id="read" aria-live="polite"></p>
+  <div class="ctl" id="ctl"></div>
+  <p class="sub">Tap to answer. Cards and new sounds can also be dragged into place.</p>
+  <div class="row"><button class="go" id="set">Check</button></div>
+ </div>
+ <div id="qbox" class="hide">
+  <div class="card"><p class="sc" id="sc" aria-live="polite"></p><p class="sub" style="margin:0">A question from the book, for the grown-ups and older readers. Choose the best answer.</p></div>
+  <div class="chips" id="chips"></div>
+ </div>
+ <div class="why hide" id="why" aria-live="polite"></div>
+ <div class="row"><button class="go hide" id="next">Next turn</button><button class="go ghost" id="quit">Back to the levels</button></div>
+ <div class="hud"><span>Turn <b id="count">0</b></span><span>Streak <b id="streak">0</b></span><span>Best streak <b id="hi">0</b></span><span>Misses <b id="gal">0</b></span><span>Points <b id="bank">0</b></span><span class="timer hide" id="tbox">Clock <b id="clock"></b></span></div>
+ <table class="board hide" id="board"></table>
+</div>
+<div id="over" class="hide"><h2><small>Game over</small><span id="overh"></span></h2><table class="board" id="board2"></table><div class="row"><button class="go" id="again">Play again</button></div><div class="links"><a class="plan" href="https://read.globalsovereignuniversity.org/the-reading-revolution-lesson-plan.pdf">Free lesson plan for parents and teachers</a><a class="plan" href="https://read.globalsovereignuniversity.org/the-reading-revolution-book.html">The book: The Reading Revolution</a></div><p><a href="https://read.globalsovereignuniversity.org/pass-it-on.html">Read it. Teach it. Pass it on.</a></p></div>
+<div class="safe"><b>For parents and teachers:</b> this is a practice game, not a reading test or a diagnosis. If a child keeps struggling, ask your pediatrician about a hearing check and a vision check, and ask the school or a qualified professional for a reading evaluation.</div>
+<p class="fine">A companion to <i>The Reading Revolution: A Parent&rsquo;s Field Manual for the Science of Reading</i> by Dr. Gene A. Constant. The reading scenes in this game are made-up examples. Sounds are written between slashes, such as /sh/; a, e, i, o and u stand for short vowel sounds. The voice buttons use your own device&rsquo;s voice, if it has one, and the game works fully without sound. The game is free, needs no login, and keeps only your best streak on this device.<br><a href="https://read.globalsovereignuniversity.org/my-week.html">My Week, your daily learning streak</a> &middot; <a href="https://www.globalsovereignuniversity.org/bookstore">The GSU Bookstore</a></p>
+</div></section>
+<div id="ghost" class="hide" aria-hidden="true"></div>
+<script id="tg-pools">
+/* SOUND IT OUT question pools and board rules. Pure functions: every call returns a new question or task.
+   A question: {q, o:[right, wrong, wrong, wrong], a:0, w:why, k:kind, v:values used} */
+(function(root){
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=ri(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i})}
+function mk(q,right,wrong,w,k,v){return{q:q,o:[right].concat(wrong),a:0,w:w,k:k||'hand',v:v||null}}
+var TERMS=[["Guessing", "Using anything other than the letters, in order, to say a word.", 1],
+ ["Decoding", "Using the letters, in order, to produce the spoken word.", 1],
+ ["orthographic mapping", "The brain’s process of bonding a word’s spelling to its sounds and meaning so it is recognized quickly.", 1],
+ ["Predictable text", "Books with repeated sentence patterns and supportive pictures that make words easy to guess.", 1],
+ ["fluency", "Reading accurately, smoothly and with expression, so attention is free for meaning.", 1],
+ ["Balanced Literacy", "A teaching approach mixing rich books and some skills work, which often encouraged using clues to identify words.", 2],
+ ["leveled books", "Books sorted by difficulty level, often with repeated patterns and picture support in the early levels.", 2],
+ ["sight words", "Words recognized instantly; the term is also used loosely for words memorized by appearance.", 2],
+ ["running records", "A teacher’s written record of a child’s oral reading, including errors and self-corrections.", 2],
+ ["Three-cueing", "Prompting children to identify words from meaning, sentence structure and visual clues.", 3],
+ ["Meaning cueing", "Using the story or pictures to predict a word.", 3],
+ ["Structure cueing", "Using grammar, or what sounds right, to predict a word.", 3],
+ ["Visual cueing", "In three-cueing, glancing at part of a word, often the first letter, to check a guess.", 3],
+ ["Cross-checking", "Guessing a word from one clue and then testing it against another.", 3],
+ ["alphabetic principle", "The idea that letters and letter groups represent the sounds in spoken words.", 4],
+ ["phonemic awareness", "The ability to hear and work with the individual sounds in spoken words.", 4],
+ ["phonemes", "The smallest units of sound that can change one word into another.", 4],
+ ["Phonics", "Systematic teaching of which letters and letter groups stand for which sounds.", 4],
+ ["Simple View of Reading", "Gough and Tunmer’s model: reading comprehension equals decoding multiplied by language comprehension.", 4],
+ ["coarticulation", "The overlapping of sounds as the mouth moves toward the next one while still making the current one.", 5],
+ ["syllable", "A spoken unit organized around a vowel sound.", 5],
+ ["onset", "The consonant sound or sounds in a syllable that come before the vowel.", 5],
+ ["rime", "The vowel in a syllable and everything after it.", 5],
+ ["phonological awareness", "The broad awareness of sound in speech: words, syllables, rhymes, chunks and single sounds.", 6],
+ ["segmenting", "Breaking a spoken word into its separate sounds.", 6],
+ ["Signal isolation", "Picking out one particular sound inside a spoken word on request.", 7],
+ ["automaticity", "Doing a skill quickly and reliably without strain.", 7],
+ ["continuous sounds", "Sounds you can hold and stretch, such as /m/, /s/ and /f/.", 7],
+ ["stop sounds", "Quick sounds that cannot be stretched, such as /p/, /t/ and /k/.", 7],
+ ["voicing", "Whether the voice box buzzes while a sound is made.", 7],
+ ["Auditory synthesis", "Fusing separate spoken sounds into one word, without letters.", 8],
+ ["working memory", "The small mental space that holds information while you use it.", 8],
+ ["CVC", "A consonant-vowel-consonant word, such as sun or man.", 8],
+ ["scaffolding", "Temporary support that you remove as the child needs it less.", 8],
+ ["minimal pairs", "Two words that differ by only one sound, such as mat and map.", 8],
+ ["Sound manipulation", "Changing a spoken word by adding, deleting, or swapping its sounds.", 9],
+ ["Deletion", "Removing a sound from a word and saying what is left.", 9],
+ ["Addition", "Putting a new sound onto a word to make another.", 9],
+ ["Substitution", "Swapping one sound in a word for a different sound.", 9],
+ ["sound chain", "A series of words in which one sound changes at each step.", 9],
+ ["Grapheme", "A letter or group of letters that stands for one sound.", 10],
+ ["Encoding", "Spelling: choosing letters for the sounds you hear.", 10],
+ ["decodable text", "Reading material built from letter-sound links the child has already been taught.", 11],
+ ["mental lexicon", "The store of words a person knows and can retrieve.", 11],
+ ["spaced repetition", "Reviewing material in short sessions spread out over time.", 11],
+ ["consonant team", "Two letters that together stand for one consonant sound.", 12],
+ ["consonant blend", "Side-by-side consonants that each keep their own sound.", 12],
+ ["short vowel", "The vowel sound heard in words like “mat,” “sit,” and “sun.”", 12],
+ ["high-frequency words", "Words that show up very often in print, such as \"the,\" \"of,\" and \"said.\"", 13],
+ ["contrast set", "A few look-alike words read side by side so each letter gets noticed.", 13],
+ ["syllable type", "A predictable spelling pattern that shows how a syllable's vowel will usually sound.", 14],
+ ["closed syllable", "One vowel followed by one or more consonants; the vowel is usually short, as in \"mat.\"", 14],
+ ["open syllable", "A syllable ending in a vowel; the vowel is usually long, as in \"go.\"", 14],
+ ["vowel team", "Two or more letters that spell one vowel sound, as \"ai\" in \"rain.\"", 14],
+ ["consonant-le", "A final syllable made of a consonant plus \"le,\" as the \"ble\" in \"table.\"", 14],
+ ["repair loop", "A fixed routine: stop, look back at print, find the error, decode again, reread.", 15],
+ ["Accuracy", "Reading the words exactly as they are printed.", 16],
+ ["Prosody", "Reading aloud with suitable phrasing, expression, and attention to punctuation.", 16],
+ ["cold read", "A first reading of a passage with no practice beforehand.", 16],
+ ["self-correction", "When a reader notices an error and fixes it from print without prompting.", 16],
+ ["Vocabulary", "The set of word meanings a person can access quickly and accurately.", 17],
+ ["Recognition", "Knowing a word seems familiar when you see or hear it.", 17],
+ ["Retrieval", "Producing a word or its meaning from memory without being shown it.", 17],
+ ["Syntax", "The order of words and phrases in a sentence, which carries much of its meaning.", 18],
+ ["subject", "Who or what a sentence is about.", 18],
+ ["predicate", "The part of a sentence that tells what the subject does or is.", 18],
+ ["Conjunctions", "Joining words such as and, but and because that connect ideas.", 18],
+ ["Comprehension", "Building meaning from text on purpose while reading.", 19],
+ ["mental model", "The reader's picture of what a text says, updated as new information arrives.", 19],
+ ["inference", "A conclusion reached by combining text evidence with background knowledge.", 19],
+ ["checkpoint", "A quick stop after a sentence to say what it said.", 19],
+ ["Application", "Using an accurate claim from text to think or act in a new situation.", 19],
+ ["Momentum", "Steady forward progress in reading skill, stamina and independence.", 20],
+ ["backsliding", "Returning to old habits such as guessing or skipping words.", 20],
+ ["reading identity", "A child's evidence-based belief about who they are as a reader.", 20],
+ ["sovereign reader", "A reader who can get meaning from print, repair confusion and learn alone.", 20],
+ ["Autonomy", "Having real choices inside a structure an adult sets.", 20]];
+var QUIZ=[["Which behavior best shows a child is decoding?", ["Looking at the picture before saying the word", "Saying a word that fits the story", "Looking through the letters in order and blending their sounds", "Reciting a familiar book from memory"], 2, 1],
+ ["Why can guessing habits stay hidden in the early grades?", ["Early books often have patterns and pictures that support guessing", "Young children never make reading errors", "Phonics is not useful before third grade", "Early tests measure only spelling"], 0, 2],
+ ["Which prompt sends a child’s eyes back to the word?", ["What would make sense?", "Look at the picture.", "Skip it and come back.", "Say each sound from left to right, then blend."], 3, 3],
+ ["According to the Simple View of Reading, reading comprehension is the product of what two things?", ["Speed and memorization", "Word recognition and language comprehension", "Pictures and context", "Spelling and handwriting"], 1, 4],
+ ["How many sounds are in the spoken word “ship”?", ["Two", "Three", "Four", "Five"], 1, 5],
+ ["Which task is phonemic awareness rather than phonics?", ["Naming the letter that makes /m/", "Saying the first sound in the spoken word “moon”", "Reading the printed word “moon”", "Writing the letter m"], 1, 6],
+ ["Which first sound is easiest to stretch for a beginner?", ["The /t/ in “top”", "The /p/ in “pat”", "The /m/ in “moon”", "The /k/ in “cat”"], 2, 7],
+ ["Which pair of words differs by only one sound?", ["mat and map", "sun and fish", "man and top", "cat and dog"], 0, 8],
+ ["Say “meat” without /t/. What word is left?", ["mat", "me", "eat", "met"], 1, 9],
+ ["Which task is phonics?", ["Singing the alphabet song", "Guessing a word from its picture", "Saying the sound for each letter in order, then blending", "Memorizing the shape of a word"], 2, 10],
+ ["What most helps a new word become instantly recognized?", ["Staring at its outline", "Decoding it accurately and linking it to the spoken word", "Guessing it from a picture", "Drilling it thirty times in one sitting"], 1, 11],
+ ["Which word begins with a consonant team?", ["stop", "flag", "ship", "mat"], 2, 12],
+ ["In the word \"said,\" which part is unexpected for a beginning reader?", ["The letter \"s\"", "The letters \"ai\" saying /e/", "The letter \"d\"", "The number of sounds, which is four"], 1, 13],
+ ["Which syllable type is the first syllable of \"tiger\"?", ["Closed", "Open", "Vowel team", "Consonant-le"], 1, 14],
+ ["What is the best response when a child guesses a word?", ["Say the word quickly so the story keeps moving", "Say \"Try again\" and wait", "Ask what would make sense", "Ask the child to show where the letters say it"], 3, 15],
+ ["What should come first when building fluency?", ["Speed", "Expression", "Accuracy", "Longer books"], 2, 16],
+ ["Your child guesses a word's meaning before reading it. What comes first?", ["Ask what would make sense", "Have the child read the word from its letters", "Give a long dictionary definition", "Skip the word and finish the page"], 1, 17],
+ ["Which sentence uses a linking verb rather than an action verb?", ["The cat slept.", "The puddle evaporates.", "The water is cold.", "The owl grabbed the mouse."], 2, 18],
+ ["When should you ask your child to predict what comes next?", ["Before reading any words", "Whenever a word is hard", "After the current paragraph is understood", "Instead of rereading"], 2, 19],
+ ["Which praise best builds a lasting reading identity?", ["You're so smart.", "You're a natural reader.", "You went back and fixed that word.", "You read that really fast."], 2, 20]];
+function tkey(t){return t.toLowerCase().replace(/s$/,'')}
+function others(t){return TERMS.filter(function(x){return tkey(x[0])!==tkey(t[0])&&x[1]!==t[1]})}
+function termDef(){var t=pick(TERMS);var w=shuffle(uniq(others(t).map(function(x){return x[1]}))).slice(0,3);return mk('What does \u201c'+t[0]+'\u201d mean?',t[1],w,'\u201c'+t[0]+'\u201d is a dictionary term in Chapter '+t[2]+'.','term-def')}
+function defTerm(){var t=pick(TERMS);var w=shuffle(uniq(others(t).map(function(x){return x[0]}))).slice(0,3);return mk('Which word or phrase means this? \u201c'+t[1]+'\u201d',t[0],w,'That is the book\u2019s meaning of \u201c'+t[0]+'\u201d (Chapter '+t[2]+').','def-term')}
+function quiz(){var z=pick(QUIZ),r=z[2];return mk('Chapter '+z[3]+' quiz: '+z[0],z[1][r],z[1].filter(function(x,i){return i!==r}),'From Chapter '+z[3]+'.','quiz')}
+
+var GOOD=[];
+if(TERMS.length>3)GOOD.push(termDef,defTerm,termDef,defTerm);
+if(QUIZ.length)GOOD.push(quiz,quiz,quiz,quiz,quiz,quiz);
+var BETTER=[quiz,quiz,quiz,quiz,quiz,quiz,quiz,termDef,defTerm,defTerm,defTerm];
+var SPLIT=[quiz,quiz,quiz,defTerm];
+
+/* ---------- THE BOARDS ---------- */
+function some(a,n){return shuffle(a).slice(0,n)}
+/* 1. count the sounds: a fixed list, each word broken into its sounds. Easy first, then longer ones.
+   Left out on purpose: words with a vowel before r, ng or nk, x, qu, and dr or tr, where programs count differently. */
+var SOUNDS={
+ go:'g oh',see:'s ee',me:'m ee',at:'a t',up:'u p',in:'i n',it:'i t',on:'o n',shoe:'sh oo',toe:'t oh',
+ sat:'s a t',mop:'m o p',hot:'h o t',pig:'p i g',cat:'k a t',dog:'d o g',sun:'s u n',ship:'sh i p',fish:'f i sh',mat:'m a t',map:'m a p',sit:'s i t',hat:'h a t',bed:'b e d',
+ moon:'m oo n',chin:'ch i n',chip:'ch i p',thin:'th i n',shop:'sh o p',rain:'r ay n',boat:'b oh t',leaf:'l ee f',make:'m ay k',home:'h oh m',night:'n igh t',cake:'k ay k',
+ frog:'f r o g',stop:'s t o p',flag:'f l a g',nest:'n e s t',hand:'h a n d',jump:'j u m p',lamp:'l a m p',sled:'s l e d',clap:'k l a p',best:'b e s t',swim:'s w i m',snail:'s n ay l',plan:'p l a n',
+ street:'s t r ee t',splash:'s p l a sh',stamp:'s t a m p',plant:'p l a n t',blend:'b l e n d',crisp:'k r i s p',frost:'f r o s t',blast:'b l a s t'};
+function len(w){return SOUNDS[w].split(' ').length}
+function slash(w){return SOUNDS[w].split(' ').map(function(s){return '/'+s+'/'}).join(' ')}
+function count(tier){var all=Object.keys(SOUNDS),short=all.filter(function(w){return len(w)<=3}),mid=all.filter(function(w){return len(w)>=3&&len(w)<=4}),long=all.filter(function(w){return len(w)>=4});
+ var ws=tier===1?some(short,2):tier===2?some(mid,3):shuffle(some(long,2).concat(some(mid.filter(function(w){return len(w)===3}),1)));
+ return{type:'count',tier:tier,it:ws.map(function(w){return{w:w,n:len(w)}}),on:ws.map(function(){return [0,0,0,0,0,0]})}}
+function lit(a){return a.reduce(function(s,v){return s+v},0)}
+function countFaults(k){return k.it.filter(function(x,i){return lit(k.on[i])!==x.n}).map(function(x){return '\u201c'+x.w+'\u201d has '+x.n+' sounds: '+slash(x.w)+'.'})}
+
+/* 2. blend it: [word, look-alike, look-alike, look-alike] */
+var BLENDS=[
+ ['map','mat','cap','mop'],['sat','sit','mat','sad'],['sun','sit','fun','sum'],['mop','map','top','mob'],['fish','dish','fit','wish'],['ship','chip','sip','shop'],
+ ['cat','cap','cot','bat'],['hat','hot','ham','bat'],['pig','big','peg','pin'],['bed','bad','bet','red'],['chin','shin','chip','thin'],['rain','ran','run','train'],
+ ['boat','bat','boot','coat'],['see','seed','she','say'],['frog','fog','flog','from'],['stop','step','top','shop'],['flag','flat','flap','lag'],['nest','net','next','best'],
+ ['clap','cap','lap','clip'],['sled','led','slid','sleep'],['jump','bump','jam','lump'],['lamp','lap','limp','camp'],['plan','pan','plant','plane'],['street','treat','seat','sheet'],['splash','slash','splat','flash']];
+function blend(tier){var pool=BLENDS.filter(function(b){var n=len(b[0]);return tier===1?n<=3:tier===2?n>=3&&n<=4:n>=3}),b=pick(pool),o=shuffle(b);
+ return{type:'blend',tier:tier,word:b[0],opts:o,a:o.indexOf(b[0]),v:-1}}
+function choiceFaults(k){if(k.v===k.a)return[];var say=k.type==='blend'?slash(k.word)+' blends to \u201c'+k.opts[k.a]+'\u201d.':'Change /'+k.from+'/ to /'+k.to+'/ in \u201c'+k.word+'\u201d and you get \u201c'+k.opts[k.a]+'\u201d.';return[say]}
+
+/* 3. swap a sound: [word, its sounds, which place changes, new sound, new word, three other words] */
+var SWAPS=[
+ ['cat','k a t',0,'h','hat',['bat','cap','cut']],['mat','m a t',0,'s','sat',['sad','map','fat']],['sun','s u n',0,'r','run',['rug','fun','ran']],['pig','p i g',0,'d','dig',['big','dog','pin']],
+ ['map','m a p',2,'t','mat',['cap','man','mad']],['cat','k a t',2,'p','cap',['cab','can','tap']],['sit','s i t',1,'a','sat',['set','sip','mat']],['hot','h o t',1,'a','hat',['hit','hop','ham']],
+ ['top','t o p',0,'m','mop',['map','hop','tot']],['bed','b e d',0,'r','red',['rid','bad','fed']],['ship','sh i p',1,'o','shop',['chop','shin','sip']],['fish','f i sh',0,'d','dish',['wish','dash','fit']],
+ ['man','m a n',0,'f','fan',['van','mat','fin']],['pin','p i n',1,'a','pan',['pen','pat','pig']],['leg','l e g',2,'t','let',['lid','net','log']],['chip','ch i p',0,'sh','ship',['chop','sip','chin']],
+ ['frog','f r o g',1,'l','flog',['fog','from','flag']],['stop','s t o p',2,'e','step',['stem','shop','stamp']],['clap','k l a p',3,'m','clam',['clan','lamp','cram']],['best','b e s t',0,'n','nest',['net','next','rest']]];
+function swap(tier){var z=pick(tier===1?SWAPS.filter(function(s){return s[1].split(' ').length===3}):SWAPS),o=shuffle([z[4]].concat(z[5])),ph=z[1].split(' ');
+ return{type:'swap',tier:tier,word:z[0],ph:ph,pos:z[2],from:ph[z[2]],to:z[3],nw:z[4],opts:o,a:o.indexOf(z[4]),v:-1,at:-1}}
+function swapFaults(k){var f=[];if(k.at!==k.pos)f.push('The new sound /'+k.to+'/ takes the place of /'+k.from+'/.');return f.concat(choiceFaults(k))}
+
+/* 4 and 5. sorting boards: cards to boxes */
+var BOARDS={
+ syll:{lanes:['Closed','Open','Silent e','Vowel team','R-controlled','Consonant-le'],tags:['CLOSED','OPEN','SIL E','TEAM','R','C-LE'],
+  why:['A consonant closes in the one vowel, which is usually short.','It ends in a vowel, which is usually long.','Vowel, consonant, e: the vowel is usually long and the e is a signal.','Two or more letters work together to spell one vowel sound.','An r after the vowel changes its sound.','A consonant plus le makes its own final syllable.'],
+  cards:[['mat','sit','sun','nap','pic','ship','frog','hand','bed','mop'],['me','go','he','we','she','hi','no','so'],['make','time','home','cute','take','like','cake','bike'],['rain','see','boat','play','team','night','feet','leaf'],['car','for','her','bird','fur','star','corn','farm'],['ble, as in table','dle, as in candle','tle, as in little','gle, as in giggle','ple, as in purple','ble, as in bubble']]},
+ guess:{lanes:['Decoded','Guessed'],tags:['DECODE','GUESS'],
+  why:['The child worked from the letters, in order. A small slip is still decoding, and it can be fixed.','Something other than the letters was used to say the word.'],
+  cards:[['Says /s/ /a/ /t/ from left to right, then says \u201csat.\u201d','Keeps eyes on the word, blends slowly and says \u201cfrog.\u201d','Reads \u201cship\u201d as /sh/ /i/ /p/, then \u201cship.\u201d','Sounds out \u201cbat,\u201d says \u201cbad,\u201d with only the last sound off.','Says \u201cI need the whole word,\u201d looks at every letter, then blends \u201cmop.\u201d','Rereads from the letters and fixes \u201cran\u201d to \u201crain.\u201d','Reads \u201cfish\u201d alone on a card by blending /f/ /i/ /sh/.'],
+   ['Looks at the picture, then says \u201chorse\u201d for \u201cpony.\u201d','Sees the first letter b and says \u201cbecause\u201d for \u201cbig.\u201d','Says \u201chome\u201d where the page says \u201chouse,\u201d because it fits.','Reads \u201cbat\u201d as \u201cbaseball\u201d from the first letter and the story.','Recites a familiar page while looking away from the words.','Looks at the drawing of a puppy and says \u201cpuppy\u201d for \u201cdog.\u201d','Says \u201crug\u201d for \u201cmat\u201d because it makes sense.']]}};
+function cards(tier,name){var B=BOARDS[name],p=B.cards.map(function(a){return shuffle(a)}),it=[],total=name==='syll'?(tier===1?4:tier===2?6:7):(tier===1?3:4);
+ var order=shuffle(B.lanes.map(function(x,i){return i}));var round=0;while(it.length<total){for(var j=0;j<order.length&&it.length<total;j++){var l=order[j];if(p[l][round]!==undefined)it.push([p[l][round],l])}round++}
+ it=shuffle(it);return{type:name,tier:tier,it:it,on:it.map(function(){return -1}),sel:-1}}
+function syll(t){return cards(t,'syll')}function guess(t){return cards(t,'guess')}
+function cardFaults(k){var B=BOARDS[k.type];return k.it.filter(function(x,i){return k.on[i]!==x[1]}).map(function(x){return (k.type==='syll'?'\u201c'+x[0]+'\u201d is '+B.lanes[x[1]].toLowerCase()+'. ':x[0]+' That is '+(x[1]?'a guess. ':'decoding. '))+B.why[x[1]]})}
+
+var F={count:countFaults,blend:choiceFaults,swap:swapFaults,syll:cardFaults,guess:cardFaults};
+function faults(k){return F[k.type](k)}
+function solve(k){if(k.type==='count')k.on=k.it.map(function(x){return [0,1,2,3,4,5].map(function(i){return i<x.n?1:0})});else if(k.type==='blend')k.v=k.a;else if(k.type==='swap'){k.v=k.a;k.at=k.pos}else{k.on=k.it.map(function(x){return x[1]});k.sel=-1}return k}
+
+root.TG={GOOD:GOOD,BETTER:BETTER,SPLIT:SPLIT,TERMS:TERMS,QUIZ:QUIZ,SOUNDS:SOUNDS,BLENDS:BLENDS,SWAPS:SWAPS,BOARDS:BOARDS,count:count,blend:blend,swap:swap,syll:syll,guess:guess,faults:faults,solve:solve,slash:slash,lit:lit};
+})(window);
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=ri(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+var GOOD=TG.GOOD,BETTER=TG.BETTER,SPLIT=TG.SPLIT;
+var tier=1,players=0,count=0,streak=0,hi=0,risk=0,lock=true,timer=null,tleft=0,fired=false,cur=null,task=null,last='',drag=null,dragged=false,names=[],scores=[],turnIx=0,round=1,ROUNDS=5,banked=0;
+function fire(){if(fired)return;fired=true;try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'sound-it-out'}}))}catch(e){}}
+function make(){var c,g=0,pool=tier===1?GOOD:tier===2?BETTER:GOOD.concat(BETTER,BETTER,SPLIT,SPLIT,SPLIT);do{c=pick(pool)();}while(c.q===last&&g++<12);last=c.q;var right=c.o[0];c.o=shuffle(c.o);c.a=c.o.indexOf(right);return c}
+function sel(box,cls,d){Array.prototype.forEach.call(box.querySelectorAll(cls),function(x){x.classList.remove('on')});d.classList.add('on')}
+$('pcount').onclick=function(e){var b=e.target.closest('button');if(b){sel(this,'button',b);players=+b.dataset.p}};
+var tw=document.querySelector('#wp .tiers');function pt(e){var d=e.target.closest('.tier');if(d){sel(tw,'.tier',d);tier=+d.dataset.t}}
+tw.onclick=pt;tw.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pt(e)}};
+var KEY='gsu-sounditout-best';function bl(){var b=store(KEY);if(b)$('bestline').textContent='Your best run: '+b}bl();
+
+
+/* ---------- drawing the board (SVG, 300 units wide; 13 unit print stays 12px or more on a 320px phone) ---------- */
+var NS='http://www.w3.org/2000/svg',GOLD='#C9A84C',INK='#F5F1E8',DIM='#cfc9bb',LC=['#1f4f86','#1f6b3c','#7a4a12','#8a1c1c','#4b2a6b','#0f5b5e'];
+function el(p,n,a,text){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(text!==undefined)e.textContent=text;p.appendChild(e);return e}
+function txt(s,x,y,t,a){var o={x:x,y:y,fill:INK,'font-size':13,'font-family':'Arial,sans-serif','text-anchor':'middle'};for(var k in a)o[k]=a[k];return el(s,'text',o,t)}
+function view(s,h){s.setAttribute('viewBox','0 0 300 '+h)}
+function box(s,x,y,w,h,a){var o={x:x,y:y,width:w,height:h,rx:5,fill:'#000',stroke:GOLD,'stroke-width':1.5};for(var k in a)o[k]=a[k];return el(s,'rect',o)}
+function hit(s,key,label,on,extra){var a={'data-s':key,tabindex:lock?-1:0,role:'button','aria-label':label,'aria-pressed':on?'true':'false'};for(var k in extra)a[k]=extra[k];var g=el(s,'g',a);g.style.cursor='pointer';return g}
+function wrap(t,n){var out=[''];t.split(' ').forEach(function(w){var l=out[out.length-1];if(l&&(l+' '+w).length>n)out.push(w);else out[out.length-1]=l?l+' '+w:w});return out}
+function lines(g,x,y,t,n,a){var l=wrap(t,n);l.forEach(function(w,j){txt(g,x,y+j*16,w,a)});return l.length}
+/* count the sounds: a word, then six boxes; tap one box for each sound */
+function drawCount(s){var y=20;txt(s,150,14,'Say the word. Tap a box for each sound.',{fill:GOLD});
+ task.it.forEach(function(x,i){var n=TG.lit(task.on[i]);txt(s,150,y+26,x.w,{'font-size':28,'font-weight':'bold'});
+  for(var j=0;j<6;j++){var v=task.on[i][j],bx=3+j*50,g=hit(s,i*6+j,x.w+', sound box '+(j+1)+(v?', tapped':', empty'),v);
+   box(g,bx,y+36,44,44,{fill:v?GOLD:'#000'});if(v){el(g,'path',{d:'M'+(bx+12)+' '+(y+58)+'l7 8l13 -16',fill:'none',stroke:'#000','stroke-width':4,'stroke-linecap':'round'})}}
+  txt(s,150,y+97,n+(n===1?' box':' boxes')+' tapped',{fill:DIM});y+=108});view(s,y)}
+function tiles(s,list,y,on){var w=Math.min(56,Math.floor(292/list.length)-6),x0=150-(list.length*(w+6)-6)/2;list.forEach(function(p,i){on(i,x0+i*(w+6),y,w,p)})}
+function drawBlend(s){txt(s,150,15,'Say each sound, then slide them together',{fill:GOLD});
+ tiles(s,TG.SOUNDS[task.word].split(' '),28,function(i,x,y,w,p){box(s,x,y,w,56);txt(s,x+w/2,y+34,'/'+p+'/',{'font-size':17,'font-weight':'bold'})});
+ el(s,'path',{d:'M40 100h214m-10 -6l10 6l-10 6',fill:'none',stroke:DIM,'stroke-width':1.5});
+ if(lock)txt(s,150,128,task.word,{'font-size':24,'font-weight':'bold'});view(s,lock?140:112)}
+function drawSwap(s){txt(s,150,15,'Put the new sound where it belongs',{fill:GOLD});txt(s,150,44,task.word,{'font-size':26,'font-weight':'bold'});
+ tiles(s,task.ph,56,function(i,x,y,w,p){var v=task.at===i,g=hit(s,'T'+i,'Sound '+(i+1)+', /'+(v?task.to:p)+'/'+(v?', new sound':''),v,{'data-drop':i});
+  box(g,x,y,w,56,{fill:v?'#1f4f86':'#000',stroke:v?'#fff':GOLD});txt(g,x+w/2,y+34,'/'+(v?task.to:p)+'/',{'font-size':17,'font-weight':'bold'})});
+ var c=hit(s,'new','New sound /'+task.to+'/',task.sel===0,{'data-drag':0});box(c,88,130,124,48,{fill:task.sel===0?'#2a2410':'#000',stroke:task.sel===0?'#fff':GOLD,'stroke-width':2.5,'stroke-dasharray':'6 3'});txt(c,150,160,'new /'+task.to+'/',{'font-size':17,'font-weight':'bold'});view(s,184)}
+function drawCards(s){var y=22,B=TG.BOARDS[task.type],L=B.lanes,n=L.length;txt(s,150,15,'Drag a card to a box, or tap both',{fill:GOLD});
+ task.it.forEach(function(x,i){var v=task.on[i],sel=task.sel===i,l=wrap(x[0],29),h=Math.max(40,l.length*16+14),g=hit(s,i,x[0]+(v<0?', not sorted':', sent to '+L[v]),sel,{'data-drag':i});
+  box(g,2,y,296,h,{fill:sel?'#2a2410':'#000',stroke:sel?'#fff':GOLD,'stroke-width':sel?2.5:1});l.forEach(function(w,j){txt(g,8,y+(h-l.length*16)/2+12+j*16,w,{'text-anchor':'start'})});
+  if(v>=0){box(g,232,y+h/2-12,62,24,{fill:LC[v],stroke:'none'});txt(g,263,y+h/2+5,B.tags[v],{'font-weight':'bold'})}y+=h+4});
+ var rows=Math.ceil(n/2);L.forEach(function(name,i){var x=2+(i%2)*150,ly=y+4+Math.floor(i/2)*66,g=hit(s,'L'+i,'Box: '+name,false,{'data-drop':i}),c=task.on.filter(function(v){return v===i}).length;box(g,x,ly,146,60,{fill:LC[i],stroke:'#fff'});var m=lines(g,x+73,ly+18,name,18,{'font-weight':'bold'});txt(g,x+73,ly+(m>1?51:42),c+(c===1?' card':' cards'))});view(s,y+4+rows*66)}
+var DRAW={count:drawCount,blend:drawBlend,swap:drawSwap,syll:drawCards,guess:drawCards};
+function draw(){var s=$('bench'),f=document.activeElement&&s.contains(document.activeElement)?document.activeElement.getAttribute('data-s'):null;while(s.firstChild)s.removeChild(s.firstChild);if(!task)return;
+ DRAW[task.type](s);s.setAttribute('class','t-'+task.type);if(f!==null){var g=s.querySelector('[data-s="'+f+'"]');if(g)g.focus({preventScroll:true})}}
+function reading(){var say='';if(!task)return;var k=task,t=k.tier;
+ if(k.type==='count')say=t===1?'Count the sounds you hear, not the letters you see. Two letters, such as sh, can spell one sound.':'Count sounds, not letters.';
+ else if(k.type==='blend')say=k.v<0?(t===1?'Hold each sound that can be held and run it into the next, then tap the word.':'Tap the word.'):'One word chosen.';
+ else if(k.type==='swap')say=(k.at<0?'New sound not placed yet. ':'New sound placed. ')+(k.v<0?'Then tap the new word.':'One word chosen.');
+ else say='Sorted '+k.on.filter(function(v){return v>=0}).length+' of '+k.it.length+'.'+(t>1?'':k.type==='syll'?' Look at the vowel first: what comes after it?':' Ask: did the letters, in order, give the word?');
+ $('read').textContent=say}
+/* optional voice: whole words only, never single sounds */
+var voice=window.speechSynthesis&&window.SpeechSynthesisUtterance;
+function speak(w){if(!voice||!/^[a-z]+$/.test(w))return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function hear(w){return voice?'<button type="button" class="hear" data-say="'+w+'">Hear &ldquo;'+w+'&rdquo;</button>':''}
+function controls(){var h='',t=task.type,b=function(a,l,on){return '<button type="button" data-m="'+a+'"'+(on===undefined?'':' aria-pressed="'+on+'"')+'>'+l+'</button>'};
+ if(t==='syll'||t==='guess')TG.BOARDS[t].lanes.forEach(function(n,i){h+=b('L'+i,n)});
+ else if(t==='count')task.it.forEach(function(x){h+=hear(x.w)});
+ else task.opts.forEach(function(w,i){h+=b('W'+i,esc(w),task.v===i)});
+ if(t==='blend'&&lock)h+=hear(task.word);
+ if(t==='swap'){h+=hear(task.word);if(lock)h+=hear(task.nw)}
+ $('ctl').innerHTML=h;$('ctl').className='ctl c-'+t}
+function move(m){if(lock||!task)return;var t=task.type,c=m.charAt(0),n=+m.slice(1);
+ if(t==='count'){if(c==='s')task.on[Math.floor(n/6)][n%6]^=1}
+ else if(t==='blend'){if(c==='W')task.v=n}
+ else if(t==='swap'){if(c==='W')task.v=n;else if(m==='new')task.sel=task.sel===0?-1:0;else if(c==='T'){task.at=n;task.sel=-1}}
+ else{if(c==='s')task.sel=task.sel===n?-1:n;else if(c==='L'&&task.sel>=0){task.on[task.sel]=n;task.sel=-1}else if(c==='L'){var f=task.on.indexOf(-1);if(f>=0)task.sel=f}}
+ if(t==='blend'||t==='swap')controls();draw();reading()}
+/* data-s holds the key; plain card numbers get an s in front */
+function key(k){return /^\d+$/.test(k)?'s'+k:k}
+$('ctl').onclick=function(e){var s=e.target.closest('[data-say]');if(s){speak(s.dataset.say);return}var b=e.target.closest('[data-m]');if(b){var m=b.dataset.m;move(m);var again=$('ctl').querySelector('[data-m="'+m+'"]');if(again)again.focus({preventScroll:true})}};
+$('bench').addEventListener('click',function(e){if(dragged){dragged=false;return}var g=e.target.closest('[data-s]');if(g)move(key(g.getAttribute('data-s')))});
+$('bench').addEventListener('keydown',function(e){var g=e.target.closest('[data-s]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();move(key(g.getAttribute('data-s')))}});
+/* drag and drop: alarms onto rooms, cards onto boxes, steps into place. Tapping does the same. */
+var ghost=$('ghost');
+function endDrag(){drag=null;ghost.classList.add('hide')}
+$('bench').addEventListener('pointerdown',function(e){dragged=false;if(lock||!task||e.button)return;var g=e.target.closest('[data-drag]');if(!g)return;var i=+g.getAttribute('data-drag');drag={i:i,x:e.clientX,y:e.clientY,on:false,type:task.type}});
+document.addEventListener('pointermove',function(e){if(!drag)return;if(!drag.on){if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)<8)return;drag.on=true;ghost.textContent=task.type==='swap'?'new /'+task.to+'/':task.it[drag.i][0];ghost.classList.remove('hide')}
+ ghost.style.left=Math.max(4,Math.min(e.clientX-ghost.offsetWidth/2,document.documentElement.clientWidth-ghost.offsetWidth-4))+'px';ghost.style.top=(e.clientY-ghost.offsetHeight-12)+'px';e.preventDefault()});
+document.addEventListener('pointerup',function(e){if(!drag)return;var d=drag;endDrag();if(!d.on||lock||!task||task.type!==d.type)return;dragged=true;setTimeout(function(){dragged=false},60);
+ var t=document.elementFromPoint(e.clientX,e.clientY),g=t&&t.closest('#bench [data-drop]');if(!g)return;var to=+g.getAttribute('data-drop');
+ if(task.type==='swap')task.at=to;else task.on[d.i]=to;task.sel=-1;draw();reading()});
+document.addEventListener('pointercancel',endDrag);
+/* touch-action is not honoured on shapes inside an SVG, so hold the page still while something is being dragged */
+$('bench').addEventListener('touchmove',function(e){if(drag)e.preventDefault()},{passive:false});
+
+/* ---------- turns ---------- */
+$('start').onclick=function(){fire();count=streak=hi=risk=banked=0;first=0;endDrag();$('bank').textContent=0;round=1;turnIx=0;$('streak').textContent=$('hi').textContent=$('gal').textContent=0;
+ ['lobby','over'].forEach(function(i){$(i).classList.add('hide')});$('play').classList.remove('hide');$('tbox').classList.toggle('hide',tier!==3);
+ names=[];scores=[];for(var i=0;i<players;i++){names.push('Player '+(i+1));scores.push(0)}$('board').classList.toggle('hide',!players);if(players)board($('board'));deal()};
+$('quit').onclick=function(){clearInterval(timer);lock=true;endDrag();$('play').classList.add('hide');$('lobby').classList.remove('hide');bl()};
+$('again').onclick=function(){$('over').classList.add('hide');$('lobby').classList.remove('hide')};
+function board(t){var b=Math.min.apply(null,scores);t.innerHTML=names.map(function(n,i){return '<tr'+(scores[i]===b?' class="lead"':'')+'><td>'+n+'</td><td>'+scores[i]+' miss'+(scores[i]===1?'':'es')+'</td></tr>'}).join('')}
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+/* odd turns work the board, even turns ask; in pass and play everyone gets the same kind in a round */
+var CYCLE=['count','blend','swap','syll','guess'],BTN={count:'Check the count',blend:'Check my word',swap:'Check the swap',syll:'Check the sorting',guess:'Check my answers'},first=0;
+function head(k){var t=k.type;
+ if(t==='count')return 'Count the Sounds. Say each word out loud together. Tap one box for every sound you hear.';
+ if(t==='blend')return 'Blend It. A grown-up says these sounds one at a time. Which word do they make?';
+ if(t==='swap')return 'Swap a Sound. Start with \u201c'+k.word+'.\u201d Change /'+k.from+'/ to /'+k.to+'/. Put the new sound in its place, then pick the new word.';
+ if(t==='syll')return 'Syllable Sort. Send each word or word ending to its syllable type.';
+ return 'Guess or Read? Here is a child reading. Did the letters give the word, or was it a guess?'}
+function deal(){clearInterval(timer);lock=false;++count;var n=players?round:count,lay=n%2===1;
+ $('why').classList.add('hide');$('next').classList.add('hide');$('count').textContent=count;$('turn').textContent=players?('Round '+round+' of '+ROUNDS+' \u2014 '+names[turnIx]):'';
+ $('qbox').classList.toggle('hide',lay);$('lay').classList.toggle('hide',!lay);$('set').disabled=false;
+ if(lay){cur=null;var type=CYCLE[(first+(n-1)/2)%CYCLE.length];task=TG[type](tier);dragged=false;
+  $('task').textContent=head(task);$('set').textContent=BTN[type];controls();draw();reading()}
+ else{task=null;cur=make();$('sc').textContent=cur.q;$('chips').innerHTML=cur.o.map(function(o,i){return '<button data-v="'+i+'"><b>'+'ABCD'.charAt(i)+'</b>'+esc(o)+'</button>'}).join('')}
+ if(tier===3){tleft=lay?Math.max(60,120-Math.floor(streak/3)*3):Math.max(20,45-Math.floor(streak/3));$('clock').textContent=tleft;$('clock').classList.remove('low');
+  timer=setInterval(function(){tleft--;$('clock').textContent=tleft;if(tleft<=5)$('clock').classList.add('low');if(tleft<=0){if(task)work(true);else choose(null)}},1000)}}
+function settle(ok,msg,why){var lost=ok?0:1,bd='';risk+=lost;$('gal').textContent=risk;
+ if(players){scores[turnIx]+=lost;board($('board'))}
+ if(ok){streak++;hi=Math.max(hi,streak);banked+=tier*100;$('bank').textContent=banked.toLocaleString('en-US')}else streak=0;$('streak').textContent=streak;$('hi').textContent=hi;
+ if(!players){if(tier===3&&hi>+(store(KEY)||0))store(KEY,hi);if(ok&&tier===1&&streak===5)bd='You have earned the GOOD badge: you know the basics of sounding out. Try Better.';if(ok&&tier===2&&streak===8)bd='You have earned the BETTER badge: you read the letters, not the pictures. The endless road is waiting.';if(ok&&tier===3&&streak%10===0)bd='Ten more in a row. The road goes on, and the Ouroboros keeps count.'}
+ $('why').innerHTML='<b>'+msg+'</b>'+esc(why)+(bd?'<br><b>'+bd+'</b>':'');$('why').classList.remove('hide');$('next').classList.remove('hide');$('next').focus({preventScroll:true});$('why').scrollIntoView({block:'nearest'})}
+function choose(k){if(lock||!cur)return;lock=true;clearInterval(timer);k=k===null?null:+k;var ok=k===cur.a;
+ Array.prototype.forEach.call($('chips').querySelectorAll('button'),function(b){b.disabled=true;if(+b.dataset.v===cur.a)b.classList.add('right');else if(+b.dataset.v===k)b.classList.add('wrong')});
+ settle(ok,ok?'Right. ':(k!==null?'Not that one. The right answer: '+cur.o[cur.a]+'. ':'Out of time. The right answer: '+cur.o[cur.a]+'. '),cur.w)}
+var GOODWHY={count:'Every sound counted. Sounds, not letters.',blend:'You blended the sounds into the word, left to right.',swap:'One sound changed, and so did the word.',syll:'Each one is with its syllable type. The pattern tells you how to try the vowel.',guess:'You can tell reading from guessing: did the letters, in order, give the word?'};
+function work(late){if(lock||!task)return;lock=true;clearInterval(timer);var f=TG.faults(task),ok=!f.length&&!late;
+ var why=ok?GOODWHY[task.type]:(f.slice(0,4).join(' ')+(f.length>4?' And '+(f.length-4)+' more.':'')||'The work was right, but it was not finished before the clock ran out.');if(f.length){why+=' The board now shows the answer.';TG.solve(task)}endDrag();$('set').disabled=true;controls();draw();reading();
+ Array.prototype.forEach.call($('ctl').querySelectorAll('button[data-m]'),function(b){b.disabled=true;if(task.opts&&b.dataset.m==='W'+task.a)b.classList.add('right')});
+ settle(ok,ok?'Well read. ':(late?'Out of time. ':'Not yet. '),why)}
+$('set').onclick=function(){work(false)};
+$('chips').onclick=function(e){var b=e.target.closest('[data-v]');if(b)choose(b.dataset.v)};
+$('next').onclick=function(){if(players){turnIx++;if(turnIx>=players){turnIx=0;round++}if(round>ROUNDS){var b=Math.min.apply(null,scores),w=names.filter(function(n,i){return scores[i]===b});$('overh').textContent=(w.length>1?w.join(' and ')+' tie':w[0]+' wins')+' with the fewest misses: '+b;board($('board2'));$('play').classList.add('hide');$('over').classList.remove('hide');return}}deal();$('turn').parentNode.scrollIntoView({block:'start'})};
+window.__tg={redraw:function(){draw();reading()},make:function(){return make()},cur:function(){return cur},task:function(){return task},force:function(t){task=TG[t](tier);lock=false;$('lay').classList.remove('hide');$('qbox').classList.add('hide');$('task').textContent=head(task);$('set').textContent=BTN[t];$('set').disabled=false;controls();draw();reading()},GOOD:GOOD,BETTER:BETTER,SPLIT:SPLIT};
+})();
+</script>
+
+<script src="/return-bar.js" defer></script>
+<script src="/gsu-footer.js" defer></script>
+<div id="gsu-lesson-plan-strip" style="max-width:760px;width:calc(100% - 32px);box-sizing:border-box;margin:28px auto 8px;padding:16px 18px;border:1px solid #c9a227;border-radius:10px;background:#000;color:#f2f2f2;font:16px/1.5 system-ui,sans-serif;text-align:center"><strong style="color:#e3c15a">Teaching this game?</strong> The free lesson plan for <i>The Reading Revolution</i> helps teachers, homeschool families and learners teach others. <a style="color:#e3c15a;font-weight:600" href="https://read.globalsovereignuniversity.org/the-reading-revolution-lesson-plan.pdf">Download the free lesson plan (PDF)</a> &middot; <a style="color:#e3c15a" href="https://read.globalsovereignuniversity.org/the-reading-revolution-book.html">Read Chapter 1 free</a></div>
+</body>
+</html>
