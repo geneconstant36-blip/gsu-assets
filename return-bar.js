@@ -183,7 +183,7 @@
       var d = document.createElement('div');
       d.id = 'gsu-sale-ribbon';
       d.setAttribute('role', 'note');
-      d.style.cssText = 'background:#000;border-top:2px solid #C9A84C;border-bottom:2px solid #C9A84C;color:#F5F1E8;text-align:center;font:600 16px/1.45 Arial,sans-serif;padding:10px 14px;margin:0';
+      d.style.cssText = 'background:#000;border-top:2px solid #C9A84C;border-bottom:2px solid #C9A84C;color:#F5F1E8;text-align:center;font:600 16px/1.45 Arial,sans-serif;padding:10px 14px 10px 96px;margin:0';
       d.innerHTML = '<span style="color:#FFE7A8;font-weight:800;letter-spacing:.04em">50% OFF EVERY GSU EBOOK</span> &nbsp;·&nbsp; <s style="opacity:.75">$3.99</s> <b style="color:#FFE7A8;font-size:19px">$1.99</b> &nbsp;·&nbsp; full-color PDF + EPUB &nbsp;·&nbsp; for a limited time, through January 26, 2027 &nbsp;·&nbsp; <a href="https://constantgene.gumroad.com/" style="color:#FFE7A8">Shop the GSU Bookstore</a>';
       document.body.insertBefore(d, document.body.firstChild);
     }
