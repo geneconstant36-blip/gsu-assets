@@ -158,8 +158,9 @@
    on the reading pages). The file decides which pages are reading pages and where the box is safe. TO UNDO: delete this block.
    Dec 28 2026: now loads 1.3.0 (the cards show the ebook sale price; the Book of the Month display and its sign are built in and stay
    off until the sale link is filled in). TO GO BACK: load /js/gsu-book-rail-1.2.2.js again.
-   12:45 pm: now loads 1.3.1 = the Book of the Month is ON (Blueprints paperback $14.99 through Jan 31 2027, the Chancellor's sale link). OFFER OFF ONLY: load 1.3.0. */
-(function(){try{if(window.GSU_BOOK_RAIL||window.top!==window.self||document.querySelector('script[src*="gsu-book-rail"]'))return;var s=document.createElement('script');s.src='/js/gsu-book-rail-1.3.1.js';s.defer=true;document.head.appendChild(s)}catch(e){}})();
+   12:45 pm: now loads 1.3.1 = the Book of the Month is ON (Blueprints paperback $14.99 through Jan 31 2027, the Chancellor's sale link). OFFER OFF ONLY: load 1.3.0.
+   1:40 pm: now loads 1.4.0 = on wide screens the Book of the Month is a narrow tall card at the top, in the free margin beside the lesson (the Chancellor, 1:10 pm: "The ad is buried in the middle. Please move it to the top"). TO GO BACK: 1.3.1. */
+(function(){try{if(window.GSU_BOOK_RAIL||window.top!==window.self||document.querySelector('script[src*="gsu-book-rail"]'))return;var s=document.createElement('script');s.src='/js/gsu-book-rail-1.4.0.js';s.defer=true;document.head.appendChild(s)}catch(e){}})();
 
 /* GSU MY WEEK loader (added Dec 23 2026, return-bar 3.5.0): the weekly streak. Five minutes of learning lights the day's lamp. TO UNDO: delete this block and the My Week line in LINKS. */
 (function(){try{if(window.GSU_WEEK||window.top!==window.self||document.querySelector('script[src*="gsu-week-"]'))return;var s=document.createElement('script');s.src='/js/gsu-week-1.0.0.js';s.defer=true;document.head.appendChild(s)}catch(e){}})();
