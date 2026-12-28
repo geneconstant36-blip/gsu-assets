@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shelf to Hand: A Free Vocabulary Game for Adult Learners | Global Sovereign University</title>
+<meta name="description" content="Shelf to Hand is a free vocabulary game for adults and teachers: sort words into three tiers, build words from roots, prefixes and suffixes, and choose the word that fits the sentence.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/shelf-to-hand.html">
+<link rel="icon" href="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/695f9e8f44a945b33f5bfa10_gsu%20logo%20square%2032x32.png">
+<style>
+html,body{margin:0;background:#000}
+.gtop{background:#000;border-bottom:1px solid rgba(201,168,76,.3);padding:12px 22px;font:600 14px Arial,sans-serif}
+.gtop a{color:#C9A84C;text-decoration:none}
+#wp{background:#000;color:#F5F1E8;font-family:Georgia,'Times New Roman',serif;padding:48px 0 90px}
+#wp *{box-sizing:border-box}
+#wp .wr{max-width:880px;margin:0 auto;padding:0 22px}
+#wp .kick{color:#C9A84C;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px}
+#wp h1{font-size:42px;font-weight:400;margin:0;line-height:1.08}
+#wp .lede{color:rgba(245,241,232,.75);font-size:17.5px;line-height:1.62;margin:16px 0 0}
+#wp .bookline{font-family:Arial,sans-serif;font-size:14.5px;line-height:1.6;color:rgba(245,241,232,.8);margin:14px 0 0}
+#wp h2{font-size:26px;font-weight:400;margin:34px 0 10px;color:#F5F1E8}
+#wp h2 small{display:block;color:#C9A84C;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+#wp .tiers{display:grid;gap:10px;margin-top:14px}
+#wp .tier{border:1px solid rgba(201,168,76,.3);padding:14px 16px;font-size:15.5px;line-height:1.55;cursor:pointer}
+#wp .tier b{color:#C9A84C;display:block;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+#wp .tier.on{border-color:#C9A84C;background:rgba(201,168,76,.08)}
+#wp .ouro{display:inline-flex;align-items:center;gap:10px}
+#wp .ouro img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+#wp .sub{color:rgba(245,241,232,.6);font-size:13.5px;font-family:Arial,sans-serif}
+#wp .geno{display:flex;gap:14px;align-items:center;margin-top:22px;border:1px solid rgba(201,168,76,.3);padding:12px 14px;font-size:15.5px;line-height:1.55}
+#wp .geno img{width:56px;height:56px;border-radius:50%;flex:0 0 56px}
+#wp .geno b{color:#C9A84C;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:2px}
+#wp .go{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:13px 22px;border:1px solid #C9A84C;background:#C9A84C;color:#000;cursor:pointer}
+#wp .ghost{background:none;color:#C9A84C}
+#wp .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+#wp .hide{display:none}
+#wp .card{border:1px solid rgba(201,168,76,.4);background:rgba(201,168,76,.05);padding:22px 20px;margin-top:16px}
+#wp .card .sc{font-size:18.5px;line-height:1.6;margin:0 0 16px}
+#wp .why{margin-top:12px;font-size:15.5px;line-height:1.6;color:rgba(245,241,232,.85);border-left:3px solid #C9A84C;padding:8px 14px;background:rgba(201,168,76,.06)}
+#wp .why b{color:#C9A84C}
+#wp .hud{display:flex;gap:18px;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:13px;color:rgba(245,241,232,.7);margin-top:14px}
+#wp .hud b{color:#C9A84C;font-size:17px}
+#wp .turn{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#C9A84C;margin-top:10px}
+#wp .board{width:100%;border-collapse:collapse;margin-top:14px;font-family:Arial,sans-serif;font-size:15px}
+#wp .board td{border-top:1px solid rgba(245,241,232,.15);padding:8px 6px}
+#wp .board td:last-child{text-align:right;color:#C9A84C;font-weight:700}
+#wp .board tr.lead td{color:#C9A84C}
+#wp .pcount button{font-family:Arial,sans-serif;font-size:14px;padding:9px 16px;margin-right:8px;border:1px solid rgba(201,168,76,.4);background:none;color:#F5F1E8;cursor:pointer}
+#wp .pcount button.on{border-color:#C9A84C;background:rgba(201,168,76,.12);color:#C9A84C}
+#wp .timer b.low{color:#e05545}
+#wp .fine{font-size:12.5px;color:rgba(245,241,232,.5);font-family:Arial,sans-serif;line-height:1.6;margin-top:40px}
+#wp a{color:#C9A84C}
+@media(max-width:700px){#wp h1{font-size:32px}}
+#wp .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#wp .chips button{font:15px Arial,sans-serif;padding:11px 13px;min-height:44px;border:1px solid rgba(201,168,76,.5);background:none;color:#F5F1E8;cursor:pointer;text-align:left}
+#wp .chips button b{color:#C9A84C;margin-right:7px}#wp .chips button:hover,#wp .chips button:focus-visible{border-color:#C9A84C;background:rgba(201,168,76,.12)}#wp .chips .right{border-color:#2f8f4e;background:rgba(47,143,78,.25)}#wp .chips .wrong{border-color:#a33;background:rgba(170,51,51,.2)}
+#wp .safe{font-family:Arial,sans-serif;font-size:14px;line-height:1.6;border:1px solid #C8102E;padding:12px 14px;margin-top:22px}
+#wp .ctl button[aria-pressed=true]{border:2px solid #fff;background:#1f4f86}#wp .ctl button.right{border:2px solid #C9A84C;background:#1f6b3c;opacity:1}#wp .ctl button.right:disabled{opacity:1}#wp .ctl .hear{grid-column:1/-1;border-style:dashed}#wp .pcount button{margin-bottom:8px}#wp #sc{white-space:pre-line}#wp .chips button{overflow-wrap:anywhere}
+#wp .benchbox{margin-top:12px;border:1px solid rgba(201,168,76,.4);background:#000;padding:6px}
+#wp #bench{display:block;width:100%;height:auto;max-width:520px;margin:0 auto;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#wp .ctl{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}#wp .ctl:empty{display:none}
+#wp .ctl button{font:14px Arial,sans-serif;min-height:44px;padding:8px;border:1px solid rgba(201,168,76,.5);background:none;color:#F5F1E8;cursor:pointer;touch-action:manipulation}
+#wp .ctl button:hover,#wp .ctl button:focus-visible{border-color:#C9A84C;background:rgba(201,168,76,.12)}#wp .ctl button:disabled{opacity:.4}
+#wp #bench [role=button]:focus-visible rect{stroke:#fff;stroke-width:3}
+#wp #read{min-height:20px;margin:8px 0 0}
+#wp .links{display:flex;flex-wrap:wrap;gap:8px}#wp .links .plan{margin-top:14px}
+#wp .plan{display:inline-block;margin-top:14px;border:2px solid #C9A84C;padding:12px 16px;font:700 14px Arial,sans-serif;text-decoration:none;min-height:44px}
+@media(max-width:400px){#wp .wr{padding:0 12px}#wp .card{padding:16px 12px}}
+#wp #own{margin-top:12px;font:14px/1.5 Arial,sans-serif;color:#F5F1E8}#wp #own input{display:block;width:100%;margin-top:6px;min-height:44px;padding:8px 10px;font:16px Arial,sans-serif;background:#000;color:#F5F1E8;border:1px solid rgba(201,168,76,.6)}#wp #ownmsg{color:#C9A84C;margin:6px 0 0}#wp .ctl.c-sort button{overflow-wrap:anywhere}#wp #set:disabled{display:none}#wp #read:empty{display:none}
+</style>
+</head>
+<body>
+<!-- GSU THE WORDS YOU KNOW: VOCABULARY - SHELF TO HAND v1.0.0 - Dec 27 2026
+     The book's game (The Reading Helix, Book 5). Treat the address as permanent: never rename or remove this file.
+     Boards (shelve words by tier, find a root's family, build a word from parts) alternate with questions
+     (the word in context, the word that fits a sentence, roots, prefixes and suffixes, terms and quiz of the 12 chapters).
+     Voice (optional) says whole words only. Endless Best tier (Trifurcation Road), Ouroboros beside it.
+     Fires gsu:tool-used 'shelf-to-hand' on first real use. Best streak saved on this device under 'gsu-shelftohand-best'. -->
+<div class="gtop"><a href="https://www.globalsovereignuniversity.org/">&larr; Global Sovereign University</a></div>
+<section id="wp"><div class="wr">
+<p class="kick">A free game from The Words You Know</p>
+<h1>Shelf to Hand</h1>
+<p class="lede">Some words sit on a shelf: you know them when you see them. Others are in your hand: you can use them. Sort words into three tiers, build them from roots, prefixes and suffixes, ask what a word is doing in a sentence, and pick the one you would write. Play on your own, with a tutor or with a group. The questions keep coming.</p>
+<p class="bookline">From <a href="https://read.globalsovereignuniversity.org/the-words-you-know-book.html"><i>The Words You Know: Vocabulary</i></a>, by Dr. Gene A. Constant, The Reading Helix, Book 5.</p>
+<div class="links"><a class="plan" href="https://read.globalsovereignuniversity.org/the-words-you-know-lesson-plan.pdf">Free lesson plan for teachers and learners</a><a class="plan" href="https://read.globalsovereignuniversity.org/the-words-you-know-book.html">The book: The Words You Know</a></div>
+<p id="gsu-pio"><a href="https://read.globalsovereignuniversity.org/pass-it-on.html">Read it. Teach it. Pass it on.</a></p>
+<div id="lobby">
+<h2><small>The Trifurcation Road</small>Pick your level</h2>
+<div class="tiers">
+ <div class="tier on" data-t="1" tabindex="0" role="button"><b>Good</b><span>Fewer words at a time, with helpful hints. No clock. Get 5 right in a row to earn the Good badge.</span></div>
+ <div class="tier" data-t="2" tabindex="0" role="button"><b>Better</b><span>More words and fewer hints. No clock. Get 8 in a row to earn the Better badge.</span></div>
+ <div class="tier" data-t="3" tabindex="0" role="button"><b>Best &mdash; the endless road</b><span>The fullest boards, no hints and a clock that tightens as you improve. It does not stop. <span class="ouro"><img src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/6ab43c6865f7a71bbb4c3c7e_gsu-infinity-snake-jeweled.webp" alt="The GSU Ouroboros, the jeweled snake of endless learning"><span class="sub" id="bestline"></span></span></span></div>
+</div>
+<h2><small>Or play together</small>Pass and play, 2 to 4 players</h2>
+<p class="sub">Five rounds at one shared screen, taking turns. A round of boards, then a round of questions. The fewest misses wins. If someone is just starting out, play Solo on Good and take it as a team, with no clock and no score to beat.</p>
+<div class="pcount" id="pcount" style="margin-top:12px"><button data-p="0" class="on">Solo</button><button data-p="2">2 players</button><button data-p="3">3 players</button><button data-p="4">4 players</button></div>
+<div class="row"><button class="go" id="start">Start</button></div>
+<div class="geno"><img src="https://cdn.prod.website-files.com/690a4028667a2e2c27b665d0/69768f7aaae58ca85c3ce25e_Geno%20head-round.png" alt="GENO, the GSU tutor"><div><b>GENO&rsquo;s tip</b>Ask of any new word: what is it doing here? Then use it once in a sentence of your own. A miss is no failure. It only shows what to practice next.</div></div>
+</div>
+<div id="play" class="hide">
+ <div class="turn" id="turn"></div>
+ <div id="lay">
+  <div class="card"><p class="sc" id="task" aria-live="polite" style="margin:0"></p></div>
+  <div class="benchbox" id="bb"><svg id="bench" viewBox="0 0 300 140" role="group" aria-label="The game board for this task" tabindex="-1"></svg></div>
+  <p class="sub" id="read" aria-live="polite"></p>
+  <div class="ctl" id="ctl"></div>
+  <div class="row"><button class="go" id="set">Check</button></div>
+ </div>
+ <div id="qbox" class="hide">
+  <div class="card"><p class="sc" id="sc" aria-live="polite"></p><p class="sub" id="qsub" style="margin:0"></p></div>
+  <div class="chips" id="chips"></div>
+ </div>
+ <div class="why hide" id="why" aria-live="polite"></div>
+ <div id="own" class="hide"><label for="ownin" id="ownlab"></label><input id="ownin" type="text" maxlength="160" autocomplete="off"><p id="ownmsg" aria-live="polite"></p></div>
+ <div class="row"><button class="go hide" id="next">Next turn</button><button class="go ghost" id="quit">Back to the levels</button></div>
+ <div class="hud"><span>Turn <b id="count">0</b></span><span>Streak <b id="streak">0</b></span><span>Best streak <b id="hi">0</b></span><span>Misses <b id="gal">0</b></span><span>Points <b id="bank">0</b></span><span class="timer hide" id="tbox">Clock <b id="clock"></b></span></div>
+ <table class="board hide" id="board"></table>
+</div>
+<div id="over" class="hide"><h2><small>Game over</small><span id="overh"></span></h2><table class="board" id="board2"></table><div class="row"><button class="go" id="again">Play again</button></div><div class="links"><a class="plan" href="https://read.globalsovereignuniversity.org/the-words-you-know-lesson-plan.pdf">Free lesson plan for teachers and learners</a><a class="plan" href="https://read.globalsovereignuniversity.org/the-words-you-know-book.html">The book: The Words You Know</a></div><p><a href="https://read.globalsovereignuniversity.org/pass-it-on.html">Read it. Teach it. Pass it on.</a></p></div>
+<div class="safe"><b>For learners and teachers:</b> this is a practice game, not a vocabulary test or a diagnosis. Not knowing a word is never a character flaw. If it stays hard, have hearing and vision checked and ask a qualified professional for a reading evaluation.</div>
+<p class="fine">A companion to <i>The Words You Know: Vocabulary</i> by Dr. Gene A. Constant. Tier labels follow the three-tier idea of Beck, McKeown and Kucan; some words could fairly be argued either way, and many words have more meanings than the one asked here. The voice button uses your own device&rsquo;s voice, if it has one, and the game works fully without sound. The game is free, needs no login, and keeps only your best streak on this device.<br><a href="https://read.globalsovereignuniversity.org/my-week.html">My Week, your daily learning streak</a> &middot; <a href="https://www.globalsovereignuniversity.org/bookstore">The GSU Bookstore</a></p>
+</div></section>
+<script id="tg-pools">
+/* SHELF TO HAND word data and question pools. Every list is hand-checked; test.js re-checks it.
+   A question: {q, o:[right, wrong, wrong, wrong], a:0, w:why, k:kind}. A board: {type, ...}. */
+(function(root){
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=ri(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i})}
+/* draw without repeats: a list is shuffled and used up before any item comes back */
+var BAGS={};
+function draw(key,list){var b=BAGS[key];if(!b||!b.left.length){var left=shuffle(list);if(b&&left.length>1&&left[left.length-1]===b.last){left.unshift(left.pop())}b=BAGS[key]={left:left}}b.last=b.left.pop();return b.last}
+var TERMS=[["Receptive vocabulary", "The words you understand when you read or hear them.", 1],
+ ["Expressive vocabulary", "The words you use when you speak or write.", 1],
+ ["depth of knowledge", "How well you know a word: its meanings, partners, tone and limits.", 1],
+ ["collocations", "Words that often travel together, such as “sustain attention.”", 1],
+ ["Tier 1 words", "Everyday words usually learned through ordinary conversation.", 2],
+ ["Tier 2 words", "Useful words that appear across many subjects, especially in writing.", 2],
+ ["Tier 3 words", "Specialized words tied to a particular field or subject.", 2],
+ ["morphology", "The study of meaningful word parts, such as prefixes, roots and suffixes.", 2],
+ ["word family", "Related forms of a word, such as analyze, analysis and analytical.", 2],
+ ["vocabulary gap", "Differences among readers in how many words they know and how well.", 3],
+ ["breadth", "How many words a person knows at least a little.", 3],
+ ["Matthew effect", "A pattern where early advantages in reading grow, and early difficulties compound.", 3],
+ ["robust instruction", "Teaching with friendly explanations, many examples, discussion and repeated reuse.", 3],
+ ["context-rich repetition", "Meeting a word again in sentences that each reveal something about it.", 4],
+ ["spacing", "Spreading encounters over days and weeks instead of one sitting.", 4],
+ ["Massed exposure", "Meeting a word many times all at once.", 4],
+ ["retrieval", "Pulling a word or meaning from memory yourself.", 4],
+ ["root", "The core part of a word that carries its central meaning.", 5],
+ ["prefixes", "Word parts added to the front that change meaning.", 5],
+ ["suffixes", "Word parts added to the end, often changing a word's job in a sentence.", 5],
+ ["nominalization", "An action or quality turned into a noun, such as \"compliance.\"", 5],
+ ["Word consciousness", "The habit of noticing words and the work they do.", 6],
+ ["register", "The style of language a setting expects.", 6],
+ ["hinge word", "A word that shows how two ideas connect.", 6],
+ ["false familiarity", "Feeling that you know a word when it means something different here.", 6],
+ ["Background knowledge", "What you already know about a topic and how its ideas relate.", 7],
+ ["mental model", "The picture your mind builds of what a text describes.", 7],
+ ["comprehension", "Understanding built from word meanings, knowledge and inference.", 7],
+ ["inference", "Using what you know to fill in what the text leaves unsaid.", 7],
+ ["Word of the day", "A routine that features a new word each day, often without bringing it back.", 8],
+ ["gatekeeper", "Something that controls who gets access; here, the language a system expects you to know.", 9],
+ ["receptive-expressive gap", "The difference between the words you understand and the words you can comfortably use.", 9],
+ ["use note", "A short, plain note on what a word means or does where you met it.", 10],
+ ["read-alouds", "Times when an adult reads a text aloud to children and talks briefly about it.", 11],
+ ["non-examples", "Cases that do not fit a word, used to show where its meaning stops.", 11],
+ ["sentence structure", "The way words and clauses are arranged to show how ideas relate.", 12],
+ ["concession", "A part that admits a point before the writer states what matters more.", 12],
+ ["condition", "Something that must happen, or be true, for a result to follow.", 12],
+ ["Hedging", "Careful wording, such as may or suggests, that limits how strong a claim is.", 12]];
+var QUIZ=[["Which sign of progress usually appears first as vocabulary grows?", ["Using formal words in casual talk", "Understanding more of what you read", "Reciting dictionary definitions", "Writing longer sentences"], 1, 1],
+ ["Which word is the clearest example of a Tier 2 word?", ["chair", "photosynthesis", "consequently", "mitosis"], 2, 2],
+ ["What best describes the famous “30 million word gap” figure?", ["A settled fact confirmed by every study", "A contested estimate that began with a study of 42 families", "A count of words in the English language", "A finding from a test of adult readers"], 1, 3],
+ ["Which plan is most likely to help a word last?", ["Copy its definition ten times in one night", "Look it up once and move on", "Meet it in varied sentences across several weeks", "Memorize a list of synonyms"], 2, 4],
+ ["In which word does in- NOT mean \"not\"?", ["Inconclusive", "Inflammable", "Incomplete", "Inconsistent"], 1, 5],
+ ["Under the return policy, what do you do the third time you meet a word?", ["Skip it again", "Stop and claim it", "Memorize the whole dictionary entry for every nearby word", "Replace it with a shorter word"], 1, 6],
+ ["You can paraphrase a sentence but still cannot see its point. What is the likely problem?", ["Decoding", "Background knowledge", "Eyesight only", "Reading too slowly"], 1, 7],
+ ["Which plan best builds lasting word knowledge?", ["Copy one new definition each day", "Teach a few useful words and bring them back in context", "Post a word on the wall and leave it", "Memorize rare words from a long list"], 1, 8],
+ ["What is the fairest response when an important notice uses \"contingent upon\"?", ["Assume adults should already know it", "Say \"only if\" or explain the term", "Ask readers to memorize a dictionary entry", "Make the sentence more formal"], 1, 9],
+ ["On Day 4 of the weekly cycle, what does the learner do?", ["Chooses five brand-new words", "Copies dictionary definitions", "Recalls each meaning from memory and writes a true sentence", "Takes a timed public quiz"], 2, 10],
+ ["Why keep reading aloud after a child can read alone?", ["It replaces all independent reading", "It offers language above the child's own reading level", "It removes the need to explain words", "It guarantees higher test scores"], 1, 11],
+ ["In \"Although the job was hard, it helped the town,\" what is the main claim?", ["The job was hard", "It helped the town", "The town is large", "Hard jobs never help"], 1, 12]];
+
+/* ---------- THREE TIERS (Beck, McKeown and Kucan). Clear cases only. ---------- */
+var TIERS=[
+('chair happy dog water house run eat sleep table door walk big small car shoe bread milk hand tree book sad cold hot jump bed cup baby mother rain ball cat window spoon apple sit laugh cry drink kitchen sock nose foot bird fish chicken night morning shirt hat truck street wash slow little girl boy egg soup grass pencil bath').split(' '),
+('analyze consequence interpret significant evaluate compare contrast evidence conclude require maintain reluctant consensus fundamental consequently estimate summarize justify adequate sufficient contribute establish identify indicate demonstrate perspective assume influence essential consistent emphasize distinguish illustrate anticipate modify obtain respond priority efficient relevant accurate complex assess revise observe persuade dilemma capable determine clarify recommend inevitable ambiguous coherent comprehensive preliminary subsequent').split(' '),
+('photosynthesis mitochondria amortization isotope hypotenuse denominator chromosome osmosis meiosis mitosis ribosome chlorophyll igneous sedimentary isthmus tectonic hemoglobin arrhythmia tachycardia onomatopoeia isosceles coefficient polynomial integer impedance capacitor rheostat soffit joist mortise tenon phoneme morpheme digraph filibuster gerrymandering affidavit subpoena annuity escrow enzyme neutron estuary stalactite stalagmite aorta femur clavicle alveoli angioplasty biopsy epiglottis trapezoid peninsula').split(' ')];
+var TIERNAME=['Tier 1: everyday words','Tier 2: academic words used across subjects','Tier 3: technical words of one field'];
+var TIERWHY=['most people pick it up through daily talk','it turns up in many subjects and in formal reading, so it repays study','it lives mostly inside one subject, and is learned when that subject calls for it'];
+
+/* ---------- ROOTS: spelling(s) | meaning | meaning group | language | family words ---------- */
+var ROOTS=[
+'port|carry|carry|Latin|portable transport import export porter portfolio',
+'dict|say or tell|say|Latin|predict dictate dictionary verdict contradict dictation',
+'spect|look|see|Latin|inspect spectator spectacle respect prospect retrospect',
+'struct|build|build|Latin|structure construct instruct destruction infrastructure reconstruct',
+'graph|write or draw|write|Greek|autograph paragraph biography graphic photograph telegraph',
+'tele|far off|far|Greek|telephone telescope television telegraph telecommute',
+'bio|life|life|Greek|biology biography biosphere antibiotic biodiversity',
+'chron|time|time|Greek|chronic chronological chronicle synchronize chronometer',
+'aud|hear|hear|Latin|audio audience audible auditorium inaudible',
+'vis|see|see|Latin|visible vision visual invisible supervise television',
+'scrib,script|write|write|Latin|scribble describe inscribe script manuscript transcript prescription',
+'rupt|break|break|Latin|erupt interrupt rupture disrupt abrupt bankrupt',
+'ject|throw|throw|Latin|eject inject reject project projector',
+'tract|pull or drag|pull|Latin|tractor extract attract retract distract traction subtract',
+'mit,miss|send|send|Latin|transmit emit mission missile dismiss remit',
+'vert,vers|turn|turn|Latin|reverse invert convert revert divert reversible',
+'meter,metr|measure|measure|Greek|thermometer perimeter metric barometer diameter speedometer',
+'phon|sound or voice|sound|Greek|telephone phonics microphone symphony phoneme megaphone',
+'photo|light|light|Greek|photograph photosynthesis photon photocopy',
+'micro|small|small|Greek|microscope microphone microchip microwave microfilm',
+'geo|earth|earth|Greek|geography geology geometry geothermal',
+'therm|heat|heat|Greek|thermometer thermal thermostat geothermal',
+'aqua,aque|water|water|Latin|aquarium aquatic aqueduct aquamarine',
+'hydr|water|water|Greek|hydrant hydrate dehydrate hydraulic hydrogen',
+'manu|hand|hand|Latin|manual manuscript manufacture',
+'ped|foot|foot|Latin|pedal pedestrian pedestal centipede biped quadruped',
+'cred|believe or trust|believe|Latin|credible incredible credit credibility credentials',
+'cent|hundred|hundred|Latin|century percent centimeter centennial centipede',
+'uni|one|one|Latin|uniform unicycle unicorn unison unify',
+'bene|good or well|good|Latin|benefit benefactor benevolent beneficial',
+'mort|death|death|Latin|mortal immortal mortuary mortician',
+'auto|self|self|Greek|autograph automatic autobiography automobile autonomy',
+'cycl|circle or wheel|circle|Greek|bicycle cycle cyclone recycle tricycle',
+'form|shape|shape|Latin|uniform transform deform formation reform',
+'flex,flect|bend|bend|Latin|flexible reflect deflect inflexible reflex',
+'frag,fract|break|break|Latin|fraction fracture fragment fragile',
+'sol|sun|sun|Latin|solar solstice parasol solarium'
+].map(function(s){var a=s.split('|');return{r:a[0].split(','),m:a[1],g:a[2],lang:a[3],fam:a[4].split(' ')}});
+function has(w,r){return r.r.some(function(x){return w.indexOf(x)>=0})}
+var ALLFAM=uniq([].concat.apply([],ROOTS.map(function(r){return r.fam})));
+/* words that are never in the family: none of the root's spellings, and no listed root of the same meaning */
+function outsiders(r){var kin=[].concat.apply([],ROOTS.filter(function(x){return x.g===r.g}).map(function(x){return x.fam}));return ALLFAM.filter(function(w){return !has(w,r)&&kin.indexOf(w)<0})}
+function rname(r){return r.r.map(function(x){return '\u201c'+x+'\u201d'}).join(' or ')}
+
+/* ---------- PREFIXES AND SUFFIXES: part, what it adds, examples, group. Parts in one group never appear as each other's wrong answer. ---------- */
+var AFFIXES=[
+ ['the prefix re-','again, or back','redo, return','again'],['the prefix un-','not, or the reverse of','unkind, unlock','not'],['the prefix pre-','before','preview, preheat','before'],['the prefix mis-','wrongly or badly','misread, misplace','wrong'],
+ ['the prefix non-','not','nonstop, nonfiction','not'],['the prefix sub-','under or below','subway, subsoil','under'],['the prefix inter-','between or among','international, interstate','between'],['the prefix trans-','across','transport, transatlantic','across'],
+ ['the prefix over-','too much','overcook, overload','much'],['the prefix mid-','in the middle of','midnight, midday','middle'],['the prefix anti-','against','antifreeze, antiwar','against'],['the prefix semi-','half or partly','semicircle, semisweet','half'],
+ ['the prefix bi-','two','bicycle, biped','two'],['the prefix tri-','three','triangle, tricycle','three'],['the prefix multi-','many','multicolored, multilingual','many'],['the prefix post-','after','postwar, postpone','after'],
+ ['the prefix fore-','in front or ahead of time','forecast, foresee','before'],['the prefix super-','above or beyond','superhuman, supersonic','much'],
+ ['the suffix -able','can be done','washable, readable','able'],['the suffix -tion','the act or state of (it makes a noun)','action, prevention','act'],['the suffix -ist','a person who does or practices it','artist, violinist','person'],['the suffix -er','one who does it','teacher, painter','person'],
+ ['the suffix -ful','full of','careful, hopeful','full'],['the suffix -less','without','hopeless, painless','without'],['the suffix -ly','in that way','slowly, softly','way'],['the suffix -ness','the state of being','kindness, darkness','act'],
+ ['the suffix -ment','the act or result of (it makes a noun)','payment, movement','act'],['the suffix -est','the most','tallest, kindest','most'],['the suffix -ish','somewhat like','childish, greenish','like'],['the suffix -ize','to make or become','modernize, finalize','make'],
+ ['the suffix -ward','in the direction of','homeward, backward','toward'],['the suffix -logy','the study of','biology, geology','study']];
+
+/* ---------- BUILD IT: prefix | base word | suffix | meaning ---------- */
+var BUILDS=[
+'re|read||to read again','re|write||to write again','re|build||to build again','re|fill||to fill again','re|paint||to paint again','re|start||to start again','re|open||to open again','re|count||to count again','re|heat||to heat again',
+'pre|heat||to heat ahead of time','pre|view||a look at something before others see it','pre|pay||to pay ahead of time','pre|cook||to cook ahead of time','pre|test||a test given before the lesson','pre|wash||a wash that comes before the main wash',
+'un|lock||to do the reverse of lock','un|pack||to do the reverse of pack','un|fold||to do the reverse of fold','un|wrap||to take the wrapping off','un|fair||not fair','un|safe||not safe','un|kind||not kind','un|happy||not happy',
+'mis|spell||to spell wrongly','mis|read||to read wrongly','mis|count||to count wrongly','mis|place||to put in the wrong place','mis|judge||to judge wrongly','mis|lead||to lead someone to a wrong idea','mis|print||a mistake made in printing',
+'dis|agree||to not agree','dis|like||to not like','dis|trust||to not trust','dis|obey||to not obey','dis|honest||not honest','dis|appear||to pass out of sight',
+'over|cook||to cook too much','over|load||to load too much','over|heat||to get too hot','over|pay||to pay too much','over|sleep||to sleep too long',
+'un|read|able|not able to be read','un|break|able|not able to be broken','un|accept|able|not able to be accepted','re|fill|able|able to be filled again','re|new|able|able to be renewed','|wash|able|able to be washed','|enjoy|able|able to be enjoyed','|teach|able|able to be taught',
+'|care|ful|full of care','|care|less|without care','|hope|ful|full of hope','|hope|less|without hope','|help|ful|full of help','|help|less|without help','|pain|less|without pain','|harm|less|without harm','|use|ful|full of use','|use|less|without use',
+'|kind|ness|the state of being kind','|dark|ness|the state of being dark','|weak|ness|the state of being weak','|soft|ly|in a soft way','|quick|ly|in a quick way','|slow|ly|in a slow way',
+'un|fair|ly|in a way that is not fair','un|kind|ness|the state of not being kind','|care|lessly|in a way that shows no care','|hope|fully|in a way that is full of hope',
+'|pay|ment|the act of paying, or the money paid','|move|ment|the act of moving','|agree|ment|the state of agreeing','|treat|ment|the act or way of treating','dis|agree|ment|the state of not agreeing',
+'|art|ist|a person who makes art','|tour|ist|a person on a tour','|violin|ist|a person who plays the violin','|novel|ist|a person who writes novels','|farm|er|one who farms','|paint|er|one who paints'
+].map(function(s){var a=s.split('|');return{p:a[0],b:a[1],s:a[2],m:a[3],w:a[0]+a[1]+a[2]}});
+/* wrong tiles: never two from one group, so only one word can fit the meaning */
+var PRE={re:'again',pre:'before',un:'not',dis:'not',mis:'wrong',over:'much'};
+var SUF={able:'able',ful:'full',less:'without',ness:'state',ment:'state',ly:'way',ist:'person',er:'person',lessly:'without',fully:'full'};
+function tiles(right,map){var used=right?[map[right]]:[],out=right?[right]:[];shuffle(Object.keys(map)).forEach(function(k){if(out.length<3&&used.indexOf(map[k])<0&&k!=='lessly'&&k!=='fully'){out.push(k);used.push(map[k])}});return shuffle(out)}
+
+/* ---------- WHAT IS THIS WORD DOING HERE? [sentence, word, meaning here, three meanings that do not fit this sentence] ---------- */
+var CONTEXT=[
+["The mayor will address the crowd at noon.", "address", "speak to", "write the mailing details on", "find where someone lives", "ignore on purpose"],
+["The new report will address the problem of late buses.", "address", "deal with", "speak loudly to", "mail a letter to", "cause or create"],
+["Volunteers will conduct a survey of the neighbors.", "conduct", "carry out", "behave politely", "lead an orchestra", "carry electricity"],
+["Copper wire will conduct electricity.", "conduct", "let pass through it", "organize and run", "behave in a certain way", "block completely"],
+["The board voted to table the motion until May.", "table", "put off", "place on a desk", "list in rows and columns", "pass into law"],
+["Parking was the main issue at the meeting.", "issue", "topic of concern", "one printing of a magazine", "act of handing out", "final answer"],
+["The clerk will issue a new library card.", "issue", "give out officially", "argue about", "take back", "print a magazine of"],
+["Students may apply for the scholarship in March.", "apply", "make a formal request", "spread onto a surface", "press down hard", "be true or relevant"],
+["These safety rules apply to all visitors.", "apply", "are in force for", "ask for a job", "are spread onto", "are written by"],
+["Her argument was sound and easy to follow.", "sound", "sensible and solid", "a noise you can hear", "deep and quiet", "loud"],
+["Please send me a rough draft by Friday.", "draft", "early version", "current of cold air", "call into the army", "final printed copy"],
+["There was a cold draft under the door.", "draft", "flow of air", "first version of writing", "order to pay money", "layer of ice"],
+["The volume of calls doubled during the storm.", "volume", "amount", "one book in a set", "loudness of a speaker", "quality"],
+["The hospital does not charge for parking.", "charge", "ask a price", "rush forward", "fill with electricity", "accuse of a crime"],
+["The police may charge him with theft.", "charge", "formally accuse", "ask a price from", "run at", "fill with power"],
+["The nurse will be in charge of the night shift.", "charge", "responsibility", "a fee", "an accusation", "a rush forward"],
+["I could not figure out the bill.", "figure", "work out", "draw a diagram of", "appear as a person in", "guess wildly at"],
+["Sales figures rose in the spring.", "figures", "numbers", "shapes of bodies", "famous people", "drawings in a book"],
+["The loan has a term of five years.", "term", "length of time", "a word or phrase", "part of a school year", "a condition you dislike"],
+["The farm should yield more corn this year.", "yield", "produce", "give way to traffic", "surrender", "cost"],
+["Drivers must yield to people in the crosswalk.", "yield", "give way", "produce a crop", "speed past", "sound a horn at"],
+["Each patient is subject to a short screening.", "subject", "required to undergo", "a school course", "the topic of a talk", "excused from"],
+["The reporter will press the governor for details.", "press", "push someone to answer", "iron flat", "print on a machine", "squeeze the juice from"],
+["You must file your tax return by April.", "file", "officially submit", "smooth with a rough tool", "put away in a drawer only", "walk in a line"],
+["Nurses will watch the patient's condition.", "condition", "state of health", "a rule in a contract", "a requirement before something happens", "a way of training"],
+["The architect will present the plan on Tuesday.", "present", "show and explain", "a gift", "the time now", "be in the room"],
+["All members were present for the vote.", "present", "there in the room", "showing something", "a gift", "absent"],
+["The museum will feature local artists this month.", "feature", "give special attention to", "a part of the face", "a full-length movie", "refuse to show"],
+["The current policy ends in June.", "current", "in effect now", "a flow of water", "a flow of electricity", "outdated"],
+["The swimmers struggled against a strong current.", "current", "flow of water", "present time", "electric charge", "wave of heat"],
+["The bank pays a little interest on savings.", "interest", "money earned on money", "curiosity", "a hobby", "a share in owning a business"],
+["The club will observe a moment of silence.", "observe", "honor or keep", "watch closely", "remark or comment", "break"],
+["Scientists observe the birds from a hidden spot.", "observe", "watch carefully", "celebrate a holiday", "obey a law", "comment aloud on"],
+["He will maintain the furnace each fall.", "maintain", "keep in working order", "insist that something is true", "support a family with money", "replace entirely"],
+["The witnesses maintain that the light was red.", "maintain", "insist", "repair", "keep clean", "deny"],
+["The ads claim the soap removes every stain.", "claim", "state as true", "ask for money owed", "take ownership of", "prove"],
+["The old bridge cannot bear that much weight.", "bear", "hold up", "a large animal", "stand to hear", "give birth to"],
+["The store took a firm stand on returns.", "firm", "not likely to change", "a business company", "hard to the touch", "soft"],
+["The difference was too minute to notice.", "minute", "extremely small", "sixty seconds", "a written record of a meeting", "very large"],
+["The doctor's face was grave as she read the results.", "grave", "very serious", "a burial place", "cheerful", "bored"],
+["She found a novel way to fix the leak.", "novel", "new and unusual", "a long story in a book", "old-fashioned", "expensive"],
+["Several neighbors object to the new tower.", "object", "oppose", "a thing you can touch", "a goal or purpose", "agree"],
+["The object of the game is to clear the board.", "object", "goal", "a thing you can touch", "a complaint", "a rule"],
+["Do not exhaust your savings on repairs.", "exhaust", "use up", "fumes from an engine", "make sleepy", "add to"],
+["The task requires a high degree of care.", "degree", "amount or level", "a college diploma", "a unit of temperature", "a unit of angles"],
+["Her account of the accident matched the photos.", "account", "description of what happened", "money held at a bank", "a customer of a business", "a bill"],
+["Each plant on the porch needs water.", "plant", "a living thing that grows", "a factory", "a person placed as a spy", "to put in the ground"],
+["Workers at the plant voted on a new schedule.", "plant", "factory", "a flower or shrub", "a hidden spy", "a garden bed"],
+["This case may pose a risk to the public.", "pose", "present or create", "hold still for a picture", "pretend to be someone", "remove"],
+["The lake will reflect the mountains on a calm day.", "reflect", "show an image of", "think carefully about", "bring blame on", "hide"],
+["Take a day to reflect before you sign.", "reflect", "think carefully", "bounce light back", "copy exactly", "celebrate"],
+["The judge will weigh the evidence.", "weigh", "consider carefully", "measure on a scale", "press down on", "ignore"],
+["The city plans to raise the water rate.", "raise", "increase", "lift off the ground", "bring up children", "collect for charity"],
+["We hope to raise money for the shelter.", "raise", "collect", "lift up high", "grow crops with", "increase the price of"],
+["Please refer to page two for the dose.", "refer", "look for information", "send a patient to a specialist", "mention in passing", "return"],
+["The doctor may refer you to a specialist.", "refer", "send for further help", "mention by name", "look up in a book", "refuse to see"],
+["The lawyer will appeal the ruling.", "appeal", "ask a higher court to review", "attract or please", "beg for donations", "accept"],
+["The new drug may arrest the spread of the disease.", "arrest", "stop", "take into police custody", "catch the eye of", "speed up"],
+["The bakery's new oven is a capital expense.", "capital", "money spent on lasting equipment or property", "a city where a government sits", "an uppercase letter", "excellent"],
+["The class will exercise its right to ask questions.", "exercise", "use", "work out the body", "a practice problem", "give up"],
+["The two stories match on every detail.", "match", "agree with each other", "a small stick that makes fire", "a sports contest", "compete"]];
+
+/* ---------- SHELF TO HAND [sentence with ___, the word that fits, three near words, why] ---------- */
+var HAND=[
+["The pharmacist asked me to ___ my symptoms.", "describe", "inscribe", "sketch", "proclaim", "To describe is to tell what something is like. To inscribe is to carve or write on a surface."],
+["I did not want to go, so I was ___ to agree.", "reluctant", "eager", "unable", "forbidden", "Reluctant means unwilling or hesitant. You still can agree, but you would rather not."],
+["Two hundred dollars will be ___ to cover the repair; nothing more is needed.", "sufficient", "excessive", "scarce", "optional", "Sufficient means enough for the purpose, no more being required."],
+["The two witnesses gave ___ stories, and every detail agreed.", "consistent", "constant", "continual", "persistent", "Consistent stories agree with each other. Constant and continual describe how often something goes on."],
+["The faucet's ___ drip kept me awake all night.", "constant", "contented", "loyal", "fixed", "Constant means going on without stopping."],
+["After much talk, the committee reached a ___.", "consensus", "census", "conflict", "consent", "A consensus is general agreement. A census is a count of people."],
+["The doctor needs your ___ before the operation.", "consent", "consensus", "assert", "concert", "Consent is permission, especially for something done to you."],
+["Please ___ me of the appointment the day before.", "remind", "remember", "recall", "recollect", "You remind another person. You yourself remember, recall or recollect."],
+["I cannot ___ where I put the keys.", "remember", "remind", "recommend", "memorize", "To remember is to bring back to mind. To memorize is to learn by heart."],
+["The new law will ___ many small businesses.", "affect", "effect", "infect", "affection", "Affect is the usual verb for influence. Effect is usually the noun for the result."],
+["The medicine had no ___ on my cough.", "effect", "affect", "effort", "affection", "Here a noun meaning result is needed: effect."],
+["Could you ___ me five dollars until Friday?", "lend", "borrow", "owe", "rent", "The giver lends. The receiver borrows."],
+["May I ___ your ladder for the afternoon?", "borrow", "lend", "loan", "donate", "You borrow from someone and give it back."],
+["The town's ___ grew from 900 to 1,200 people.", "population", "popularity", "pollution", "publication", "Population is the number of people living in a place."],
+["We need a ___ answer, yes or no, by noon.", "definite", "defined", "infinite", "defiant", "Definite means clear and certain."],
+["The senator gave a ___ speech that changed many minds.", "persuasive", "pervasive", "persistent", "perceptive", "Persuasive means able to convince."],
+["The smell of smoke was ___; it filled every room.", "pervasive", "persuasive", "perceptive", "selective", "Pervasive means spread all through."],
+["She is very ___ and notices when a friend is upset.", "perceptive", "persuasive", "receptive", "deceptive", "Perceptive means quick to notice and understand."],
+["The clerk was ___ and kept my medical news to herself.", "discreet", "discrete", "distant", "indirect", "Discreet means careful about what you say. Discrete means separate."],
+["The course is split into four ___ units that do not overlap.", "discrete", "discreet", "polite", "secret", "Discrete means separate and distinct."],
+["The hikers began their long ___ up the mountain.", "ascent", "assent", "accent", "assault", "An ascent is a climb. Assent means agreement."],
+["The chair nodded her ___ to the plan.", "assent", "ascent", "ascend", "assert", "Assent is agreement."],
+["Flour is the ___ ingredient in this bread.", "principal", "principle", "principled", "prince", "Principal means main. A principle is a rule or belief."],
+["Honesty is a ___ she will not give up.", "principle", "principal", "prince", "principality", "A principle is a guiding rule or belief."],
+["The library will ___ the old paper books with care.", "preserve", "reserve", "deserve", "persevere", "To preserve is to keep something from harm or decay."],
+["Call ahead to ___ a table for six.", "reserve", "preserve", "conserve", "observe", "To reserve is to have something held for you."],
+["We turn off lights to ___ electricity.", "conserve", "reserve", "confirm", "converse", "To conserve is to use carefully so it is not wasted."],
+["The witness could not ___ between the two cars.", "distinguish", "extinguish", "distribute", "disguise", "To distinguish is to tell the difference."],
+["Use water to ___ the campfire before you leave.", "extinguish", "distinguish", "extend", "expel", "To extinguish is to put out a fire."],
+["The directions were ___: they could mean two different things.", "ambiguous", "ambitious", "obvious", "anonymous", "Ambiguous means open to more than one meaning."],
+["The letter was ___; no name was signed.", "anonymous", "ambiguous", "unanimous", "autonomous", "Anonymous means the writer's name is not known."],
+["The vote was ___: every member said yes.", "unanimous", "anonymous", "universal", "uniform", "Unanimous means all agree."],
+["Rain is ___, so bring a coat; the storm cannot miss us.", "inevitable", "unlikely", "invisible", "avoidable", "Inevitable means it cannot be prevented."],
+["Each answer should be ___ to the question asked.", "relevant", "reluctant", "relative", "reliable", "Relevant means connected to the matter at hand."],
+["My old truck is ___ and starts every morning.", "reliable", "relevant", "liable", "reliant", "Reliable means it can be depended on. Reliant means depending on something else."],
+["The report's figures must be ___, down to the last cent.", "accurate", "approximate", "adequate", "acute", "Accurate means correct and exact."],
+["We had no exact count, only an ___ one.", "approximate", "accurate", "precise", "appropriate", "Approximate means close but not exact."],
+["Shorts are not ___ clothing for a funeral.", "appropriate", "approximate", "apparent", "abundant", "Appropriate means suitable for the occasion."],
+["Please ___ the form by adding your new address.", "revise", "devise", "advise", "revive", "To revise is to change and improve something written."],
+["The counselor can ___ you about the classes.", "advise", "advice", "devise", "revise", "Advise is the verb. Advice is the noun."],
+["Her ___ was to sleep on the decision.", "advice", "advise", "device", "adverse", "Advice is the noun for a suggestion."],
+["Scientists will ___ an experiment to test the idea.", "devise", "device", "divide", "devote", "To devise is to plan or invent. A device is a gadget."],
+["Please ___ that the pharmacy has my new insurance.", "confirm", "conform", "console", "confine", "To confirm is to make sure something is true."],
+["New hires must ___ to the dress code.", "conform", "confirm", "inform", "perform", "To conform to a rule is to follow it."],
+["I did not mean to ___ that you were careless.", "imply", "infer", "reply", "employ", "A speaker implies. A listener infers."],
+["From her wet coat, I could ___ that it was raining.", "infer", "imply", "refer", "inform", "To infer is to reach a conclusion from clues."],
+["The gray sky and falling leaves set a ___ mood.", "somber", "sober", "solid", "sore", "Somber means dark and gloomy."],
+["The nurse's calm voice helped to ___ the child.", "soothe", "smooth", "sooth", "solve", "To soothe is to calm or comfort."],
+["A good map will ___ the route.", "clarify", "classify", "certify", "glorify", "To clarify is to make clear."],
+["The library will ___ the books by subject.", "classify", "clarify", "qualify", "satisfy", "To classify is to sort into groups."],
+["The bus company will ___ service on holidays.", "suspend", "expend", "append", "depend", "To suspend is to stop for a time."],
+["The judge asked the jury to ___ the noise outside and listen.", "disregard", "discard", "disrupt", "discharge", "To disregard is to pay no attention to something. To discard is to throw it away."],
+["We had to ___ the spoiled milk.", "discard", "disregard", "disband", "discount", "To discard is to throw away."],
+["His story was hard to believe, not at all ___.", "credible", "credulous", "creditable", "incredible", "Credible means believable. Credulous means too ready to believe."],
+["The tomatoes are ___ now and ready to pick.", "mature", "elderly", "senior", "aged", "Mature fruit is fully grown and ready."],
+["The child asked a ___ question: she was eager to know.", "curious", "furious", "cautious", "courteous", "Curious means wanting to know."],
+["We should ___ the costs before choosing a plan.", "compare", "compete", "compose", "compel", "To compare is to look at likenesses and differences."],
+["The manual will ___ you how to reset the alarm.", "instruct", "construct", "obstruct", "destruct", "To instruct is to teach or give directions."],
+["A fallen tree can ___ the road.", "obstruct", "instruct", "construct", "abstract", "To obstruct is to block."]];
+
+/* ---------- questions ---------- */
+function mk(q,right,wrong,w,k){return{q:q,o:[right].concat(wrong),a:0,w:w,k:k}}
+function contextQ(){var c=draw('context',CONTEXT);return mk(c[0]+'\nWhat is the word \u201c'+c[1]+'\u201d doing here?',c[2],[c[3],c[4],c[5]],'In this sentence \u201c'+c[1]+'\u201d means \u201c'+c[2]+'.\u201d The words around it decide which meaning is at work.','context')}
+function handQ(){var h=draw('hand',HAND),q=mk('You are writing this sentence. Which word goes in the blank?\n'+h[0],h[1],[h[2],h[3],h[4]],h[5],'hand');q.word=h[1];return q}
+function rootQ(){var r=draw('root',ROOTS),x;
+ if(ri(0,1)){var w=shuffle(uniq(ROOTS.filter(function(y){return y.g!==r.g}).map(function(y){return y.m}))).slice(0,3);x=mk('The '+r.lang+' root '+rname(r)+', as in \u201c'+r.fam[0]+',\u201d means what?',r.m,w,rname(r)+' means \u201c'+r.m+'.\u201d Family: '+r.fam.slice(0,4).join(', ')+'.','root-meaning')}
+ else{var f=draw('fam'+r.r[0],r.fam);x=mk('Which word belongs to the family of the root '+rname(r)+' ('+r.m+')?',f,shuffle(outsiders(r)).slice(0,3),'\u201c'+f+'\u201d is built on '+rname(r)+', which means \u201c'+r.m+'.\u201d','root-family')}
+ return x}
+function affixQ(){var z=draw('affix',AFFIXES),w=shuffle(uniq(AFFIXES.filter(function(x){return x[3]!==z[3]}).map(function(x){return x[1]}))).slice(0,3);return mk('What does '+z[0]+' add to a word?',z[1],w,z[0].charAt(0).toUpperCase()+z[0].slice(1)+' adds \u201c'+z[1]+',\u201d as in '+z[2]+'.','affix')}
+function tkey(t){return t.toLowerCase().replace(/s$/,'')}
+function others(t){return TERMS.filter(function(x){return tkey(x[0])!==tkey(t[0])&&x[1]!==t[1]})}
+function termDef(){var t=draw('term',TERMS),w=shuffle(uniq(others(t).map(function(x){return x[1]}))).slice(0,3);return mk('What does \u201c'+t[0]+'\u201d mean?',t[1],w,'\u201c'+t[0]+'\u201d is a dictionary term in Chapter '+t[2]+'.','term-def')}
+function defTerm(){var t=draw('term',TERMS),w=shuffle(uniq(others(t).map(function(x){return x[0]}))).slice(0,3);return mk('Which word or phrase means this? \u201c'+t[1]+'\u201d',t[0],w,'That is the book\u2019s meaning of \u201c'+t[0]+'\u201d (Chapter '+t[2]+').','def-term')}
+function quizQ(){var z=draw('quiz',QUIZ),r=z[2];return mk('Chapter '+z[3]+' quiz: '+z[0],z[1][r],z[1].filter(function(x,i){return i!==r}),'From Chapter '+z[3]+'.','quiz')}
+function bookQ(){var f=[];if(QUIZ.length)f.push(quizQ,quizQ);if(TERMS.length>3)f.push(termDef,defTerm);return f.length?f[ri(0,f.length-1)]():affixQ()}
+var ASK={context:contextQ,hand:handQ,root:rootQ,affix:affixQ,book:bookQ};
+
+/* ---------- boards ---------- */
+/* put words on their shelves: 2 on Good, 3 on Better, 4 on Best, from at least two shelves */
+function sort(tier){var n=tier+1,order=shuffle([0,1,2]),words=[],a=[],i;
+ for(i=0;i<n;i++){var s=order[i%3];words.push(draw('tier'+s,TIERS[s]));a.push(s)}
+ var p=shuffle(words.map(function(w,j){return[w,a[j]]}));
+ return{type:'sort',tier:tier,words:p.map(function(x){return x[0]}),a:p.map(function(x){return x[1]}),v:p.map(function(){return -1})}}
+/* find the root's family among other words */
+function family(tier){var r=draw('board-root',ROOTS),total=tier===1?4:6,n=tier===1?2:tier===2?3:ri(2,4);
+ n=Math.min(n,r.fam.length);
+ var list=shuffle(shuffle(r.fam).slice(0,n).concat(shuffle(outsiders(r)).slice(0,total-n)));
+ return{type:'family',tier:tier,root:r,words:list,a:list.map(function(w){return r.fam.indexOf(w)>=0?1:0}),v:list.map(function(){return 0})}}
+var BP={1:BUILDS.filter(function(x){return !(x.p&&x.s)&&x.s.length<5}),2:BUILDS,3:BUILDS};
+function build(tier){var x=draw('build'+tier,BP[tier]),sufs=tiles(x.s==='lessly'||x.s==='fully'?'':x.s,SUF);
+ if(x.s==='lessly')sufs=shuffle(['lessly','fully','ness']);if(x.s==='fully')sufs=shuffle(['fully','lessly','ness']);
+ return{type:'build',tier:tier,word:x.w,meaning:x.m,base:x.b,p:x.p,s:x.s,pre:tiles(x.p,PRE),suf:sufs,vp:'',vs:''}}
+var BOARD={sort:sort,family:family,build:build};
+function faults(k){var o=[];
+ if(k.type==='sort'){k.words.forEach(function(w,i){if(k.v[i]!==k.a[i])o.push('\u201c'+w+'\u201d is '+TIERNAME[k.a[i]].split(':')[0]+': '+TIERWHY[k.a[i]]+'.')});return o}
+ if(k.type==='family'){if(k.v.join()===k.a.join())return[];var f=k.words.filter(function(w,i){return k.a[i]});return['The '+rname(k.root)+' ('+k.root.m+') words here are '+f.join(', ')+'.']}
+ if(k.vp===k.p&&k.vs===k.s)return[];return['\u201c'+k.meaning+'\u201d is '+parts(k)+'.']}
+function parts(k){return (k.p?k.p+'- + ':'')+k.base+(k.s?' + -'+k.s:'')+' = '+k.word}
+function solve(k){if(k.type==='sort')k.v=k.a.slice();else if(k.type==='family')k.v=k.a.slice();else{k.vp=k.p;k.vs=k.s}return k}
+
+root.TG={TIERS:TIERS,TIERNAME:TIERNAME,ROOTS:ROOTS,AFFIXES:AFFIXES,BUILDS:BUILDS,PRE:PRE,SUF:SUF,CONTEXT:CONTEXT,HAND:HAND,TERMS:TERMS,QUIZ:QUIZ,ASK:ASK,BOARD:BOARD,outsiders:outsiders,faults:faults,solve:solve,parts:parts,rname:rname,has:has};
+})(window);
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=ri(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+var tier=1,players=0,count=0,streak=0,hi=0,risk=0,lock=true,timer=null,tleft=0,fired=false,cur=null,task=null,names=[],scores=[],turnIx=0,round=1,ROUNDS=5,banked=0;
+function fire(){if(fired)return;fired=true;try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'shelf-to-hand'}}))}catch(e){}}
+function sel(box,cls,d){Array.prototype.forEach.call(box.querySelectorAll(cls),function(x){x.classList.remove('on')});d.classList.add('on')}
+$('pcount').onclick=function(e){var b=e.target.closest('button');if(b){sel(this,'button',b);players=+b.dataset.p}};
+var tw=document.querySelector('#wp .tiers');function pt(e){var d=e.target.closest('.tier');if(d){sel(tw,'.tier',d);tier=+d.dataset.t}}
+tw.onclick=pt;tw.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pt(e)}};
+var KEY='gsu-shelftohand-best';function bl(){var b=store(KEY);if(b)$('bestline').textContent='Your best run: '+b}bl();
+
+
+/* ---------- drawing the board (SVG, 300 units wide; 13 unit print stays 12px or more on a 320px phone) ---------- */
+var NS='http://www.w3.org/2000/svg',GOLD='#C9A84C',INK='#F5F1E8',DIM='#cfc9bb';
+function el(p,n,a,text){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(text!==undefined)e.textContent=text;p.appendChild(e);return e}
+function txt(s,x,y,t,a){var o={x:x,y:y,fill:INK,'font-size':13,'font-family':'Arial,sans-serif','text-anchor':'middle'};for(var k in a)o[k]=a[k];return el(s,'text',o,t)}
+function view(s,h){s.setAttribute('viewBox','0 0 300 '+h)}
+function box(s,x,y,w,h,a){var o={x:x,y:y,width:w,height:h,rx:5,fill:'#000',stroke:GOLD,'stroke-width':1.5};for(var k in a)o[k]=a[k];return el(s,'rect',o)}
+function wrap(t,n){var out=[''];t.split(' ').forEach(function(w){var l=out[out.length-1];if(l&&(l+' '+w).length>n)out.push(w);else out[out.length-1]=l?l+' '+w:w});return out}
+/* words onto shelves: each word has three boxes, one for each tier */
+function chip(s,x,y,w,h,label,on,good,a,size){var g=el(s,'g',a);g.style.cursor='pointer';
+ box(g,x,y,w,h,{fill:good?'#1f6b3c':on?'#1f4f86':'#000',stroke:on||good?'#fff':GOLD,'stroke-width':on||good?2.2:1.2});txt(g,x+w/2,y+h/2+5,label,{'font-size':size||15,'font-weight':'bold'});return g}
+function drawSort(s){txt(s,150,15,'Which shelf? Tap 1, 2 or 3 for each word',{fill:GOLD});
+ txt(s,150,34,'1 everyday \u00b7 2 academic \u00b7 3 technical',{fill:DIM});
+ var y=44;task.words.forEach(function(w,i){txt(s,6,y+27,w,{'text-anchor':'start','font-size':w.length>12?14:17,'font-weight':'bold'});
+  for(var t=0;t<3;t++){var on=task.v[i]===t,good=lock&&task.a[i]===t;chip(s,150+t*49,y+2,45,40,String(t+1),on,good,{'data-s':i+'.'+t,tabindex:lock?-1:0,role:'button','aria-label':w+': tier '+(t+1),'aria-pressed':on?'true':'false'})}
+  y+=46;el(s,'path',{d:'M4 '+(y)+'H296',stroke:'#6e5f30','stroke-width':3})});
+ view(s,y+6)}
+/* word family: a root and a shelf of words */
+function drawFamily(s){var r=task.root;txt(s,150,15,'Tap every word built on this root',{fill:GOLD});
+ box(s,40,24,220,42,{fill:'#1f4f86'});txt(s,150,51,r.r.join(' / ')+' = '+r.m,{'font-size':r.r.join('').length+r.m.length>18?15:18,'font-weight':'bold'});
+ el(s,'path',{d:'M150 66v10M76 82v-6h148v6',stroke:GOLD,'stroke-width':1.5,fill:'none'});
+ task.words.forEach(function(w,i){var x=i%2?152:4,y=82+Math.floor(i/2)*48,on=!!task.v[i],good=lock&&!!task.a[i];
+  chip(s,x,y,144,42,w,on,good,{'data-s':i,tabindex:lock?-1:0,role:'button','aria-label':w,'aria-pressed':on?'true':'false'},w.length>13?14:16)});
+ view(s,82+Math.ceil(task.words.length/2)*48)}
+/* word building: front part, base word, ending */
+function drawBuild(s){txt(s,150,15,'Build the word that means:',{fill:GOLD});var y=34;
+ wrap(task.meaning,36).forEach(function(l){txt(s,150,y,l,{'font-size':15});y+=19});
+ var word=(task.vp||'')+task.base+(task.vs||'');box(s,8,y-6,284,48,{fill:'#000','stroke-dasharray':'5 4'});txt(s,150,y+26,word,{'font-size':word.length>15?20:25,'font-weight':'bold',fill:'#e3c15a'});y+=60;
+ [['p','Front (prefix)',task.pre,task.vp,task.p],['s','Ending (suffix)',task.suf,task.vs,task.s]].forEach(function(row){txt(s,150,y+8,row[1]+': tap one, or leave it off',{fill:DIM});y+=16;
+  row[2].forEach(function(v,i){var w=(284-8*(row[2].length-1))/row[2].length,on=row[3]===v,good=lock&&row[4]===v,lab=row[0]==='p'?v+'-':'-'+v;
+   chip(s,8+i*(w+8),y,w,40,lab,on,good,{'data-s':row[0]+'.'+v,tabindex:lock?-1:0,role:'button','aria-label':(row[0]==='p'?'prefix ':'suffix ')+v,'aria-pressed':on?'true':'false'},15)});y+=52});
+ view(s,y-6)}
+var DRAW={sort:drawSort,family:drawFamily,build:drawBuild};
+var byKey=false;
+function draw(){var s=$('bench'),f=byKey&&document.activeElement&&s.contains(document.activeElement)?document.activeElement.getAttribute('data-s'):null;while(s.firstChild)s.removeChild(s.firstChild);if(!task)return;
+ DRAW[task.type](s);s.setAttribute('class','t-'+task.type);if(f!==null){var g=s.querySelector('[data-s="'+f+'"]');if(g)g.focus({preventScroll:true})}}
+function reading(){var say='';if(!task)return;var k=task,t=k.tier;
+ if(k.type==='sort')say=t===1?'Ask: would I hear it in daily talk (1), meet it in many subjects (2), or only in one field (3)?':t===2?'At least two of the three shelves are used.':'';
+ else if(k.type==='family'){var n=k.a.filter(Number).length,m=k.v.filter(Number).length;say=(t===1?'Find '+n+' words. Look for the root\u2019s letters and check that the meaning fits. ':t===2?'Find '+n+' words. ':'')+'Chosen: '+m+'.'}
+ else say=t===1?'Start with the base word \u201c'+k.base+'\u201d. Decide whether the meaning needs a front part, an ending, or both.':t===2?'The base word is \u201c'+k.base+'\u201d.':'';
+ $('read').textContent=say}
+/* optional voice: whole words only */
+var voice=window.speechSynthesis&&window.SpeechSynthesisUtterance;
+function speak(w){if(!voice||!/^[a-z ]+$/.test(w))return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function controls(){var h='';if(voice&&task.type==='sort')task.words.forEach(function(w){h+='<button type="button" data-say="'+w+'">Hear &ldquo;'+w+'&rdquo;</button>'});
+ $('ctl').innerHTML=h;$('ctl').className='ctl c-'+task.type}
+function move(m){if(lock||!task)return;var a=m.split('.');
+ if(task.type==='sort')task.v[+a[0]]=+a[1];else if(task.type==='family')task.v[+a[0]]^=1;else{var k=a[0]==='p'?'vp':'vs';task[k]=task[k]===a[1]?'':a[1]}
+ draw();reading()}
+/* data-s names the box that was tapped */
+$('ctl').onclick=function(e){var s=e.target.closest('[data-say]');if(s)speak(s.dataset.say)};
+$('bench').addEventListener('click',function(e){var g=e.target.closest('[data-s]');byKey=false;if(g){if(e.detail&&document.activeElement&&document.activeElement.blur)document.activeElement.blur();move(g.getAttribute('data-s'))}});
+$('bench').addEventListener('keydown',function(e){var g=e.target.closest('[data-s]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();byKey=true;move(g.getAttribute('data-s'))}});
+
+/* ---------- turns ---------- */
+$('start').onclick=function(){fire();count=streak=hi=risk=banked=0;first=0;$('bank').textContent=0;round=1;turnIx=0;$('streak').textContent=$('hi').textContent=$('gal').textContent=0;
+ ['lobby','over'].forEach(function(i){$(i).classList.add('hide')});$('play').classList.remove('hide');$('tbox').classList.toggle('hide',tier!==3);
+ names=[];scores=[];for(var i=0;i<players;i++){names.push('Player '+(i+1));scores.push(0)}$('board').classList.toggle('hide',!players);if(players)board($('board'));deal()};
+$('quit').onclick=function(){clearInterval(timer);lock=true;$('play').classList.add('hide');$('lobby').classList.remove('hide');bl()};
+$('again').onclick=function(){$('over').classList.add('hide');$('lobby').classList.remove('hide')};
+function board(t){var b=Math.min.apply(null,scores);t.innerHTML=names.map(function(n,i){return '<tr'+(scores[i]===b?' class="lead"':'')+'><td>'+n+'</td><td>'+scores[i]+' miss'+(scores[i]===1?'':'es')+'</td></tr>'}).join('')}
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+/* odd turns work the board, even turns ask; in pass and play everyone gets the same kind in a round */
+var CYCLE=['sort','family','build'],ASKS=['context','book','hand','root','context','book','affix','hand'],BTN={sort:'Check the shelves',family:'Check the family',build:'Check my word'},first=0;
+var SUB={context:'Read the whole sentence before you choose.',hand:'Shelf to hand: choose the one word you would write.',root:'Roots: word parts that carry meaning.',affix:'Prefixes and suffixes: small parts that change a word.',book:'Words of the book. Choose the best answer.'};
+function head(k){if(k.type==='sort')return 'Shelve It. Put each word on its tier.';
+ if(k.type==='family')return 'Word Family. Which words grow from one root?';
+ return 'Build It. Put word parts together.'}
+function ask(kind){cur=TG.ASK[kind]();var right=cur.o[0];cur.o=shuffle(cur.o);cur.a=cur.o.indexOf(right);$('sc').textContent=cur.q;$('qsub').textContent=SUB[{'context':'context','hand':'hand','root-meaning':'root','root-family':'root','affix':'affix'}[cur.k]||'book'];$('chips').innerHTML=cur.o.map(function(o,i){return '<button data-v="'+i+'"><b>'+'ABCD'.charAt(i)+'</b>'+esc(o)+'</button>'}).join('');$('own').classList.add('hide')}
+function board_(type){task=TG.BOARD[type](tier);$('task').textContent=head(task);$('set').textContent=BTN[type];$('set').disabled=false;controls();draw();reading()}
+function deal(){clearInterval(timer);lock=false;++count;var n=players?round:count,lay=n%2===1;
+ $('why').classList.add('hide');$('next').classList.add('hide');$('own').classList.add('hide');$('count').textContent=count;$('turn').textContent=players?('Round '+round+' of '+ROUNDS+' \u2014 '+names[turnIx]):'';
+ $('qbox').classList.toggle('hide',lay);$('lay').classList.toggle('hide',!lay);$('set').disabled=false;
+ if(lay){cur=null;board_(CYCLE[(first+(n-1)/2)%CYCLE.length])}
+ else{task=null;ask(ASKS[(n/2-1)%ASKS.length])}
+ if(tier===3){tleft=lay?Math.max(30,75-Math.floor(streak/3)*3):Math.max(20,45-Math.floor(streak/3));$('clock').textContent=tleft;$('clock').classList.remove('low');
+  timer=setInterval(function(){tleft--;$('clock').textContent=tleft;if(tleft<=5)$('clock').classList.add('low');if(tleft<=0){if(task)work(true);else choose(null)}},1000)}}
+function settle(ok,msg,why){var lost=ok?0:1,bd='';if(cur&&cur.k==='hand'){$('own').classList.remove('hide');$('ownlab').textContent='Optional: move \u201c'+cur.word+'\u201d to your hand. Say or type your own sentence with it.';$('ownin').value='';$('ownmsg').textContent=''}risk+=lost;$('gal').textContent=risk;
+ if(players){scores[turnIx]+=lost;board($('board'))}
+ if(ok){streak++;hi=Math.max(hi,streak);banked+=tier*100;$('bank').textContent=banked.toLocaleString('en-US')}else streak=0;$('streak').textContent=streak;$('hi').textContent=hi;
+ if(!players){if(tier===3&&hi>+(store(KEY)||0))store(KEY,hi);if(ok&&tier===1&&streak===5)bd='You have earned the GOOD badge: you can sort words and use their parts. Try Better.';if(ok&&tier===2&&streak===8)bd='You have earned the BETTER badge: you read what a word is doing and choose it with care. The endless road is waiting.';if(ok&&tier===3&&streak%10===0)bd='Ten more in a row. The road goes on, and the Ouroboros keeps count.'}
+ $('why').innerHTML='<b>'+msg+'</b>'+esc(why)+(bd?'<br><b>'+bd+'</b>':'');$('why').classList.remove('hide');$('next').classList.remove('hide');$('next').focus({preventScroll:true});$('why').scrollIntoView({block:'nearest'})}
+function choose(k){if(lock||!cur)return;lock=true;clearInterval(timer);k=k===null?null:+k;var ok=k===cur.a;
+ Array.prototype.forEach.call($('chips').querySelectorAll('button'),function(b){b.disabled=true;if(+b.dataset.v===cur.a)b.classList.add('right');else if(+b.dataset.v===k)b.classList.add('wrong')});
+ settle(ok,ok?'Right. ':(k!==null?'Not that one. The right answer: '+cur.o[cur.a]+'. ':'Out of time. The right answer: '+cur.o[cur.a]+'. '),cur.w)}
+function goodwhy(k){if(k.type==='sort')return k.words.map(function(w,i){return w+': tier '+(k.a[i]+1)}).join('; ')+'.';if(k.type==='family')return 'All of them carry '+TG.rname(k.root)+', \u201c'+k.root.m+'.\u201d';return TG.parts(k)+'.'}
+function work(late){if(lock||!task)return;lock=true;clearInterval(timer);var f=TG.faults(task),ok=!f.length&&!late;
+ var why=ok?goodwhy(task):(f.join(' ')||'The work was right, but it was not finished before the clock ran out.');if(f.length){why+=' The board now shows the answer.';TG.solve(task)}$('set').disabled=true;draw();
+ $('read').textContent='';settle(ok,ok?'Well done. ':(late?'Out of time. ':'Not yet. '),why)}
+$('set').onclick=function(){work(false)};
+$('chips').onclick=function(e){var b=e.target.closest('[data-v]');if(b)choose(b.dataset.v)};
+$('next').onclick=function(){if(players){turnIx++;if(turnIx>=players){turnIx=0;round++}if(round>ROUNDS){var b=Math.min.apply(null,scores),w=names.filter(function(n,i){return scores[i]===b});$('overh').textContent=(w.length>1?w.join(' and ')+' tie':w[0]+' wins')+' with the fewest misses: '+b;board($('board2'));$('play').classList.add('hide');$('over').classList.remove('hide');return}}deal();$('turn').parentNode.scrollIntoView({block:'start'})};
+/* the reader's own sentence stays on the screen only: nothing is stored or sent */
+$('ownin').oninput=function(){if(!cur)return;var v=this.value.trim(),has=v.toLowerCase().indexOf(cur.word.toLowerCase())>=0;$('ownmsg').textContent=has&&v.split(/\s+/).length>=4?'\u201c'+cur.word+'\u201d is in your sentence. Read it aloud: does it say what you mean?':''};
+window.__tg={cur:function(){return cur},task:function(){return task},ask:function(k){lock=false;task=null;$('why').classList.add('hide');$('lay').classList.add('hide');$('qbox').classList.remove('hide');ask(k)},force:function(k){lock=false;cur=null;$('why').classList.add('hide');$('lay').classList.remove('hide');$('qbox').classList.add('hide');board_(k)}};
+})();
+</script>
+
+<script src="/return-bar.js" defer></script>
+<script src="/gsu-footer.js" defer></script>
+<div id="gsu-lesson-plan-strip" style="max-width:760px;width:calc(100% - 32px);box-sizing:border-box;margin:28px auto 8px;padding:16px 18px;border:1px solid #c9a227;border-radius:10px;background:#000;color:#f2f2f2;font:16px/1.5 system-ui,sans-serif;text-align:center"><strong style="color:#e3c15a">Teaching this game?</strong> The free lesson plan for <i>The Words You Know</i> helps teachers, homeschool families and learners teach others. <a style="color:#e3c15a;font-weight:600" href="https://read.globalsovereignuniversity.org/the-words-you-know-lesson-plan.pdf">Download the free lesson plan (PDF)</a> &middot; <a style="color:#e3c15a" href="https://read.globalsovereignuniversity.org/the-words-you-know-book.html">Read Chapter 1 free</a></div>
+</body>
+</html>
