@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- v1.4.0, Dec 29 2026 (Gene: "Yes"): the typing box moved to the top, right under the title; the choices and Dr. Gene's note now sit below it, words unchanged. A choice brings the box back into view. TO UNDO: put back commit 3be699f's typing-practice.html. -->
+<!-- v1.4.1, Dec 29 2026 (Gene: "Yes"): one line under the title points to the lessons and the game.
+v1.4.0, Dec 29 2026 (Gene: "Yes"): the typing box moved to the top, right under the title; the choices and Dr. Gene's note now sit below it, words unchanged. A choice brings the box back into view. TO UNDO: put back commit 3be699f's typing-practice.html. -->
 <!-- GSU Typing Practice v1.3.0, Dec 27 2026: adds the typing game, Light the Street (Gene, Dec 27: "Yes. Build the typing game."). v1.2.0 Dec 25, v1.0.0 Dec 21 2026. Treasure No. 8, built on Gene's word (Dec 21 6:26 pm: "I am okay with the typing practice"; 6:50 pm: "Yes the practice sessions should come from a visible chapter 1"). Every passage is a paragraph from the free Chapter 1 of a GSU book (data/typing-passages.json), shown with the book's title and a link to read that chapter free. Host: Dr. Gene. Trifurcation Road: Good (short lines, no clock), Better (timed test 1/2/3 min, earns the printable certificate), Best (the Typing Ladder: target speed climbs 2 wpm each clean passage, never ends, Ouroboros). Live finger keyboard. Pass-the-phone race. Measured with gsu:tool-used (tool 'typing-practice'). -->
 <title>Free Typing Practice for Adults: Typing Test, WPM and Certificate | Global Sovereign University</title>
 <meta name="description" content="Free typing practice and typing speed test for adults. Type real paragraphs, see your words per minute live, play a typing game, and print a typing certificate. No signup.">
@@ -75,6 +76,7 @@ p{margin:8px 0}a{color:var(--gl)}
 .certform{display:none;border:2px dashed var(--g);border-radius:12px;padding:12px;margin:10px 0}
 .certform input{font:700 20px Arial,sans-serif;padding:8px;border-radius:8px;border:2px solid var(--g);background:#000;color:var(--gl);width:min(420px,100%)}
 /* v1.2.0 */.wide{display:block;width:100%;margin:10px 0;font:800 19px Arial,sans-serif;border-radius:10px;padding:12px 8px;cursor:pointer;border:2px solid var(--g);background:#000;color:var(--gl)}.wide small{display:block;font:600 14px Arial,sans-serif;color:var(--m);margin-top:2px}.wide.on{background:var(--g);color:#000}.wide.on small{color:#000}.k.off{opacity:.18}#lastline{display:none;color:var(--ok);font:800 19px Arial,sans-serif}.hardbox{display:none;margin:8px 0}
+/* v1.4.1 */#ways{margin:8px 0;text-align:center;font:600 16px/1.5 Arial,sans-serif}#ways button{background:none;border:0;padding:6px 2px;font:700 16px Arial,sans-serif;color:var(--gl);text-decoration:underline;cursor:pointer}
 /* v1.4.0 */#game{scroll-margin-top:56px}
 /* v1.3.0 */#lts{display:none;scroll-margin-top:56px}#lts .opts{margin:4px 0 8px}#lts .roads{margin:8px 0}.street{display:block;width:100%;height:auto;background:#070b18;border-radius:10px}.street .w{fill:#1d2233}.street .lit .w{fill:#FFD65A}.street .b{fill:#2b3350}.street .lit .b{fill:#5a4a2a}.street .h{fill:#FFD65A;opacity:0}.street .lit .h{opacity:.16}
 .ghud{display:flex;justify-content:space-between;gap:8px;font:800 17px Arial,sans-serif;color:var(--gl);margin:8px 2px}
@@ -102,6 +104,7 @@ p{margin:8px 0}a{color:var(--gl)}
 <body><main>
 <h1 class="sr">Free Typing Practice</h1>
 <picture><source media="(max-width:700px)" srcset="/img/free-typing-practice-mobile-1080x1398.webp" width="1080" height="1398"><img class="hero" src="/img/free-typing-practice-hero-wide-2400x400.webp" width="2400" height="400" alt="Free Typing Practice. Type real paragraphs, see your speed live, and print a certificate when you are ready. For grown-ups. Free. No signup."></picture>
+<p id="ways">New to the keyboard? <button type="button" id="wl">Start with 12 short lessons</button> &nbsp;or&nbsp; <button type="button" id="wg">Play the typing game</button></p>
 <div class="panel" id="game">
  <div class="opts">
   <label id="pickwrap" style="display:none"><span id="picklab">Lesson</span> <select id="pick" aria-label="Which one to type"></select></label>
@@ -350,6 +353,7 @@ $('up').onclick=function(){if(road===6){gStart(Math.min(2,glev+1));return}if(roa
 $('hardgo').onclick=function(){lastRoad=road;setRoad(4)};
 $('pick').onchange=function(){if(road===3)les=+this.value;else real=+this.value;begin()};
 function gOpen(){setRoad(6);$('lts').scrollIntoView({block:'start'})}$('gb').onclick=gOpen;$('fk').onclick=function(){if(road!==3)les=Math.min(store('gsuTypeLes')||0,LES.length-1);setRoad(3);toBox()};$('rl').onclick=function(){setRoad(5);toBox()};
+$('wl').onclick=function(){$('fk').click()};$('wg').onclick=gOpen;
 /* v1.4.0: the choices sit below the box, so a choice brings the box back into view */function toBox(){$('game').scrollIntoView({block:'start'})}
 $('restart').onclick=function(){if(road===2){T={chars:0,correct:0,errs:0,ms:0};start=0;clearInterval(timer);timer=null;newPassage(true);hud()}else begin()};
 function setRoad(r){gStop();road=r;$('gb').className='wide'+(r===6?' on':'');$('lts').style.display=r===6?'block':'none';if(r===6){two=false;$('two').checked=false;$('gkb').appendChild($('kb'));$('gkb').appendChild(KBL);for(var kk in KEY)KEY[kk].classList.remove('off')}else{$('kbhome').appendChild($('kb'));$('kbhome').appendChild(KBL)}$('fk').className='wide'+(r===3?' on':'');$('rl').className='wide'+(r===5?' on':'');$('pickwrap').style.display=r===3||r===5?'flex':'none';$('bookwrap').style.display=$('twowrap').style.display=r>2?'none':'flex';$('how').style.display=r===3?'none':'';document.querySelector('.stats').style.display=r===3?'none':'';if(r>2){two=false;$('two').checked=false;if(r!==4)fillPick()}
