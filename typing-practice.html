@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- v1.4.0, Dec 29 2026 (Gene: "Yes"): the typing box moved to the top, right under the title; the choices and Dr. Gene's note now sit below it, words unchanged. A choice brings the box back into view. TO UNDO: put back commit 3be699f's typing-practice.html. -->
 <!-- GSU Typing Practice v1.3.0, Dec 27 2026: adds the typing game, Light the Street (Gene, Dec 27: "Yes. Build the typing game."). v1.2.0 Dec 25, v1.0.0 Dec 21 2026. Treasure No. 8, built on Gene's word (Dec 21 6:26 pm: "I am okay with the typing practice"; 6:50 pm: "Yes the practice sessions should come from a visible chapter 1"). Every passage is a paragraph from the free Chapter 1 of a GSU book (data/typing-passages.json), shown with the book's title and a link to read that chapter free. Host: Dr. Gene. Trifurcation Road: Good (short lines, no clock), Better (timed test 1/2/3 min, earns the printable certificate), Best (the Typing Ladder: target speed climbs 2 wpm each clean passage, never ends, Ouroboros). Live finger keyboard. Pass-the-phone race. Measured with gsu:tool-used (tool 'typing-practice'). -->
 <title>Free Typing Practice for Adults: Typing Test, WPM and Certificate | Global Sovereign University</title>
 <meta name="description" content="Free typing practice and typing speed test for adults. Type real paragraphs, see your words per minute live, play a typing game, and print a typing certificate. No signup.">
@@ -74,6 +75,7 @@ p{margin:8px 0}a{color:var(--gl)}
 .certform{display:none;border:2px dashed var(--g);border-radius:12px;padding:12px;margin:10px 0}
 .certform input{font:700 20px Arial,sans-serif;padding:8px;border-radius:8px;border:2px solid var(--g);background:#000;color:var(--gl);width:min(420px,100%)}
 /* v1.2.0 */.wide{display:block;width:100%;margin:10px 0;font:800 19px Arial,sans-serif;border-radius:10px;padding:12px 8px;cursor:pointer;border:2px solid var(--g);background:#000;color:var(--gl)}.wide small{display:block;font:600 14px Arial,sans-serif;color:var(--m);margin-top:2px}.wide.on{background:var(--g);color:#000}.wide.on small{color:#000}.k.off{opacity:.18}#lastline{display:none;color:var(--ok);font:800 19px Arial,sans-serif}.hardbox{display:none;margin:8px 0}
+/* v1.4.0 */#game{scroll-margin-top:56px}
 /* v1.3.0 */#lts{display:none;scroll-margin-top:56px}#lts .opts{margin:4px 0 8px}#lts .roads{margin:8px 0}.street{display:block;width:100%;height:auto;background:#070b18;border-radius:10px}.street .w{fill:#1d2233}.street .lit .w{fill:#FFD65A}.street .b{fill:#2b3350}.street .lit .b{fill:#5a4a2a}.street .h{fill:#FFD65A;opacity:0}.street .lit .h{opacity:.16}
 .ghud{display:flex;justify-content:space-between;gap:8px;font:800 17px Arial,sans-serif;color:var(--gl);margin:8px 2px}
 .gcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
@@ -100,18 +102,6 @@ p{margin:8px 0}a{color:var(--gl)}
 <body><main>
 <h1 class="sr">Free Typing Practice</h1>
 <picture><source media="(max-width:700px)" srcset="/img/free-typing-practice-mobile-1080x1398.webp" width="1080" height="1398"><img class="hero" src="/img/free-typing-practice-hero-wide-2400x400.webp" width="2400" height="400" alt="Free Typing Practice. Type real paragraphs, see your speed live, and print a certificate when you are ready. For grown-ups. Free. No signup."></picture>
-<div class="host"><img src="/img/gene-portrait.jpg" alt="Dr. Gene A. Constant, Founding Chancellor of Global Sovereign University" width="84" height="84">
-<div><b>DR. GENE SAYS</b><br>Job applications, email, forms at the clinic and the county: almost all of it happens at a keyboard now. If you type with two fingers and hunt for every letter, that is not a flaw in you. Nobody showed you. Fifteen minutes a day on this page will change that faster than you think. Start slow, stay accurate, and the speed comes on its own.</div></div>
-
-<h2>Practice: pick your road</h2>
-<button class="wide" id="gb" data-r="6">Play the typing game: Light the Street<small>type a word, light a window. Words from real books.</small></button>
-<button class="wide" id="fk" data-r="3">New to the keyboard? Start here<small id="fkn">12 short lessons. Begin with eight keys. No clock.</small></button>
-<div class="roads" id="roads">
- <button data-r="0" class="on">Good<small>short lines, no clock</small></button>
- <button data-r="1">Better<small>timed test, earns a certificate</small></button>
- <button data-r="2">Best<small>the Typing Ladder, never ends</small></button>
-</div>
-<button class="wide" id="rl" data-r="5">Real life typing<small>an email to a teacher, a job application, a clinic form</small></button>
 <div class="panel" id="game">
  <div class="opts">
   <label id="pickwrap" style="display:none"><span id="picklab">Lesson</span> <select id="pick" aria-label="Which one to type"></select></label>
@@ -152,6 +142,19 @@ p{margin:8px 0}a{color:var(--gl)}
  <div class="certform" id="certform"><p><b>Your certificate is ready.</b> Type your name the way you want it printed.</p><input id="cname" maxlength="40" placeholder="Your full name" aria-label="Your name for the certificate"><br><button class="btn" id="printcert">Print my certificate</button></div>
  <button class="btn" id="again">Go again</button><button class="btn alt" id="up">Take the next road</button>
  <div class="bookbox" id="bookbox"></div></div>
+
+<h2>Practice: pick your road</h2>
+<button class="wide" id="gb" data-r="6">Play the typing game: Light the Street<small>type a word, light a window. Words from real books.</small></button>
+<button class="wide" id="fk" data-r="3">New to the keyboard? Start here<small id="fkn">12 short lessons. Begin with eight keys. No clock.</small></button>
+<div class="roads" id="roads">
+ <button data-r="0" class="on">Good<small>short lines, no clock</small></button>
+ <button data-r="1">Better<small>timed test, earns a certificate</small></button>
+ <button data-r="2">Best<small>the Typing Ladder, never ends</small></button>
+</div>
+<button class="wide" id="rl" data-r="5">Real life typing<small>an email to a teacher, a job application, a clinic form</small></button>
+
+<div class="host"><img src="/img/gene-portrait.jpg" alt="Dr. Gene A. Constant, Founding Chancellor of Global Sovereign University" width="84" height="84">
+<div><b>DR. GENE SAYS</b><br>Job applications, email, forms at the clinic and the county: almost all of it happens at a keyboard now. If you type with two fingers and hunt for every letter, that is not a flaw in you. Nobody showed you. Fifteen minutes a day on this page will change that faster than you think. Start slow, stay accurate, and the speed comes on its own.</div></div>
 
 <aside class="gsu-shelf" data-title="Books for your next step" data-books='[{"s": "computer-literacy-unlocked", "t": "Computer Literacy Unlocked", "d": "From absolute beginner to tech-fluent, in plain steps.", "i": "https://cdn.prod.website-files.com/690a4029667a2e2c27b6667a/6ab8097577606d0bcf96088f_6ab8095dab89ee1433a6a4b6_computer-literacy-unlocked-cover-2026.webp"}, {"s": "50-ways-to-master-the-digital-age", "t": "50 Ways to Master the Digital Age", "d": "Fifty free tools for life online, each used by hand.", "i": "https://cdn.prod.website-files.com/690a4029667a2e2c27b6667a/6b11d264e1c07390ff3514c4_50-ways-to-master-the-digital-age-cover.jpeg"}, {"s": "futurethink", "t": "FutureThink", "d": "A plain plan to keep your work in the age of AI.", "i": "https://cdn.prod.website-files.com/690a4029667a2e2c27b6667a/6b29be4a3f2c0e746bc432ed_futurethink-cover-900.jpeg"}, {"s": "reading-at-the-speed-of-thought", "t": "Reading at the Speed of Thought", "d": "Read with less effort. Includes a 45-day adult program.", "i": "https://cdn.prod.website-files.com/690a4029667a2e2c27b6667a/6b0fb211d275f938c6558bd1_6b0fb1b07496a5e3519fbd73_reading-at-the-speed-of-thought-cover.jpeg"}, {"s": "desirable-difficulty", "t": "Desirable Difficulty", "d": "Why the hard parts of learning are the parts that last.", "i": "https://cdn.prod.website-files.com/690a4029667a2e2c27b6667a/6af6d6343b619d26ed953bf5_6af6d549ac55ae19729c108c_desirable-difficulty-cover.webp"}, {"s": "resilience-and-coping-with-failure", "t": "Resilience and Coping with Failure", "d": "Steady yourself after a lost job, business or exam.", "i": "https://cdn.prod.website-files.com/690a4029667a2e2c27b6667a/6b0a849c2bd90c2ba7b68a26_6b0a844e5b9c73414af02660_resilience-and-coping-with-failure-cover.webp"}, {"s": "high-on-ai", "t": "High on AI", "d": "The hype, the risks and the real future of AI and jobs.", "i": "https://cdn.prod.website-files.com/690a4029667a2e2c27b6667a/6a436457b9e590f547a3adfb_6a43642b40e4a2c2f528bff5_HighOnAI_B0GJTZZ56T.jpeg"}, {"s": "money-is-a-tool", "t": "Money Is a Tool for a Free Life", "d": "Earn, save, borrow and invest so money serves your life.", "i": "https://cdn.prod.website-files.com/690a4029667a2e2c27b6667a/6b1cb9b70284f120c7190994_money-is-a-tool-cover-900.jpeg"}, {"s": "entrepreneurship-basics", "t": "Entrepreneurship Basics", "d": "Test a business idea for a hundred dollars and find your first ten customers.", "i": "https://cdn.prod.website-files.com/690a4029667a2e2c27b6667a/6b1120a4daa90d7445e0f03f_6b112027ef1e1deeacc49cc0_entrepreneurship-basics-cover.webp"}, {"s": "50-essential-tools-to-think-for-yourself", "t": "50 Essential Tools to Think for Yourself", "d": "Fifty tools for weighing a claim before you believe it.", "i": "https://cdn.prod.website-files.com/690a4029667a2e2c27b6667a/6b11d264e1c07390ff3514f2_50-essential-tools-to-think-for-yourself-cover.jpeg"}, {"s": "the-12-freedoms", "t": "The 12 Freedoms", "d": "A plain guide to American liberty: six to guard, six to practice.", "i": "https://cdn.prod.website-files.com/690a4029667a2e2c27b6667a/6b0377579f7f524cf7fcfa86_6b0376c0326efc00c4198ee6_the-12-freedoms-cover.webp"}, {"s": "science-explorers-guide", "t": "Science Explorer&#39;s Guide", "d": "How the universe works, and how to find out what is true.", "i": "https://cdn.prod.website-files.com/690a4029667a2e2c27b6667a/6b113b93195ae5682a419558_science-explorers-guide-cover.jpeg"}, {"s": "basic-appliance-repair", "t": "Basic Appliance Repair", "d": "Eight appliances, their common failures, and how to tell a $40 part from a new machine.", "i": "https://cdn.prod.website-files.com/690a4029667a2e2c27b6667a/6a4376ac04a22e93bc257e12_6a43767180dbd5149a92f881_BasicApplianceRepair_B0GTGKGDZF.jpeg"}, {"s": "the-dignity-of-the-deal", "t": "The Dignity of the Deal", "d": "Win-win negotiation: agreements that last.", "i": "https://cdn.prod.website-files.com/690a4029667a2e2c27b6667a/6a74d5b88e09fd6d1c4430a2_B0HD6R3QF9.01._SCLZZZZZZZ_.jpeg"}, {"s": "the-living-library", "t": "The Living Library", "d": "Elders with time, children with questions, and one introduction that helps both.", "i": "https://cdn.prod.website-files.com/690a4029667a2e2c27b6667a/6b1ed8edc683713623d1f6e0_the-living-library-cover-900.jpeg"}]'></aside>
 <section id="typing-film" aria-labelledby="typing-film-h" style="margin:0 auto 18px"><h2 id="typing-film-h" style="text-align:center">Now Showing: The Two-Finger Typist</h2>
@@ -346,13 +349,14 @@ $('again').onclick=function(){if(road===6){gStart(glev);return}ladder={goal:ladd
 $('up').onclick=function(){if(road===6){gStart(Math.min(2,glev+1));return}if(road===3){if(les<LES.length-1){les++;setRoad(3)}else setRoad(0)}else if(road===5){real=(real+1)%REAL.length;setRoad(5)}else if(road===4)setRoad(lastRoad);else setRoad(Math.min(2,road+1))};
 $('hardgo').onclick=function(){lastRoad=road;setRoad(4)};
 $('pick').onchange=function(){if(road===3)les=+this.value;else real=+this.value;begin()};
-function gOpen(){setRoad(6);$('lts').scrollIntoView({block:'start'})}$('gb').onclick=gOpen;$('fk').onclick=function(){if(road!==3)les=Math.min(store('gsuTypeLes')||0,LES.length-1);setRoad(3)};$('rl').onclick=function(){setRoad(5)};
+function gOpen(){setRoad(6);$('lts').scrollIntoView({block:'start'})}$('gb').onclick=gOpen;$('fk').onclick=function(){if(road!==3)les=Math.min(store('gsuTypeLes')||0,LES.length-1);setRoad(3);toBox()};$('rl').onclick=function(){setRoad(5);toBox()};
+/* v1.4.0: the choices sit below the box, so a choice brings the box back into view */function toBox(){$('game').scrollIntoView({block:'start'})}
 $('restart').onclick=function(){if(road===2){T={chars:0,correct:0,errs:0,ms:0};start=0;clearInterval(timer);timer=null;newPassage(true);hud()}else begin()};
 function setRoad(r){gStop();road=r;$('gb').className='wide'+(r===6?' on':'');$('lts').style.display=r===6?'block':'none';if(r===6){two=false;$('two').checked=false;$('gkb').appendChild($('kb'));$('gkb').appendChild(KBL);for(var kk in KEY)KEY[kk].classList.remove('off')}else{$('kbhome').appendChild($('kb'));$('kbhome').appendChild(KBL)}$('fk').className='wide'+(r===3?' on':'');$('rl').className='wide'+(r===5?' on':'');$('pickwrap').style.display=r===3||r===5?'flex':'none';$('bookwrap').style.display=$('twowrap').style.display=r>2?'none':'flex';$('how').style.display=r===3?'none':'';document.querySelector('.stats').style.display=r===3?'none':'';if(r>2){two=false;$('two').checked=false;if(r!==4)fillPick()}
  [].forEach.call($('roads').children,function(b){b.className=(+b.dataset.r===r)?'on':''});
  $('lenwrap').style.display=r===1?'flex':'none';$('ring').style.display=r===2?'flex':'none';turn=0;race=[null,null];
  if(r===2){ladder={goal:15,rung:0};$('bestline').textContent='Highest rung: '+(store('gsuTypeRung')||0)}begin()}
-[].forEach.call($('roads').children,function(b){b.onclick=function(){setRoad(+b.dataset.r)}});
+[].forEach.call($('roads').children,function(b){b.onclick=function(){setRoad(+b.dataset.r);toBox()}});
 $('two').onchange=function(){two=this.checked;turn=0;race=[null,null];begin()};
 $('book').onchange=begin;$('len').onchange=begin;
 fetch('/data/typing-passages.json').then(function(r){return r.json()}).then(function(d){BOOKS=d.books;
