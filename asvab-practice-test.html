@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- GSU ASVAB Practice Test v1.1.0, Dec 27 2026. Free companion to the ASVAB in Plain Words books. Three ways in: the AFQT practice test (four parts, computer-test size and clock, answers are final), the five word-only job tests taken one at a time (same rules; the address #jobs opens them) and Practice One Test (Good, Better, Best, never ends, Ouroboros).
+<!-- GSU ASVAB Practice Test v1.2.0, Dec 29 2026 (v1.1.0 plus the score screen offer: the book and a Give button side by side, under the count; search for KF_ON). First built Dec 27 2026. Free companion to the ASVAB in Plain Words books. Three ways in: the AFQT practice test (four parts, computer-test size and clock, answers are final), the five word-only job tests taken one at a time (same rules; the address #jobs opens them) and Practice One Test (Good, Better, Best, never ends, Ouroboros).
      Questions: the reviewed bank at /data/asvab-items.json (WK and PC come only from it) and the makers in /js/asvab-gen-1.0.0.js (new AR and MK questions each time). The job tests (GS, EI, AI, SI, MC) use the reviewed bank at /data/asvab-items-2.json; if it does not load, the AFQT side still works. Assembling Objects is left out because it is made of pictures. A bank item with a "use" other than "web" is skipped, so the book's own tests stay in the book.
      Every test fact here was checked Dec 27 2026 against official pages (see the job's facts.md). Measured with gsu:tool-used and gsu:finish, tool 'asvab-practice-test'. Best results and an unfinished test stay in this browser only.
      TO SHOW A BOOK: when it is on sale, change BOOK_LIVE (Book 1) or BOOK2_LIVE (Book 2) from false to true. -->
@@ -73,6 +73,15 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .grp{margin:8px 0 -4px}
 .jobs button{text-align:left;padding:11px 12px}
 @media(max-width:560px){#modes{grid-template-columns:1fr}#subs2{grid-template-columns:repeat(2,1fr)}h1{font-size:31px}.four{grid-template-columns:repeat(2,1fr)}.row button{font-size:15px}.q{font-size:19px}td,th{padding:6px}}
+.keep{margin:16px 0 4px}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+.kcard{border:2px solid var(--g);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:flex-start}
+.kcard img{flex:0 0 96px;width:96px;height:auto;border-radius:6px;border:1px solid #4a3f22}
+.kcard h3{margin:0 0 4px}
+.kcard p{margin:6px 0;font:16px/1.45 Arial,sans-serif}
+.kcard .kprice{font:800 21px/1.2 Arial,sans-serif;color:var(--gl)}.kcard .kprice s{font-weight:600;font-size:16px;color:var(--m)}
+.knote,.kcard .knote{font:15px/1.45 Arial,sans-serif;color:var(--m)}
+@media(max-width:640px){.kgrid{grid-template-columns:1fr}}
 </style></head>
 <body><main>
 
@@ -253,6 +262,40 @@ function clockLook(){var p=S.parts[S.part];if(!p)return;var left=Math.max(0,Math
  $('cs').textContent=S.clock?'Turn clock off':'Turn clock on';$('cs').setAttribute('aria-pressed',S.clock)}
 var beats=0;setInterval(function(){if(!running||!S)return;var now=Date.now(),p=S.parts[S.part];if(S.clock){p.used+=(now-last)/1000;clockLook();if(++beats%10===0)save()}last=now;if(S.clock&&p.used>=T[p.sec].min*60)endPart(true)},500);
 $('cs').onclick=function(){S.clock=!S.clock;last=Date.now();clockLook();save()};
+/* v1.2.0 THE SCORE SCREEN OFFER (Dec 29 2026, on the owner's "Yes": the book and a Give button side by side with the score).
+   Two ways to keep the test free: the book that goes with the test just taken, or a gift. It sits under the count and above "What to practice next";
+   it never stands between a learner and a result or a practice button. The sale price shows through Jan 26 2027 (Pacific), then reads $3.99 by itself.
+   Counted with source 'asvab-score': gsu_score_offer_seen, gsu_store_click (and the Ads "Buy from GSU click"), gsu_book_line_click, gsu_gift_click.
+   TO TURN IT OFF: set KF_ON to false. */
+var KF_ON=true,KF_GA4='G-PDCY5W0CQN',KF_ADS='AW-18179257989/VUKXCKii0qkdEIXtxdxD',KF_SALE=Date.now()<Date.parse('2027-01-27T08:00:00Z'),KF_PRICE=KF_SALE?1.99:3.99;
+var KF_W='https://www.globalsovereignuniversity.org';
+var KF_BK={1:{slug:'asvab-in-plain-words-book-1',name:'ASVAB in Plain Words: The Four Tests That Get You In',img:'/covers/asvab-in-plain-words-book-1-cover-240.jpg',teach:'all four AFQT tests'},
+ 2:{slug:'asvab-in-plain-words-book-2',name:'ASVAB in Plain Words: The Tests That Pick Your Job',img:'/covers/asvab-in-plain-words-book-2-cover-240.jpg',teach:'all six job tests'}};
+function kfCount(name,o){try{o=o||{};o.send_to=KF_GA4;o.source='asvab-score';o.page_path=location.pathname;o.transport_type='beacon';gtag('event',name,o)}catch(e){}}
+function kfLink(text,href,cls){var a=el('a',text,cls);a.href=href;a.target='_blank';a.rel='noopener';return a}
+function keepFree(job,right,of){
+ var b=KF_BK[job?2:1],live=job?BOOK2_LIVE:BOOK_LIVE,w=el('div',undefined,'keep');if(!KF_ON)return w;
+ w.appendChild(el('div','Two ways to keep this test free','label'));
+ var g=el('div',undefined,'kgrid');w.appendChild(g);
+ if(live){var c=el('div',undefined,'kcard'),im=document.createElement('img'),x=el('div');
+  im.src=b.img;im.alt='Cover of the book '+b.name;im.width=96;im.height=124;im.loading='lazy';c.appendChild(im);c.appendChild(x);
+  x.appendChild(el('h3',b.name));
+  x.appendChild(el('p',(of-right>0?'You missed '+(of-right)+' of '+of+'. ':'You missed none. ')+'This book teaches '+b.teach+' from the ground up, in plain words.'));
+  var pr=el('p',undefined,'kprice');
+  if(KF_SALE){pr.appendChild(el('s','$3.99'));pr.appendChild(document.createTextNode(' $1.99 ebook'));x.appendChild(pr);x.appendChild(el('p','50% off through January 26, 2027. Full-color PDF and EPUB.','knote'))}
+  else{pr.textContent='$3.99 ebook';x.appendChild(pr);x.appendChild(el('p','Full-color PDF and EPUB.','knote'))}
+  var buy=kfLink('Get the ebook','https://constantgene.gumroad.com/l/'+b.slug,'btn'),see=kfLink('See the book',KF_W+'/books/'+b.slug,'btn alt');
+  buy.onclick=function(){if(buy.kf)return;buy.kf=1;try{gtag('event','conversion',{send_to:KF_ADS,value:KF_PRICE,currency:'USD'})}catch(e){}kfCount('gsu_store_click',{book:b.slug,value:KF_PRICE,currency:'USD'})};
+  see.onclick=function(){kfCount('gsu_book_line_click',{book:b.slug})};
+  x.appendChild(buy);x.appendChild(see);g.appendChild(c)}
+ var c2=el('div',undefined,'kcard'),y=el('div');c2.appendChild(y);
+ y.appendChild(el('h3',live?'Or give any amount':'Give any amount'));
+ y.appendChild(el('p','A gift keeps this test free for the next person who needs it.'));
+ var give=kfLink('Give',KF_W+'/give','btn');give.onclick=function(){kfCount('gsu_gift_click')};y.appendChild(give);
+ y.appendChild(el('p','The Foundation for Global Instruction is a 501(c)(3) nonprofit, EIN 39-2716552. Gifts are tax-deductible as the law allows.','knote'));g.appendChild(c2);
+ w.appendChild(el('p','Book sales and gifts pay for every free test and class at GSU. Your practice stays free either way.','knote'));
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();kfCount('gsu_score_offer_seen',{book:live?b.slug:'none'})}},{threshold:.5});io.observe(g)}
+ return w}
 function finish(){S.over=true;var R=S,right=0,of=0,d=$('done');save();S=held[R.job?'job':'test']=null;running=false;show('done');d.innerHTML='';
  var rows=R.parts.map(function(p){var r=0;p.items.forEach(function(x,i){if(p.ans[i]===x.answer)r++});right+=r;of+=p.items.length;return{sec:p.sec,right:r,of:p.items.length,done:p.ans.length,p:p}});
  var jb=store('gsuAsvabJobBest')||{},js=R.parts[0].sec,b0=R.job?jb[js]:store('gsuAsvabBest'),nb=!b0||right>b0.right;if(nb){if(R.job){jb[js]={right:right,of:of};store('gsuAsvabJobBest',jb)}else store('gsuAsvabBest',{right:right,of:of})}
@@ -261,7 +304,7 @@ function finish(){S.over=true;var R=S,right=0,of=0,d=$('done');save();S=held[R.j
  d.appendChild(el('p',R.job?'This is a count of right answers. It is NOT an ASVAB score or a job score. Each branch mixes certain tests into its own job scores, and no practice test can give you those.':'This is a count of right answers. It is NOT an AFQT score. The real score is a percentile that compares you with a national sample, and no practice test can give it.'));
  if(b0)d.appendChild(el('p',nb?'That is your best count '+(R.job?'for this test ':'')+'on this device so far.':'Your best count '+(R.job?'for this test ':'')+'on this device is '+b0.right+' of '+b0.of+'.','small'));
  var t=document.createElement('table');t.innerHTML='<tr><th>Test</th><th>Right</th><th>Missed</th><th>Not reached</th></tr>';
- rows.forEach(function(r){var tr=document.createElement('tr');tr.appendChild(el('td',T[r.sec].name));tr.appendChild(el('td',r.right+' of '+r.of));tr.appendChild(el('td',String(r.done-r.right)));tr.appendChild(el('td',String(r.of-r.done)));t.appendChild(tr)});d.appendChild(t);
+ rows.forEach(function(r){var tr=document.createElement('tr');tr.appendChild(el('td',T[r.sec].name));tr.appendChild(el('td',r.right+' of '+r.of));tr.appendChild(el('td',String(r.done-r.right)));tr.appendChild(el('td',String(r.of-r.done)));t.appendChild(tr)});d.appendChild(t);d.appendChild(keepFree(R.job,right,of));
  d.appendChild(el('h2','What to practice next'));
  var weak=rows.filter(function(r){return r.right<r.of}).sort(function(a,b){return a.right/a.of-b.right/b.of}).slice(0,2);
  if(!weak.length)d.appendChild(el('p',R.job?'You missed none. Try another job test, or practice this one on the Best step.':'You missed none. Practice any test on the Best step, or take a new test.'));
