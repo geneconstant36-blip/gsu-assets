@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- GSU Raising Gang v1.0.0, Dec 29 2026. The game of The Ironworker's Field Guide (ISBN 979-8-1696-6664-9, The Practical Trades Series Book 78).
+     Chapter 1's printed QR code opens this page. Trifurcation Road: Good (steel shape weights, plate weights, total load on the hook; 10 problems),
+     Better (sling leg tension, sling angles, rebar counts, lap splices; 10 problems), Best (everything mixed plus rebar weight, bolt counts, deck area
+     and sheets, concrete cubic yards, squaring diagonals and percent of crane capacity; never ends, Ouroboros). Every problem is written new from rules
+     and numbers (Dec 21 2026 infinity rule). Pass-the-phone two-player mode. Measured with gsu:tool-used (tool 'raising-gang').
+     Every right answer sets one piece of steel in the frame. -->
+<title>Raising Gang: Free Ironworker Math Game | Global Sovereign University</title>
+<meta name="description" content="Practice ironworker math free: steel and plate weights, loads on the hook, sling leg tension, rebar counts and weights, lap splices, bolt counts, concrete and squaring. New problems every time. No signup.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/raising-gang.html">
+<meta property="og:title" content="Raising Gang - Free Ironworker Math Game">
+<meta property="og:description" content="Set one piece of steel with every right answer: steel weights, sling angles, rebar and bolt counts, with new problems every time. Free from Global Sovereign University.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://read.globalsovereignuniversity.org/raising-gang.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18179257989"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-18179257989');
+document.addEventListener('gsu:tool-used',function(e){if(window.__gsuTU)return;window.__gsuTU=1;try{gtag('event','conversion',{send_to:'AW-18179257989/GvyZCKqGyLcdEIXtxdxD'})}catch(x){}});</script>
+<style>
+:root{--g:#D4AF37;--gl:#FFE7A8;--r:#C8102E;--t:#F3EEE3;--m:#CFC6B4;--ok:#3fb950}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:var(--t);font:18px/1.6 Georgia,serif}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+h1{font:800 40px/1.08 Arial,sans-serif;color:var(--gl);text-align:center;margin:8px 0 6px}
+h2{color:#fff;font:800 25px/1.25 Arial,sans-serif;margin:30px 0 8px}
+h3{color:var(--gl);font:800 19px/1.3 Arial,sans-serif;margin:16px 0 4px}
+p{margin:8px 0} a{color:var(--gl)}
+.tag{text-align:center;color:var(--m);margin:0 0 12px}
+.small{font-size:15px;color:var(--m)}
+.roads{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.roads button{background:#000;color:var(--t);border:2px solid #5a4a1e;border-radius:12px;padding:10px 6px;font:800 18px Arial,sans-serif;cursor:pointer}
+.roads button small{display:block;font:600 13px Arial,sans-serif;color:var(--m);margin-top:2px}
+.roads button.on{border-color:var(--g);background:#1a1405;color:var(--gl)}
+.toggle{display:block;margin:6px 0 10px;font:16px Arial,sans-serif;color:var(--m)}
+.box{border:2px solid var(--g);border-radius:14px;padding:12px;margin:12px 0;background:#000}
+.score{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;font:700 15px Arial,sans-serif;color:var(--m)}
+.score b{color:var(--gl)}
+canvas{width:100%;height:auto;display:block;background:#000;border-radius:10px;margin:8px 0}
+.q{font:700 19px/1.4 Arial,sans-serif;color:#fff;margin:6px 0}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0;font:700 18px Arial,sans-serif}
+.ans input,.ans select{font:800 22px Arial,sans-serif;background:#111;color:var(--gl);border:2px solid var(--g);border-radius:10px;padding:6px 8px}
+.ans input{width:130px;text-align:center}
+html,body{overflow-x:hidden}
+.btn{background:var(--g);color:#000;border:0;border-radius:10px;padding:10px 18px;font:800 18px Arial,sans-serif;cursor:pointer;margin:4px}
+.btn.alt{background:#000;color:var(--gl);border:2px solid var(--g)}
+.fb{min-height:28px;font:600 17px/1.5 Arial,sans-serif;margin:6px 0}
+.fb.good{color:var(--ok)} .fb.bad{color:#ff8b97}
+.steps{font:15px/1.6 Arial,sans-serif;color:var(--m);white-space:pre-line}
+.ring{display:none;gap:12px;align-items:center;margin-top:10px;border-top:1px solid #4a3f22;padding-top:10px}
+.ring img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--g)}
+.done{display:none;text-align:center} .done .big{font:900 44px Arial,sans-serif;color:var(--gl)}
+.host{display:flex;gap:14px;align-items:center;border:2px solid var(--g);border-radius:14px;padding:12px;margin:14px 0}
+.host img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:0 0 84px;border:2px solid var(--g)}
+.host b{color:var(--gl);font:800 15px Arial,sans-serif;letter-spacing:.06em}
+table.t{width:100%;border-collapse:collapse;margin:10px 0;font:16px/1.4 Arial,sans-serif}
+table.t td,table.t th{border:1px solid #4a3f22;padding:7px;text-align:left}
+table.t th{color:var(--g)}
+.quick{border-left:5px solid var(--r);padding:8px 14px;margin:14px 0}
+@media(max-width:560px){h1{font-size:31px}.roads button{font-size:15px}.q{font-size:17px}}
+</style></head>
+<body><main>
+<h1>Raising Gang</h1>
+<p class="tag">Every right answer sets one piece of steel in the frame. Ironworker math, the way crews use it: steel weights, loads on the hook, sling angles, rebar, bolts and concrete. New problems every time. Free. No signup.</p>
+
+<h2>Pick your road</h2>
+<p class="small">Good is steel shape weights, plate weights and the total load on the hook. Better is sling leg tension, sling angles, rebar counts and lap splices. Best mixes everything with rebar weight, bolt counts, deck, concrete, squaring and percent of crane capacity, and it never ends.</p>
+<div class="roads" id="roads">
+ <button data-r="0" class="on">Good<small>steel weights + loads, 10 problems</small></button>
+ <button data-r="1">Better<small>slings + rebar, 10 problems</small></button>
+ <button data-r="2">Best<small>everything, never ends</small></button>
+</div>
+<label class="toggle"><input type="checkbox" id="two"> Pass the phone: two players take turns</label>
+
+<div class="box" id="game">
+ <div class="score"><span id="who"></span><span>Problem <b id="qn">1</b><span id="qof"> of 10</span></span><span>Right <b id="right">0</b></span><span>Streak <b id="streak">0</b></span><span>Pieces <b id="run">0</b></span></div>
+ <canvas id="cv" width="960" height="420" aria-label="Drawing of the ironworker problem and the steel frame rising"></canvas>
+ <div class="q" id="q"></div>
+ <div class="ans"><input id="whole" type="number" inputmode="decimal" step="any" placeholder="answer" aria-label="Your answer">
+  <span id="unit">pounds</span>
+  <button class="btn" id="check">Check</button></div>
+ <div class="fb" id="fb"></div>
+ <div class="steps" id="steps"></div>
+ <div style="text-align:center"><button class="btn" id="next" style="display:none">Next problem</button></div>
+ <div class="ring" id="ring"><img src="/img/ouroboros-ring.jpg" alt="The Ouroboros: the Best road never ends"><div><b id="bestline">Best streak: 0</b><br><span class="small">The Best road never ends. How many pieces can you set without a miss?</span></div></div>
+</div>
+<div class="done box" id="done"><div class="big" id="donescore"></div><p id="donetext"></p>
+ <button class="btn" id="again">Go again</button><button class="btn alt" id="up">Take the next road</button></div>
+
+<div class="host"><img src="/img/geen-frankensteen-head-160.png" alt="GEEN FRANKENSTEEN, GSU's trades spokesperson" width="84" height="84">
+<div><b>GEEN FRANKENSTEEN SAYS</b><br>On the steel, the math is the easy part. Write every step, add the rigging, check that the answer makes sense and say it out loud to your partner. Then remember the rules that matter more than any number: tie off, stay out from under the load and put two bolts in before the hook lets go.</div></div>
+
+<h2>The rules behind every answer</h2>
+<div class="quick"><b>Shape weight</b> = pounds per foot × length in feet (W12x26 weighs 26 pounds per foot). <b>Plate weight</b> = 40.8 × thickness in inches × area in square feet. <b>Total load</b> = piece + slings and shackles + spreader bar.</div>
+<div class="quick"><b>Sling leg</b> = (load ÷ number of legs) × factor. Factors: 90° 1.000, 60° 1.155, 45° 1.414, 30° 2.000. <b>Sine of the angle</b> = hook height ÷ sling length.</div>
+<div class="quick"><b>Rebar count</b> = (width in inches ÷ spacing in inches, rounded up) + 1. <b>Lap</b> = diameters × bar size ÷ 8 inches (#6 = 0.75 inch). <b>Rebar weight</b> = bars × feet × pounds per foot.</div>
+<div class="quick"><b>Bolts</b> = beams × 2 ends × bolts per end. <b>Deck area</b> = length × width. <b>Concrete</b> cubic yards = length × width × depth in feet ÷ 27. <b>Diagonal</b> = square root of (A × A + B × B). <b>Percent of capacity</b> = load ÷ capacity × 100.</div>
+<table class="t"><tr><th>Bar</th><th>#3</th><th>#4</th><th>#5</th><th>#6</th><th>#7</th><th>#8</th><th>#9</th></tr>
+<tr><td>lb per ft</td><td>0.376</td><td>0.668</td><td>1.043</td><td>1.502</td><td>2.044</td><td>2.670</td><td>3.400</td></tr></table>
+<p class="small">This game teaches arithmetic, not permission. On the job, the drawings, the engineer’s figures, the sling tags, the crane’s load chart and your employer’s procedures always win. Never climb steel, rig, signal or connect unless you are trained, qualified and authorized.</p>
+
+<h2>From the book</h2>
+<p>This game comes with <i>The Ironworker’s Field Guide: Safety, Steel Erection, Rigging, Rebar, and the Path to Journeyman Ironworker</i> by Dr. Gene A. Constant, Book 78 of The Practical Trades Series. Chapter 10 teaches every rule on this page, step by step. <a href="/ironworkers-field-guide.html">Read Chapter 1 free</a>.</p>
+</main>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var used=false;function tu(){if(used)return;used=true;try{document.dispatchEvent(new CustomEvent('gsu:tool-used',{bubbles:true,detail:{tool:'raising-gang'}}))}catch(e){}}
+function store(k,v){try{if(v===undefined)return +localStorage.getItem(k)||0;localStorage.setItem(k,v)}catch(e){return 0}}
+var BEST='gsuRaisingGangBest',FAC={90:1,60:1.155,45:1.414,30:2},RB={3:0.376,4:0.668,5:1.043,6:1.502,7:2.044,8:2.67,9:3.4};
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function g(x,d){if(d===undefined)d=2;var s=(+x.toFixed(d));return s.toLocaleString('en-US',{maximumFractionDigits:d})}
+var road=0,S,cur,locked=false;
+var ROADS=[{n:10},{n:10},{n:0}];
+function two(){return $('two').checked}
+function rel(a,p){return Math.max(Math.abs(a)*p,0.01)}
+/* problem makers: every problem is written new from rules and numbers */
+function mkShape(){var c=Math.random()<.8;
+ if(c){var d=pick([8,10,12,14,16,18,21,24,27,30,36]),w=pick({8:[10,15,18,24,31],10:[12,19,22,30,45],12:[14,19,26,35,50,65],14:[22,26,30,43,61,90],16:[26,31,40,50,67],18:[35,40,50,60,76],21:[44,50,62,73,93],24:[55,62,76,84,104],27:[84,94,114],30:[90,99,116,132],36:[135,150,182]}[d]);
+  var ft=ri(10,45),half=Math.random()<.3,L=ft+(half?.5:0),wt=w*L,nm='W'+d+'x'+w;
+  return {type:'beam',nm:nm,ans:wt,unit:'pounds',tol:rel(wt,.005),q:'A '+nm+' is '+(half?ft+' feet 6 inches':ft+' feet')+' long. How much does it weigh, in pounds?',steps:nm+' weighs '+w+' pounds per foot.'+(half?'\n'+ft+'\'-6" = '+g(L,1)+' feet.':'')+'\n'+w+' × '+g(L,1)+' = '+g(wt,1)+' pounds.'}}
+ var ch=pick([['C8x11.5',11.5],['C10x15.3',15.3],['C12x20.7',20.7],['C15x33.9',33.9]]),ft2=ri(6,30),wt2=ch[1]*ft2;
+ return {type:'beam',nm:ch[0],ans:wt2,unit:'pounds',tol:rel(wt2,.005),q:'A '+ch[0]+' channel is '+ft2+' feet long. How much does it weigh, in pounds?',steps:ch[0]+' weighs '+ch[1]+' pounds per foot.\n'+ch[1]+' × '+ft2+' = '+g(wt2,1)+' pounds.'}}
+function mkPlate(){var t=pick([[0.25,'1/4'],[0.375,'3/8'],[0.5,'1/2'],[0.75,'3/4'],[1,'1'],[1.25,'1 1/4'],[1.5,'1 1/2'],[2,'2']]),w=pick([1,1.5,2,2.5,3,4]),l=pick([1.5,2,2.5,3,4,6,8]),a=w*l,wt=40.8*t[0]*a;
+ return {type:'plate',t:t[1],ans:wt,unit:'pounds',tol:rel(wt,.01),q:'A steel plate is '+t[1]+' inch'+(t[0]>1?'es':'')+' thick, '+g(w,1)+' feet wide and '+g(l,1)+' feet long. How much does it weigh, in pounds?',steps:'Area = '+g(w,1)+' × '+g(l,1)+' = '+g(a,2)+' square feet.\nWeight = 40.8 × '+g(t[0],3)+' × '+g(a,2)+' = about '+g(wt,1)+' pounds.'}}
+function mkLoad(){var p=ri(8,90)*50,r=pick([30,40,45,60,75,85,120]),sp=pick([0,0,250,300,350,400,500]),tot=p+r+sp;
+ return {type:'load',ans:tot,unit:'pounds',tol:0.5,q:'A piece of steel weighs '+g(p)+' pounds. The slings and shackles weigh '+r+' pounds'+(sp?' and the spreader bar weighs '+sp+' pounds':'')+'. What is the total load on the hook?',steps:g(p)+' + '+r+(sp?' + '+sp:'')+' = '+g(tot)+' pounds. Everything under the hook counts.'}}
+function mkSling(){var load=ri(8,80)*100,ang=pick([90,60,60,45,45,30]),t=load/2*FAC[ang];
+ return {type:'sling',ang:ang,load:load,ans:t,unit:'pounds',tol:rel(t,.01),q:'A '+g(load)+'-pound beam hangs from two sling legs at '+ang+' degrees from the horizontal. What is the tension in each leg, in pounds?',steps:'Each leg’s share = '+g(load)+' ÷ 2 = '+g(load/2)+'.\nFactor at '+ang+'° = '+FAC[ang].toFixed(3)+'.\n'+g(load/2)+' × '+FAC[ang].toFixed(3)+' = about '+g(t,0)+' pounds.'}}
+function mkAngle(){var ang=pick([30,45,60]),L=pick([6,8,10,12,15,20]),sn={30:0.5,45:0.707,60:0.866}[ang],h=L*sn;
+ return {type:'angle',ang:ang,ans:ang,unit:'degrees',tol:0.5,q:'Each sling leg is '+L+' feet long, and the hook sits '+g(h,2)+' feet above the load. What is the sling angle, in degrees? (Sine: 30° = 0.5, 45° = 0.707, 60° = 0.866.)',steps:'Sine = height ÷ sling length = '+g(h,2)+' ÷ '+L+' = '+sn+'.\nA sine of '+sn+' is '+ang+' degrees.'}}
+function mkCount(){var w=ri(6,48),sp=pick([6,8,9,10,12,16,18]),inch=w*12,q=inch/sp,c=Math.ceil(q-1e-9),n=c+1;
+ return {type:'count',w:w,sp:sp,ans:n,unit:'bars',tol:0.1,q:'A slab is '+w+' feet wide. The bars are spaced '+sp+' inches on center. How many bars run across it?',steps:w+' feet = '+inch+' inches.\n'+inch+' ÷ '+sp+' = '+g(q,2)+(c===q?'':', round up to '+c)+'.\n'+c+' + 1 = '+n+' bars.'}}
+function mkLap(){var sz=pick([3,4,5,6,7,8,9]),d=pick([30,36,40,48,60]),lap=d*sz/8;
+ return {type:'lap',sz:sz,ans:lap,unit:'inches',tol:0.05,q:'The drawings call for a lap splice of '+d+' bar diameters on #'+sz+' bars. How long is the lap, in inches?',steps:'A #'+sz+' bar is '+sz+'/8 = '+g(sz/8,3)+' inch.\n'+d+' × '+g(sz/8,3)+' = '+g(lap,2)+' inches.'}}
+function mkRbw(){var sz=pick([3,4,5,6,7,8,9]),n=ri(6,40),L=pick([10,12,16,20,24,30,40]),ft=n*L,wt=ft*RB[sz];
+ return {type:'rbw',sz:sz,ans:wt,unit:'pounds',tol:rel(wt,.01),q:'How much do '+n+' #'+sz+' bars weigh, each '+L+' feet long? (#'+sz+' = '+RB[sz]+' pounds per foot.)',steps:n+' × '+L+' = '+g(ft)+' feet.\n'+g(ft)+' × '+RB[sz]+' = about '+g(wt,0)+' pounds.'}}
+function mkBolts(){var b=ri(8,60),per=pick([2,3,4,5,6,8]),n=b*2*per;
+ return {type:'bolts',ans:n,unit:'bolts',tol:0.1,q:'A floor has '+b+' beams. Each beam has two ends, with '+per+' bolts at each end. How many bolts does the floor need, with no extra?',steps:b+' × 2 = '+(b*2)+' connections.\n'+(b*2)+' × '+per+' = '+g(n)+' bolts.'}}
+function mkDeck(){if(Math.random()<.5){var L=ri(20,120),W=ri(20,90),a=L*W;return {type:'deck',ans:a,unit:'square feet',tol:0.5,q:'A floor is '+L+' feet by '+W+' feet. How many square feet of deck does it take, with no openings?',steps:L+' × '+W+' = '+g(a)+' square feet.'}}
+ var w=ri(15,60),cov=pick([2,3]),s=Math.ceil(w/cov-1e-9);return {type:'deck',ans:s,unit:'sheets',tol:0.1,q:'A bay is '+w+' feet wide, and each deck sheet covers '+cov+' feet. How many sheets does it take to span it?',steps:w+' ÷ '+cov+' = '+g(w/cov,2)+(s===w/cov?'':', round up')+'.\n'+s+' sheets.'}}
+function mkConc(){var L=ri(10,60),W=pick([2,3,4,6,10,20]),D=pick([[0.5,'6 inches'],[1,'1 foot'],[1.5,'18 inches'],[2,'2 feet'],[0.75,'9 inches']]),cf=L*W*D[0],cy=cf/27;
+ return {type:'conc',ans:cy,unit:'cubic yards',tol:Math.max(.02,cy*.01),q:'A footing is '+L+' feet long, '+W+' feet wide and '+D[1]+' deep. How many cubic yards of concrete fill it?',steps:D[1]+' = '+g(D[0],2)+' feet.\n'+L+' × '+W+' × '+g(D[0],2)+' = '+g(cf,2)+' cubic feet.\n'+g(cf,2)+' ÷ 27 = about '+g(cy,2)+' cubic yards.'}}
+function mkDiag(){var k=ri(1,6),tr=pick([[3,4,5],[5,12,13],[8,15,17]]),a=tr[0]*k,b=tr[1]*k,c=tr[2]*k;
+ return {type:'diag',a:a,b:b,ans:c,unit:'feet',tol:0.05,q:'A frame is '+a+' feet by '+b+' feet. If it is square, how long is each diagonal, in feet?',steps:a+' × '+a+' + '+b+' × '+b+' = '+(a*a)+' + '+(b*b)+' = '+(a*a+b*b)+'.\nThe square root of '+(a*a+b*b)+' = '+c+' feet.'}}
+function mkPct(){var cap=pick([4000,5000,6000,8000,10000,12000,15000,20000]),ld=ri(cap/500,cap/100*0.95)*100,p=ld/cap*100;
+ return {type:'pct',ans:p,unit:'percent',tol:Math.max(.11,p*.005),q:'A total load of '+g(ld)+' pounds is lifted where the crane’s chart allows '+g(cap)+' pounds. What percent of capacity is that?',steps:g(ld)+' ÷ '+g(cap)+' = '+g(ld/cap,3)+'.\n× 100 = '+g(p,1)+' percent.'}}
+function mkGood(){return pick([mkShape,mkShape,mkPlate,mkLoad])()}
+function mkBetter(){return pick([mkSling,mkSling,mkAngle,mkCount,mkCount,mkLap])()}
+function mkBest(){return pick([mkShape,mkPlate,mkLoad,mkSling,mkAngle,mkCount,mkLap,mkRbw,mkRbw,mkBolts,mkDeck,mkConc,mkConc,mkDiag,mkPct])()}
+/* drawing: the problem on the left, the frame on the right */
+var cv=$('cv'),cx=cv.getContext('2d');
+function txt(s,x,y,size,col,al){cx.font='800 '+size+'px Arial,sans-serif';cx.fillStyle=col||'#FFE7A8';cx.textAlign=al||'center';cx.fillText(s,x,y)}
+function line(x1,y1,x2,y2,col,w){cx.strokeStyle=col;cx.lineWidth=w||3;cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x2,y2);cx.stroke()}
+function beam(x,y,w,h){cx.fillStyle='#3a3029';cx.fillRect(x,y,w,h);cx.fillStyle='#7d6a55';cx.fillRect(x,y,w,Math.max(4,h*.18));cx.fillStyle='#4b3f34';cx.fillRect(x,y+h-Math.max(4,h*.18),w,Math.max(4,h*.18));cx.strokeStyle='#000';cx.lineWidth=2;cx.strokeRect(x,y,w,h)}
+function col(x,y,w,h){var gr=cx.createLinearGradient(x,0,x+w,0);gr.addColorStop(0,'#1c1713');gr.addColorStop(.5,'#6b5a48');gr.addColorStop(1,'#1c1713');cx.fillStyle=gr;cx.fillRect(x,y,w,h);cx.strokeStyle='#000';cx.lineWidth=2;cx.strokeRect(x,y,w,h)}
+function hookAt(x,y){line(x,0,x,y,'#c9cfd5',3);cx.fillStyle='#D4AF37';cx.fillRect(x-14,y,28,26);cx.strokeStyle='#c9cfd5';cx.lineWidth=5;cx.beginPath();cx.arc(x-6,y+38,10,-1.6,2.2);cx.stroke()}
+var SLOTS=[[0,3],[1,3],[0,2],[1,2],[0,1],[1,1],[0,0],[1,0]];
+function frame(){var n=S.runPieces,F=8,fl=n%F,laps=Math.floor(n/F);cx.fillStyle='#07090e';cx.fillRect(560,0,400,380);
+ var gr=cx.createLinearGradient(0,0,0,380);gr.addColorStop(0,'#0a0d16');gr.addColorStop(1,'#3a2410');cx.fillStyle=gr;cx.fillRect(560,30,400,350);
+ for(var c=0;c<3;c++)col(620+c*120,50,18,330);
+ for(var i=0;i<F;i++){var s=SLOTS[i],x=638+s[0]*120,y=70+s[1]*78;if(i<fl)beam(x,y,102,18);else{cx.strokeStyle='rgba(212,175,55,.25)';cx.setLineDash([5,5]);cx.strokeRect(x,y,102,18);cx.setLineDash([])}}
+ if(fl<F){var nx=SLOTS[fl],hx=689+nx[0]*120;hookAt(hx,Math.max(30,70+nx[1]*78-70))}
+ cx.fillStyle='#07090e';cx.fillRect(700,4,120,24);txt('THE FRAME',760,22,18,'#e8bd52');txt(laps?'Frames topped out: '+laps:'Every right answer: one piece set.',760,400-12,15,'#CFC6B4')}
+function runBar(){var n=S.runPieces;cx.fillStyle='#111';cx.fillRect(0,380,560,40);
+ for(var i=0;i<Math.min(n,17);i++){cx.fillStyle=i%8===7?'#C8102E':'#D4AF37';cx.fillRect(14+i*30,390,24,20)}
+ txt(n?n+' piece'+(n>1?'s':'')+' set'+(n>17?' (and counting)':''):'Raising the frame, one piece at a time.',550,406,15,'#CFC6B4','right')}
+function draw(){cx.clearRect(0,0,960,420);cx.fillStyle='#000';cx.fillRect(0,0,960,420);
+ for(var q=0;q<560;q+=40){line(q,0,q,380,'rgba(212,175,55,.08)',1)}for(q=0;q<380;q+=40){line(0,q,560,q,'rgba(212,175,55,.08)',1)}
+ var c=cur;if(c){
+ if(c.type==='beam'){beam(80,150,400,70);txt(c.nm,280,130,30,'#ffffff');txt('lb per ft × length',280,290,22,'#CFC6B4');line(80,250,480,250,'#D4AF37',3)}
+ else if(c.type==='plate'){cx.fillStyle='#8a929a';cx.beginPath();cx.moveTo(120,240);cx.lineTo(380,240);cx.lineTo(460,170);cx.lineTo(200,170);cx.closePath();cx.fill();cx.fillStyle='#5a636b';cx.fillRect(120,240,260,22);txt(c.t+' in plate',290,140,26,'#ffffff');txt('40.8 × thickness × square feet',280,320,20,'#CFC6B4')}
+ else if(c.type==='load'||c.type==='pct'){hookAt(270,60);line(262,110,170,200,'#D4AF37',5);line(262,110,370,200,'#D4AF37',5);beam(110,200,320,40);txt(c.type==='pct'?'load ÷ capacity × 100':'piece + rigging',270,310,22,'#CFC6B4')}
+ else if(c.type==='sling'||c.type==='angle'){var a=c.ang*Math.PI/180,hx=270,hy=70,L=200,bx=L*Math.cos(a),by=L*Math.sin(a);var o9=c.ang===90?70:0;
+  hookAt(hx,hy-40);line(hx-o9,hy,hx-Math.max(o9,Math.min(170,bx)),hy+by,'#D4AF37',5);line(hx+o9,hy,hx+Math.max(o9,Math.min(170,bx)),hy+by,'#D4AF37',5);beam(hx-200,hy+by,400,30);
+  txt(c.type==='sling'?g(c.load)+' lb':'angle = ?',hx,hy+by+62,22,'#ffffff');txt(c.type==='sling'?c.ang+'°':'',hx+Math.max(o9,Math.min(170,bx))+32,hy+by-10,22,'#FFE7A8')}
+ else if(c.type==='count'||c.type==='rbw'||c.type==='lap'){cx.fillStyle='#4a4f55';cx.fillRect(60,250,440,50);for(var k=0;k<9;k++){line(80+k*50,110,80+k*50,250,'#b0552a',6)}line(60,140,500,140,'#b0552a',5);line(60,200,500,200,'#b0552a',5);
+  txt(c.type==='count'?c.w+' ft at '+c.sp+' in O.C.':c.type==='lap'?'#'+c.sz+' lap = diameters × '+c.sz+'/8':'#'+c.sz+' bars',280,90,22,'#ffffff');txt(c.type==='count'?'width ÷ spacing + 1':c.type==='rbw'?'bars × feet × lb per ft':'',280,340,20,'#CFC6B4')}
+ else if(c.type==='bolts'){col(120,60,40,260);beam(160,140,300,90);for(var b=0;b<4;b++){cx.fillStyle='#c9cfd5';cx.beginPath();cx.arc(185,155+b*20,7,0,7);cx.fill()}txt('beams × 2 × bolts per end',290,320,20,'#CFC6B4')}
+ else if(c.type==='deck'){for(var d=0;d<10;d++){cx.fillStyle=d%2?'#8a929a':'#5b636b';cx.fillRect(70+d*42,120,42,170)}beam(60,110,440,14);beam(60,286,440,14);txt('length × width',280,340,20,'#CFC6B4')}
+ else if(c.type==='conc'){cx.fillStyle='#8b8f94';cx.beginPath();cx.moveTo(100,260);cx.lineTo(400,260);cx.lineTo(470,200);cx.lineTo(170,200);cx.closePath();cx.fill();cx.fillStyle='#5e6268';cx.fillRect(100,260,300,50);txt('L × W × D ÷ 27',280,150,24,'#ffffff')}
+ else if(c.type==='diag'){cx.strokeStyle='#D4AF37';cx.lineWidth=5;cx.strokeRect(120,90,320,200);line(120,290,440,90,'#C8102E',4);txt(c.a+' ft',280,320,22,'#ffffff');txt(c.b+' ft',470,195,22,'#ffffff','left');txt('?',300,180,26,'#ff8b97')}
+ }
+ frame();runBar()}
+function ask(){cur=road===0?mkGood():road===1?mkBetter():mkBest();locked=false;
+ $('q').textContent=cur.q;$('whole').value='';$('unit').textContent=cur.unit;
+ $('fb').textContent='';$('fb').className='fb';$('steps').textContent='';$('next').style.display='none';
+ $('qn').textContent=S.q+1;$('qof').textContent=ROADS[road].n?' of '+ROADS[road].n:'';$('who').textContent=two()?'Player '+(S.turn+1)+'’s turn':'';
+ $('ring').style.display=road===2?'flex':'none';$('bestline').textContent='Best streak: '+store(BEST);draw()}
+function shown(x){var d=x>=100?0:(x>=10?1:2);return g(x,d)+' '+cur.unit}
+function check(){if(locked||!cur)return;var w=$('whole').value;if(w===''){$('fb').className='fb bad';$('fb').textContent='Type your answer first.';return}
+ tu();locked=true;var v=parseFloat(w),ok=Math.abs(v-cur.ans)<=cur.tol+1e-9;
+ var p=two()?S.turn:0;if(ok){S.right[p]++;S.streak++;S.runPieces++}else S.streak=0;
+ if(road===2&&S.streak>store(BEST)){store(BEST,S.streak)}
+ $('fb').className='fb '+(ok?'good':'bad');$('fb').textContent=ok?'Right. '+shown(cur.ans)+'. One more piece is set.':'Not this time. The answer is about '+shown(cur.ans)+'.';
+ $('steps').textContent=cur.steps;$('right').textContent=two()?S.right[0]+' to '+S.right[1]:S.right[0];$('streak').textContent=S.streak;$('run').textContent=S.runPieces;
+ $('bestline').textContent='Best streak: '+store(BEST);$('next').style.display='inline-block';draw()}
+function reset(){S={q:0,right:[0,0],streak:0,turn:0,runPieces:0};$('right').textContent=two()?'0 to 0':'0';$('streak').textContent=0;$('run').textContent=0;
+ $('game').style.display='block';$('done').style.display='none';ask()}
+function finish(){$('game').style.display='none';$('done').style.display='block';var R=ROADS[road];
+ if(two()){var a=S.right[0],b=S.right[1];$('donescore').textContent=a+' to '+b;$('donetext').textContent=a===b?'A tie. Run it again.':'Player '+(a>b?1:2)+' wins this road.'}
+ else{$('donescore').textContent=S.right[0]+' of '+R.n;$('donetext').textContent=S.right[0]>=9?'That is journeyworker math. Take the next road.':S.right[0]>=6?'Good work. Go again and beat it.':'Read the rules below the game, then run it again.'}
+ $('up').style.display=road<2?'inline-block':'none'}
+$('check').onclick=check;$('whole').addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+$('next').onclick=function(){S.q++;if(two())S.turn=1-S.turn;var R=ROADS[road];if(R.n&&S.q>=R.n){finish();return}ask()};
+$('again').onclick=reset;$('up').onclick=function(){setRoad(Math.min(2,road+1))};
+function setRoad(r){road=r;[].forEach.call($('roads').children,function(b){b.className=(+b.dataset.r===r)?'on':''});cur=null;reset()}
+[].forEach.call($('roads').children,function(b){b.onclick=function(){setRoad(+b.dataset.r)}});
+$('two').onchange=reset;
+window.__raisingGang={mkShape:mkShape,mkPlate:mkPlate,mkLoad:mkLoad,mkSling:mkSling,mkAngle:mkAngle,mkCount:mkCount,mkLap:mkLap,mkRbw:mkRbw,mkBolts:mkBolts,mkDeck:mkDeck,mkConc:mkConc,mkDiag:mkDiag,mkPct:mkPct,cur:function(){return cur}};
+var qr=/[?&]road=([012])/.exec(location.search);if(qr)setRoad(+qr[1]);else reset();
+})();
+</script>
+<script src="/return-bar.js" defer></script>
+<script src="/gsu-footer.js" defer></script>
+<div id="gsu-lesson-plan-strip" style="max-width:760px;width:calc(100% - 32px);box-sizing:border-box;margin:28px auto 8px;padding:16px 18px;border:1px solid #c9a227;border-radius:10px;background:#000;color:#f2f2f2;font:16px/1.5 system-ui,sans-serif;text-align:center"><strong style="color:#e3c15a">Teaching this game?</strong> The free lesson plan for <i>The Ironworker’s Field Guide</i> helps teachers, homeschool families and learners teach others. <a style="color:#e3c15a;font-weight:600" href="https://read.globalsovereignuniversity.org/the-ironworkers-field-guide-lesson-plan.pdf">Download the free lesson plan (PDF)</a> &middot; <a style="color:#e3c15a" href="https://read.globalsovereignuniversity.org/ironworkers-field-guide.html">Read Chapter 1 free</a></div>
+</body>
+</html>
