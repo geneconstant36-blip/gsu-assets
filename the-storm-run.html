@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- GSU The Storm Run v1.0.0, Dec 29 2026. The game of The Lineworker's Field Guide (ISBN 979-8-1696-6305-1, The Practical Trades Series Book 76).
+     Chapter 1's printed QR code opens this page. Trifurcation Road: Good (Ohm's law, watts and amps, pole setting depth; 10 problems), Better (transformer ratios,
+     full-load current, phase-to-ground voltage; 10 problems), Best (everything mixed plus three-phase current, sling tension, wire footage and sag; never ends, Ouroboros).
+     Every problem is written new from rules and numbers (Dec 21 2026 infinity rule). Pass-the-phone two-player mode. Measured with gsu:tool-used (tool 'the-storm-run').
+     Every right answer puts one more house back in service on the storm street. -->
+<title>The Storm Run: Free Lineworker Math Game | Global Sovereign University</title>
+<meta name="description" content="Practice lineworker math free: Ohm's law, watts and amps, transformer ratios, full-load current, phase-to-ground voltage, pole setting depth, sling tension and sag. New problems every time. No signup.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/the-storm-run.html">
+<meta property="og:title" content="The Storm Run - Free Lineworker Math Game">
+<meta property="og:description" content="Restore power one house at a time: Ohm's law, transformer math, setting depths and sling tensions, with new problems every time. Free from Global Sovereign University.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://read.globalsovereignuniversity.org/the-storm-run.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18179257989"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-18179257989');
+document.addEventListener('gsu:tool-used',function(e){if(window.__gsuTU)return;window.__gsuTU=1;try{gtag('event','conversion',{send_to:'AW-18179257989/GvyZCKqGyLcdEIXtxdxD'})}catch(x){}});</script>
+<style>
+:root{--g:#D4AF37;--gl:#FFE7A8;--r:#C8102E;--t:#F3EEE3;--m:#CFC6B4;--ok:#3fb950}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:var(--t);font:18px/1.6 Georgia,serif}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+h1{font:800 40px/1.08 Arial,sans-serif;color:var(--gl);text-align:center;margin:8px 0 6px}
+h2{color:#fff;font:800 25px/1.25 Arial,sans-serif;margin:30px 0 8px}
+h3{color:var(--gl);font:800 19px/1.3 Arial,sans-serif;margin:16px 0 4px}
+p{margin:8px 0} a{color:var(--gl)}
+.tag{text-align:center;color:var(--m);margin:0 0 12px}
+.small{font-size:15px;color:var(--m)}
+.roads{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.roads button{background:#000;color:var(--t);border:2px solid #5a4a1e;border-radius:12px;padding:10px 6px;font:800 18px Arial,sans-serif;cursor:pointer}
+.roads button small{display:block;font:600 13px Arial,sans-serif;color:var(--m);margin-top:2px}
+.roads button.on{border-color:var(--g);background:#1a1405;color:var(--gl)}
+.toggle{display:block;margin:6px 0 10px;font:16px Arial,sans-serif;color:var(--m)}
+.box{border:2px solid var(--g);border-radius:14px;padding:12px;margin:12px 0;background:#000}
+.score{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;font:700 15px Arial,sans-serif;color:var(--m)}
+.score b{color:var(--gl)}
+canvas{width:100%;height:auto;display:block;background:#000;border-radius:10px;margin:8px 0}
+.q{font:700 19px/1.4 Arial,sans-serif;color:#fff;margin:6px 0}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0;font:700 18px Arial,sans-serif}
+.ans input,.ans select{font:800 22px Arial,sans-serif;background:#111;color:var(--gl);border:2px solid var(--g);border-radius:10px;padding:6px 8px}
+.ans input{width:130px;text-align:center}
+html,body{overflow-x:hidden}
+.btn{background:var(--g);color:#000;border:0;border-radius:10px;padding:10px 18px;font:800 18px Arial,sans-serif;cursor:pointer;margin:4px}
+.btn.alt{background:#000;color:var(--gl);border:2px solid var(--g)}
+.fb{min-height:28px;font:600 17px/1.5 Arial,sans-serif;margin:6px 0}
+.fb.good{color:var(--ok)} .fb.bad{color:#ff8b97}
+.steps{font:15px/1.6 Arial,sans-serif;color:var(--m);white-space:pre-line}
+.ring{display:none;gap:12px;align-items:center;margin-top:10px;border-top:1px solid #4a3f22;padding-top:10px}
+.ring img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--g)}
+.done{display:none;text-align:center} .done .big{font:900 44px Arial,sans-serif;color:var(--gl)}
+.host{display:flex;gap:14px;align-items:center;border:2px solid var(--g);border-radius:14px;padding:12px;margin:14px 0}
+.host img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:0 0 84px;border:2px solid var(--g)}
+.host b{color:var(--gl);font:800 15px Arial,sans-serif;letter-spacing:.06em}
+table.t{width:100%;border-collapse:collapse;margin:10px 0;font:16px/1.4 Arial,sans-serif}
+table.t td,table.t th{border:1px solid #4a3f22;padding:7px;text-align:left}
+table.t th{color:var(--g)}
+.quick{border-left:5px solid var(--r);padding:8px 14px;margin:14px 0}
+@media(max-width:560px){h1{font-size:31px}.roads button{font-size:15px}.q{font-size:17px}}
+</style></head>
+<body><main>
+<h1>The Storm Run</h1>
+<p class="tag">The storm knocked the street dark. Every right answer puts one more house back in service. Lineworker math, the way crews use it: Ohm’s law, transformers, setting depths, slings and sag. New problems every time. Free. No signup.</p>
+
+<h2>Pick your road</h2>
+<p class="small">Good is Ohm’s law, watts and amps and pole setting depth. Better is transformer ratios, full-load current and phase-to-ground voltage. Best mixes everything with three-phase current, sling tension, wire footage and sag, and it never ends.</p>
+<div class="roads" id="roads">
+ <button data-r="0" class="on">Good<small>Ohm’s law + depth, 10 problems</small></button>
+ <button data-r="1">Better<small>transformers, 10 problems</small></button>
+ <button data-r="2">Best<small>everything, never ends</small></button>
+</div>
+<label class="toggle"><input type="checkbox" id="two"> Pass the phone: two players take turns</label>
+
+<div class="box" id="game">
+ <div class="score"><span id="who"></span><span>Problem <b id="qn">1</b><span id="qof"> of 10</span></span><span>Right <b id="right">0</b></span><span>Streak <b id="streak">0</b></span><span>Houses on <b id="run">0</b></span></div>
+ <canvas id="cv" width="960" height="420" aria-label="Drawing of the line work problem and the storm street"></canvas>
+ <div class="q" id="q"></div>
+ <div class="ans"><input id="whole" type="number" inputmode="decimal" step="any" min="0" placeholder="answer" aria-label="Your answer">
+  <span id="unit">amps</span>
+  <button class="btn" id="check">Check</button></div>
+ <div class="fb" id="fb"></div>
+ <div class="steps" id="steps"></div>
+ <div style="text-align:center"><button class="btn" id="next" style="display:none">Next problem</button></div>
+ <div class="ring" id="ring"><img src="/img/ouroboros-ring.jpg" alt="The Ouroboros: the Best road never ends"><div><b id="bestline">Best streak: 0</b><br><span class="small">The Best road never ends. How many houses can you bring back without a miss?</span></div></div>
+</div>
+<div class="done box" id="done"><div class="big" id="donescore"></div><p id="donetext"></p>
+ <button class="btn" id="again">Go again</button><button class="btn alt" id="up">Take the next road</button></div>
+
+<div class="host"><img src="/img/geen-frankensteen-head-160.png" alt="GEEN FRANKENSTEEN, GSU's trades spokesperson" width="84" height="84">
+<div><b>GEEN FRANKENSTEEN SAYS</b><br>In a real storm, the math is the easy part. Write every step, check that the answer makes sense and say it out loud to your partner. Then remember the rule that matters more than any number: treat every line as energized until it is tested and grounded.</div></div>
+
+<h2>The rules behind every answer</h2>
+<div class="quick"><b>Ohm’s law:</b> volts = amps × ohms. Amps = volts ÷ ohms. Ohms = volts ÷ amps. <b>Power:</b> watts = volts × amps.</div>
+<div class="quick"><b>Turns ratio</b> = primary volts ÷ secondary volts. Current goes the other way. <b>Full load, single-phase:</b> amps = kVA × 1,000 ÷ volts.</div>
+<div class="quick"><b>Three-phase:</b> amps = kVA × 1,000 ÷ (volts × 1.732). <b>Phase to ground</b> = phase to phase ÷ 1.732.</div>
+<div class="quick"><b>Setting depth</b> (rule of thumb, normal soil) = 10% of the pole length + 2 feet. <b>Sling leg</b> = (load ÷ 2) ÷ sine of the angle from the horizontal.</div>
+<div class="quick"><b>Wire</b> = spans × span length × conductors, plus the allowance. <b>Sag</b> (same wire, same tension) grows with the square of the span: new sag = old sag × (new span ÷ old span)².</div>
+<table class="t"><tr><th>Sling angle</th><th>90°</th><th>60°</th><th>45°</th><th>30°</th></tr>
+<tr><td>Sine</td><td>1.000</td><td>0.866</td><td>0.707</td><td>0.500</td></tr></table>
+<p class="small">This game teaches arithmetic, not permission. On the job, the engineer’s design, the sag chart, your employer’s standards and the system operator’s orders always win. Never work on or near a power line unless you are trained, qualified and authorized.</p>
+
+<h2>From the book</h2>
+<p>This game comes with <i>The Lineworker’s Field Guide: Safety, Climbing, Rigging, Power Systems, and the Path to Journeyman Lineman</i> by Dr. Gene A. Constant, Book 76 of The Practical Trades Series. Chapter 10 teaches every rule on this page, step by step. <a href="/lineworkers-field-guide.html">Read Chapter 1 free</a>.</p>
+</main>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var used=false;function tu(){if(used)return;used=true;try{document.dispatchEvent(new CustomEvent('gsu:tool-used',{bubbles:true,detail:{tool:'the-storm-run'}}))}catch(e){}}
+function store(k,v){try{if(v===undefined)return +localStorage.getItem(k)||0;localStorage.setItem(k,v)}catch(e){return 0}}
+var BEST='gsuStormRunBest',SIN={90:1,60:0.866,45:0.707,30:0.5};
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function g(x,d){if(d===undefined)d=2;var s=(+x.toFixed(d));return s.toLocaleString('en-US',{maximumFractionDigits:d})}
+var road=0,S,cur,locked=false;
+var ROADS=[{n:10},{n:10},{n:0}];
+function two(){return $('two').checked}
+function rel(a,p){return Math.max(Math.abs(a)*p,0.01)}
+/* problem makers: every problem is written new from rules and numbers */
+function mkOhm(){var t=pick(['I','I','V','R']),v,i,r;
+ if(t==='I'){v=pick([120,240]);r=pick([4,5,6,8,10,12,15,16,20,24,30,40,48,60]);i=v/r;
+  return {type:'ohm',ans:i,unit:'amps',tol:rel(i,.01),q:'A '+v+'-volt load has a resistance of '+r+' ohms. How many amps does it draw?',steps:'Amps = volts ÷ ohms.\n'+v+' ÷ '+r+' = '+g(i)+' amps.',lab:[v+' V',r+' Ω','I = ?']}}
+ if(t==='V'){i=ri(2,60);r=pick([0.05,0.1,0.15,0.2,0.25,0.3,0.4,0.5]);v=i*r;
+  return {type:'ohm',ans:v,unit:'volts',tol:rel(v,.01),q:'A wire with a resistance of '+r+' ohm carries '+i+' amps. How many volts are lost in the wire (the voltage drop)?',steps:'Volts = amps × ohms.\n'+i+' × '+r+' = '+g(v)+' volts.',lab:['V = ?',r+' Ω',i+' A']}}
+ v=pick([120,240]);i=pick([2,3,4,5,6,8,10,12,15,16,20,24,30]);r=v/i;
+ return {type:'ohm',ans:r,unit:'ohms',tol:rel(r,.01),q:'A '+v+'-volt circuit draws '+i+' amps. What is the resistance of the load, in ohms?',steps:'Ohms = volts ÷ amps.\n'+v+' ÷ '+i+' = '+g(r)+' ohms.',lab:[v+' V','R = ?',i+' A']}}
+function mkPow(){if(Math.random()<.5){var v=pick([120,240]),i=ri(2,50),w=v*i;
+  return {type:'pow',ans:w,unit:'watts',tol:rel(w,.005),q:'A '+v+'-volt load draws '+i+' amps. How many watts does it use?',steps:'Watts = volts × amps.\n'+v+' × '+i+' = '+g(w)+' watts.',lab:[v+' V',i+' A','W = ?']}}
+ var v2=pick([120,240]),w2=pick([600,900,1200,1500,1800,2400,3000,3600,4500,4800,5400,7200,9600]),a=w2/v2;
+ return {type:'pow',ans:a,unit:'amps',tol:rel(a,.01),q:'A '+g(w2)+'-watt load runs on '+v2+' volts. How many amps does it draw?',steps:'Amps = watts ÷ volts.\n'+g(w2)+' ÷ '+v2+' = '+g(a)+' amps.',lab:[g(w2)+' W',v2+' V','I = ?']}}
+function mkDepth(){var L=pick([25,30,35,40,45,50,55,60,65,70]),d=L*.1+2,above=Math.random()<.35;
+ return {type:'depth',L:L,ans:above?L-d:d,unit:'feet',tol:0.051,q:above?'By the rule of thumb, a '+L+'-foot pole is set in normal soil. How many feet of it stand above the ground?':'By the rule of thumb, how deep is a '+L+'-foot pole set in normal soil, in feet?',
+  steps:L+' × 0.10 = '+g(L*.1)+'.\n'+g(L*.1)+' + 2 = '+g(d)+' feet deep.'+(above?'\nAbove ground: '+L+' − '+g(d)+' = '+g(L-d)+' feet.':'')}}
+function mkRatio(){var p=pick([7200,7620,7970,13800,14400,19920]),s=pick([120,240,240]),t=Math.random()<.6,r=p/s;
+ if(t)return {type:'xfmr',p:p,s:s,ans:r,unit:'to 1',tol:rel(r,.005),q:'A transformer lowers '+g(p)+' volts to '+s+' volts. What is its turns ratio? (Type the first number of the ratio.)',steps:g(p)+' ÷ '+s+' = '+g(r,1)+'.\nThe ratio is about '+g(r,1)+':1.'};
+ var R=pick([30,60]),sa=ri(3,40)*5,pa=sa/R;
+ return {type:'xfmr',p:R*240,s:240,ans:pa,unit:'amps',tol:rel(pa,.01),q:'A '+R+':1 transformer carries '+sa+' amps on its secondary. About how many amps flow in the primary?',steps:'Current goes the other way.\n'+sa+' ÷ '+R+' = '+g(pa)+' amps.'}}
+function mkFL1(){var k=pick([10,15,25,37.5,50,75,100,167]),v=pick([240,240,240,120,7200,14400]),a=k*1000/v;
+ return {type:'xfmr',k:k,p:v>1000?v:7200,s:v<1000?v:240,ans:a,unit:'amps',tol:rel(a,.01),q:'What is the full-load current of a '+k+' kVA single-phase transformer at '+g(v)+' volts?',steps:'Amps = kVA × 1,000 ÷ volts.\n'+k+' × 1,000 = '+g(k*1000)+'.\n'+g(k*1000)+' ÷ '+g(v)+' = about '+g(a,1)+' amps.'}}
+function mkPG(){var P=[[12470,7200],[13200,7620],[13800,7970],[24940,14400],[34500,19920],[4160,2400]],x=pick(P),up=Math.random()<.35;
+ if(up){var v=x[1]*1.732;return {type:'pg',ans:v,unit:'volts',tol:rel(v,.006),q:'A tap carries '+g(x[1])+' volts phase to ground on a wye system. About what is the phase-to-phase voltage?',steps:g(x[1])+' × 1.732 = about '+g(v,0)+' volts.'}}
+ var w=x[0]/1.732;return {type:'pg',ans:w,unit:'volts',tol:rel(w,.006),q:'A wye system runs at '+g(x[0])+' volts phase to phase. About what is the voltage from one phase to ground?',steps:g(x[0])+' ÷ 1.732 = about '+g(w,0)+' volts.'}}
+function mkFL3(){var k=pick([45,75,112.5,150,225,300,500]),v=pick([208,480]),a=k*1000/(v*1.732);
+ return {type:'fl3',ans:a,unit:'amps',tol:rel(a,.01),q:'What is the full-load current of a '+k+' kVA three-phase transformer at '+v+' volts?',steps:'Amps = kVA × 1,000 ÷ (volts × 1.732).\n'+v+' × 1.732 = '+g(v*1.732,1)+'.\n'+g(k*1000)+' ÷ '+g(v*1.732,1)+' = about '+g(a,0)+' amps.'}}
+function mkSling(){var load=ri(4,40)*100,ang=pick([90,60,60,45,45,30]),t=load/2/SIN[ang];
+ return {type:'sling',ang:ang,load:load,ans:t,unit:'pounds',tol:rel(t,.01),q:'A '+g(load)+'-pound load hangs from two slings at '+ang+' degrees from the horizontal. About how many pounds does each leg carry?',steps:'Leg = (load ÷ 2) ÷ sine of the angle.\n'+g(load)+' ÷ 2 = '+g(load/2)+'.\n'+g(load/2)+' ÷ '+SIN[ang]+' = about '+g(t,0)+' pounds.'}}
+function mkWire(){var n=ri(3,14),L=ri(14,26)*10,c=pick([2,2,3,4]),p=pick([2,3,3,4,5]),w=n*L*c,tot=w*(1+p/100);
+ return {type:'wire',ans:tot,unit:'feet',tol:rel(tot,.004),q:'A job has '+n+' spans of '+L+' feet, with '+c+' conductors counting the neutral. Add '+p+' percent for sag and tails. How many feet of wire are needed?',steps:n+' × '+L+' = '+g(n*L)+' feet of line.\n× '+c+' conductors = '+g(w)+' feet.\n'+p+'% of that = '+g(w*p/100,0)+' feet.\nTotal: about '+g(tot,0)+' feet.'}}
+function mkSag(){var s0=pick([1,1.5,2,2.5,3,4]),L0=pick([100,150,200,250]),k=pick([0.5,1.5,2,1.2,0.8,3]),L1=L0*k,s1=s0*k*k;
+ return {type:'sag',L0:L0,L1:L1,s0:s0,ans:s1,unit:'feet',tol:Math.max(.051,s1*.01),q:'A wire sags '+s0+' feet in a '+L0+'-foot span. About how much would it sag in a '+g(L1)+'-foot span at the same tension, in feet?',steps:g(L1)+' ÷ '+L0+' = '+g(k)+'.\n'+g(k)+' × '+g(k)+' = '+g(k*k,4)+'.\n'+s0+' × '+g(k*k,4)+' = about '+g(s1,1)+' feet.\n(For understanding only. Crews use the engineer’s sag chart.)'}}
+function mkGood(){return pick([mkOhm,mkOhm,mkPow,mkDepth])()}
+function mkBetter(){return pick([mkRatio,mkFL1,mkFL1,mkPG])()}
+function mkBest(){return pick([mkOhm,mkPow,mkDepth,mkRatio,mkFL1,mkPG,mkFL3,mkFL3,mkSling,mkSling,mkWire,mkSag])()}
+/* drawing: the problem on the left, the storm street on the right */
+var cv=$('cv'),cx=cv.getContext('2d');
+function txt(s,x,y,size,col,al){cx.font='800 '+size+'px Arial,sans-serif';cx.fillStyle=col||'#FFE7A8';cx.textAlign=al||'center';cx.fillText(s,x,y)}
+function line(x1,y1,x2,y2,col,w){cx.strokeStyle=col;cx.lineWidth=w||3;cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x2,y2);cx.stroke()}
+function pole(x,top,bot){var gr=cx.createLinearGradient(x-10,0,x+10,0);gr.addColorStop(0,'#3a2614');gr.addColorStop(.4,'#7a5532');gr.addColorStop(1,'#26180c');cx.fillStyle=gr;cx.fillRect(x-9,top,18,bot-top);cx.strokeStyle='#000';cx.lineWidth=2;cx.strokeRect(x-9,top,18,bot-top)}
+function can(x,y,w,h){var gr=cx.createLinearGradient(x-w/2,0,x+w/2,0);gr.addColorStop(0,'#4b535b');gr.addColorStop(.35,'#d9dee3');gr.addColorStop(1,'#3a4148');cx.fillStyle=gr;cx.fillRect(x-w/2,y,w,h);cx.strokeStyle='#000';cx.strokeRect(x-w/2,y,w,h)}
+function street(){var n=S.runPieces,lit=n%8,cycles=Math.floor(n/8);cx.fillStyle='#07090e';cx.fillRect(560,0,400,380);
+ for(var k=0;k<40;k++){var rx=(k*97+S.seed)%400+560,ry=(k*53+S.seed*3)%300;line(rx,ry,rx-4,ry+14,'rgba(160,180,210,.35)',1.5)}
+ pole(600,120,330);pole(900,120,330);cx.strokeStyle='#c9cfd5';cx.lineWidth=3;cx.beginPath();cx.moveTo(560,135);cx.quadraticCurveTo(750,175,960,135);cx.stroke();
+ for(var i=0;i<8;i++){var hx=575+(i%4)*95,hy=i<4?250:325,on=i<lit||(cycles>0&&lit===0&&n>0);
+  cx.fillStyle='#14161b';cx.beginPath();cx.moveTo(hx,hy);cx.lineTo(hx+35,hy-25);cx.lineTo(hx+70,hy);cx.closePath();cx.fill();
+  cx.fillStyle='#1c1f26';cx.fillRect(hx,hy,70,40);cx.fillStyle=on?'#ffd36a':'#2a2e37';cx.fillRect(hx+10,hy+10,18,14);cx.fillRect(hx+42,hy+10,18,14);
+  if(on){cx.fillStyle='rgba(255,207,106,.18)';cx.beginPath();cx.arc(hx+35,hy+20,48,0,7);cx.fill()}}
+ txt('STORM STREET',760,40,22,'#e8bd52');txt(cycles?'Streets restored: '+cycles:'Every right answer lights a house.',760,70,16,'#CFC6B4')}
+function runBar(){var n=S.runPieces;cx.fillStyle='#111';cx.fillRect(0,380,960,40);
+ for(var i=0;i<Math.min(n,30);i++){cx.fillStyle=i%8===7?'#C8102E':'#D4AF37';cx.fillRect(20+i*30,390,24,20)}
+ txt(n?n+' house'+(n>1?'s':'')+' back in service'+(n>30?' (and counting)':''):'Bring the street back, one house at a time.',940,406,16,'#CFC6B4','right')}
+function draw(){cx.clearRect(0,0,960,420);cx.fillStyle='#000';cx.fillRect(0,0,960,420);
+ cx.strokeStyle='rgba(212,175,55,.08)';cx.lineWidth=1;for(var q=0;q<560;q+=40){line(q,0,q,380,'rgba(212,175,55,.08)',1)}for(q=0;q<380;q+=40){line(0,q,560,q,'rgba(212,175,55,.08)',1)}
+ var c=cur;if(c){
+ if(c.type==='ohm'||c.type==='pow'){cx.strokeStyle='#D4AF37';cx.lineWidth=5;cx.strokeRect(90,90,360,200);cx.fillStyle='#000';cx.fillRect(60,150,60,80);cx.fillRect(420,150,60,80);
+  txt(c.lab[0],90,200,24,'#ffffff');txt(c.lab[1],450,200,24,'#ffffff');txt(c.lab[2],270,80,26,'#FFE7A8');
+  line(240,290,300,290,'#000',8);for(var z=0;z<6;z++)line(240+z*10,290+(z%2?-12:12),250+z*10,290+(z%2?12:-12),'#C8102E',4);txt(c.type==='ohm'?'V = I × R':'W = V × I',270,340,24,'#CFC6B4')}
+ else if(c.type==='depth'){var gl=300,sc=250/c.L,dd=c.L*.1+2;cx.fillStyle='#2b2117';cx.fillRect(40,gl,480,80);pole(240,gl-(c.L-dd)*sc,gl+dd*sc);
+  line(40,gl,520,gl,'#D4AF37',2);txt(c.L+'-ft pole',380,120,26,'#ffffff');txt('depth = 10% + 2 ft',380,160,20,'#CFC6B4');txt('ground line',460,gl-8,16,'#CFC6B4')}
+ else if(c.type==='xfmr'||c.type==='fl3'){pole(270,30,370);line(120,60,420,60,'#c9cfd5',3);can(270,140,110,150);txt(c.k?c.k+' kVA':(c.type==='fl3'?'3-phase bank':'xfmr'),270,225,22,'#111');
+  txt('H1',270,128,18,'#FFE7A8');txt(c.p?g(c.p)+' V':'',120,100,20,'#FFE7A8','left');txt(c.s?c.s+' V':'',420,320,20,'#FFE7A8','right')}
+ else if(c.type==='pg'){var pts=[[270,80],[150,290],[390,290]];cx.strokeStyle='#D4AF37';cx.lineWidth=4;cx.beginPath();cx.moveTo(pts[0][0],pts[0][1]);cx.lineTo(pts[1][0],pts[1][1]);cx.lineTo(pts[2][0],pts[2][1]);cx.closePath();cx.stroke();
+  [['A',pts[0]],['B',pts[1]],['C',pts[2]]].forEach(function(p){cx.fillStyle='#C8102E';cx.beginPath();cx.arc(p[1][0],p[1][1],16,0,7);cx.fill();txt(p[0],p[1][0],p[1][1]+7,18,'#fff')});
+  line(270,220,270,80,'#c9cfd5',3);line(270,220,150,290,'#c9cfd5',3);line(270,220,390,290,'#c9cfd5',3);txt('N',270,250,20,'#ffffff');txt('÷ 1.732',270,350,24,'#CFC6B4')}
+ else if(c.type==='sling'){var a=c.ang*Math.PI/180,hx=270,hy=60,L=200,bx=L*Math.cos(a),by=L*Math.sin(a);cx.fillStyle='#8a929a';cx.fillRect(hx-150,hy+by,300,60);
+  var o9=c.ang===90?60:0;line(hx-o9,hy,hx-Math.max(o9,Math.min(140,bx)),hy+by,'#D4AF37',5);line(hx+o9,hy,hx+Math.max(o9,Math.min(140,bx)),hy+by,'#D4AF37',5);txt(g(c.load)+' lb',hx,hy+by+38,22,'#111');txt(c.ang+'°',hx+Math.max(o9,Math.min(140,bx))+30,hy+by-10,22,'#FFE7A8')}
+ else if(c.type==='wire'){for(var p2=0;p2<5;p2++){pole(70+p2*100,120,330)}for(p2=0;p2<4;p2++){cx.strokeStyle='#c9cfd5';cx.lineWidth=3;cx.beginPath();cx.moveTo(70+p2*100,140);cx.quadraticCurveTo(120+p2*100,175,170+p2*100,140);cx.stroke()}txt('spans × length × conductors',270,80,20,'#FFE7A8')}
+ else if(c.type==='sag'){pole(80,90,330);pole(480,90,330);cx.strokeStyle='#c9cfd5';cx.lineWidth=3;cx.beginPath();cx.moveTo(80,110);cx.quadraticCurveTo(280,250,480,110);cx.stroke();line(80,110,480,110,'rgba(212,175,55,.7)',2);line(280,110,280,180,'#C8102E',3);txt('sag',300,160,20,'#ff8b97','left');txt('2 × span ≈ 4 × sag',280,70,20,'#FFE7A8')}
+ }
+ street();runBar()}
+function ask(){cur=road===0?mkGood():road===1?mkBetter():mkBest();locked=false;
+ $('q').textContent=cur.q;$('whole').value='';$('unit').textContent=cur.unit;
+ $('fb').textContent='';$('fb').className='fb';$('steps').textContent='';$('next').style.display='none';
+ $('qn').textContent=S.q+1;$('qof').textContent=ROADS[road].n?' of '+ROADS[road].n:'';$('who').textContent=two()?'Player '+(S.turn+1)+'’s turn':'';
+ $('ring').style.display=road===2?'flex':'none';$('bestline').textContent='Best streak: '+store(BEST);draw()}
+function shown(x){var d=cur.unit==='to 1'?1:(x>=100?0:(x>=10?1:2));return g(x,d)+' '+(cur.unit==='to 1'?'to 1':cur.unit)}
+function check(){if(locked||!cur)return;var w=$('whole').value;if(w===''){$('fb').className='fb bad';$('fb').textContent='Type your answer first.';return}
+ tu();locked=true;var v=parseFloat(w),ok=Math.abs(v-cur.ans)<=cur.tol+1e-9;
+ var p=two()?S.turn:0;if(ok){S.right[p]++;S.streak++;S.runPieces++}else S.streak=0;
+ if(road===2&&S.streak>store(BEST)){store(BEST,S.streak)}
+ $('fb').className='fb '+(ok?'good':'bad');$('fb').textContent=ok?'Right. '+shown(cur.ans)+'. One more house is back in service.':'Not this time. The answer is about '+shown(cur.ans)+'.';
+ $('steps').textContent=cur.steps;$('right').textContent=two()?S.right[0]+' to '+S.right[1]:S.right[0];$('streak').textContent=S.streak;$('run').textContent=S.runPieces;
+ $('bestline').textContent='Best streak: '+store(BEST);$('next').style.display='inline-block';draw()}
+function reset(){S={q:0,right:[0,0],streak:0,turn:0,runPieces:0,seed:ri(0,400)};$('right').textContent=two()?'0 to 0':'0';$('streak').textContent=0;$('run').textContent=0;
+ $('game').style.display='block';$('done').style.display='none';ask()}
+function finish(){$('game').style.display='none';$('done').style.display='block';var R=ROADS[road];
+ if(two()){var a=S.right[0],b=S.right[1];$('donescore').textContent=a+' to '+b;$('donetext').textContent=a===b?'A tie. Run it again.':'Player '+(a>b?1:2)+' wins this road.'}
+ else{$('donescore').textContent=S.right[0]+' of '+R.n;$('donetext').textContent=S.right[0]>=9?'That is journeyman math. Take the next road.':S.right[0]>=6?'Good work. Go again and beat it.':'Read the rules below the game, then run it again.'}
+ $('up').style.display=road<2?'inline-block':'none'}
+$('check').onclick=check;$('whole').addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+$('next').onclick=function(){S.q++;if(two())S.turn=1-S.turn;var R=ROADS[road];if(R.n&&S.q>=R.n){finish();return}ask()};
+$('again').onclick=reset;$('up').onclick=function(){setRoad(Math.min(2,road+1))};
+function setRoad(r){road=r;[].forEach.call($('roads').children,function(b){b.className=(+b.dataset.r===r)?'on':''});cur=null;reset()}
+[].forEach.call($('roads').children,function(b){b.onclick=function(){setRoad(+b.dataset.r)}});
+$('two').onchange=reset;
+window.__stormRun={mkOhm:mkOhm,mkPow:mkPow,mkDepth:mkDepth,mkRatio:mkRatio,mkFL1:mkFL1,mkPG:mkPG,mkFL3:mkFL3,mkSling:mkSling,mkWire:mkWire,mkSag:mkSag,cur:function(){return cur}};
+var qr=/[?&]road=([012])/.exec(location.search);if(qr)setRoad(+qr[1]);else reset();
+})();
+</script>
+<script src="/return-bar.js" defer></script>
+<script src="/gsu-footer.js" defer></script>
+<div id="gsu-lesson-plan-strip" style="max-width:760px;width:calc(100% - 32px);box-sizing:border-box;margin:28px auto 8px;padding:16px 18px;border:1px solid #c9a227;border-radius:10px;background:#000;color:#f2f2f2;font:16px/1.5 system-ui,sans-serif;text-align:center"><strong style="color:#e3c15a">Teaching this game?</strong> The free lesson plan for <i>The Lineworker’s Field Guide</i> helps teachers, homeschool families and learners teach others. <a style="color:#e3c15a;font-weight:600" href="https://read.globalsovereignuniversity.org/the-lineworkers-field-guide-lesson-plan.pdf">Download the free lesson plan (PDF)</a> &middot; <a style="color:#e3c15a" href="https://read.globalsovereignuniversity.org/lineworkers-field-guide.html">Read Chapter 1 free</a></div>
+</body>
+</html>
