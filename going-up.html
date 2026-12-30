@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- GSU Going Up! v1.0.0, Dec 29 2026. The game of The Elevator Mechanic's Field Guide (ISBN 979-8-1696-6517-8, The Practical Trades Series Book 77).
+     Chapter 1's printed QR code opens this page. Trifurcation Road: Good (Ohm's law, watts, counterweights, travel time; 10 problems), Better (rope speed,
+     roping, gear ratios, plunger area, hydraulic force and pressure; 10 problems), Best (everything mixed plus oil volume, rope loads, safety factors, slings,
+     escalators and percent of rated load; never ends, Ouroboros). Every problem is written new from rules and numbers (Dec 21 2026 infinity rule).
+     Pass-the-phone two-player mode. Measured with gsu:tool-used (tool 'going-up'). Every right answer lifts the car one floor. -->
+<title>Going Up! Free Elevator Mechanic Math Game | Global Sovereign University</title>
+<meta name="description" content="Practice elevator mechanic math free: Ohm's law, counterweights, rope and car speed, roping, hydraulic force and pressure, oil volume, rope loads, slings and escalators. New problems every time. No signup.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/going-up.html">
+<meta property="og:title" content="Going Up! - Free Elevator Mechanic Math Game">
+<meta property="og:description" content="Lift the car one floor with every right answer: counterweights, rope speed, hydraulics and escalator math, with new problems every time. Free from Global Sovereign University.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://read.globalsovereignuniversity.org/going-up.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18179257989"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-18179257989');
+document.addEventListener('gsu:tool-used',function(e){if(window.__gsuTU)return;window.__gsuTU=1;try{gtag('event','conversion',{send_to:'AW-18179257989/GvyZCKqGyLcdEIXtxdxD'})}catch(x){}});</script>
+<style>
+:root{--g:#D4AF37;--gl:#FFE7A8;--r:#C8102E;--t:#F3EEE3;--m:#CFC6B4;--ok:#3fb950}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:var(--t);font:18px/1.6 Georgia,serif}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+h1{font:800 40px/1.08 Arial,sans-serif;color:var(--gl);text-align:center;margin:8px 0 6px}
+h2{color:#fff;font:800 25px/1.25 Arial,sans-serif;margin:30px 0 8px}
+h3{color:var(--gl);font:800 19px/1.3 Arial,sans-serif;margin:16px 0 4px}
+p{margin:8px 0} a{color:var(--gl)}
+.tag{text-align:center;color:var(--m);margin:0 0 12px}
+.small{font-size:15px;color:var(--m)}
+.roads{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.roads button{background:#000;color:var(--t);border:2px solid #5a4a1e;border-radius:12px;padding:10px 6px;font:800 18px Arial,sans-serif;cursor:pointer}
+.roads button small{display:block;font:600 13px Arial,sans-serif;color:var(--m);margin-top:2px}
+.roads button.on{border-color:var(--g);background:#1a1405;color:var(--gl)}
+.toggle{display:block;margin:6px 0 10px;font:16px Arial,sans-serif;color:var(--m)}
+.box{border:2px solid var(--g);border-radius:14px;padding:12px;margin:12px 0;background:#000}
+.score{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;font:700 15px Arial,sans-serif;color:var(--m)}
+.score b{color:var(--gl)}
+canvas{width:100%;height:auto;display:block;background:#000;border-radius:10px;margin:8px 0}
+.q{font:700 19px/1.4 Arial,sans-serif;color:#fff;margin:6px 0}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0;font:700 18px Arial,sans-serif}
+.ans input,.ans select{font:800 22px Arial,sans-serif;background:#111;color:var(--gl);border:2px solid var(--g);border-radius:10px;padding:6px 8px}
+.ans input{width:130px;text-align:center}
+html,body{overflow-x:hidden}
+.btn{background:var(--g);color:#000;border:0;border-radius:10px;padding:10px 18px;font:800 18px Arial,sans-serif;cursor:pointer;margin:4px}
+.btn.alt{background:#000;color:var(--gl);border:2px solid var(--g)}
+.fb{min-height:28px;font:600 17px/1.5 Arial,sans-serif;margin:6px 0}
+.fb.good{color:var(--ok)} .fb.bad{color:#ff8b97}
+.steps{font:15px/1.6 Arial,sans-serif;color:var(--m);white-space:pre-line}
+.ring{display:none;gap:12px;align-items:center;margin-top:10px;border-top:1px solid #4a3f22;padding-top:10px}
+.ring img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--g)}
+.done{display:none;text-align:center} .done .big{font:900 44px Arial,sans-serif;color:var(--gl)}
+.host{display:flex;gap:14px;align-items:center;border:2px solid var(--g);border-radius:14px;padding:12px;margin:14px 0}
+.host img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:0 0 84px;border:2px solid var(--g)}
+.host b{color:var(--gl);font:800 15px Arial,sans-serif;letter-spacing:.06em}
+table.t{width:100%;border-collapse:collapse;margin:10px 0;font:16px/1.4 Arial,sans-serif}
+table.t td,table.t th{border:1px solid #4a3f22;padding:7px;text-align:left}
+table.t th{color:var(--g)}
+.quick{border-left:5px solid var(--r);padding:8px 14px;margin:14px 0}
+@media(max-width:560px){h1{font-size:31px}.roads button{font-size:15px}.q{font-size:17px}}
+</style></head>
+<body><main>
+<h1>Going Up!</h1>
+<p class="tag">Every right answer lifts the car one floor. Elevator mechanic math, the way crews use it: Ohm’s law, counterweights, rope and car speed, hydraulics and escalators. New problems every time. Free. No signup.</p>
+
+<h2>Pick your road</h2>
+<p class="small">Good is Ohm’s law, watts, counterweights and travel time. Better is rope speed, roping, gear ratios, plunger area and hydraulic force and pressure. Best mixes everything with oil volume, rope loads, safety factors, slings, escalators and percent of rated load, and it never ends.</p>
+<div class="roads" id="roads">
+ <button data-r="0" class="on">Good<small>Ohm’s law + counterweight, 10 problems</small></button>
+ <button data-r="1">Better<small>ropes + hydraulics, 10 problems</small></button>
+ <button data-r="2">Best<small>everything, never ends</small></button>
+</div>
+<label class="toggle"><input type="checkbox" id="two"> Pass the phone: two players take turns</label>
+
+<div class="box" id="game">
+ <div class="score"><span id="who"></span><span>Problem <b id="qn">1</b><span id="qof"> of 10</span></span><span>Right <b id="right">0</b></span><span>Streak <b id="streak">0</b></span><span>Floor <b id="run">0</b></span></div>
+ <canvas id="cv" width="960" height="420" aria-label="Drawing of the elevator problem and the car climbing the tower"></canvas>
+ <div class="q" id="q"></div>
+ <div class="ans"><input id="whole" type="number" inputmode="decimal" step="any" placeholder="answer" aria-label="Your answer">
+  <span id="unit">amps</span>
+  <button class="btn" id="check">Check</button></div>
+ <div class="fb" id="fb"></div>
+ <div class="steps" id="steps"></div>
+ <div style="text-align:center"><button class="btn" id="next" style="display:none">Next problem</button></div>
+ <div class="ring" id="ring"><img src="/img/ouroboros-ring.jpg" alt="The Ouroboros: the Best road never ends"><div><b id="bestline">Best streak: 0</b><br><span class="small">The Best road never ends. How high can you take the car without a miss?</span></div></div>
+</div>
+<div class="done box" id="done"><div class="big" id="donescore"></div><p id="donetext"></p>
+ <button class="btn" id="again">Go again</button><button class="btn alt" id="up">Take the next road</button></div>
+
+<div class="host"><img src="/img/geen-frankensteen-head-160.png" alt="GEEN FRANKENSTEEN, GSU's trades spokesperson" width="84" height="84">
+<div><b>GEEN FRANKENSTEEN SAYS</b><br>On the job, the math is the easy part. Write every step, check that the answer makes sense and say it out loud to your partner. Then remember the rule that matters more than any number: a safety circuit is never jumped.</div></div>
+
+<h2>The rules behind every answer</h2>
+<div class="quick"><b>Ohm’s law:</b> volts = amps × ohms. Amps = volts ÷ ohms. Ohms = volts ÷ amps. <b>Power:</b> watts = volts × amps.</div>
+<div class="quick"><b>Counterweight</b> = car weight + rated load × percent (often 40 to 50%). <b>Travel time</b> in seconds = feet ÷ feet per minute × 60.</div>
+<div class="quick"><b>Rope speed</b> (feet per minute) = 3.1416 × sheave diameter in inches ÷ 12 × sheave turns per minute. <b>1:1</b> car speed = rope speed. <b>2:1</b> car speed = rope speed ÷ 2. <b>Geared:</b> sheave turns = motor turns ÷ gear ratio.</div>
+<div class="quick"><b>Plunger area</b> = 0.7854 × diameter × diameter. <b>Force</b> = psi × area. <b>Pressure</b> = force ÷ area. <b>Oil</b> in gallons = area × stroke in inches ÷ 231.</div>
+<div class="quick"><b>Load per rope</b> = load ÷ (ropes × roping). <b>Safety factor</b> = breaking strength × ropes ÷ load. <b>Sling leg</b> = (load ÷ 2) ÷ sine. <b>Escalator slope</b> = rise ÷ 0.5 at 30°. <b>Percent of rated load</b> = load ÷ rated × 100.</div>
+<table class="t"><tr><th>Sling angle</th><th>90°</th><th>60°</th><th>45°</th><th>30°</th></tr>
+<tr><td>Sine</td><td>1.000</td><td>0.866</td><td>0.707</td><td>0.500</td></tr></table>
+<p class="small">This game teaches arithmetic, not permission. On the job, the manufacturer’s data, the engineer’s figures, the elevator code and your employer’s procedures always win. Never enter a hoistway, a pit, a car top or an escalator unless you are trained, qualified and authorized.</p>
+
+<h2>From the book</h2>
+<p>This game comes with <i>The Elevator Mechanic’s Field Guide: Safety, Machines, Controls, Hydraulics, and the Path to Journeyman Mechanic</i> by Dr. Gene A. Constant, Book 77 of The Practical Trades Series. Chapter 10 teaches every rule on this page, step by step. <a href="/elevator-mechanics-field-guide.html">Read Chapter 1 free</a>.</p>
+</main>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var used=false;function tu(){if(used)return;used=true;try{document.dispatchEvent(new CustomEvent('gsu:tool-used',{bubbles:true,detail:{tool:'going-up'}}))}catch(e){}}
+function store(k,v){try{if(v===undefined)return +localStorage.getItem(k)||0;localStorage.setItem(k,v)}catch(e){return 0}}
+var BEST='gsuGoingUpBest',SIN={90:1,60:0.866,45:0.707,30:0.5},PI=3.1416;
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function g(x,d){if(d===undefined)d=2;var s=(+x.toFixed(d));return s.toLocaleString('en-US',{maximumFractionDigits:d})}
+var road=0,S,cur,locked=false;
+var ROADS=[{n:10},{n:10},{n:0}];
+function two(){return $('two').checked}
+function rel(a,p){return Math.max(Math.abs(a)*p,0.01)}
+/* problem makers: every problem is written new from rules and numbers */
+function mkOhm(){var t=pick(['I','I','R','V']),v,i,r;
+ if(t==='I'){v=pick([24,48,120]);r=pick([4,6,8,12,16,20,24,40,48,60,120,240,480,600]);i=v/r;
+  return {type:'ohm',ans:i,unit:'amps',tol:rel(i,.01),q:'A '+v+'-volt coil has a resistance of '+r+' ohms. How many amps does it draw?',steps:'Amps = volts ÷ ohms.\n'+v+' ÷ '+r+' = '+g(i,3)+' amps.',lab:[v+' V',r+' Ω','I = ?']}}
+ if(t==='V'){i=ri(2,40);r=pick([0.05,0.1,0.2,0.25,0.3,0.4,0.5]);v=i*r;
+  return {type:'ohm',ans:v,unit:'volts',tol:rel(v,.01),q:'A wire run with a resistance of '+r+' ohm carries '+i+' amps. How many volts are lost in the wire (the voltage drop)?',steps:'Volts = amps × ohms.\n'+i+' × '+r+' = '+g(v)+' volts.',lab:['V = ?',r+' Ω',i+' A']}}
+ v=pick([24,48,120]);i=pick([0.1,0.2,0.25,0.5,1,2,3,4,6]);r=v/i;
+ return {type:'ohm',ans:r,unit:'ohms',tol:rel(r,.01),q:'A '+v+'-volt circuit draws '+i+' amps. What is the resistance, in ohms?',steps:'Ohms = volts ÷ amps.\n'+v+' ÷ '+i+' = '+g(r)+' ohms.',lab:[v+' V','R = ?',i+' A']}}
+function mkPow(){var v=pick([24,120,208,240]),i=pick([0.5,1,1.5,2,2.5,3,4,5,8,10,12,15]),w=v*i;
+ return {type:'pow',ans:w,unit:'watts',tol:rel(w,.005),q:'A '+v+'-volt load draws '+i+' amps. How many watts does it use?',steps:'Watts = volts × amps.\n'+v+' × '+i+' = '+g(w)+' watts.',lab:[v+' V',i+' A','W = ?']}}
+function mkCW(){var car=ri(25,60)*100,load=pick([2000,2100,2500,3000,3500,4000,4500]),p=pick([40,45,50]),cw=car+load*p/100;
+ return {type:'cw',car:car,cw:cw,ans:cw,unit:'pounds',tol:rel(cw,.002),q:'An empty car weighs '+g(car)+' pounds. Its rated load is '+g(load)+' pounds. What does the counterweight weigh if it is the car plus '+p+' percent of the rated load?',steps:g(load)+' × '+(p/100)+' = '+g(load*p/100)+'.\n'+g(car)+' + '+g(load*p/100)+' = '+g(cw)+' pounds.'}}
+function mkTime(){var d=pick([36,48,60,72,90,100,120,150,180,240,300]),sp=pick([100,125,150,200,250,350,500]),t=d/sp*60;
+ return {type:'time',d:d,ans:t,unit:'seconds',tol:Math.max(.11,t*.01),q:'A car travels '+d+' feet at '+sp+' feet per minute. How many seconds does it take at full speed?',steps:d+' ÷ '+sp+' = '+g(d/sp,3)+' minute.\n'+g(d/sp,3)+' × 60 = about '+g(t,1)+' seconds.'}}
+function mkRope(){var D=pick([18,20,21,24,27,30,32,36]),rpm=pick([40,45,50,60,75,80,90,100,120]),rop=pick([1,2]),ft=PI*D/12,rs=ft*rpm,cs=rs/rop;
+ return {type:'rope',D:D,rop:rop,ans:cs,unit:'feet per minute',tol:rel(cs,.01),q:'A '+D+'-inch drive sheave turns '+rpm+' times a minute. The car is roped '+rop+':1. How fast does the car move, in feet per minute?',steps:'3.1416 × '+D+' = '+g(PI*D,2)+' inches.\n÷ 12 = '+g(ft,3)+' feet per turn.\n× '+rpm+' = about '+g(rs,0)+' feet per minute of rope.'+(rop===2?'\n2:1 roping: '+g(rs,0)+' ÷ 2 = about '+g(cs,0)+' feet per minute.':'\n1:1 roping: the car moves at the rope speed.')}}
+function mkGear(){var m=pick([1150,1200,1750,1800]),gr=pick([20,25,30,40,45,50]),srpm=m/gr;
+ if(Math.random()<.5)return {type:'gear',ans:srpm,unit:'turns per minute',tol:rel(srpm,.01),q:'A motor turns '+g(m)+' times a minute through a '+gr+':1 gear. How many times a minute does the sheave turn?',steps:'Sheave turns = motor turns ÷ gear ratio.\n'+g(m)+' ÷ '+gr+' = '+g(srpm,2)+' turns a minute.'};
+ var D=pick([24,28,30,32]),v=PI*D/12*srpm;
+ return {type:'gear',ans:v,unit:'feet per minute',tol:rel(v,.01),q:'A motor turns '+g(m)+' times a minute through a '+gr+':1 gear. The sheave is '+D+' inches across, roped 1:1. How fast does the car move, in feet per minute?',steps:g(m)+' ÷ '+gr+' = '+g(srpm,2)+' sheave turns a minute.\n3.1416 × '+D+' ÷ 12 = '+g(PI*D/12,3)+' feet per turn.\n× '+g(srpm,2)+' = about '+g(v,0)+' feet per minute.'}}
+function mkArea(){var d=pick([4,4.5,5,5.5,6,7,8,9,10,12]),a=0.7854*d*d;
+ if(Math.random()<.4)return {type:'hyd',d:d,ans:a,unit:'square inches',tol:rel(a,.01),q:'A plunger is '+d+' inches across. What is its area, in square inches?',steps:'Area = 0.7854 × '+d+' × '+d+' = about '+g(a,2)+' square inches.'};
+ var p=pick([250,300,350,400,450,500]),f=a*p;
+ return {type:'hyd',d:d,ans:f,unit:'pounds',tol:rel(f,.01),q:'A plunger is '+d+' inches across. What force does it make at '+p+' psi, in pounds?',steps:'Area = 0.7854 × '+d+' × '+d+' = '+g(a,2)+' square inches.\nForce = '+p+' × '+g(a,2)+' = about '+g(f,0)+' pounds.'}}
+function mkPsi(){var d=pick([5,6,7,8,9,10]),L=ri(6,30)*1000,a=0.7854*d*d,p=L/a;
+ return {type:'hyd',d:d,ans:p,unit:'psi',tol:rel(p,.01),q:'A '+d+'-inch plunger must lift a total of '+g(L)+' pounds. What pressure is needed, in psi?',steps:'Area = 0.7854 × '+d+' × '+d+' = '+g(a,2)+' square inches.\nPressure = '+g(L)+' ÷ '+g(a,2)+' = about '+g(p,0)+' psi.'}}
+function mkOil(){var d=pick([4,5,6,7,8]),ft=pick([10,12,15,18,20,24,30]),a=0.7854*d*d,ci=a*ft*12,gal=ci/231;
+ return {type:'oil',d:d,ans:gal,unit:'gallons',tol:rel(gal,.01),q:'A '+d+'-inch plunger travels '+ft+' feet. How many gallons of oil does it take to raise it?',steps:'Area = '+g(a,2)+' square inches.\nStroke = '+ft+' × 12 = '+(ft*12)+' inches.\n'+g(a,2)+' × '+(ft*12)+' = '+g(ci,0)+' cubic inches.\n÷ 231 = about '+g(gal,1)+' gallons.'}}
+function mkRopeLoad(){var L=ri(40,140)*100,n=pick([3,4,5,6,8]),rop=pick([1,2]),per=L/(n*rop);
+ return {type:'rl',n:n,rop:rop,ans:per,unit:'pounds',tol:rel(per,.01),q:'A car side weighs '+g(L)+' pounds and hangs on '+n+' ropes, roped '+rop+':1. How many pounds does each rope carry?',steps:g(L)+' ÷ ('+n+' × '+rop+') = '+g(L)+' ÷ '+(n*rop)+' = about '+g(per,0)+' pounds per rope.'}}
+function mkSF(){var bs=pick([9000,12000,14500,16000,18000]),n=pick([3,4,5,6,8]),L=ri(40,100)*100,sf=bs*n/L;
+ return {type:'rl',n:n,rop:1,ans:sf,unit:'(safety factor)',tol:rel(sf,.01),q:n+' ropes each have a breaking strength of '+g(bs)+' pounds. The load on them is '+g(L)+' pounds. What is the safety factor?',steps:'('+g(bs)+' × '+n+') ÷ '+g(L)+' = '+g(bs*n)+' ÷ '+g(L)+' = about '+g(sf,1)+'.'}}
+function mkSling(){var load=ri(4,40)*100,ang=pick([90,60,60,45,45,30]),t=load/2/SIN[ang];
+ return {type:'sling',ang:ang,load:load,ans:t,unit:'pounds',tol:rel(t,.01),q:'A '+g(load)+'-pound motor hangs from two slings at '+ang+' degrees from the horizontal. About how many pounds does each leg carry?',steps:'Leg = (load ÷ 2) ÷ sine of the angle.\n'+g(load)+' ÷ 2 = '+g(load/2)+'.\n'+g(load/2)+' ÷ '+SIN[ang]+' = about '+g(t,0)+' pounds.'}}
+function mkEsc(){var rise=pick([10,12,14,15,16,18,20,24]),sp=pick([90,100]),L=rise/0.5;
+ if(Math.random()<.5)return {type:'esc',rise:rise,ans:L,unit:'feet',tol:0.05,q:'An escalator rises '+rise+' feet at 30 degrees. How long is the slope, in feet?',steps:'Slope = rise ÷ sine of 30° = '+rise+' ÷ 0.5 = '+g(L)+' feet.'};
+ var t=L/sp*60;return {type:'esc',rise:rise,ans:t,unit:'seconds',tol:Math.max(.11,t*.01),q:'An escalator rises '+rise+' feet at 30 degrees and moves at '+sp+' feet per minute. How many seconds is the ride?',steps:'Slope = '+rise+' ÷ 0.5 = '+g(L)+' feet.\n'+g(L)+' ÷ '+sp+' = '+g(L/sp,3)+' minute.\n× 60 = about '+g(t,1)+' seconds.'}}
+function mkPct(){var R=pick([2000,2500,3000,3500,4000,4500]),L=ri(5,R/100)*100,p=L/R*100;
+ return {type:'pct',ans:p,unit:'percent',tol:Math.max(.11,p*.005),q:'A car rated at '+g(R)+' pounds carries '+g(L)+' pounds. What percent of its rated load is that?',steps:g(L)+' ÷ '+g(R)+' = '+g(L/R,3)+'.\n× 100 = '+g(p,1)+' percent.'}}
+function mkGood(){return pick([mkOhm,mkOhm,mkPow,mkCW,mkCW,mkTime])()}
+function mkBetter(){return pick([mkRope,mkRope,mkGear,mkArea,mkArea,mkPsi])()}
+function mkBest(){return pick([mkOhm,mkPow,mkCW,mkTime,mkRope,mkGear,mkArea,mkPsi,mkOil,mkOil,mkRopeLoad,mkSF,mkSling,mkEsc,mkEsc,mkPct])()}
+/* drawing: the problem on the left, the tower on the right */
+var cv=$('cv'),cx=cv.getContext('2d');
+function txt(s,x,y,size,col,al){cx.font='800 '+size+'px Arial,sans-serif';cx.fillStyle=col||'#FFE7A8';cx.textAlign=al||'center';cx.fillText(s,x,y)}
+function line(x1,y1,x2,y2,col,w){cx.strokeStyle=col;cx.lineWidth=w||3;cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x2,y2);cx.stroke()}
+function box(x,y,w,h,c1,c2){var gr=cx.createLinearGradient(x,0,x+w,0);gr.addColorStop(0,c2);gr.addColorStop(.45,c1);gr.addColorStop(1,c2);cx.fillStyle=gr;cx.fillRect(x,y,w,h);cx.strokeStyle='#000';cx.lineWidth=2;cx.strokeRect(x,y,w,h)}
+function sheave(x,y,r){cx.fillStyle='#9aa3ab';cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();cx.strokeStyle='#000';cx.lineWidth=2;cx.stroke();for(var k=1;k<4;k++){cx.strokeStyle='#3b434b';cx.beginPath();cx.arc(x,y,r-k*r/5,0,7);cx.stroke()}cx.fillStyle='#D4AF37';cx.beginPath();cx.arc(x,y,r*.2,0,7);cx.fill()}
+function tower(){var n=S.runPieces,F=8,fl=n%F,laps=Math.floor(n/F);cx.fillStyle='#07090e';cx.fillRect(560,0,400,380);
+ cx.fillStyle='#14161b';cx.fillRect(640,30,240,350);for(var i=0;i<F;i++){var y=370-(i+1)*42;line(640,y,880,y,'#2a2e37',2);txt(String(i+1),660,y+28,16,'#8a929a');
+  cx.fillStyle=(i<fl)?'#ffd36a':'#2a2e37';cx.fillRect(820,y+10,36,20)}
+ cx.fillStyle='#000';cx.fillRect(700,30,90,350);line(712,30,712,380,'#c9cfd5',3);line(778,30,778,380,'#c9cfd5',3);
+ var cy=370-fl*42-40;line(745,30,745,cy,'#c9cfd5',2);box(717,cy,56,40,'#e8bd52','#6b4a12');cx.fillStyle='#1c1f26';cx.fillRect(725,cy+6,40,30);
+ var wy=30+(fl*42);box(784,Math.min(wy,330),14,40,'#7d868f','#2a2e34');
+ txt('THE TOWER',760,22,18,'#e8bd52');txt(laps?'Towers topped: '+laps:'Every right answer: up one floor.',760,400-12,15,'#CFC6B4')}
+function runBar(){var n=S.runPieces;cx.fillStyle='#111';cx.fillRect(0,380,560,40);
+ for(var i=0;i<Math.min(n,17);i++){cx.fillStyle=i%8===7?'#C8102E':'#D4AF37';cx.fillRect(14+i*30,390,24,20)}
+ txt(n?n+' floor'+(n>1?'s':'')+' climbed'+(n>17?' (and counting)':''):'Going up, one floor at a time.',550,406,15,'#CFC6B4','right')}
+function draw(){cx.clearRect(0,0,960,420);cx.fillStyle='#000';cx.fillRect(0,0,960,420);
+ for(var q=0;q<560;q+=40){line(q,0,q,380,'rgba(212,175,55,.08)',1)}for(q=0;q<380;q+=40){line(0,q,560,q,'rgba(212,175,55,.08)',1)}
+ var c=cur;if(c){
+ if(c.type==='ohm'||c.type==='pow'){cx.strokeStyle='#D4AF37';cx.lineWidth=5;cx.strokeRect(90,90,360,200);cx.fillStyle='#000';cx.fillRect(60,150,60,80);cx.fillRect(420,150,60,80);
+  txt(c.lab[0],90,200,24,'#ffffff');txt(c.lab[1],450,200,24,'#ffffff');txt(c.lab[2],270,80,26,'#FFE7A8');
+  line(240,290,300,290,'#000',8);for(var z=0;z<6;z++)line(240+z*10,290+(z%2?-12:12),250+z*10,290+(z%2?12:-12),'#C8102E',4);txt(c.type==='ohm'?'V = I × R':'W = V × I',270,340,24,'#CFC6B4')}
+ else if(c.type==='cw'){sheave(270,70,46);line(226,70,226,150,'#c9cfd5',3);line(314,70,314,120,'#c9cfd5',3);box(170,150,112,130,'#e8bd52','#6b4a12');box(290,120,50,150,'#7d868f','#2a2e34');
+  txt('CAR',226,300,20,'#ffffff');txt('CW = ?',315,300,20,'#FFE7A8');txt('car + load × %',270,350,22,'#CFC6B4')}
+ else if(c.type==='time'){line(120,60,120,340,'#c9cfd5',3);line(150,60,150,340,'#c9cfd5',3);box(112,230,46,50,'#e8bd52','#6b4a12');line(200,330,200,70,'#D4AF37',4);cx.fillStyle='#D4AF37';cx.beginPath();cx.moveTo(190,80);cx.lineTo(210,80);cx.lineTo(200,60);cx.fill();
+  txt(c.d+' ft',300,200,30,'#ffffff');txt('time = feet ÷ fpm × 60',330,250,20,'#CFC6B4')}
+ else if(c.type==='rope'||c.type==='gear'){sheave(270,120,80);line(190,120,190,330,'#c9cfd5',3);line(350,120,350,280,'#c9cfd5',3);txt(c.D?c.D+'-in sheave':'motor ÷ gear',270,240,20,'#FFE7A8');
+  txt(c.rop===2?'2:1 car = rope ÷ 2':'π × D ÷ 12 × rpm',270,350,22,'#CFC6B4');box(170,300,40,40,'#e8bd52','#6b4a12')}
+ else if(c.type==='hyd'||c.type==='oil'){box(170,60,200,90,'#e8bd52','#6b4a12');box(250,150,40,200,'#ffffff','#5a636c');box(240,330,60,40,'#7d868f','#2a2e34');
+  txt(c.d+'-in plunger',420,210,22,'#ffffff','left');txt(c.type==='oil'?'area × stroke ÷ 231':'force = psi × area',420,250,20,'#CFC6B4','left');txt('0.7854 × D × D',420,290,20,'#CFC6B4','left')}
+ else if(c.type==='rl'){sheave(270,80,56);for(var k=0;k<Math.min(c.n,8);k++){line(225+k*6,80,225+k*6,200,'#c9cfd5',2)}box(200,200,120,110,'#e8bd52','#6b4a12');txt(c.n+' ropes, '+c.rop+':1',270,345,22,'#FFE7A8')}
+ else if(c.type==='sling'){var a=c.ang*Math.PI/180,hx=270,hy=60,L=200,bx=L*Math.cos(a),by=L*Math.sin(a);cx.fillStyle='#8a929a';cx.fillRect(hx-150,hy+by,300,60);
+  var o9=c.ang===90?60:0;line(hx-o9,hy,hx-Math.max(o9,Math.min(140,bx)),hy+by,'#D4AF37',5);line(hx+o9,hy,hx+Math.max(o9,Math.min(140,bx)),hy+by,'#D4AF37',5);txt(g(c.load)+' lb',hx,hy+by+38,22,'#111');txt(c.ang+'°',hx+Math.max(o9,Math.min(140,bx))+30,hy+by-10,22,'#FFE7A8')}
+ else if(c.type==='esc'){cx.strokeStyle='#c9cfd5';cx.lineWidth=4;cx.beginPath();cx.moveTo(60,320);cx.lineTo(140,320);cx.lineTo(400,170);cx.lineTo(500,170);cx.stroke();for(var s2=0;s2<9;s2++){cx.fillStyle='#9aa3ab';cx.fillRect(150+s2*28,300-s2*16,26,12)}
+  line(420,320,420,170,'#C8102E',3);txt(c.rise+' ft rise',430,260,20,'#ff8b97','left');txt('30°',180,312,20,'#FFE7A8');txt('slope = rise ÷ 0.5',270,370-12,20,'#CFC6B4')}
+ else if(c.type==='pct'){box(200,90,140,190,'#e8bd52','#6b4a12');cx.fillStyle='#1c1f26';cx.fillRect(215,105,110,160);var f=Math.min(1,c.ans/100);cx.fillStyle='#C8102E';cx.fillRect(215,105+160*(1-f),110,160*f);txt('load ÷ rated × 100',270,330,22,'#CFC6B4')}
+ }
+ tower();runBar()}
+function ask(){cur=road===0?mkGood():road===1?mkBetter():mkBest();locked=false;
+ $('q').textContent=cur.q;$('whole').value='';$('unit').textContent=cur.unit;
+ $('fb').textContent='';$('fb').className='fb';$('steps').textContent='';$('next').style.display='none';
+ $('qn').textContent=S.q+1;$('qof').textContent=ROADS[road].n?' of '+ROADS[road].n:'';$('who').textContent=two()?'Player '+(S.turn+1)+'’s turn':'';
+ $('ring').style.display=road===2?'flex':'none';$('bestline').textContent='Best streak: '+store(BEST);draw()}
+function shown(x){var d=x>=100?0:(x>=10?1:2);return g(x,d)+' '+cur.unit}
+function check(){if(locked||!cur)return;var w=$('whole').value;if(w===''){$('fb').className='fb bad';$('fb').textContent='Type your answer first.';return}
+ tu();locked=true;var v=parseFloat(w),ok=Math.abs(v-cur.ans)<=cur.tol+1e-9;
+ var p=two()?S.turn:0;if(ok){S.right[p]++;S.streak++;S.runPieces++}else S.streak=0;
+ if(road===2&&S.streak>store(BEST)){store(BEST,S.streak)}
+ $('fb').className='fb '+(ok?'good':'bad');$('fb').textContent=ok?'Right. '+shown(cur.ans)+'. The car goes up one floor.':'Not this time. The answer is about '+shown(cur.ans)+'.';
+ $('steps').textContent=cur.steps;$('right').textContent=two()?S.right[0]+' to '+S.right[1]:S.right[0];$('streak').textContent=S.streak;$('run').textContent=S.runPieces;
+ $('bestline').textContent='Best streak: '+store(BEST);$('next').style.display='inline-block';draw()}
+function reset(){S={q:0,right:[0,0],streak:0,turn:0,runPieces:0};$('right').textContent=two()?'0 to 0':'0';$('streak').textContent=0;$('run').textContent=0;
+ $('game').style.display='block';$('done').style.display='none';ask()}
+function finish(){$('game').style.display='none';$('done').style.display='block';var R=ROADS[road];
+ if(two()){var a=S.right[0],b=S.right[1];$('donescore').textContent=a+' to '+b;$('donetext').textContent=a===b?'A tie. Run it again.':'Player '+(a>b?1:2)+' wins this road.'}
+ else{$('donescore').textContent=S.right[0]+' of '+R.n;$('donetext').textContent=S.right[0]>=9?'That is mechanic math. Take the next road.':S.right[0]>=6?'Good work. Go again and beat it.':'Read the rules below the game, then run it again.'}
+ $('up').style.display=road<2?'inline-block':'none'}
+$('check').onclick=check;$('whole').addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+$('next').onclick=function(){S.q++;if(two())S.turn=1-S.turn;var R=ROADS[road];if(R.n&&S.q>=R.n){finish();return}ask()};
+$('again').onclick=reset;$('up').onclick=function(){setRoad(Math.min(2,road+1))};
+function setRoad(r){road=r;[].forEach.call($('roads').children,function(b){b.className=(+b.dataset.r===r)?'on':''});cur=null;reset()}
+[].forEach.call($('roads').children,function(b){b.onclick=function(){setRoad(+b.dataset.r)}});
+$('two').onchange=reset;
+window.__goingUp={mkOhm:mkOhm,mkPow:mkPow,mkCW:mkCW,mkTime:mkTime,mkRope:mkRope,mkGear:mkGear,mkArea:mkArea,mkPsi:mkPsi,mkOil:mkOil,mkRopeLoad:mkRopeLoad,mkSF:mkSF,mkSling:mkSling,mkEsc:mkEsc,mkPct:mkPct,cur:function(){return cur}};
+var qr=/[?&]road=([012])/.exec(location.search);if(qr)setRoad(+qr[1]);else reset();
+})();
+</script>
+<script src="/return-bar.js" defer></script>
+<script src="/gsu-footer.js" defer></script>
+<div id="gsu-lesson-plan-strip" style="max-width:760px;width:calc(100% - 32px);box-sizing:border-box;margin:28px auto 8px;padding:16px 18px;border:1px solid #c9a227;border-radius:10px;background:#000;color:#f2f2f2;font:16px/1.5 system-ui,sans-serif;text-align:center"><strong style="color:#e3c15a">Teaching this game?</strong> The free lesson plan for <i>The Elevator Mechanic’s Field Guide</i> helps teachers, homeschool families and learners teach others. <a style="color:#e3c15a;font-weight:600" href="https://read.globalsovereignuniversity.org/the-elevator-mechanics-field-guide-lesson-plan.pdf">Download the free lesson plan (PDF)</a> &middot; <a style="color:#e3c15a" href="https://read.globalsovereignuniversity.org/elevator-mechanics-field-guide.html">Read Chapter 1 free</a></div>
+</body>
+</html>
