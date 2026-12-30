@@ -1,5 +1,20 @@
-/* GSU Open My Book 2.1.1 (Nov 21 2026). A reader for EPUB books, inside one GSU page.
+/* GSU Open My Book 2.2.0 (Dec 30 2026). A reader for EPUB books, inside one GSU page.
    The book file is opened in the visitor's own browser and is never sent anywhere. No outside library.
+   2.2.0, the Chancellor's order "Do all the upgrades that you can" (Dec 30 2026):
+   (1) The word being read lights up gold while the voice reads, using the device voice's own word marks (boundary
+       events). Some voices give no word marks (many online voices); then the whole sentence being read stays marked,
+       as before. The sentence being read is always marked. No animation: the mark simply moves.
+   (2) "Voice and speed" (a box the learner opens; nothing opens by itself): Slow / Normal / Fast (0.7 / 0.9 / 1.1)
+       and a voice list from the device, English voices first, each labelled with its language. Both are kept on this
+       device (gsu-omb-v1: rate, voice).
+   Also: the gold buttons kept a dark hover colour after a tap on phones, so "Stop reading" was hard to see; fixed. On phones,
+   while a book is open, the newer GENO dock (#geno-dock, with its greeting note) is hidden too, like the GENO button.
+   (3) "Read it to me" still stops at the end of every page. In the same box, a switch "Keep reading to the end of the
+       chapter" lets the voice turn the pages of the chapter itself. It is OFF every time the page opens, and it is
+       never kept on the device, so the six-tests default (stop at each page) always comes back.
+   Easy Words is not added: the site's Easy Words swaps in plain words written ahead of time for GSU's own pages, and
+   cannot be applied to a buyer's book. The page's note says so.
+   Rollback: gsu-open-my-book-2.1.1.js in this repo is the exact previous file; copy it over this one and push.
    2.0.0, from the EPUB chat's handover "Six Tests and Your Turn" (approved by the Chancellor Nov 21 2026; he said "start"):
    1. Built to the six tests in Chapter 6 of his book Fractured Words, Fractured Worlds (GSU's own standard, from the book;
       not a rating, a certificate or proven science): FIXED PAGES of about 150 words that never split a paragraph, so a page
@@ -173,7 +188,8 @@ var CSS=[
 '.omb .rm{margin:8px 0 0;font-size:15px}.omb .rm span{display:block;margin:0 0 6px}',
 '.omb .btn{background:#000;color:#C9A84C;border:1px solid #C9A84C;border-radius:6px;padding:10px 14px;font-size:16px;font-family:Georgia,serif;cursor:pointer}',
 '.omb .btn:hover:not(:disabled){background:rgba(201,168,76,.14)}.omb .btn:disabled{opacity:.4;cursor:default}',
-'.omb .btn.gold{background:#C9A84C;color:#000}.omb .btn.sm{font-size:15px;padding:6px 12px;margin:0 3px 6px}',
+'.omb .btn.gold,.omb .btn.gold:hover:not(:disabled),.omb details.vset .btn[aria-pressed="true"]:hover{background:#C9A84C;color:#000}'+
+'.omb .btn.sm{font-size:15px;padding:6px 12px;margin:0 3px 6px}',
 '.omb .head{display:flex;gap:18px;align-items:flex-start;margin:10px 0 18px;flex-wrap:wrap}',
 '.omb #omb-cover img{width:120px;height:auto;border:1px solid rgba(201,168,76,.5);border-radius:4px;display:block}',
 '.omb .head h2{font-weight:400;color:#C9A84C;font-size:26px;line-height:1.25;margin:0 0 8px}',
@@ -188,7 +204,7 @@ var CSS=[
 '.omb .rail{height:4px;background:rgba(201,168,76,.25)}.omb .rail i{display:block;height:4px;width:0;background:#C9A84C}',
 '.omb .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:8px 0;margin:0;border-bottom:1px solid rgba(201,168,76,.35)}',
 '.omb .strip{margin:0 0 8px}',
-'@media (max-width:700px){body.omb-reading nav.gn,body.omb-reading .gn-spacer,body.omb-reading aside.gsbr,body.omb-reading button.MC,body.omb-reading elevenlabs-convai{display:none!important}.omb .strip{padding-top:4px}.omb .strip .where{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.omb .strip .pg{padding:0 0 3px;font-size:13px}}',
+'@media (max-width:700px){body.omb-reading nav.gn,body.omb-reading .gn-spacer,body.omb-reading aside.gsbr,body.omb-reading button.MC,body.omb-reading elevenlabs-convai,body.omb-reading #geno-dock{display:none!important}.omb .strip{padding-top:4px}.omb .strip .where{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.omb .strip .pg{padding:0 0 3px;font-size:13px}}',
 '@media (max-width:600px){.omb .btns{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;padding:6px 0}.omb .btns .btn{padding:8px 2px;font-size:15px;grid-column:span 3}.omb .btns #omb-prev,.omb .btns #omb-next{grid-column:span 3}.omb .btns #omb-say{grid-column:span 6}.omb .btns #omb-turn{grid-column:span 4}.omb .btns #omb-smaller,.omb .btns #omb-larger{grid-column:span 2}.omb .btns #omb-space{grid-column:span 4}}',
 '.omb .turn{position:sticky;z-index:4;background:#000;border:2px solid #C9A84C;border-radius:10px;padding:12px 14px;margin:8px 0 14px}',
 '.omb .turn .tl{font-size:16px;color:#C9A84C;margin:0 0 6px}',
@@ -208,7 +224,15 @@ var CSS=[
 '.omb #omb-page td,.omb #omb-page th{border:1px solid rgba(245,241,232,.3);padding:6px 8px}',
 '.omb #omb-page .omb-s{cursor:pointer}',
 '.omb #omb-page .omb-s.omb-pick{outline:2px solid #C9A84C;outline-offset:2px;border-radius:2px}',
-'.omb #omb-page .omb-s.omb-say{background:rgba(201,168,76,.22)}',
+'.omb #omb-page .omb-s.omb-say{background:rgba(201,168,76,.22);box-shadow:0 2px 0 rgba(201,168,76,.75)}',
+'.omb #omb-page .omb-w{background:#C9A84C;color:#000;border-radius:3px;transition:none;animation:none}',
+'.omb details.vset .vrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0}',
+'.omb details.vset .vl{font-size:16px;color:#F5F1E8;min-width:5.5em}',
+'.omb details.vset .btn[aria-pressed="true"]{background:#C9A84C;color:#000}',
+'.omb details.vset select{max-width:100%;flex:1 1 220px;background:#000;color:#F5F1E8;border:1px solid #C9A84C;border-radius:6px;padding:9px 8px;font-size:16px;font-family:Georgia,serif}',
+'.omb details.vset label.sw{display:flex;align-items:flex-start;gap:10px;font-size:16px;color:#F5F1E8;cursor:pointer;line-height:1.4}',
+'.omb details.vset label.sw input{width:22px;height:22px;flex:0 0 22px;margin:1px 0 0;accent-color:#C9A84C}',
+'.omb details.vset .vn{font-size:15px;color:rgba(245,241,232,.75);margin:10px 0 0;line-height:1.45}',
 '.omb #omb-page .omb-xl{text-decoration:underline dotted;text-underline-offset:4px}',
 '.omb .links{border-top:1px solid rgba(201,168,76,.35);margin:18px 0 0;padding:12px 0 0;font-size:16px}.omb .links p{font-size:16px;margin:0 0 6px}.omb .links li{font-size:16px;margin:0 0 4px}',
 '.omb .foot{display:flex;gap:10px;justify-content:space-between;margin:24px 0 0}'
@@ -220,6 +244,11 @@ $('omb-start-slot').innerHTML='<div class="shelf" id="omb-shelf" hidden><h2>My b
 $('omb-reader-slot').innerHTML='<p class="omb-msg" id="omb-msg" role="status" aria-live="polite"></p><div class="reader">'+
  '<div class="head"><div id="omb-cover"></div><div><h2 id="omb-title"></h2><button type="button" class="btn" id="omb-other">Close this book &middot; My books</button></div></div>'+
  '<details><summary>Contents</summary><ol id="omb-toc"></ol></details>'+
+ '<details class="vset" id="omb-vset"><summary>Voice and speed</summary>'+
+ '<div class="vrow" role="group" aria-label="Reading speed"><span class="vl">Speed</span><button type="button" class="btn sm" data-rate="0.7" aria-pressed="false">Slow</button><button type="button" class="btn sm" data-rate="0.9" aria-pressed="true">Normal</button><button type="button" class="btn sm" data-rate="1.1" aria-pressed="false">Fast</button></div>'+
+ '<div class="vrow"><label class="vl" for="omb-voice">Voice</label><select id="omb-voice"><option value="">This device\u2019s usual voice</option></select></div>'+
+ '<div class="vrow"><label class="sw"><input type="checkbox" id="omb-cont"><span>Keep reading to the end of the chapter. When this is off, the voice stops at the end of each page.</span></label></div>'+
+ '<p class="vn">Speed and voice are kept on this <span class="omb-dev">device</span>. The voices come from your own <span class="omb-dev">device</span>, so the list is different on different phones and computers. Some voices do not show each word as it is read; with those, the whole sentence being read is marked.</p></details>'+
  '<div class="strip" id="omb-bar"><span class="where" id="omb-where"></span><span class="pg" id="omb-pg"></span><div class="rail" aria-hidden="true"><i id="omb-rail"></i></div>'+
  '<div class="btns"><button type="button" class="btn" id="omb-prev">&#9664; Back</button><button type="button" class="btn gold" id="omb-say">Read it to me</button><button type="button" class="btn" id="omb-next">Next &#9654;</button><button type="button" class="btn" id="omb-turn">Your turn</button><button type="button" class="btn" id="omb-smaller" aria-label="Smaller words">A&minus;</button><button type="button" class="btn" id="omb-larger" aria-label="Bigger words">A+</button><button type="button" class="btn" id="omb-space" aria-pressed="false">More space</button></div></div>'+
  '<div class="turn" id="omb-turn-box" hidden><p class="tl" id="omb-turn-lead"></p><div class="ask" id="omb-turn-ask" hidden><p>To listen, your browser sends your voice to the company that makes the browser. That company turns your voice into words. GSU does not receive it.</p><p>Or you can tap each word yourself. Then nothing is sent anywhere.</p><div class="ta"><button type="button" class="btn gold" id="omb-turn-yes">Listen to me</button><button type="button" class="btn" id="omb-turn-tap">I will tap the words</button></div></div>'+
@@ -383,9 +412,10 @@ function wrapUnit(u){
   });
  });
 }
+var afterGo=null;
 function go(i,frag,want,jump){
  if(!book||i<0||i>=book.spine.length) return;
- stopTalk(); closeTurn();
+ var keepAfter=afterGo; stopTalk(); closeTurn(); afterGo=keepAfter;
  var page=$('omb-page');
  loadChap(i).then(function(c){
   cur=i;
@@ -416,6 +446,7 @@ function go(i,frag,want,jump){
   Array.prototype.forEach.call($('omb-toc').querySelectorAll('button'),function(b2,x){ b2.classList.toggle('here',book.spine.indexOf(book.toc[x].href)===i); });
   remember();
   if(jump){ if(el&&frag&&frag!=='top') el.scrollIntoView(); else scrollToBar(); }
+  if(afterGo){ var f=afterGo; afterGo=null; f(); }
  }).catch(function(){ page.textContent='This part of the book could not be shown.'; });
 }
 function scrollToBar(){ var b=$('omb-bar'), t=parseInt(b.style.top,10)||0, r=b.getBoundingClientRect(); window.scrollTo(0,window.scrollY+r.top-t); }
@@ -460,36 +491,105 @@ $('omb-page').addEventListener('click',function(e){
 
 /* ---------- read aloud: one sentence at a time, and it stops at the end of the page ---------- */
 var synth=window.speechSynthesis, qi=0, chunks=[], ci=0, gen=0, talking=false;
+var RATES=[0.7,0.9,1.1], rate=(RATES.indexOf(+mem.rate)>=0)?+mem.rate:0.9, voiceURI=mem.voice||'', voices=[], contOn=false;
+/* Chunks are slices of the sentence, with their start, so a word mark from the voice can be found on the page. */
 function split(t){
- if(t.length<=220) return [t];
- var out=[], parts=t.split(/(?:,|;|:|—)\s+/), c='';
- parts.forEach(function(p){ if(c&&(c+', '+p).length>214){ out.push(c); c=p; } else c=c?c+', '+p:p; });
- if(c) out.push(c);
- var fin=[]; out.forEach(function(o){ while(o.length>240){ var cut=o.lastIndexOf(' ',220); if(cut<40) cut=220; fin.push(o.slice(0,cut)); o=o.slice(cut+1); } fin.push(o); });
- return fin;
+ var out=[], start=0;
+ while(t.length-start>220){
+  var win=t.slice(start,start+220), cut=-1, m, re=/(?:,|;|:|\u2014)\s+/g;
+  while((m=re.exec(win))){ if(m.index+m[0].length>=40) cut=m.index+m[0].length; }
+  if(cut<0){ cut=win.lastIndexOf(' '); if(cut<40) cut=220; else cut+=1; }
+  out.push({s:start,t:t.slice(start,start+cut)}); start+=cut;
+ }
+ out.push({s:start,t:t.slice(start)});
+ return out.filter(function(c){ return c.t.trim(); });
 }
 function markSay(k){ sents.forEach(function(s,j){ s.spans.forEach(function(sp){ sp.classList.toggle('omb-say',j===k); }); }); }
+/* the word mark: a span put around the word being read, taken away again before the next word */
+function clearWord(){
+ var ws=$('omb-page').querySelectorAll('.omb-w');
+ Array.prototype.forEach.call(ws,function(w){ var p=w.parentNode; if(!p) return; while(w.firstChild) p.insertBefore(w.firstChild,w); p.removeChild(w); p.normalize(); });
+}
+function markWord(k,from,to){
+ clearWord(); var s=sents[k]; if(!s||to<=from) return;
+ /* the sentence text is the spans' text with spaces squeezed; map each squeezed letter back to its text node */
+ var map=[], ws=false, started=false;
+ s.spans.forEach(function(sp){
+  var tw=document.createTreeWalker(sp,NodeFilter.SHOW_TEXT,null), n;
+  while((n=tw.nextNode())){ var v=n.nodeValue; for(var i=0;i<v.length;i++){ if(/\s/.test(v.charAt(i))){ if(started&&!ws){ map.push([n,i]); ws=true; } } else { started=true; ws=false; map.push([n,i]); } } }
+ });
+ if(from>=map.length) return; to=Math.min(to,map.length);
+ /* group the letters by text node, then wrap each run */
+ var runs=[], r=null;
+ for(var x=from;x<to;x++){ var e=map[x]; if(!r||r.n!==e[0]){ r={n:e[0],a:e[1],z:e[1]+1}; runs.push(r); } else r.z=e[1]+1; }
+ runs.reverse().forEach(function(r){
+  try{ var rg=document.createRange(); rg.setStart(r.n,r.a); rg.setEnd(r.n,r.z); var w=document.createElement('span'); w.className='omb-w'; rg.surroundContents(w); }catch(e){}
+ });
+}
+function pickVoice(){ if(!voiceURI) return null; for(var i=0;i<voices.length;i++){ if(voices[i].voiceURI===voiceURI) return voices[i]; } return null; }
 function speakS(){
  var g=gen;
  while(qi<sents.length&&!/[A-Za-z0-9]/.test(sents[qi].text)) qi++;
- if(qi>=sents.length){ talking=false; gen++; markSay(-1); choose(-1,true); $('omb-say').textContent='Read it to me'; msg('That is the end of this page. Turn the page when you are ready.'); return; }
+ if(qi>=sents.length){
+  clearWord(); markSay(-1); choose(-1,true);
+  if(contOn&&book&&pg<chap.pages.length-1){
+   /* the learner switched on "Keep reading to the end of the chapter": turn to the next page of this chapter and go on */
+   afterGo=function(){ if(!talking) return; gen++; qi=0; $('omb-say').textContent='Stop reading'; speakS(); };
+   go(cur,'',pg+1,true); talking=true; $('omb-say').textContent='Stop reading'; return;
+  }
+  var endCh=contOn&&book&&pg>=chap.pages.length-1;
+  talking=false; gen++; $('omb-say').textContent='Read it to me';
+  msg(endCh?'That is the end of this chapter. Turn the page when you are ready.':'That is the end of this page. Turn the page when you are ready.'); return;
+ }
  choose(qi,true); markSay(qi); chunks=split(sents[qi].text); ci=0; speakC(g);
 }
 function speakC(g){
  if(g!==gen) return;
+ clearWord();
  if(ci>=chunks.length){ qi++; speakS(); return; }
- var u=new SpeechSynthesisUtterance(chunks[ci]); u.rate=0.95; if(book&&book.lang) u.lang=book.lang;
+ var c=chunks[ci], k=qi, u=new SpeechSynthesisUtterance(c.t); u.rate=rate;
+ var v=pickVoice(); if(v){ u.voice=v; u.lang=v.lang; } else if(book&&book.lang) u.lang=book.lang;
+ u.onboundary=function(e){
+  if(g!==gen||!e||(e.name&&e.name!=='word')) return;
+  var i=e.charIndex; if(typeof i!=='number'||i<0||i>=c.t.length) return;
+  var len=e.charLength; if(!(len>0)){ var m=/^\S+/.exec(c.t.slice(i)); len=m?m[0].length:0; }
+  /* trim spaces and quote marks off the ends so only the word lights up */
+  var w=c.t.slice(i,i+len), lead=w.length-w.replace(/^[\s"“‘'(\[]+/,'').length, tail=w.length-w.replace(/[\s"”’')\],.;:!?]+$/,'').length;
+  if(len-lead-tail<=0) return;
+  markWord(k,c.s+i+lead,c.s+i+len-tail);
+ };
  u.onend=function(){ if(g!==gen) return; ci++; speakC(g); };
  u.onerror=function(e){ if(g!==gen) return; if(e&&(e.error==='interrupted'||e.error==='canceled')) return; ci++; speakC(g); };
  synth.speak(u);
 }
-function stopTalk(){ gen++; if(talking){ talking=false; markSay(-1); } if(synth) synth.cancel(); var b=$('omb-say'); if(b) b.textContent='Read it to me'; }
+function stopTalk(){ gen++; afterGo=null; clearWord(); if(talking){ talking=false; markSay(-1); } if(synth) synth.cancel(); var b=$('omb-say'); if(b) b.textContent='Read it to me'; }
 $('omb-say').addEventListener('click',function(){
  if(talking){ stopTalk(); return; }
  if(!synth||typeof SpeechSynthesisUtterance==='undefined'){ msg('This browser cannot read aloud. You can still read the page yourself.',true); return; }
  if(!sents.length){ msg('There are no words on this page to read aloud.'); return; }
  closeTurn(); msg(''); synth.cancel(); gen++; talking=true; qi=pick>=0?pick:0; $('omb-say').textContent='Stop reading'; speakS();
 });
+/* Voice and speed: kept on this device. The chapter switch is never kept: it is off each time the page opens. */
+function langName(code){
+ try{ if(window.Intl&&Intl.DisplayNames){ var dn=new Intl.DisplayNames(['en'],{type:'language'}); return dn.of(code.replace('_','-')); } }catch(e){}
+ return code;
+}
+function drawVoices(){
+ if(!synth) return; var all=[]; try{ all=synth.getVoices()||[]; }catch(e){}
+ voices=all.slice().sort(function(a,b){ var ea=/^en/i.test(a.lang)?0:1, eb=/^en/i.test(b.lang)?0:1; if(ea!==eb) return ea-eb; var l=String(a.lang).localeCompare(String(b.lang)); return l||String(a.name).localeCompare(String(b.name)); });
+ var sel=$('omb-voice'); sel.innerHTML=''; var o0=document.createElement('option'); o0.value=''; o0.textContent='This device\u2019s usual voice'; sel.appendChild(o0);
+ var found=false;
+ voices.forEach(function(v){ var o=document.createElement('option'); o.value=v.voiceURI; o.textContent=v.name+' \u2014 '+langName(v.lang||'')+(v.localService===false?' (online)':''); if(v.voiceURI===voiceURI){ o.selected=true; found=true; } sel.appendChild(o); });
+ if(!found) sel.value='';
+}
+function setRate(r){ rate=r; Array.prototype.forEach.call($('omb-vset').querySelectorAll('[data-rate]'),function(b){ b.setAttribute('aria-pressed',(+b.getAttribute('data-rate')===r)?'true':'false'); }); var m=load(); m.rate=r; save(m); }
+Array.prototype.forEach.call($('omb-vset').querySelectorAll('[data-rate]'),function(b){ b.addEventListener('click',function(){ setRate(+b.getAttribute('data-rate')); if(talking) msg('The new speed starts with the next sentence.'); }); });
+setRate(rate);
+$('omb-voice').addEventListener('change',function(){ voiceURI=this.value; var m=load(); if(voiceURI) m.voice=voiceURI; else delete m.voice; save(m); if(talking) msg('The new voice starts with the next sentence.'); });
+$('omb-cont').checked=false;
+$('omb-cont').addEventListener('change',function(){ contOn=this.checked; });
+if(synth){ drawVoices(); try{ if(synth.addEventListener) synth.addEventListener('voiceschanged',drawVoices); else synth.onvoiceschanged=drawVoices; }catch(e){} }
+else { $('omb-vset').hidden=true; }
 window.addEventListener('beforeunload',function(){ if(synth) synth.cancel(); });
 
 /* ---------- your turn: the learner reads a sentence back; the page listens, or the learner taps the words ---------- */
@@ -675,6 +775,6 @@ drop.addEventListener('drop',function(e){ var f=e.dataTransfer&&e.dataTransfer.f
 function navTop(){ var t=0; try{ var n=document.querySelector('nav.gn'); if(n){ var ps=getComputedStyle(n).position; if(getComputedStyle(n).display!=='none'&&(ps==='fixed'||ps==='sticky')){ t=Math.max(0,Math.round(n.getBoundingClientRect().bottom)); if(t>window.innerHeight*0.45) t=0; } } }catch(e){} var b=$('omb-bar'); b.style.top=t+'px'; $('omb-turn-box').style.top=(t+b.offsetHeight+4)+'px'; }
 navTop(); window.addEventListener('resize',navTop); setTimeout(navTop,1500);
 window.GSU_OMB={open:openFile,close:closeBook,shelf:listShelf,match:function(sentence,heard){ var t=String(sentence).split(/\s+/).map(norm).filter(Boolean), g=matchWords(t,heard), n=0; g.forEach(function(x){ if(x) n++; }); return [n,t.length]; },
- state:function(){ return {open:!!book,where:$('omb-where').textContent,part:cur,parts:book?book.spine.length:0,page:pg,pages:chap.pages.length,sentences:sents.length,pick:pick,size:size,talking:talking,turn:turnOn,mode:tmode,title:book&&book.title,toc:book?book.toc.length:0}; }};
+ state:function(){ return {rate:rate,voice:voiceURI,cont:contOn,word:(function(){var w=$('omb-page').querySelector('.omb-w');return w?w.textContent:'';})(),open:!!book,where:$('omb-where').textContent,part:cur,parts:book?book.spine.length:0,page:pg,pages:chap.pages.length,sentences:sents.length,pick:pick,size:size,talking:talking,turn:turnOn,mode:tmode,title:book&&book.title,toc:book?book.toc.length:0}; }};
 
 })();
