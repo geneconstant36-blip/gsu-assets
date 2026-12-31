@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- GSU Pull Over or Drive On v1.0.0, Dec 30 2026. The game of Basic Automotive Knowledge (ISBN 979-8-1696-8188-8, The Practical Trades Series Book 79).
+     The book's printed QR codes open this page. Sort a car signal into Monitor, Drive to a shop carefully or Pull over now (the three choices of Chapter 1).
+     Trifurcation Road: Good (clear signals from Chapter 1; 10 cards), Better (lights, brakes, tires, battery, fluids, the shop counter; 10 cards),
+     Best (all 37 cards shuffled, a setting and a twist added to the driving cards; never ends, Ouroboros). Every answer comes from the book's own text.
+     Pass-the-phone two-player mode. Measured with gsu:tool-used (tool 'pull-over-or-drive-on'). Page frame from raising-gang.html v1.0.0. -->
+<title>Pull Over or Drive On: Free Car Warning Signs Game | Global Sovereign University</title>
+<meta name="description" content="Practice reading your car’s signals free: warning lights, sounds, smells, brakes, tires and the battery. Sort each one: monitor, drive to a shop carefully, or pull over now. Shuffled fresh every time. No signup.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/pull-over-or-drive-on.html">
+<meta property="og:title" content="Pull Over or Drive On - Free Car Warning Signs Game">
+<meta property="og:description" content="Read the signal, pick the action: monitor, drive to a shop carefully, or pull over now. One or two players, shuffled fresh every time. Free from Global Sovereign University.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://read.globalsovereignuniversity.org/pull-over-or-drive-on.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18179257989"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-18179257989');
+document.addEventListener('gsu:tool-used',function(e){if(window.__gsuTU)return;window.__gsuTU=1;try{gtag('event','conversion',{send_to:'AW-18179257989/GvyZCKqGyLcdEIXtxdxD'})}catch(x){}});</script>
+<style>
+:root{--g:#D4AF37;--gl:#FFE7A8;--r:#C8102E;--t:#F3EEE3;--m:#CFC6B4;--ok:#3fb950}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:var(--t);font:18px/1.6 Georgia,serif}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+h1{font:800 40px/1.08 Arial,sans-serif;color:var(--gl);text-align:center;margin:8px 0 6px}
+h2{color:#fff;font:800 25px/1.25 Arial,sans-serif;margin:30px 0 8px}
+h3{color:var(--gl);font:800 19px/1.3 Arial,sans-serif;margin:16px 0 4px}
+p{margin:8px 0} a{color:var(--gl)}
+.tag{text-align:center;color:var(--m);margin:0 0 12px}
+.small{font-size:15px;color:var(--m)}
+.roads{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.roads button{background:#000;color:var(--t);border:2px solid #5a4a1e;border-radius:12px;padding:10px 6px;font:800 18px Arial,sans-serif;cursor:pointer}
+.roads button small{display:block;font:600 13px Arial,sans-serif;color:var(--m);margin-top:2px}
+.roads button.on{border-color:var(--g);background:#1a1405;color:var(--gl)}
+.toggle{display:block;margin:6px 0 10px;font:16px Arial,sans-serif;color:var(--m)}
+.box{border:2px solid var(--g);border-radius:14px;padding:12px;margin:12px 0;background:#000}
+.score{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;font:700 15px Arial,sans-serif;color:var(--m)}
+.score b{color:var(--gl)}
+canvas{width:100%;height:auto;display:block;background:#000;border-radius:10px;margin:8px 0}
+.q{font:700 19px/1.4 Arial,sans-serif;color:#fff;margin:6px 0}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0;font:700 18px Arial,sans-serif}
+.ans input,.ans select{font:800 22px Arial,sans-serif;background:#111;color:var(--gl);border:2px solid var(--g);border-radius:10px;padding:6px 8px}
+.ans input{width:130px;text-align:center}
+html,body{overflow-x:hidden}
+.btn{background:var(--g);color:#000;border:0;border-radius:10px;padding:10px 18px;font:800 18px Arial,sans-serif;cursor:pointer;margin:4px}
+.btn.alt{background:#000;color:var(--gl);border:2px solid var(--g)}
+.fb{min-height:28px;font:600 17px/1.5 Arial,sans-serif;margin:6px 0}
+.fb.good{color:var(--ok)} .fb.bad{color:#ff8b97}
+.steps{font:15px/1.6 Arial,sans-serif;color:var(--m);white-space:pre-line}
+.ring{display:none;gap:12px;align-items:center;margin-top:10px;border-top:1px solid #4a3f22;padding-top:10px}
+.ring img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--g)}
+.done{display:none;text-align:center} .done .big{font:900 44px Arial,sans-serif;color:var(--gl)}
+.host{display:flex;gap:14px;align-items:center;border:2px solid var(--g);border-radius:14px;padding:12px;margin:14px 0}
+.host img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:0 0 84px;border:2px solid var(--g)}
+.host b{color:var(--gl);font:800 15px Arial,sans-serif;letter-spacing:.06em}
+table.t{width:100%;border-collapse:collapse;margin:10px 0;font:16px/1.4 Arial,sans-serif}
+table.t td,table.t th{border:1px solid #4a3f22;padding:7px;text-align:left}
+table.t th{color:var(--g)}
+.quick{border-left:5px solid var(--r);padding:8px 14px;margin:14px 0}
+@media(max-width:560px){h1{font-size:31px}.roads button{font-size:15px}.q{font-size:17px}}
+.acts{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0}
+.acts button{background:#000;color:var(--t);border:3px solid var(--t);border-radius:12px;padding:12px 8px;font:800 19px/1.25 Arial,sans-serif;cursor:pointer}
+.acts button small{display:block;font:600 14px Arial,sans-serif;color:var(--m);margin-top:3px}
+.acts .a1{border-color:var(--g);color:var(--gl)} .acts .a2{border-color:#ff5c6c;color:#ffb3bb}
+.acts button:disabled{cursor:default;opacity:.55}
+.acts button.best{opacity:1;background:#12300f;border-color:var(--ok);color:#fff} .acts button.miss{opacity:1;background:#3a0d14}
+@media(min-width:640px){.acts{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body><main>
+<h1>Pull Over or Drive On</h1>
+<p class="tag">Your car talks in sounds, smells, lights and feel. Read each signal and sort it into the right action: monitor, drive to a shop carefully, or pull over now. Shuffled fresh every time. Free. No signup.</p>
+
+<h2>Pick your road</h2>
+<p class="small">Good is the clear signals from Chapter 1. Better adds lights, brakes, tires, the battery, fluids and the shop counter. Best mixes everything, adds a twist to the driving cards, and it never ends.</p>
+<div class="roads" id="roads">
+ <button data-r="0" class="on">Good<small>clear signals, 10 cards</small></button>
+ <button data-r="1">Better<small>the whole car, 10 cards</small></button>
+ <button data-r="2">Best<small>everything, never ends</small></button>
+</div>
+<label class="toggle"><input type="checkbox" id="two"> Pass the phone: two players take turns</label>
+
+<div class="box" id="game">
+ <div class="score"><span id="who"></span><span>Card <b id="qn">1</b><span id="qof"> of 10</span></span><span>Right <b id="right">0</b></span><span>Streak <b id="streak">0</b></span><span>Safe miles <b id="run">0</b></span></div>
+ <canvas id="cv" width="960" height="420" aria-label="Three road signs, Monitor, Shop and Pull Over, above a road with a car that moves one safe mile for every right answer"></canvas>
+ <div class="q" id="q"></div>
+ <div class="acts" id="acts">
+  <button data-a="0" class="a0">Monitor<small>note it and keep watching</small></button>
+  <button data-a="1" class="a1">Drive to a shop carefully<small>get it checked soon</small></button>
+  <button data-a="2" class="a2">Pull over now<small>stop as soon as it is safe</small></button>
+ </div>
+ <div class="fb" id="fb"></div>
+ <div class="steps" id="steps"></div>
+ <div style="text-align:center"><button class="btn" id="next" style="display:none">Next card</button></div>
+ <div class="ring" id="ring"><img src="/img/ouroboros-ring.jpg" alt="The Ouroboros: the Best road never ends"><div><b id="bestline">Best streak: 0</b><br><span class="small">The Best road never ends. How many safe miles can you drive without a miss?</span></div></div>
+</div>
+<div class="done box" id="done"><div class="big" id="donescore"></div><p id="donetext"></p>
+ <button class="btn" id="again">Go again</button><button class="btn alt" id="up">Take the next road</button></div>
+
+<div class="host"><img src="/img/geen-frankensteen-head-160.png" alt="GEEN FRANKENSTEEN, GSU's trades spokesperson" width="84" height="84">
+<div><b>GEEN FRANKENSTEEN SAYS</b><br>Name the system. Describe the signal. Then ask the two questions: is this a safety problem right now, and is this an engine-survival problem right now? If either answer is yes, pull over as soon as it is safe. The shoulder is not a stage. Caution is never a mistake.</div></div>
+
+<h2>The rules behind every answer</h2>
+<div class="quick"><b>Two questions.</b> Is this a safety problem right now: steering, braking, visibility or a failing tire? Is this an engine-survival problem right now: oil pressure or overheating? If either answer is yes, pull over as soon as it is safely possible.</div>
+<div class="quick"><b>Three choices.</b> <b>Monitor:</b> it changed, but it is stable. <b>Drive to a shop carefully:</b> a real warning, but you still have control and normal stopping. <b>Pull over now:</b> driving on risks your safety, the engine or a fire.</div>
+<div class="quick"><b>Lights.</b> Red generally means stop. A steady yellow check engine light means get it checked soon. A flashing one means ease off the gas and get to a shop.</div>
+<div class="quick"><b>Combine signals.</b> One new signal: observe. Two signals that point to the same system: act sooner. A warning light plus a smell plus a change in how the car drives: treat it as urgent.</div>
+<div class="quick"><b>Pulling over.</b> Ease off the gas. Turn on your hazard lights if traffic is heavy or the car is losing power. Pick a safe place: a shoulder, a parking lot or a wide side street, not a curve or a hill.</div>
+<div class="quick"><b>At the shop counter.</b> Ask three questions about any fluid on the list: Is it low? Is it bad? Is it due by my manual?</div>
+<p class="small">This game teaches judgment, not repair. It is general car-care education, not a repair manual for any one vehicle. Always follow your owner’s manual and a qualified technician. When you are not sure, choose caution and stop somewhere safe.</p>
+
+<h2>From the book</h2>
+<p>This game comes with <i>Basic Automotive Knowledge: Your Car Has Been Talking. Do You Speak the Language?</i> by Dr. Gene A. Constant, Book 79 of The Practical Trades Series. Chapter 1 teaches the two questions and the three choices. <a href="/basic-automotive-knowledge.html">Read Chapter 1 free</a>.</p>
+</main>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var used=false;function tu(){if(used)return;used=true;try{document.dispatchEvent(new CustomEvent('gsu:tool-used',{bubbles:true,detail:{tool:'pull-over-or-drive-on'}}))}catch(e){}}
+function store(k,v){try{if(v===undefined)return +localStorage.getItem(k)||0;localStorage.setItem(k,v)}catch(e){return 0}}
+var BEST='gsuPullOverBest';
+var ACT=['Monitor','Drive to a shop carefully','Pull over now'];
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+/* The cards. t = the signal, a = best action (0 monitor, 1 shop, 2 pull over), w = why, c = chapter of the book,
+   r = road pool (0 Good, 1 Better), x = 1 when the card happens while driving (the Best road may add a setting and a twist). */
+var C=[
+{t:'A red oil can light comes on while you are driving.',a:2,w:'A red oil pressure light means the engine may not be moving oil. Stop as soon as it is safe and turn the engine off.',c:1,r:0,x:1},
+{t:'The temperature gauge is in the red.',a:2,w:'Overheating can ruin an engine fast. Pull over safely and shut the engine off. Do not open the radiator cap.',c:1,r:0,x:1},
+{t:'Smoke comes from under the hood with a sharp burning smell.',a:2,w:'Smoke from under the hood is a stop-and-turn-the-car-off situation.',c:1,r:0,x:1},
+{t:'The brake pedal suddenly goes much closer to the floor than usual.',a:2,w:'That is a safety problem right now. If you cannot stop normally, get to a safe place and stop.',c:1,r:0,x:1},
+{t:'The steering suddenly becomes very heavy and you cannot hold your line normally.',a:2,w:'When the car is not obeying you in a normal way, that is a safety message. Slow down and get off the road.',c:1,r:0,x:1},
+{t:'You hear a loud flapping from one tire and the steering wheel shakes hard.',a:2,w:'A tire is failing. Slow down smoothly, do not jerk the wheel, and get off the road.',c:1,r:0,x:1},
+{t:'You smell gasoline and see fuel dripping under the car.',a:2,w:'Fuel vapor is flammable. If you see fuel dripping, do not keep driving.',c:1,r:0},
+{t:'A steady yellow check engine light comes on. The car drives normally.',a:1,w:'A steady yellow light means get it checked soon. First make sure the gas cap is tight.',c:2,r:0,x:1},
+{t:'The brakes squeal on every stop. The car still stops normally and no light is on.',a:1,w:'Many brake pads have a small metal tab that squeals when the pads get thin. It is a message with a deadline: service soon.',c:1,r:0,x:1},
+{t:'A clicking sound comes from the front, only when you turn sharply.',a:1,w:'Clicking that shows up only on turns usually points to a worn CV joint. Tell the shop exactly that.',c:1,r:0,x:1},
+{t:'You smell burning oil when you stop at a light. There is no smoke.',a:1,w:'Oil may be leaking onto hot engine parts. This is a get-it-checked-soon smell.',c:1,r:0,x:1},
+{t:'The transmission starts to thump when it changes gears. This is new.',a:1,w:'New shifting behavior is a pay-attention-now message, even if the car still drives today.',c:1,r:0,x:1},
+{t:'One brief squeak at startup on a cold morning. It goes away and does not come back.',a:0,w:'A single brief squeak that does not return is a monitor item. Note it and watch for a pattern.',c:1,r:0},
+{t:'A mild rattle shows up only on one rough stretch of road. It is not getting worse.',a:0,w:'Stable and mild can be monitored. If it starts getting worse, move it up to the shop.',c:1,r:0},
+{t:'The dashboard says the washer fluid is low.',a:0,w:'That is an information message, not a warning. Refill it when you can.',c:1,r:0},
+{t:'Clear water drips under the car after you run the air conditioner.',a:0,w:'Water dripping after you use the air conditioner is often normal. Colored fluid would be a different message.',c:1,r:0},
+{t:'Every light on the dashboard glows when you start the car, then they all go out.',a:0,w:'The car tests its bulbs at startup. A light that stays on is the message.',c:2,r:0},
+{t:'At a stoplight, the brake pedal sinks slowly toward the floor.',a:2,w:'A sinking pedal can mean a leak or a failing master cylinder. Stop driving and have the car checked or towed.',c:5,r:1},
+{t:'A tire goes flat on a busy road.',a:2,w:'Turn on your hazards and get to a safer spot off the road. People come first: if the spot is not safe, call for help instead of changing the tire next to traffic.',c:12,r:1},
+{t:'You smell hot plastic and the dashboard lights are flickering.',a:2,w:'Electrical overheating can lead to loss of power or fire. Find a safe place, pull over and turn the car off.',c:1,r:1,x:1},
+{t:'Steam rises from under the hood and the temperature gauge is climbing.',a:2,w:'Steam plus a rising gauge is the cooling system shouting. Pull over safely and shut the engine off.',c:6,r:1,x:1},
+{t:'A sweet smell fills the car and the temperature gauge is climbing.',a:2,w:'Two signals from the same system. That is the cooling system shouting, not whispering. Do not test your luck.',c:1,r:1,x:1},
+{t:'The car pulls violently to one side every time you brake.',a:2,w:'That is a braking problem you can feel. Treat it as a stop situation.',c:1,r:1,x:1},
+{t:'The brake warning light is on and the pedal feels soft.',a:2,w:'A brake light with a pedal that feels wrong is urgent. Stop as soon as it is safe.',c:5,r:1,x:1},
+{t:'The check engine light starts flashing and the engine shakes.',a:1,w:'A flashing light usually means a misfire that can damage the catalytic converter. Ease off the gas and get to a shop as soon as you safely can. Pull over if it gets worse.',c:2,r:1,x:1},
+{t:'The brakes grind when you stop. The car still stops.',a:1,w:'Grinding often means metal on metal. Drive gently, skip high speeds and long trips, and get the brakes checked right away.',c:5,r:1,x:1},
+{t:'The battery light comes on while you drive at night.',a:1,w:'The car is running on the battery alone and may stop soon. Turn off extras and head to a shop or a safe place.',c:7,r:1},
+{t:'A green or pink puddle sits under the car. It was not there yesterday.',a:1,w:'Colored fluid is a message, and green, pink or orange can be coolant. Get it checked.',c:1,r:1},
+{t:'A deep knock starts in the engine and gets louder when you press the gas.',a:1,w:'A deep knock can mean low oil or internal wear. Check the oil when it is safe, drive gently and get it checked soon. Pull over if it gets worse or a light comes on.',c:9,r:1,x:1},
+{t:'The penny test shows all of Lincoln’s head on a front tire.',a:1,w:'The tread is below 2/32 of an inch, the legal minimum in most states. Replace the tire now.',c:4,r:1},
+{t:'The coolant tank is low every week, but there is no puddle.',a:1,w:'Coolant that disappears is a leak until proven otherwise. Note how fast it drops and get it checked.',c:6,r:1},
+{t:'You hear rapid clicking when you turn the key, and the dash lights are dim. After a jump-start, the car runs.',a:1,w:'Rapid clicking with dim lights usually means a weak battery or a poor connection. Get the battery tested soon.',c:7,r:1},
+{t:'The brakes squeal only on the first stop of a cold, damp morning.',a:0,w:'A brief squeak on the first damp stop is often surface rust. Note it and watch whether it spreads to every stop.',c:5,r:1},
+{t:'A burning rubber smell shows up for a moment, then it is gone. The car feels normal.',a:0,w:'If it is brief and disappears, it may not be a crisis. If it stays strong or the car feels different, stop soon, safely.',c:1,r:1,x:1},
+{t:'The dipstick shows oil just below the lower mark. The oil light is off and the car runs normally.',a:0,w:'Add a little of the correct oil, recheck, then watch the level over the next weeks for a leak or a dropping trend.',c:3,r:1},
+{t:'A quick-lube sheet marks a fluid “service now.” It is not low, it looks clean, and your manual says it is not due.',a:0,w:'Three questions sort real needs from upsells: Is it low? Is it bad? Is it due by my manual? Here all three answers are no.',c:8,r:1},
+{t:'An ad says change your oil every 3,000 miles. Your manual says 7,500 for your driving, and you are at 4,000.',a:0,w:'Follow your manual or the oil life monitor. The manual is built for your engine and your oil.',c:3,r:1}
+];
+var WHERE=['You are ten miles from home.','You are on the highway.','It is raining and traffic is heavy.','You are on a quiet side street.','You are on the way to work.','You are halfway through a long trip.','You just left the gas station.'];
+var TWIST=['The washer fluid message is also on.','Your passenger says it is probably nothing.','You are already running late.','The radio is loud.'];
+var road=0,S,cur,locked=false,deck=[];
+var ROADS=[{n:10},{n:10},{n:0}];
+function two(){return $('two').checked}
+function pool(r,a){return C.filter(function(k){return k.r===r&&k.a===a})}
+function hand(r){return shuffle(shuffle(pool(r,2)).slice(0,4).concat(shuffle(pool(r,1)).slice(0,3),shuffle(pool(r,0)).slice(0,3)))}
+function plain(k){return {t:k.t,a:k.a,w:k.w,c:k.c}}
+function twisted(k){if(!k.x)return plain(k);var t=pick(WHERE)+' '+k.t,w=k.w;
+ if(Math.random()<.6){t+=' '+pick(TWIST);w+=' The other detail does not change the answer: the car’s signal decides.'}
+ return {t:t,a:k.a,w:w,c:k.c}}
+function deal(){if(road<2){if(!deck.length)deck=hand(road);return plain(deck.shift())}
+ if(!deck.length)deck=shuffle(C);return twisted(deck.shift())}
+/* the picture: three road signs and the car */
+var cv=$('cv'),cx=cv.getContext('2d');
+function sign(x,label,sub,col,on){var w=276,h=168,y=18;cx.fillStyle=on?col:'#000';cx.strokeStyle=col;cx.lineWidth=on?8:4;
+ cx.beginPath();cx.rect(x,y,w,h);cx.fill();cx.stroke();cx.fillStyle=on?'#000':col;cx.textAlign='center';
+ cx.font='800 42px Arial,sans-serif';cx.fillText(label,x+w/2,y+74);cx.font='700 34px Arial,sans-serif';cx.fillText(sub,x+w/2,y+128)}
+function draw(shown){cx.fillStyle='#000';cx.fillRect(0,0,960,420);
+ sign(28,'MONITOR','watch it','#F3EEE3',shown===0);sign(342,'SHOP','checked soon','#D4AF37',shown===1);sign(656,'PULL OVER','stop safely','#ff5c6c',shown===2);
+ cx.fillStyle='#26282b';cx.fillRect(0,270,960,120);cx.strokeStyle='#D4AF37';cx.lineWidth=5;cx.setLineDash([36,28]);cx.beginPath();cx.moveTo(0,330);cx.lineTo(960,330);cx.stroke();cx.setLineDash([]);
+ var m=S?S.run:0,x=60+(m%10)*78;cx.fillStyle='#C8102E';cx.fillRect(x,290,150,44);cx.beginPath();cx.moveTo(x+26,290);cx.lineTo(x+48,262);cx.lineTo(x+110,262);cx.lineTo(x+130,290);cx.closePath();cx.fill();
+ cx.fillStyle='#111';cx.beginPath();cx.arc(x+36,336,19,0,7);cx.arc(x+116,336,19,0,7);cx.fill();cx.fillStyle='#c9cfd5';cx.beginPath();cx.arc(x+36,336,8,0,7);cx.arc(x+116,336,8,0,7);cx.fill();
+ cx.fillStyle='#FFE7A8';cx.textAlign='left';cx.font='800 36px Arial,sans-serif';cx.fillText('Safe miles: '+m,24,244)}
+function ask(){cur=deal();locked=false;$('q').textContent=cur.t;
+ [].forEach.call($('acts').children,function(b){b.disabled=false;b.className='a'+b.dataset.a});
+ $('fb').textContent='';$('fb').className='fb';$('steps').textContent='';$('next').style.display='none';
+ $('qn').textContent=S.q+1;$('qof').textContent=ROADS[road].n?' of '+ROADS[road].n:'';$('who').textContent=two()?'Player '+(S.turn+1)+'’s turn':'';
+ $('ring').style.display=road===2?'flex':'none';$('bestline').textContent='Best streak: '+store(BEST);draw(-1)}
+function answer(v){if(locked||!cur)return;tu();locked=true;var ok=v===cur.a,p=two()?S.turn:0;
+ if(ok){S.right[p]++;S.streak++;S.run++}else S.streak=0;
+ if(road===2&&S.streak>store(BEST))store(BEST,S.streak);
+ [].forEach.call($('acts').children,function(b){b.disabled=true;var a=+b.dataset.a;b.className='a'+a+(a===cur.a?' best':(a===v?' miss':''))});
+ $('fb').className='fb '+(ok?'good':'bad');$('fb').textContent=ok?'Right. '+ACT[cur.a]+'. One more safe mile.':'Not this time. The best action is: '+ACT[cur.a]+'.';
+ $('steps').textContent=cur.w+'\nFrom Chapter '+cur.c+' of the book.';
+ $('right').textContent=two()?S.right[0]+' to '+S.right[1]:S.right[0];$('streak').textContent=S.streak;$('run').textContent=S.run;
+ $('bestline').textContent='Best streak: '+store(BEST);$('next').style.display='inline-block';draw(cur.a)}
+function reset(){S={q:0,right:[0,0],streak:0,turn:0,run:0};deck=[];$('right').textContent=two()?'0 to 0':'0';$('streak').textContent=0;$('run').textContent=0;
+ $('game').style.display='block';$('done').style.display='none';ask()}
+function finish(){$('game').style.display='none';$('done').style.display='block';var R=ROADS[road];
+ if(two()){var a=S.right[0],b=S.right[1];$('donescore').textContent=a+' to '+b;$('donetext').textContent=a===b?'A tie. Run it again.':'Player '+(a>b?1:2)+' wins this road.'}
+ else{$('donescore').textContent=S.right[0]+' of '+R.n;$('donetext').textContent=S.right[0]>=9?'You speak the language. Take the next road.':S.right[0]>=6?'Good work. Go again and beat it.':'Read the rules below the game, then run it again.'}
+ $('up').style.display=road<2?'inline-block':'none'}
+[].forEach.call($('acts').children,function(b){b.onclick=function(){answer(+b.dataset.a)}});
+$('next').onclick=function(){S.q++;if(two())S.turn=1-S.turn;var R=ROADS[road];if(R.n&&S.q>=R.n){finish();return}ask()};
+$('again').onclick=reset;$('up').onclick=function(){setRoad(Math.min(2,road+1))};
+function setRoad(r){road=r;[].forEach.call($('roads').children,function(b){b.className=(+b.dataset.r===r)?'on':''});cur=null;reset()}
+[].forEach.call($('roads').children,function(b){b.onclick=function(){setRoad(+b.dataset.r)}});
+$('two').onchange=reset;
+window.__pullOver={cards:C,cur:function(){return cur},answer:answer};
+var qr=/[?&]road=([012])/.exec(location.search);if(qr)setRoad(+qr[1]);else reset();
+})();
+</script>
+<script src="/return-bar.js" defer></script>
+<script src="/gsu-footer.js" defer></script>
+<div id="gsu-lesson-plan-strip" style="max-width:760px;width:calc(100% - 32px);box-sizing:border-box;margin:28px auto 8px;padding:16px 18px;border:1px solid #c9a227;border-radius:10px;background:#000;color:#f2f2f2;font:16px/1.5 system-ui,sans-serif;text-align:center"><strong style="color:#e3c15a">Teaching this game?</strong> The free lesson plan for <i>Basic Automotive Knowledge</i> helps teachers, homeschool families and learners teach others. <a style="color:#e3c15a;font-weight:600" href="https://read.globalsovereignuniversity.org/basic-automotive-knowledge-lesson-plan.pdf">Download the free lesson plan (PDF)</a> &middot; <a style="color:#e3c15a" href="https://read.globalsovereignuniversity.org/basic-automotive-knowledge.html">Read Chapter 1 free</a></div>
+</body>
+</html>
