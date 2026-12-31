@@ -1,4 +1,7 @@
-/* GSU Open My Book 2.3.0 (Dec 30 2026). A reader for EPUB books, inside one GSU page.
+/* GSU Read & Hear My Book reader 2.3.1 (Dec 30 2026). (Was named Open My Book; file name and URLs kept.)
+   2.3.1 Dec 30 2026: visible name changes only, per the Chancellor: "'Open My Book' will now be called 'Read & Hear My Book'."
+   The file button now says "Choose my book" (it said "Open my book"). Nothing else changed. Rollback: gsu-open-my-book-2.3.0.js.
+   2.3.0 (Dec 30 2026). A reader for EPUB books, inside one GSU page.
    The book file is opened in the visitor's own browser and is never sent anywhere. No outside library.
    2.3.0, the Chancellor's order "it must work without the internet. Buyers are used to Kindle downloads" (Dec 30 2026):
    the same file now also runs the installable Open My Book app at read.globalsovereignuniversity.org/open-my-book/
@@ -254,7 +257,7 @@ var CSS=[
 ].join('\n');
 (function(){ var st=document.createElement('style'); st.textContent=CSS; document.head.appendChild(st); })();
 $('omb-start-slot').innerHTML='<div class="shelf" id="omb-shelf" hidden><h2>My books on this <span class="omb-dev">device</span></h2><p class="note">Tap a cover to read. These copies are kept on this <span class="omb-dev">device</span> only.</p><ul id="omb-shelf-list"></ul></div>'+
- '<div class="drop" id="omb-drop"><label class="big" for="omb-file">Open my book</label><input type="file" id="omb-file" accept=".epub,application/epub+zip"><p class="hint">Tap the button and choose your book file. On a computer you can also drag the file onto this box.</p>'+
+ '<div class="drop" id="omb-drop"><label class="big" for="omb-file">Choose my book</label><input type="file" id="omb-file" accept=".epub,application/epub+zip"><p class="hint">Tap the button and choose your book file. On a computer you can also drag the file onto this box.</p>'+
  '<p class="or">No book yet?</p><div class="tryrow"><img id="omb-try-cover" src="'+HERE+'/free/the-world-climb-cover.jpg" alt="Cover of The World Climb" width="96" height="144" loading="lazy"><button type="button" class="btn try" id="omb-try">Try it with a free chapter</button></div><p class="hint" id="omb-try-note">One tap opens Chapter 1 of <i>The World Climb</i> by Dr. Gene A Constant, free from GSU.</p></div>';
 $('omb-reader-slot').innerHTML='<p class="omb-msg" id="omb-msg" role="status" aria-live="polite"></p><div class="reader">'+
  '<div class="head"><div id="omb-cover"></div><div><h2 id="omb-title"></h2><button type="button" class="btn" id="omb-other">Close this book &middot; My books</button></div></div>'+

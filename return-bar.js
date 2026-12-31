@@ -1,5 +1,5 @@
 /* ============================================================
-   GSU RETURN BAR v3.3.0 (3.3.0 Dec 15 2026, the What If chat: also loads /gsu-rate.js, the shared 5-star rating box, on every page that does not already have one - the Chancellor: "Add the 5-star rating system ... to any other page that does not have one". 3.2.0 Dec 14 2026, the What If chat: a gold "What If Machine" link, first in the link row - the Chancellor: "give our What IF the strongest position throughout the Navbar"; nothing else changed. 3.1.0 Dec 11 2026: registers /sw.js for Offline GSU; 3.0.1 Dec 10 2026, the AEO chat; 3.0.1: the room at the top is made with an !important rule so pages that set html padding !important still move down) = THE SITE NAVBAR ON EVERY READ-SITE PAGE
+   GSU RETURN BAR v3.3.1 (3.3.1 Dec 30 2026: the Open My Book link now reads Read & Hear My Book, the Chancellor's new name; same address. 3.3.0 Dec 15 2026, the What If chat: also loads /gsu-rate.js, the shared 5-star rating box, on every page that does not already have one - the Chancellor: "Add the 5-star rating system ... to any other page that does not have one". 3.2.0 Dec 14 2026, the What If chat: a gold "What If Machine" link, first in the link row - the Chancellor: "give our What IF the strongest position throughout the Navbar"; nothing else changed. 3.1.0 Dec 11 2026: registers /sw.js for Offline GSU; 3.0.1 Dec 10 2026, the AEO chat; 3.0.1: the room at the top is made with an !important rule so pages that set html padding !important still move down) = THE SITE NAVBAR ON EVERY READ-SITE PAGE
    ------------------------------------------------------------
    The Chancellor, 2:21 pm: "Will you find the means of getting a navbar on the header?
    Too many of our pages coming from GitHub cuts the visitor off our website."
@@ -39,7 +39,7 @@
     ['/future-of-education', 'Everything'],
     ['/homeschool', 'Homeschool'],
     ['/library', 'Library'],
-    ['/open-my-book', 'Open My Book'],
+    ['/open-my-book', 'Read &amp; Hear My Book'],
     ['/certification', 'Certificates'],
     ['https://read.globalsovereignuniversity.org/teach-it.html', 'Teach It'],
     ['/campus-tour', 'Campus Tour'],

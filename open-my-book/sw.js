@@ -1,4 +1,4 @@
-/* GSU OPEN MY BOOK APP - service worker v1.0.0 (Dec 30 2026). Scope: /open-my-book/ only.
+/* GSU OPEN MY BOOK APP - service worker v1.0.0 (Dec 30 2026). Cache omb-app-1.0.2 (Dec 30 2026): raised so installed apps pick up the new name, Read & Hear My Book. Scope: /open-my-book/ only.
    The Chancellor: "Yes, it must work without the internet. Buyers are used to Kindle downloads."
    It keeps on the device everything the app needs: the app page, the reader file /gsu-open-my-book.js, the icons, and the
    free chapter (The World Climb) with its cover. About 0.6 MB in all. Nothing about the reader is sent anywhere.
@@ -10,7 +10,7 @@
    Its cache names all start with "omb-app-", and it removes only its own old caches.
    To ship a change to this list, raise VERSION.
    TO TURN OFF: replace this file with the two lines in the comment at the bottom and push. */
-const VERSION = 'omb-app-1.0.1';
+const VERSION = 'omb-app-1.0.2';
 const PAGE = '/open-my-book/';
 const KEEP = [
   PAGE,
