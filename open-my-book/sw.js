@@ -10,7 +10,7 @@
    Its cache names all start with "omb-app-", and it removes only its own old caches.
    To ship a change to this list, raise VERSION.
    TO TURN OFF: replace this file with the two lines in the comment at the bottom and push. */
-const VERSION = 'omb-app-1.0.0';
+const VERSION = 'omb-app-1.0.1';
 const PAGE = '/open-my-book/';
 const KEEP = [
   PAGE,
