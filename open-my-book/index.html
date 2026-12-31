@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open My Book | Global Sovereign University</title>
+<meta name="description" content="GSU's free book reader. Put it on your phone's home screen once, and it opens your GSU ebook and reads it to you, even with no internet.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/open-my-book/">
+<link rel="manifest" href="/open-my-book/manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Open My Book">
+<link rel="apple-touch-icon" href="/open-my-book/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/open-my-book/favicon-32.png">
+<!-- GSU OPEN MY BOOK APP v1.0.0 - Dec 30 2026. The Chancellor: "Yes, it must work without the internet. Buyers are used to Kindle downloads."
+     The same reader as www.globalsovereignuniversity.org/open-my-book (one file: /gsu-open-my-book.js, 2.3.0+), set up as an app a buyer
+     adds to the home screen once. Its own service worker (/open-my-book/sw.js, scope /open-my-book/) keeps this page, the reader file,
+     the icons and the free chapter on the device, so it opens, shows the shelf and reads aloud in airplane mode.
+     Books stay on the device (IndexedDB "gsu-omb" on this site). Nothing is sent to GSU. No outside services; fonts are the device's own.
+     The site footer (/gsu-footer.js) is added only when online; nothing here needs it.
+     TO UNDO: delete the open-my-book folder and push; the old www page keeps working on its own. -->
+<style>
+html,body{margin:0;background:#000;color:#F5F1E8}
+body{font-family:Georgia,'Times New Roman',serif;-webkit-text-size-adjust:100%}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:860px;margin:0 auto;padding:10px 16px;border-bottom:1px solid rgba(201,168,76,.35)}
+.top a{color:#C9A84C;text-decoration:none;font-size:15px;line-height:1.3}
+.top .brand{display:flex;align-items:center;gap:8px;font-family:Georgia,serif}
+.top .brand img{width:28px;height:28px;border-radius:5px}
+.net{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.04em;color:#C9A84C;text-align:right}
+.net.off{color:#FFE7A8}
+body.omb-reading .top,body.omb-reading #gsu-site-footer,body.omb-reading .install{display:none!important}
+.omb{background:#000;color:#F5F1E8;font-family:Georgia,'Times New Roman',serif;line-height:1.7;padding:0 0 56px}
+.omb *{box-sizing:border-box}
+.omb .wr{max-width:860px;margin:0 auto;padding:0 16px}
+.omb .kick{font-family:Arial,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#C9A84C;margin:26px 0 10px;text-align:center}
+.omb h1{font-weight:400;font-size:clamp(34px,6vw,54px);line-height:1.1;margin:0 0 12px;text-align:center;color:#F5F1E8}
+.omb .lede{font-size:19px;text-align:center;max-width:36em;margin:0 auto 22px}
+.omb p{font-size:18px;margin:0 0 14px}
+.omb a{color:#C9A84C}
+.omb .help,.omb .box{border:1px solid rgba(201,168,76,.4);border-radius:10px;padding:16px 18px;margin:0 0 16px}
+.omb .box{margin:30px 0 0}
+.omb .help h2,.omb .box h3{font-weight:400;color:#C9A84C;font-size:22px;margin:0 0 8px;line-height:1.3}
+.omb .help h3{font-weight:400;color:#F5F1E8;font-size:18px;margin:12px 0 4px;font-style:italic}
+.omb .help ol{margin:0 0 6px;padding-left:1.4em}
+.omb .help li,.omb .box li{font-size:17px;margin:0 0 6px}
+.omb .help p,.omb .box p{font-size:17px;margin:8px 0 0}
+.omb .end{text-align:center;color:rgba(245,241,232,.75);font-size:16px;margin:34px 0 0}
+/* step 1: put the app on the home screen */
+.install{border:2px solid #C9A84C;border-radius:14px;padding:16px 18px;margin:0 0 20px;background:#000}
+.install h2{font-weight:400;color:#C9A84C;font-size:23px;line-height:1.3;margin:0 0 8px}
+.install .n{display:inline-block;font:700 15px Arial,sans-serif;color:#000;background:#C9A84C;border-radius:20px;padding:1px 11px;margin:0 8px 0 0;vertical-align:3px}
+.install p{font-size:17px;margin:0 0 10px}
+.install ol{margin:0 0 10px;padding-left:1.4em}.install li{font-size:17px;margin:0 0 6px}
+.install h3{font-weight:400;font-style:italic;font-size:18px;margin:12px 0 4px;color:#F5F1E8}
+.install .go{display:block;width:100%;background:#C9A84C;color:#000;border:0;border-radius:10px;padding:15px 18px;font-size:21px;font-family:Georgia,serif;cursor:pointer;margin:4px 0 12px}
+.install .go:focus-visible{outline:3px solid #fff}
+.install .done{color:#FFE7A8}
+.installed{display:none;text-align:center;font-size:16px;color:#FFE7A8;margin:0 0 16px}
+body.standalone .install{display:none}body.standalone .installed{display:block}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="https://www.globalsovereignuniversity.org/"><img src="/open-my-book/icon-192.png" alt="" width="28" height="28">Global Sovereign University</a>
+ <span class="net" id="app-net" role="status" aria-live="polite"></span>
+</header>
+<section class="omb" id="omb">
+<div class="wr">
+<p class="kick">Free &middot; No account &middot; Works with no internet</p>
+<h1>Open My Book</h1>
+<p class="lede">Your GSU ebook, read aloud to you, page by page. Put this reader on your phone once. After that it opens your books and reads to you even in airplane mode. Your book stays on your own phone. It is not sent to us.</p>
+
+<div class="install" id="app-install">
+ <h2><span class="n">Step 1</span>Put Open My Book on your home screen</h2>
+ <p>Do this once, while you have the internet. Then Open My Book has its own icon, like your other apps, and it works with no internet.</p>
+ <button type="button" class="go" id="app-install-btn" hidden>Install Open My Book</button>
+ <div id="app-steps-android">
+  <h3>On an Android phone (Chrome)</h3>
+  <ol><li>Tap the <b>&#8942;</b> menu at the top right of Chrome.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Tap <b>Install</b> or <b>Add</b>.</li></ol>
+ </div>
+ <div id="app-steps-iphone">
+  <h3>On an iPhone or iPad</h3>
+  <ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (the square with an arrow pointing up).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then tap <b>Add</b>.</li></ol>
+  <p><b>Please do this step on an iPhone.</b> If you only use Open My Book inside Safari, the iPhone may empty your shelf when the page has not been used for a few weeks. On the Home Screen, your books are kept.</p>
+ </div>
+ <p id="app-after" style="margin:0">Then open <b>Open My Book</b> from its icon, and do Step 2 below.</p>
+</div>
+<p class="installed" id="app-installed">Open My Book is on this phone. It works with no internet.</p>
+
+<div id="omb-start-slot"><p style="text-align:center">The reader is loading.</p></div>
+<div class="help start-only" id="omb-help">
+<h2><span style="font-family:Arial,sans-serif;font-size:15px;color:#000;background:#C9A84C;border-radius:20px;padding:1px 11px;margin:0 8px 0 0;vertical-align:3px">Step 2</span>Open your book once</h2>
+<p style="margin:0 0 4px">Tap <b>Open my book</b> and choose your book file. It ends in <b>.epub</b>. When you download a book, your phone puts it in a folder named <b>Downloads</b>. Look there.</p>
+<h3>On an Android phone</h3>
+<ol><li>If the phone asks, tap <b>Files</b>.</li><li>Tap <b>Internal storage</b>, <b>My Files</b> or <b>Files</b>. Phones use different names.</li><li>Tap the folder named <b>Download</b> or <b>Downloads</b>.</li><li>Tap the book. Its name ends in .epub.</li></ol>
+<p style="margin:0 0 6px">If you downloaded the book a short time ago, tap <b>Recent files</b>. It will be near the top.</p>
+<h3>On an iPhone</h3>
+<ol><li>Tap <b>Browse</b>.</li><li>Tap <b>Downloads</b>.</li><li>Tap the book. Its name ends in .epub.</li></ol>
+<h3>On a computer</h3>
+<ol><li>Click <b>Downloads</b> on the left side of the window.</li><li>Click the book, then click <b>Open</b>.</li></ol>
+<h3>If you see "No files"</h3>
+<p style="margin:0">The book is not on this device yet. A book you downloaded on a computer is on that computer, not on your phone. Download the book again on this device. Or, if you keep the book in an online drive, tap that drive in the list, search for <b>epub</b>, and pick the book there.</p>
+<p>You only do this once for each book. After that, the book waits for you under <b>My books</b>, with or without the internet.</p>
+</div>
+<div id="omb-reader-slot"></div>
+<div class="box"><h3>How to use the reader</h3>
+<ul>
+<li><b>Back</b> and <b>Next</b> turn the page. The page number is always at the top.</li>
+<li><b>Read it to me</b> reads the page aloud, one sentence at a time. The sentence being read is marked, and the word being read lights up gold. It stops at the end of the page. You turn the page.</li>
+<li>Some voices do not show each word as they read. With those, the whole sentence being read is marked.</li>
+<li><b>Voice and speed</b> (tap it to open) lets you choose Slow, Normal or Fast, and pick a voice from your own device. Your choices are kept on this device.</li>
+<li>In the same box, <b>Keep reading to the end of the chapter</b> lets the voice turn the pages of the chapter for you. It is off unless you switch it on, and it is off again each time you come back.</li>
+<li>Tap any sentence to choose it. The reading starts there.</li>
+<li><b>Your turn</b> lets you read the chosen sentence out loud. The words you read turn green. The words still to read turn gold.</li>
+<li><b>A+</b> and <b>A&minus;</b> change the size of the words. <b>More space</b> spreads the lines and words apart.</li>
+</ul></div>
+<div class="box"><h3>With no internet: what works, and what does not</h3>
+<ul>
+<li><b>Works with no internet:</b> opening Open My Book from its icon, your shelf, every book on it, turning pages, A+ and A&minus;, More space, and <b>Read it to me</b> with a voice that lives on your phone. The free chapter of <i>The World Climb</i> is kept too.</li>
+<li><b>The first time needs the internet.</b> Open Open My Book once while you are connected. It saves itself on your phone then. After that, the internet is not needed.</li>
+<li><b>Open each book once in Open My Book.</b> Books you opened on the GSU website page are kept by the website, not by Open My Book. Open each book file here once, and it goes on this shelf. Up to 20 books fit on the shelf.</li>
+<li><b>Voices.</b> Most phones have voices that work with no internet. A voice marked <b>(online)</b> needs the internet. With no internet, Open My Book reads with a voice on your phone instead. If your phone has no voice saved on it, it may not read aloud with no internet. You can add one in your phone's settings: on Android, open <b>Settings</b> and search for <b>Text-to-speech</b>; on an iPhone, go to <b>Settings</b>, <b>Accessibility</b>, <b>Spoken Content</b>, <b>Voices</b>.</li>
+<li><b>Your turn</b> listening needs the internet in most browsers. With no internet, tap the words instead.</li>
+<li>Links inside a book open web pages, so they need the internet.</li>
+</ul></div>
+<div class="box"><h3>How this page is built: the book's six tests</h3>
+<p style="margin:0 0 8px">Dr. Constant's book <i>Fractured Words, Fractured Worlds</i> gives six tests for any screen you read on. They are GSU's own standard, from the book. They are not a rating or a certificate. Here is what this reader does about each one.</p>
+<ol>
+<li><b>Your attention stays whole.</b> One page of the book at a time. Nothing in the reader pops up. Nothing plays by itself. Links out of the book wait in a list under the page.</li>
+<li><b>You know where you are.</b> The pages do not change. The same words are always on the same page, and the page number is always in view.</li>
+<li><b>Nothing extra to carry.</b> A few buttons that stay in one place. Nothing moves by itself. The gold word mark moves only while you have asked the page to read. You choose the size of the words, the voice and the speed.</li>
+<li><b>Your feelings are left alone.</b> No scores, no streaks, no countdowns. Your turn shows which words were heard. It never gives a grade.</li>
+<li><b>Room to think.</b> The voice stops at the end of each page. You turn the page when you are ready. Only you can switch on reading to the end of the chapter.</li>
+<li><b>You are in charge.</b> You decide when to turn, when to listen and when to read aloud. Your place is kept on this device only.</li>
+</ol></div>
+<div class="box"><h3>What Open My Book does, and what it does not do</h3>
+<ul>
+<li>It opens EPUB books only. GSU workbooks and puzzle books are sold as PDF and are not for this reader.</li>
+<li>It is not a store, and it is not from an app store. It is a GSU web page you keep on your home screen. When you open a book, a copy is kept on this one phone or computer, so next time you tap its cover. That copy is never sent to GSU. <b>Remove</b> takes it off.</li>
+<li>If you remove Open My Book from your home screen, clear your browser's data, or use a private window, the shelf can be emptied. A phone that runs very low on space may also clear it. Keep your book file somewhere safe.</li>
+<li>It remembers your page on this one device. It does not carry your place to another phone or computer.</li>
+<li>The reading voice is your own device's voice, so it sounds different on different phones, and the list of voices is different too. A voice marked <b>(online)</b> uses the internet to speak, so the sentence being read goes to the company that makes that voice. GSU does not receive it. To keep everything on your device, pick a voice that is not marked (online).</li>
+<li><b>Listening sends your voice out of your device.</b> If you say yes to listening, your browser sends your voice to the company that makes the browser, to turn it into words. GSU does not receive it. If you would rather not, tap the words instead. Then nothing is sent.</li>
+<li>Listening works in some browsers and not in others. Where it does not work, you tap the words.</li>
+<li>Easy Words is not in this reader. On GSU's own pages, Easy Words swaps in plain words written ahead of time. It cannot rewrite a book.</li>
+</ul></div>
+<div class="box"><h3>Need a book, or a class?</h3><p style="margin:0">GSU books are in <a href="https://www.globalsovereignuniversity.org/library">the Library</a>. The free classes and their certificates are on <a href="https://www.globalsovereignuniversity.org/certification">the Certificates page</a>. These links need the internet.</p></div>
+<p class="end">Global Sovereign University: Different by Design. Better by Mission.</p>
+</div>
+</section>
+<script>
+/* The app's own parts: install button, the internet line, the service worker. The reader itself is /gsu-open-my-book.js. */
+window.GSU_OMB_APP=1;
+(function(){
+ var $=function(i){return document.getElementById(i);};
+ var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+ var android=/Android/i.test(navigator.userAgent);
+ function standalone(){ return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true; }
+ if(standalone()) document.body.classList.add('standalone');
+ /* show the steps for this phone first; on a computer show both */
+ if(ios) $('app-steps-android').hidden=true;
+ if(android) $('app-steps-iphone').hidden=true;
+ var ready=false;
+ function net(){
+  var n=$('app-net'), off=navigator.onLine===false;
+  n.className='net'+(off?' off':'');
+  n.textContent=off?'No internet. Your books still work.':(ready?'Ready for no internet':'');
+ }
+ window.addEventListener('online',net); window.addEventListener('offline',net); net();
+ /* Android / Chrome: the browser offers its own install box; the gold button opens it */
+ var deferred=null;
+ window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; $('app-install-btn').hidden=false; });
+ $('app-install-btn').addEventListener('click',function(){
+  if(!deferred) return; var d=deferred; deferred=null; d.prompt();
+  (d.userChoice||Promise.resolve({})).then(function(r){ if(r&&r.outcome==='accepted'){ $('app-install-btn').hidden=true; } }).catch(function(){});
+ });
+ window.addEventListener('appinstalled',function(){ $('app-install-btn').hidden=true; var a=$('app-after'); a.className='done'; a.innerHTML='Open My Book is on your home screen. Open it from its icon, and do Step 2 below.'; });
+ /* the service worker keeps this app on the device */
+ if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('/open-my-book/sw.js',{scope:'/open-my-book/'}).then(function(){ return navigator.serviceWorker.ready; })
+   .then(function(){ ready=true; net(); }).catch(function(){});
+ }
+ /* ask the browser to keep the shelf (Chrome usually says yes for an installed app) */
+ try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persisted().then(function(p){ if(!p&&standalone()) navigator.storage.persist(); }); }catch(e){}
+ /* the site footer, only when online; nothing here depends on it */
+ window.addEventListener('load',function(){ if(navigator.onLine!==false){ var s=document.createElement('script'); s.src='/gsu-footer.js'; s.defer=true; document.body.appendChild(s); } });
+})();
+</script>
+<script src="/gsu-open-my-book.js"></script>
+</body>
+</html>

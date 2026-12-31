@@ -6,6 +6,8 @@
    - Scripts, styles, pictures, fonts on this site: saved copy first, refreshed in the background.
    - Never saved: video, audio, zip, pdf, other websites, anything that is not a plain GET.
    - At most 250 saved items; the oldest are dropped first.
+   Dec 30 2026: on activate it removes only its own old caches (names starting gsu-offline-), so the Open My Book app's
+   offline copy (caches omb-app-*, kept by /open-my-book/sw.js) is never wiped by this file. VERSION unchanged on purpose.
    TO TURN OFF: replace this file with the two lines in the comment at the bottom and push. */
 const VERSION = 'gsu-offline-1.0.0';
 const CORE = ['/offline.html', '/return-bar.js', '/img/ouroboros-ring.jpg'];
@@ -19,7 +21,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.indexOf('gsu-offline-') === 0 && k !== VERSION).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

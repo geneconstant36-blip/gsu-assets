@@ -1,5 +1,18 @@
-/* GSU Open My Book 2.2.0 (Dec 30 2026). A reader for EPUB books, inside one GSU page.
+/* GSU Open My Book 2.3.0 (Dec 30 2026). A reader for EPUB books, inside one GSU page.
    The book file is opened in the visitor's own browser and is never sent anywhere. No outside library.
+   2.3.0, the Chancellor's order "it must work without the internet. Buyers are used to Kindle downloads" (Dec 30 2026):
+   the same file now also runs the installable Open My Book app at read.globalsovereignuniversity.org/open-my-book/
+   (its own service worker keeps the app, this file and the free chapter on the device). Changes here:
+   (1) With no connection, a voice that needs the internet (localService false, labelled "(online)") cannot speak.
+       When the device is offline, the reader uses a voice that lives on the device instead: the chosen voice if it is
+       on the device, otherwise the device's usual voice if that is on the device, otherwise the first device voice in
+       the book's language (or English). The learner's saved choice is not changed.
+   (2) If a voice fails part way (network or synthesis error), the reader tries that piece once more with a voice on
+       the device and says so, instead of skipping silently.
+   (3) The voice list puts device voices first when offline, and the Voice and speed note says which voices work offline.
+   (4) window.GSU_OMB_APP (set by the app page) changes the free-chapter message for the app. On the reading site the free
+       chapter and its cover are fetched from the same site (so the app's service worker can keep them).
+   Rollback: gsu-open-my-book-2.2.0.js in this repo is the exact previous file; copy it over this one and push.
    2.2.0, the Chancellor's order "Do all the upgrades that you can" (Dec 30 2026):
    (1) The word being read lights up gold while the voice reads, using the device voice's own word marks (boundary
        events). Some voices give no word marks (many online voices); then the whole sentence being read stays marked,
@@ -50,6 +63,8 @@ var root=document.getElementById('omb'); if(!root) return;
 window.__gsuSB=1;
 function $(id){return document.getElementById(id);}
 var KEY='gsu-omb-v1', td=new TextDecoder('utf-8');
+/* where GSU's own reader files live: the same site when this runs on the reading site (the app), else the full address */
+var HERE=(window.GSU_OMB_APP||location.hostname==='read.globalsovereignuniversity.org')?'':'https://read.globalsovereignuniversity.org';
 var book=null, cur=0, size=20, urls=[];
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){return {};}}
 function save(o){try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
@@ -240,7 +255,7 @@ var CSS=[
 (function(){ var st=document.createElement('style'); st.textContent=CSS; document.head.appendChild(st); })();
 $('omb-start-slot').innerHTML='<div class="shelf" id="omb-shelf" hidden><h2>My books on this <span class="omb-dev">device</span></h2><p class="note">Tap a cover to read. These copies are kept on this <span class="omb-dev">device</span> only.</p><ul id="omb-shelf-list"></ul></div>'+
  '<div class="drop" id="omb-drop"><label class="big" for="omb-file">Open my book</label><input type="file" id="omb-file" accept=".epub,application/epub+zip"><p class="hint">Tap the button and choose your book file. On a computer you can also drag the file onto this box.</p>'+
- '<p class="or">No book yet?</p><div class="tryrow"><img id="omb-try-cover" src="https://read.globalsovereignuniversity.org/free/the-world-climb-cover.jpg" alt="Cover of The World Climb" width="96" height="144" loading="lazy"><button type="button" class="btn try" id="omb-try">Try it with a free chapter</button></div><p class="hint" id="omb-try-note">One tap opens Chapter 1 of <i>The World Climb</i> by Dr. Gene A Constant, free from GSU.</p></div>';
+ '<p class="or">No book yet?</p><div class="tryrow"><img id="omb-try-cover" src="'+HERE+'/free/the-world-climb-cover.jpg" alt="Cover of The World Climb" width="96" height="144" loading="lazy"><button type="button" class="btn try" id="omb-try">Try it with a free chapter</button></div><p class="hint" id="omb-try-note">One tap opens Chapter 1 of <i>The World Climb</i> by Dr. Gene A Constant, free from GSU.</p></div>';
 $('omb-reader-slot').innerHTML='<p class="omb-msg" id="omb-msg" role="status" aria-live="polite"></p><div class="reader">'+
  '<div class="head"><div id="omb-cover"></div><div><h2 id="omb-title"></h2><button type="button" class="btn" id="omb-other">Close this book &middot; My books</button></div></div>'+
  '<details><summary>Contents</summary><ol id="omb-toc"></ol></details>'+
@@ -248,7 +263,7 @@ $('omb-reader-slot').innerHTML='<p class="omb-msg" id="omb-msg" role="status" ar
  '<div class="vrow" role="group" aria-label="Reading speed"><span class="vl">Speed</span><button type="button" class="btn sm" data-rate="0.7" aria-pressed="false">Slow</button><button type="button" class="btn sm" data-rate="0.9" aria-pressed="true">Normal</button><button type="button" class="btn sm" data-rate="1.1" aria-pressed="false">Fast</button></div>'+
  '<div class="vrow"><label class="vl" for="omb-voice">Voice</label><select id="omb-voice"><option value="">This device\u2019s usual voice</option></select></div>'+
  '<div class="vrow"><label class="sw"><input type="checkbox" id="omb-cont"><span>Keep reading to the end of the chapter. When this is off, the voice stops at the end of each page.</span></label></div>'+
- '<p class="vn">Speed and voice are kept on this <span class="omb-dev">device</span>. The voices come from your own <span class="omb-dev">device</span>, so the list is different on different phones and computers. Some voices do not show each word as it is read; with those, the whole sentence being read is marked.</p></details>'+
+ '<p class="vn">Speed and voice are kept on this <span class="omb-dev">device</span>. The voices come from your own <span class="omb-dev">device</span>, so the list is different on different phones and computers. Some voices do not show each word as it is read; with those, the whole sentence being read is marked. A voice marked (online) needs the internet; with no connection, a voice on this <span class="omb-dev">device</span> reads instead.</p></details>'+
  '<div class="strip" id="omb-bar"><span class="where" id="omb-where"></span><span class="pg" id="omb-pg"></span><div class="rail" aria-hidden="true"><i id="omb-rail"></i></div>'+
  '<div class="btns"><button type="button" class="btn" id="omb-prev">&#9664; Back</button><button type="button" class="btn gold" id="omb-say">Read it to me</button><button type="button" class="btn" id="omb-next">Next &#9654;</button><button type="button" class="btn" id="omb-turn">Your turn</button><button type="button" class="btn" id="omb-smaller" aria-label="Smaller words">A&minus;</button><button type="button" class="btn" id="omb-larger" aria-label="Bigger words">A+</button><button type="button" class="btn" id="omb-space" aria-pressed="false">More space</button></div></div>'+
  '<div class="turn" id="omb-turn-box" hidden><p class="tl" id="omb-turn-lead"></p><div class="ask" id="omb-turn-ask" hidden><p>To listen, your browser sends your voice to the company that makes the browser. That company turns your voice into words. GSU does not receive it.</p><p>Or you can tap each word yourself. Then nothing is sent anywhere.</p><div class="ta"><button type="button" class="btn gold" id="omb-turn-yes">Listen to me</button><button type="button" class="btn" id="omb-turn-tap">I will tap the words</button></div></div>'+
@@ -526,7 +541,26 @@ function markWord(k,from,to){
   try{ var rg=document.createRange(); rg.setStart(r.n,r.a); rg.setEnd(r.n,r.z); var w=document.createElement('span'); w.className='omb-w'; rg.surroundContents(w); }catch(e){}
  });
 }
-function pickVoice(){ if(!voiceURI) return null; for(var i=0;i<voices.length;i++){ if(voices[i].voiceURI===voiceURI) return voices[i]; } return null; }
+function offline(){ return navigator.onLine===false; }
+function localFor(){
+ /* a voice that lives on this device: the book's language first, then English, then any */
+ var lang=String((book&&book.lang)||'en').toLowerCase().slice(0,2), loc=voices.filter(function(v){ return v.localService!==false; });
+ if(!loc.length) return null;
+ var d=loc.filter(function(v){ return v.default&&String(v.lang).toLowerCase().indexOf(lang)===0; })[0]; if(d) return d;
+ return loc.filter(function(v){ return String(v.lang).toLowerCase().indexOf(lang)===0; })[0]||loc.filter(function(v){ return /^en/i.test(v.lang); })[0]||loc[0];
+}
+var forceLocal=false;
+function pickVoice(){
+ var v=null, i;
+ if(voiceURI){ for(i=0;i<voices.length;i++){ if(voices[i].voiceURI===voiceURI){ v=voices[i]; break; } } }
+ if(offline()||forceLocal){
+  /* with no connection an "(online)" voice cannot speak, so use one on this device; the saved choice is kept */
+  if(v&&v.localService!==false) return v;
+  if(!v){ var dv=null; for(i=0;i<voices.length;i++){ if(voices[i].default){ dv=voices[i]; break; } } if(!dv||dv.localService!==false) return null; }
+  return localFor();
+ }
+ return v;
+}
 function speakS(){
  var g=gen;
  while(qi<sents.length&&!/[A-Za-z0-9]/.test(sents[qi].text)) qi++;
@@ -559,7 +593,11 @@ function speakC(g){
   markWord(k,c.s+i+lead,c.s+i+len-tail);
  };
  u.onend=function(){ if(g!==gen) return; ci++; speakC(g); };
- u.onerror=function(e){ if(g!==gen) return; if(e&&(e.error==='interrupted'||e.error==='canceled')) return; ci++; speakC(g); };
+ u.onerror=function(e){ if(g!==gen) return; var er=e&&e.error; if(er==='interrupted'||er==='canceled') return;
+  /* a voice that needs the internet fails with no connection: try this piece once more with a voice on this device */
+  if(!c.retried&&!forceLocal&&(er==='network'||er==='synthesis-failed'||er==='synthesis-unavailable'||er==='voice-unavailable')&&localFor()){
+   c.retried=1; forceLocal=true; msg('That voice needs the internet. Reading with a voice on this '+DEV+' instead.'); speakC(g); return; }
+  ci++; speakC(g); };
  synth.speak(u);
 }
 function stopTalk(){ gen++; afterGo=null; clearWord(); if(talking){ talking=false; markSay(-1); } if(synth) synth.cancel(); var b=$('omb-say'); if(b) b.textContent='Read it to me'; }
@@ -567,7 +605,7 @@ $('omb-say').addEventListener('click',function(){
  if(talking){ stopTalk(); return; }
  if(!synth||typeof SpeechSynthesisUtterance==='undefined'){ msg('This browser cannot read aloud. You can still read the page yourself.',true); return; }
  if(!sents.length){ msg('There are no words on this page to read aloud.'); return; }
- closeTurn(); msg(''); synth.cancel(); gen++; talking=true; qi=pick>=0?pick:0; $('omb-say').textContent='Stop reading'; speakS();
+ closeTurn(); msg(''); synth.cancel(); gen++; if(!offline()) forceLocal=false; talking=true; qi=pick>=0?pick:0; $('omb-say').textContent='Stop reading'; speakS();
 });
 /* Voice and speed: kept on this device. The chapter switch is never kept: it is off each time the page opens. */
 function langName(code){
@@ -576,10 +614,10 @@ function langName(code){
 }
 function drawVoices(){
  if(!synth) return; var all=[]; try{ all=synth.getVoices()||[]; }catch(e){}
- voices=all.slice().sort(function(a,b){ var ea=/^en/i.test(a.lang)?0:1, eb=/^en/i.test(b.lang)?0:1; if(ea!==eb) return ea-eb; var l=String(a.lang).localeCompare(String(b.lang)); return l||String(a.name).localeCompare(String(b.name)); });
+ var off=offline(); voices=all.slice().sort(function(a,b){ if(off){ var la=a.localService===false?1:0, lb=b.localService===false?1:0; if(la!==lb) return la-lb; } var ea=/^en/i.test(a.lang)?0:1, eb=/^en/i.test(b.lang)?0:1; if(ea!==eb) return ea-eb; var l=String(a.lang).localeCompare(String(b.lang)); return l||String(a.name).localeCompare(String(b.name)); });
  var sel=$('omb-voice'); sel.innerHTML=''; var o0=document.createElement('option'); o0.value=''; o0.textContent='This device\u2019s usual voice'; sel.appendChild(o0);
  var found=false;
- voices.forEach(function(v){ var o=document.createElement('option'); o.value=v.voiceURI; o.textContent=v.name+' \u2014 '+langName(v.lang||'')+(v.localService===false?' (online)':''); if(v.voiceURI===voiceURI){ o.selected=true; found=true; } sel.appendChild(o); });
+ voices.forEach(function(v){ var o=document.createElement('option'); o.value=v.voiceURI; o.textContent=v.name+' \u2014 '+langName(v.lang||'')+(v.localService===false?(off?' (online \u2014 needs the internet)':' (online)'):''); if(v.voiceURI===voiceURI){ o.selected=true; found=true; } sel.appendChild(o); });
  if(!found) sel.value='';
 }
 function setRate(r){ rate=r; Array.prototype.forEach.call($('omb-vset').querySelectorAll('[data-rate]'),function(b){ b.setAttribute('aria-pressed',(+b.getAttribute('data-rate')===r)?'true':'false'); }); var m=load(); m.rate=r; save(m); }
@@ -588,7 +626,7 @@ setRate(rate);
 $('omb-voice').addEventListener('change',function(){ voiceURI=this.value; var m=load(); if(voiceURI) m.voice=voiceURI; else delete m.voice; save(m); if(talking) msg('The new voice starts with the next sentence.'); });
 $('omb-cont').checked=false;
 $('omb-cont').addEventListener('change',function(){ contOn=this.checked; });
-if(synth){ drawVoices(); try{ if(synth.addEventListener) synth.addEventListener('voiceschanged',drawVoices); else synth.onvoiceschanged=drawVoices; }catch(e){} }
+if(synth){ drawVoices(); try{ if(synth.addEventListener) synth.addEventListener('voiceschanged',drawVoices); else synth.onvoiceschanged=drawVoices; }catch(e){} window.addEventListener('online',function(){ forceLocal=false; drawVoices(); }); window.addEventListener('offline',drawVoices); }
 else { $('omb-vset').hidden=true; }
 window.addEventListener('beforeunload',function(){ if(synth) synth.cancel(); });
 
@@ -756,13 +794,13 @@ drawShelf();
 $('omb-prev').addEventListener('click',function(){step(-1);}); $('omb-next').addEventListener('click',function(){step(1);});
 $('omb-prev2').addEventListener('click',function(){step(-1);}); $('omb-next2').addEventListener('click',function(){step(1);});
 /* the free book: a GSU file fetched from the reading site; nothing about the visitor is sent */
-var FREE={url:'https://read.globalsovereignuniversity.org/free/the-world-climb.epub',name:'The World Climb - free Chapter 1.epub'};
+var FREE={url:HERE+'/free/the-world-climb.epub',name:'The World Climb - free Chapter 1.epub'};
 $('omb-try-cover').addEventListener('click',function(){ $('omb-try').click(); });
 $('omb-try').addEventListener('click',function(){
  var b=$('omb-try'); if(b.disabled) return; b.disabled=true; msg('Getting the free chapter\u2026');
  fetch(FREE.url).then(function(r){ if(!r.ok) throw new Error('http'); return r.arrayBuffer(); })
   .then(function(buf){ b.disabled=false; openBuf(buf,{name:FREE.name,size:buf.byteLength},false); })
-  .catch(function(){ b.disabled=false; msg('The free chapter could not be reached just now. Please check your connection and try again.',true); });
+  .catch(function(){ b.disabled=false; msg(window.GSU_OMB_APP?'The free chapter is not saved on this '+DEV+' yet. Connect to the internet once and try again.':'The free chapter could not be reached just now. Please check your connection and try again.',true); });
 });
 var inp=$('omb-file');
 inp.addEventListener('change',function(){ openFile(inp.files&&inp.files[0]); inp.value=''; });
@@ -775,6 +813,6 @@ drop.addEventListener('drop',function(e){ var f=e.dataTransfer&&e.dataTransfer.f
 function navTop(){ var t=0; try{ var n=document.querySelector('nav.gn'); if(n){ var ps=getComputedStyle(n).position; if(getComputedStyle(n).display!=='none'&&(ps==='fixed'||ps==='sticky')){ t=Math.max(0,Math.round(n.getBoundingClientRect().bottom)); if(t>window.innerHeight*0.45) t=0; } } }catch(e){} var b=$('omb-bar'); b.style.top=t+'px'; $('omb-turn-box').style.top=(t+b.offsetHeight+4)+'px'; }
 navTop(); window.addEventListener('resize',navTop); setTimeout(navTop,1500);
 window.GSU_OMB={open:openFile,close:closeBook,shelf:listShelf,match:function(sentence,heard){ var t=String(sentence).split(/\s+/).map(norm).filter(Boolean), g=matchWords(t,heard), n=0; g.forEach(function(x){ if(x) n++; }); return [n,t.length]; },
- state:function(){ return {rate:rate,voice:voiceURI,cont:contOn,word:(function(){var w=$('omb-page').querySelector('.omb-w');return w?w.textContent:'';})(),open:!!book,where:$('omb-where').textContent,part:cur,parts:book?book.spine.length:0,page:pg,pages:chap.pages.length,sentences:sents.length,pick:pick,size:size,talking:talking,turn:turnOn,mode:tmode,title:book&&book.title,toc:book?book.toc.length:0}; }};
+ state:function(){ return {spoken:(function(){var v=pickVoice();return v?v.name:'';})(),offline:offline(),rate:rate,voice:voiceURI,cont:contOn,word:(function(){var w=$('omb-page').querySelector('.omb-w');return w?w.textContent:'';})(),open:!!book,where:$('omb-where').textContent,part:cur,parts:book?book.spine.length:0,page:pg,pages:chap.pages.length,sentences:sents.length,pick:pick,size:size,talking:talking,turn:turnOn,mode:tmode,title:book&&book.title,toc:book?book.toc.length:0}; }};
 
 })();
