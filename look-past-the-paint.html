@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- GSU Look Past the Paint v1.0.0, Dec 30 2026. The game of Modern Counterculture: Decentralized Resistance, Digital Dissidence, and the
+     Movements Reshaping the Status Quo, by Dr. Gene A Constant (ISBN 979-8-1696-8263-2). Chapter 1's printed QR code opens this page.
+     Trifurcation Road: Good (Paint or Structure?, 10 walls), Better (Which question?, 10 walls), Best (both kinds plus Where on the loop?,
+     never ends until three misses, Ouroboros). Every wall is WRITTEN NEW by the generator below from tagged parts (infinity rule).
+     Every group is invented and generic; no real movement, party, company, religion or person appears. Pass-the-phone on Good and Better.
+     Measured with gsu:tool-used (tool 'look-past-the-paint'), fired on document (it bubbles to window), once, on the first answer, as the other GSU book games do. -->
+<title>Look Past the Paint: Free Civics Game | Global Sovereign University</title>
+<meta name="description" content="Every movement has paint and it has structure. Can you tell which is which? A free civics game with new walls every time and a two-player mode. No signup.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/look-past-the-paint.html">
+<meta property="og:title" content="Look Past the Paint - Free Civics Game">
+<meta property="og:description" content="Every movement has paint and it has structure. Can you tell which is which? Free from Global Sovereign University.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://read.globalsovereignuniversity.org/look-past-the-paint.html">
+<style>
+:root{--g:#D4AF37;--gl:#FFE7A8;--r:#C8102E;--rl:#ff8b97;--t:#fff;--m:#D9D2C5;--ok:#5fd873}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:#000;color:var(--t);font:18px/1.6 Georgia,serif}
+main{max-width:860px;margin:0 auto;padding:18px 14px 40px}
+h1{font:800 40px/1.08 Arial,sans-serif;color:var(--gl);text-align:center;margin:8px 0 6px}
+h2{color:#fff;font:800 25px/1.25 Arial,sans-serif;margin:30px 0 8px}
+h3{color:var(--gl);font:800 18px/1.3 Arial,sans-serif;margin:14px 0 4px}
+p{margin:8px 0} a{color:var(--gl)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.tag{text-align:center;color:#fff;margin:0 0 10px}
+.small{font-size:16px;color:var(--m)}
+.roads{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 8px}
+.roads button{background:#000;color:#fff;border:2px solid #7a6426;border-radius:12px;padding:10px 4px;min-height:64px;font:800 18px/1.25 Arial,sans-serif;cursor:pointer}
+.roads button small{display:block;font:600 13px/1.3 Arial,sans-serif;color:var(--m);margin-top:3px}
+.roads button.on{border-color:var(--g);background:var(--g);color:#000}
+.roads button.on small{color:#000}
+.toggle{display:flex;align-items:center;gap:10px;min-height:44px;font:16px/1.4 Arial,sans-serif;color:#fff;cursor:pointer}
+.toggle input{width:24px;height:24px;flex:0 0 24px;accent-color:#D4AF37}
+.box{border:2px solid var(--g);border-radius:14px;padding:12px;margin:10px 0;background:#000}
+.score{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between;font:700 16px/1.4 Arial,sans-serif;color:var(--m)}
+.score b{color:var(--gl)} .score #who{color:var(--gl)}
+canvas{width:100%;height:auto;display:block;background:#000;margin:8px 0}
+.q{font:800 20px/1.3 Arial,sans-serif;color:var(--gl);margin:6px 0 4px}
+.hint{font:16px/1.45 Arial,sans-serif;color:var(--m);margin:0 0 8px}
+.wall{border-left:5px solid var(--r);padding:4px 0 4px 14px;margin:8px 0 12px;font:19px/1.55 Georgia,serif;color:#fff}
+.wall:focus{outline:none}
+.wall .fact{display:block;margin-top:6px;color:var(--gl);font-weight:700}
+.wall mark{background:var(--g);color:#000;padding:0 3px;border-radius:3px}
+.ch{display:grid;gap:8px;margin:8px 0}
+.ch.two{grid-template-columns:1fr 1fr}
+.ch button{background:#000;color:#fff;border:2px solid var(--g);border-radius:12px;padding:10px 14px;min-height:52px;text-align:left;font:16px/1.35 Arial,sans-serif;cursor:pointer}
+.ch button b{color:var(--gl);font-size:18px;margin-right:6px}
+.ch.two button{text-align:center} .ch.two button b{display:block;font-size:21px;margin:0 0 3px}
+.ch button:disabled{cursor:default;border-color:#5a4a1e;color:var(--m)}
+.ch button.hit{border-color:var(--ok);border-width:4px;color:#fff}
+.ch button.miss{border-color:var(--rl);border-width:4px;border-style:dashed;color:#fff}
+.btn{background:var(--g);color:#000;border:2px solid var(--g);border-radius:10px;padding:11px 20px;min-height:48px;font:800 18px Arial,sans-serif;cursor:pointer;margin:4px}
+.btn.alt{background:#000;color:var(--gl)}
+.fb{font:16px/1.55 Arial,sans-serif;color:#fff;margin:6px 0}
+.fb b{display:block;font-size:19px} .fb.good b{color:var(--ok)} .fb.bad b{color:var(--rl)}
+.mid{text-align:center}
+.ring{display:none;gap:12px;align-items:center;margin-top:10px;border-top:1px solid #7a6426;padding-top:10px}
+.ring img{width:72px;height:72px;flex:0 0 72px;border-radius:50%;object-fit:cover;border:2px solid var(--g)}
+.done{display:none;text-align:center} .done .big{font:900 38px/1.15 Arial,sans-serif;color:var(--gl)}
+.ftbtn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#000;color:var(--gl);border:2px solid var(--r);border-radius:12px;padding:10px 14px;min-height:48px;font:800 18px Arial,sans-serif;cursor:pointer;text-align:left}
+.ft{border:2px solid var(--r);border-radius:12px;padding:4px 14px 12px;margin:8px 0 0;font:16px/1.5 Arial,sans-serif}
+.ft p{margin:6px 0} .ft b{color:var(--gl)} .ft ol{margin:4px 0;padding-left:24px} .ft li{margin:4px 0}
+.host{display:flex;gap:14px;align-items:center;border:2px solid var(--g);border-radius:14px;padding:12px;margin:18px 0;font-size:17px}
+.host img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:0 0 84px;border:2px solid var(--g)}
+.host b{color:var(--gl);font:800 16px Arial,sans-serif;letter-spacing:.06em}
+.rule{font:800 21px/1.35 Arial,sans-serif;color:var(--gl);border-left:5px solid var(--r);padding:4px 0 4px 14px;margin:12px 0}
+[hidden]{display:none!important}
+@media(max-width:560px){h1{font-size:31px}main{padding-top:10px}.tag{line-height:1.45}.wall{font-size:18px}.ch.two button{padding:10px 6px}}
+</style><script async src="https://www.googletagmanager.com/gtag/js?id=AW-18179257989"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-18179257989');
+document.addEventListener('gsu:tool-used',function(e){if(window.__gsuTU)return;window.__gsuTU=1;try{gtag('event','conversion',{send_to:'AW-18179257989/GvyZCKqGyLcdEIXtxdxD'})}catch(x){}});</script>
+</head>
+<body><main>
+<h1>Look Past the Paint</h1>
+<p class="tag">Every movement has paint and it has structure. Can you tell which is which?</p>
+
+<div class="roads" id="roads" role="group" aria-label="Pick your road"><button type="button" data-r="0">Good<small>Paint or Structure? 10 walls</small></button><button type="button" data-r="1">Better<small>Which question? 10 walls</small></button><button type="button" data-r="2">Best<small>All kinds, never ends</small></button></div>
+<label class="toggle" id="twowrap"><input type="checkbox" id="two"> Two players: pass the phone after each wall</label>
+
+<button type="button" class="ftbtn" id="ftb" aria-expanded="false" aria-controls="ft"><span>The Field Test</span><span id="ftx">Open</span></button>
+<div class="ft" id="ft" hidden>
+ <h3>Two words to know</h3>
+ <p><b>PAINT</b> is the surface. It changes how people look, talk or shop. It can be bought.</p>
+ <p><b>STRUCTURE</b> changes how people live, work, own, learn or decide together. It has to be built and kept up.</p>
+ <h3>Five questions for any movement</h3>
+ <ol><li><b>NO</b> What are they saying no to?</li><li><b>BUILD</b> What are they building instead?</li><li><b>RUN</b> Who runs it, and how do they decide?</li><li><b>SOLD</b> What happens when it becomes a product?</li><li><b>TALK</b> Can they still talk with people who disagree?</li></ol>
+ <h3>The co-optation loop</h3>
+ <p>Co-optation is what happens when something that says no gets turned into something for sale. It goes around in five stages.</p>
+ <ol><li><b>SPARK</b> A small group makes something that says no.</li><li><b>SPREAD</b> Others copy it.</li><li><b>SPOTTED</b> A buyer, a brand or an algorithm notices.</li><li><b>SOLD</b> It reaches the shelf with the edges sanded off.</li><li><b>STALE</b> Everyone has it, it means nothing, and the makers move on.</li></ol>
+</div>
+
+<div class="box" id="game">
+ <div class="score"><span id="who"></span><span>Wall <b id="qn">1</b><span id="qof"> of 10</span></span><span>Right <b id="right">0</b></span><span>Streak <b id="streak">0</b></span><span id="missw">Misses <b id="miss">0</b> of 3</span></div>
+ <canvas id="cv" width="960" height="190" role="img" aria-label="A painted brick wall. Each right answer takes off one patch of paint and shows the frame behind it."></canvas>
+ <div class="q" id="q"></div>
+ <p class="hint" id="hint"></p>
+ <div class="wall" id="wall" tabindex="-1"></div>
+ <div class="ch" id="ch"></div>
+ <div class="fb" id="fb" aria-live="polite"></div>
+ <div class="mid"><button type="button" class="btn" id="next" hidden>Next wall</button></div>
+ <div class="ring" id="ring"><img src="/img/ouroboros-ring.jpg" alt="The Ouroboros: the Best road never ends" width="72" height="72"><div><b id="bestline">Best streak: 0</b><br><span class="small">The Best road never runs out of walls. It stops only when you miss three.</span></div></div>
+</div>
+<div class="done box" id="done"><div class="big" id="donescore" tabindex="-1"></div><p id="donetext"></p>
+ <button type="button" class="btn" id="again">Go again</button><button type="button" class="btn alt" id="up">Take the next road</button></div>
+<p class="small">Every group here is made up, and every wall is written new. The game takes no side on any cause. GSU stores nothing about you. Your best streak stays in this browser only.</p>
+
+<div class="host"><img src="/img/geno-head-clean-160.webp" alt="GENO, Global Sovereign University&#8217;s free online tutor" width="84" height="84">
+<div><b>GENO SAYS</b><br>Paint is not bad, and structure is not always good. They are two different things. First see which one you are looking at. Then make up your own mind about it.</div></div>
+
+<h2>From the book</h2>
+<p>This game comes with <i>Modern Counterculture: Decentralized Resistance, Digital Dissidence, and the Movements Reshaping the Status Quo</i> by Dr. Gene A Constant.</p>
+<p class="rule">Look past the paint. Ask what they are building.</p>
+<p><a href="/modern-counterculture.html">Read Chapter 1 free</a></p>
+</main>
+<script>
+/* ---------- THE WALL WRITER: tagged parts in, a new wall out. No page access here, so it can be tested alone. ----------
+   In every part, [square brackets] mark the clue and {braces} are filled from W. where: p = meets in person, o = online, a = either. */
+var LPP=(function(){
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function cap(s){return s.replace(/^(\[?)([a-z])/,function(_,b,c){return b+c.toUpperCase()})}
+var W={
+ color:['green','orange','silver','bright yellow','sky blue','striped','purple','checkered'],
+ wear:['caps','scarves','rain boots','work jackets','headbands','vests','socks','bandanas'],
+ sign:['small moon','paper crane','red kite','broken key','sunflower','blue door','lightning bolt','little fox'],
+ spot:['jackets','backpacks','phone cases','water bottles','bikes','lunch boxes'],
+ word:['high water','clear sky','stay salty','first light','no brakes','soft landing'],
+ topic:['Mondays','slow buses','rainy days','bad coffee','early alarms','lost socks'],
+ item:['canvas bag','enamel mug','wool hat','pocket notebook','pair of sunglasses','belt buckle'],
+ price:['$18','$25','$40','$65'],
+ n:['three','four','five','six'],
+ many:['30','40','60','90','150'],
+ day:['Monday','Tuesday','Wednesday','Thursday','Saturday','Sunday'],
+ skill:['bike repair','sewing','basic wiring','bookkeeping','first aid','bread baking','small engine repair','how to read a lease'],
+ oskill:['bookkeeping','photo editing','how to read a lease','basic coding','a second language','how to write a budget'],
+ gear:['van','storefront','trailer','small building','sound system','pickup truck'],
+ role:['treasurer','schedule keeper','chairperson','note taker'],
+ span:['month','three months','six months','year'],
+ cash:['$20','$50','$100','$200']};
+function fill(s){return s.replace(/\{(\w+)\}/g,function(m,k){return W[k]?pick(W[k]):m})}
+
+/* k: n = the name gives nothing away, s = the name itself hints at something built (never used on a PAINT wall), l = a look or a craze */
+var G=[
+ {g:'a skate crew',p:'skaters',w:'p',k:'n'},{g:'a band\u2019s fan scene',p:'fans',w:'p',k:'n'},{g:'a hiking group',p:'hikers',w:'p',k:'n'},
+ {g:'a gardening circle',p:'gardeners',w:'p',k:'s'},{g:'a campus dialogue club',p:'students',w:'p',k:'s'},{g:'a night cycling group',p:'riders',w:'p',k:'n'},
+ {g:'a mural group',p:'painters',w:'p',k:'n'},{g:'a radio hobby club',p:'club members',w:'p',k:'n'},{g:'a board game group',p:'players',w:'p',k:'n'},
+ {g:'a sewing circle',p:'sewers',w:'p',k:'s'},{g:'a street dance crew',p:'dancers',w:'p',k:'n'},
+ {g:'a chat group for delivery riders',p:'riders',w:'o',k:'n'},{g:'an online coin club',p:'coin fans',w:'o',k:'n'},{g:'an online quiet-living group',p:'members',w:'o',k:'s'},
+ {g:'an online book circle',p:'readers',w:'o',k:'s'},{g:'an online drawing group',p:'artists',w:'o',k:'n'},{g:'a forum for old video games',p:'players',w:'o',k:'n'},
+ {g:'a tool-sharing shed',p:'neighbors',w:'p',k:'s'},{g:'a seed swap',p:'growers',w:'p',k:'s'},{g:'a neighborhood repair night',p:'neighbors',w:'p',k:'s'},
+ {g:'a language class run by elders',p:'elders and students',w:'p',k:'s'},{g:'a child care swap',p:'parents',w:'p',k:'s'},{g:'a shared workshop',p:'members',w:'p',k:'s'},
+ {g:'a fashion trend',p:'fans',w:'o',k:'l'},{g:'a dance craze',p:'fans',w:'o',k:'l'},{g:'a look that spread online',p:'fans',w:'o',k:'l'},{g:'a hairstyle trend',p:'fans',w:'o',k:'l'}];
+var AT=['in a river town','in a small mountain town','on the east side of a big city','near an old rail yard','two blocks from a bus station','in a farm town','in a beach town','in a factory town','behind a closed movie theater','at the edge of a college town'];
+var BEGAN={p:['started last spring','began with six friends','is about two years old','now has about {many} people','began with one handwritten sign','started in the back of a laundromat'],
+ o:['started last spring','began with six friends','is about two years old','now has about {many} people','began with one late-night post','has people in {n} states'],
+ l:['started last spring','began with one short video','is about a year old','began with one late-night post','reached {n} countries in a month']};
+function opener(g){var b=pick(BEGAN[g.k==='l'?'l':g.w]);
+ return cap(fill(g.g+(g.w==='p'&&!/laundromat/.test(b)?' '+pick(AT):'')+' '+b))+'.'}
+function fits(w,g){return w==='a'||w===g.w}
+function subj(g){return Math.random()<.5?'They':'The '+g.p}
+
+/* PAINT parts: [axis, where, words that follow "They"] */
+var PAINT=[
+ ['look','p','wear [matching {color} {wear}]'],['look','p','show up in [the same {color} {wear}]'],['look','o','post pictures of themselves in [matching {color} {wear}]'],
+ ['look','a','paint [the same {sign} on their {spot}]'],['look','a','have [the same {sign} sticker on their {spot}]'],['look','a','all have [the same short haircut]'],
+ ['look','a','use [the same {color} background in every photo]'],
+ ['talk','a','[say \u201c{word}\u201d in place of hello]'],['talk','a','[write \u201c{word}\u201d in place of goodbye] in every message'],['talk','a','trade [the same jokes about {topic}]'],
+ ['talk','a','use [their own slang for {topic}]'],['talk','a','[add a {sign} to their screen names]'],['talk','a','repeat [the same {n}-word slogan]'],
+ ['shop','a','buy [the same {price} {item}]'],['shop','a','order [a new {color} {item} every month]'],['shop','a','share links to [the store that sells the right {item}]'],
+ ['shop','a','collect [every color of the same {item}]'],['shop','a','save up for [the {price} {item} with the {sign} on it]']];
+var BIGTALK=['The posts call it a revolution.','They say it will change everything.','One fan calls it a whole new way of life.','A caption says the old world is over.'];
+var ONLYPAINT=['Nothing else about their week has changed.','After that, they go home and live just as they did before.','Beyond that, nothing in their lives is different.','Nobody has started anything beyond that.','Their jobs, homes and habits are the same as before.'];
+/* STRUCTURE parts */
+var STRUCT=[
+ ['decide','a','[vote on every purchase over {cash}]'],['decide','a','[elect a new {role} every {span}]'],['decide','a','set the rules at [an open meeting where each person gets one vote]'],['decide','a','[choose the next project together by a show of hands]'],
+ ['own','p','[own a {gear} together]'],['own','p','saved up and [bought a {gear} that belongs to all of them]'],['own','o','[own the website together, in equal shares]'],['own','a','each paid in {cash}, and now they [own the group\u2019s equipment in equal shares]'],
+ ['work','a','find jobs as a team and [split the pay evenly]'],['work','p','[each work two hours a week on a shared schedule]'],['work','a','[cover one another\u2019s shifts when someone is sick]'],['work','p','[split the cleanup and repair jobs on a posted schedule]'],
+ ['learn','p','[teach one another {skill} every {day}]'],['learn','p','run [a free class in {skill} every {day}]'],['learn','o','[teach one another {oskill} on a video call every {day}]'],['learn','o','[wrote a free course in {oskill} and take turns teaching it]'],
+ ['live','p','[cook one big supper for all their families every {day}]'],['live','p','[share their cars and trucks through a sign-up sheet]'],['live','p','[watch one another\u2019s children on a weekly schedule]'],['live','a','keep [a shared fund that covers rent when a member has a bad month]']];
+var AXIS={look:'how people look',talk:'how people talk',shop:'how people shop',live:'how people live together',work:'how people work together',own:'how people own things together',learn:'how people learn together',decide:'how people decide together'};
+function clueOf(s){var m=/\[([^\]]*)\]/.exec(s);return m?m[1]:''}
+function said(c){return '\u201c'+c.replace(/\u201c/g,'\u2018').replace(/\u201d/g,'\u2019')+',\u201d'}
+function strip(s){return s.replace(/[\[\]]/g,'')}
+function from(bank,g,not){return pick(bank.filter(function(x){return fits(x[1],g)&&x[0]!==not}))}
+
+function paintWall(){
+ var g=pick(G.filter(function(x){return x.k!=='s'})),a=from(PAINT,g),b=from(PAINT,g,a[0]),fa=fill(a[2]),fb=fill(b[2]),s=[opener(g)],t=Math.random();
+ if(t<.4)s.push(subj(g)+' '+fa+', and they '+strip(fb)+'.');
+ else if(t<.7){s.push(subj(g)+' '+fa+'.');s.push(pick(BIGTALK))}
+ else s.push(subj(g)+' '+fa+'.');
+ s.push(pick(ONLYPAINT));
+ var c=clueOf(fa);
+ return {kind:'PS',ans:'PAINT',text:s.map(strip).join(' '),clue:c,why:'The clue is '+said(c)+' which changes '+AXIS[a[0]]+' and nothing deeper.'}}
+function structWall(){
+ var g=pick(G.filter(function(x){return x.k!=='l'})),a=from(STRUCT,g),fa=fill(a[2]),s=[opener(g)],lure=Math.random()<.5,c=clueOf(fa);
+ if(lure){var p=fill(from(PAINT,g)[2]);
+  if(Math.random()<.5){s.push(subj(g)+' '+strip(p)+'.');s.push('They also '+fa+'.')}
+  else{s.push(subj(g)+' '+fa+'.');s.push('They also '+strip(p)+'.')}}
+ else s.push(subj(g)+' '+fa+'.');
+ return {kind:'PS',ans:'STRUCTURE',text:s.map(strip).join(' '),clue:c,why:(lure?'There is some paint here, but the clue is ':'The clue is ')+said(c)+' which changes '+AXIS[a[0]]+'.'}}
+
+/* ---------- the five questions: one fact, one answer ---------- */
+var NOTO=['clothes made to fall apart in a year','phones that cannot be repaired','apps that will not explain how pay is set','throwing away things that still work','feeds that pick what they see','paying every month for things they used to own','tickets with hidden fees','meetings where only the boss talks','homework apps that track every click','streets with nowhere to sit down','working through every lunch hour','packages with more plastic than product'];
+var BUILT=[['p','a shelf of {many} tools that anyone can borrow'],['p','a weekly table where people fix lamps and radios for free'],['p','a swap room for outgrown children\u2019s clothes'],['p','a row of raised garden beds on an empty lot'],['p','a small lending library in an old phone booth'],['p','a shared kitchen with {n} stoves'],['p','a free class in {skill}'],['p','a tiny radio station in a garage'],
+ ['o','a free online course in {oskill}'],['o','a shared map of public restrooms and water taps'],['o','a message line that warns people about flooded streets'],['o','an online library of {many} free repair guides'],['o','a list of {many} people who will answer beginners\u2019 questions'],['a','a loan fund that has helped {many} people'],['a','a free monthly newspaper']];
+var RUNS=['Every member has one vote, and [the group votes on any cost over {cash}].','[A new {role} is elected every {span}].','[One founder makes every decision], and nobody else has a say.','[A council of {n} people, drawn by lot, sets the rules] for a year.','[Three people hold the passwords and the money], and they were never elected.','[Anyone who comes to the meeting can speak, and a show of hands decides].','[The job of leader passes to someone new every {span}].','No one can spend more than {cash} [unless two elected members sign].','There is no leader; [small teams each decide for themselves] and report back every {day}.','[The oldest members choose the rules] and post them for everyone else.'];
+var BUYER=['a clothing chain','a shoe company','a phone maker','a snack company','a furniture chain','a game company','a coffee chain'];
+var GOODS=['T-shirts','tote bags','mugs','sneakers','posters','caps'];
+var SOLDS=['{Buyer} now [sells {goods} with the group\u2019s {sign} on them] for {price}.','{Buyer} [offered to pay for the group\u2019s name], and the members turned the money down.','Since {buyer} [put the group\u2019s {sign} on its {goods}], half of the first members have left.','{Buyer} [paid to put its logo on the group\u2019s banners and flyers].','{Buyer} [copied the group\u2019s design and put it on {goods}], but left out what it stood for.','The group [started selling its own {goods}], and now most of its time goes into filling orders.','{Buyer} [used the group\u2019s slogan in an ad], and sales of its {goods} went up.'];
+var TALKS=['Once a month [they eat supper with a group that disagrees with them].','They [block anyone who asks a hard question].','When a critic wrote to them, [they shared the letter and answered it politely].','New members are told [not to speak to anyone who questions the group].','They [invite people who think the idea is silly to come and say why].','[Anyone who disagrees is laughed out of the conversation].','They [keep two seats at every event for people who think they are wrong].','They [will not sit down with people from the other side of the argument].','They [ask their strongest critic to check each new plan for mistakes].','When someone disagrees, [they stop answering that person\u2019s messages].'];
+var QW={NO:'it tells you what they are saying no to',BUILD:'it tells you what they are building instead',RUN:'it tells you who runs it and how they decide',SOLD:'it tells you what happens when it becomes a product',TALK:'it tells you whether they can still talk with people who disagree'};
+function product(s){var b=pick(BUYER);return fill(s.replace(/\{Buyer\}/g,cap(b)).replace(/\{buyer\}/g,b).replace(/\{goods\}/g,pick(GOODS)))}
+function questionWall(want){
+ var g=pick(G.filter(function(x){return x.k!=='l'})),a=want||pick(['NO','BUILD','RUN','SOLD','TALK']),f;
+ if(a==='NO')f=pick([subj(g)+' [say no to {x}].','It began because people were [fed up with {x}].',subj(g)+' came together because they [object to {x}].','What they have in common is that they are [done with {x}].','Ask why they joined, and most say they are [tired of {x}].']).replace('{x}',pick(NOTO));
+ else if(a==='BUILD'){f=fill(pick([subj(g)+' have [set up {x}].','Together they [created {x}].','What they have to show for it is [{x}].',subj(g)+' [started {x}], and it is still going.']).replace('{x}',pick(BUILT.filter(function(x){return fits(x[0],g)}))[1]));}
+ else if(a==='RUN')f=fill(pick(RUNS));
+ else if(a==='SOLD')f=product(pick(SOLDS));
+ else f=pick(TALKS);
+ var c=clueOf(f),o=opener(g);
+ return {kind:'FQ',ans:a,intro:o,fact:strip(f),text:o+' '+strip(f),clue:c,why:'The clue is '+said(c)+' and '+QW[a]+'.'}}
+
+/* ---------- the co-optation loop ---------- */
+var THING=[['hand-stitched patches','clothes that all look alike'],['jackets with painted sleeves','stores that sell one style to everyone'],['hand-folded one-page magazines','feeds that pick what people read'],['homemade mixtapes','music polished until it all sounds the same'],['bikes painted with leftover house paint','paying more for a brand name'],['jeans mended with bright thread','throwing out clothes with one hole'],['wooden lockboxes for phones','phones at the table'],['hand-drawn posters','ads on every flat surface'],['bags sewn from old curtains','buying a new bag every season'],['lamps built from broken radios','throwing away things that could be fixed'],['handwritten recipe cards','food that comes only in packages'],['notebooks bound from scrap paper','apps that charge a monthly fee to take notes']];
+var STORE=['a clothing chain','a department store','a big online store','a discount chain','a gift shop chain','a fashion company'];
+var FEW=['Six friends','Two sisters','A few night-shift workers','Four students','Three neighbors','A retired teacher and her friends'];
+var LOOP={
+ SPARK:['{Few} {in} begin making {t}. [It is their way of saying no to {no}], and hardly anyone else knows about it.','{Few} {in} are fed up with {no}. In a borrowed garage, [they make the first {t}] and show them to nobody but friends.','It is week one. {Few} {in} have [just made their first {t}] to say no to {no}.'],
+ SPREAD:['The first {t} came from one small group. Now [people in {n} other towns are making their own]. No company has noticed yet.','A year ago only one group made {t}. This month [strangers {in} copied the idea and taught it to their friends]. Nobody is selling them.','{T} started with a few friends who were tired of {no}. Now [people they have never met are making them too], at home and for free.'],
+ SPOTTED:['[A scout from {buyer} has been taking pictures of the {t}] that people make {in}. Nothing is for sale yet.','People {in} have been making {t} for a while. This week [an app\u2019s algorithm began showing them to millions of strangers]. No store carries them so far.','{Buyer} [just wrote to the makers of the {t} and asked for a meeting]. No deal has been signed.','In a meeting at {buyer}, [someone holds up a photo of the {t} and asks who makes them]. The company has not made anything yet.'],
+ SOLD:['{Buyer} [now sells {t} for {price}]. The label says nothing about {no}, which is what the first ones were against.','{T} once said no to {no}. This month [they are on the shelf at {buyer}], cleaned up, with a price tag of {price}.','{Buyer} [has put out its own line of {t}]. The angry message on the first ones is gone, and they are selling fast.'],
+ STALE:['{T} are everywhere now, even in the bargain bin. [Nobody remembers what they were for], and the first makers have moved on.','Everyone {in} seems to have {t}. [Ask what they mean, and people shrug]. The group that started it quit making them last year.','Stores cannot even give away {t}. The first makers are busy with something new, and [nobody asks what the old idea was].']};
+var LW={SPARK:'a small group is making something that says no',SPREAD:'others are copying it, but no buyer has noticed',SPOTTED:'a buyer, a brand or an algorithm has noticed, but nothing is on the shelf yet',SOLD:'it has reached the shelf with the edges sanded off',STALE:'everyone has it, it means nothing, and the makers have moved on'};
+function loopWall(want){
+ var a=want||pick(['SPARK','SPREAD','SPOTTED','SOLD','STALE']),t=pick(THING),b=pick(STORE),few=pick(FEW),at=pick(AT.slice(0,3).concat(AT.slice(5,8)));
+ var s=fill(pick(LOOP[a]).replace(/\{t\}/g,t[0]).replace(/\{T\}/g,cap(t[0])).replace(/\{no\}/g,t[1]).replace(/\{buyer\}/g,b).replace(/\{Buyer\}/g,cap(b)).replace(/\{Few\}/g,few).replace(/\{in\}/g,at));
+ var c=clueOf(s);return {kind:'LP',ans:a,text:strip(s),clue:c,why:'The clue is '+said(c)+' so '+LW[a]+'.'}}
+
+var seen={};
+function fresh(f,arg){var w,i=0;do{w=f(arg);i++}while(seen[w.text]&&i<40);seen[w.text]=1;return w}
+return {paint:function(){return fresh(paintWall)},struct:function(){return fresh(structWall)},question:function(a){return fresh(questionWall,a)},loop:function(a){return fresh(loopWall,a)},pick:pick,
+ banks:{W:W,G:G,AT:AT,BEGAN:BEGAN,PAINT:PAINT,BIGTALK:BIGTALK,ONLYPAINT:ONLYPAINT,STRUCT:STRUCT,NOTO:NOTO,BUILT:BUILT,RUNS:RUNS,SOLDS:SOLDS,TALKS:TALKS,BUYER:BUYER,STORE:STORE,GOODS:GOODS,THING:THING,FEW:FEW,LOOP:LOOP}};
+})();
+</script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var used=false;function tu(){if(used)return;used=true;try{document.dispatchEvent(new CustomEvent('gsu:tool-used',{bubbles:true,detail:{tool:'look-past-the-paint'}}))}catch(e){}}
+var KEY='gsuLookPastPaintBest',mem=0;
+function best(v){if(v!==undefined){mem=v;try{localStorage.setItem(KEY,v)}catch(e){}return v}try{return Math.max(mem,+localStorage.getItem(KEY)||0)}catch(e){return mem}}
+var KIND={
+ PS:{q:'Paint or Structure?',h:'If you find even one thing they have built together, call it STRUCTURE.',c:[['PAINT','changes how people look, talk or shop'],['STRUCTURE','changes how people live, work, own, learn or decide together']]},
+ FQ:{q:'Which question does the gold fact answer?',h:'',c:[['NO','What are they saying no to?'],['BUILD','What are they building instead?'],['RUN','Who runs it, and how do they decide?'],['SOLD','What happens when it becomes a product?'],['TALK','Can they still talk with people who disagree?']]},
+ LP:{q:'Where on the loop?',h:'',c:[['SPARK','A small group makes something that says no'],['SPREAD','Others copy it'],['SPOTTED','A buyer, a brand or an algorithm notices'],['SOLD','It reaches the shelf with the edges sanded off'],['STALE','Everyone has it, it means nothing, the makers move on']]}};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var road=0,S,cur=null,locked=true,plan=[];
+function two(){return road<2&&$('two').checked}
+function makePlan(){if(road===0){var n=4+Math.floor(Math.random()*3),p=[];for(var i=0;i<10;i++)p.push(i<n?'PAINT':'STRUCTURE');plan=shuffle(p)}
+ else if(road===1)plan=shuffle(['NO','NO','BUILD','BUILD','RUN','RUN','SOLD','SOLD','TALK','TALK']);else plan=[]}
+function deal(){if(road===0)return plan[S.q]==='PAINT'?LPP.paint():LPP.struct();if(road===1)return LPP.question(plan[S.q]);
+ if(!plan.length)plan=shuffle(['PS','FQ','LP','PS','FQ','LP']);var k=plan.pop();return k==='PS'?(Math.random()<.5?LPP.paint():LPP.struct()):k==='FQ'?LPP.question():LPP.loop()}
+
+/* the picture: ten patches of painted brick over a gold frame; a right answer takes one patch off */
+var cv=$('cv'),cx=cv.getContext('2d'),COL=['#C8102E','#D4AF37','#F3EEE3','#E8505B','#B8860B'];
+function draw(){var n=S.open%10;if(S.open&&!n&&!S.fresh)n=10;var i,x,y,r;cx.fillStyle='#000';cx.fillRect(0,0,960,190);
+ cx.strokeStyle='#D4AF37';cx.lineWidth=8;cx.strokeRect(8,8,944,174);cx.lineWidth=5;
+ for(i=1;i<10;i++){cx.beginPath();cx.moveTo(i*96,8);cx.lineTo(i*96,182);cx.stroke()}
+ cx.beginPath();cx.moveTo(8,96);cx.lineTo(952,96);cx.stroke();cx.lineWidth=3;cx.strokeStyle='#FFE7A8';
+ for(i=0;i<10;i++){cx.beginPath();if(i%2){cx.moveTo(i*96+6,176);cx.lineTo(i*96+90,102)}else{cx.moveTo(i*96+6,102);cx.lineTo(i*96+90,176)}cx.stroke();
+  cx.fillStyle='#FFE7A8';for(r=0;r<4;r++)cx.fillRect(i*96+20+r*15,52-(r%2)*8,9,38+(r%2)*8)}
+ for(i=n;i<10;i++){x=i*96;cx.fillStyle='#7d1420';cx.fillRect(x,0,96,190);cx.strokeStyle='#000';cx.lineWidth=2;
+  for(r=0;r<8;r++){y=r*24;cx.strokeRect(x,y,96,24);cx.beginPath();var o=r%2?24:72;cx.moveTo(x+o,y);cx.lineTo(x+o,y+24);cx.stroke()}
+  var c=COL[(i+S.seed)%5];cx.fillStyle=c;var h=(i*37+S.seed*13)%50;
+  [[34,44,20],[58,36,24],[70,56,18],[44,62,20],[20,60,9],[80,32,8]].forEach(function(b){cx.beginPath();cx.arc(x+b[0],b[1]+h*.4,b[2],0,7);cx.fill()});
+  cx.strokeStyle=c;cx.lineCap='round';[[30,8,100],[48,10,118+h*.6],[68,7,92+h*.3]].forEach(function(d){cx.lineWidth=d[1];cx.beginPath();cx.moveTo(x+d[0],60+h*.4);cx.lineTo(x+d[0],d[2]+h*.3);cx.stroke()});cx.lineCap='butt'}
+}
+function wallHTML(mark){var w=$('wall');w.textContent='';function add(el,t){if(!mark||t.indexOf(cur.clue)<0){el.appendChild(document.createTextNode(t));return}
+  var i=t.indexOf(cur.clue),m=document.createElement('mark');m.textContent=cur.clue;el.appendChild(document.createTextNode(t.slice(0,i)));el.appendChild(m);el.appendChild(document.createTextNode(t.slice(i+cur.clue.length)))}
+ if(cur.kind==='FQ'){w.appendChild(document.createTextNode(cur.intro+' '));var f=document.createElement('span');f.className='fact';add(f,cur.fact);w.appendChild(f)}else add(w,cur.text)}
+function score(){var p=S.p[two()?S.turn:0];$('who').textContent=two()?'Player '+(S.turn+1)+'\u2019s turn':'';$('who').hidden=!two();$('qn').textContent=S.q+1;$('qof').textContent=road===2?'':' of 10';
+ $('right').textContent=two()?S.p[0].right+' to '+S.p[1].right:p.right;$('streak').textContent=p.streak;$('missw').hidden=road!==2;$('miss').textContent=S.miss;$('bestline').textContent='Best streak: '+best()}
+function ask(quiet){cur=deal();locked=false;S.fresh=true;var K=KIND[cur.kind],ch=$('ch');$('q').textContent=K.q;$('hint').textContent=K.h;$('hint').hidden=!K.h;wallHTML(false);
+ ch.textContent='';ch.className='ch'+(K.c.length===2?' two':'');
+ K.c.forEach(function(c){var b=document.createElement('button');b.type='button';b.dataset.k=c[0];var t=document.createElement('b');t.textContent=c[0];b.appendChild(t);b.appendChild(document.createTextNode(c[1]));b.onclick=function(){choose(c[0])};ch.appendChild(b)});
+ $('fb').textContent='';$('fb').className='fb';$('next').hidden=true;score();draw();
+ if(!quiet){$('wall').focus({preventScroll:true});$('game').scrollIntoView({block:'start'})}}
+function choose(k){if(locked||!cur)return;locked=true;tu();var ok=k===cur.ans,p=S.p[two()?S.turn:0];
+ if(ok){p.right++;p.streak++;if(p.streak>p.top)p.top=p.streak;S.open++;S.fresh=false}else{p.streak=0;S.miss++}
+ if(road===2&&p.streak>best())best(p.streak);
+ [].forEach.call($('ch').children,function(b){b.disabled=true;if(b.dataset.k===cur.ans)b.classList.add('hit');else if(b.dataset.k===k)b.classList.add('miss')});
+ wallHTML(true);var fb=$('fb');fb.className='fb '+(ok?'good':'bad');fb.textContent='';var h=document.createElement('b');h.textContent=ok?'Right: '+cur.ans+'.':'Not this time. The answer is '+cur.ans+'.';fb.appendChild(h);fb.appendChild(document.createTextNode(cur.why));
+ score();draw();var over=(road<2&&S.q>=9)||(road===2&&S.miss>=3),n=$('next');n.textContent=over?'See your score':two()?'Pass the phone':'Next wall';n.hidden=false;n.focus({preventScroll:true});n.scrollIntoView({block:'nearest'})}
+function finish(){$('game').style.display='none';$('done').style.display='block';var a=S.p[0],b=S.p[1],d,t;
+ if(road===2){d=a.right+' right';t='That is three misses. Your longest streak this time was '+a.top+'. The best on this browser is '+best()+'. The next wall is always a new one.'}
+ else if(two()){d='Player 1: '+a.right+', Player 2: '+b.right;t=a.right===b.right?'A tie, with five walls each. Talk over the ones you missed, then run it again.':'Player '+(a.right>b.right?1:2)+' wins this road. Talk over the ones you missed, then run it again.'}
+ else{d=a.right+' of 10';t=a.right>=9?'You looked past the paint. Take the next road when you are ready.':a.right>=6?'Good work. Every wall will be new if you go again.':'Open the Field Test, read the short list, and go again. Every wall will be new.'}
+ $('donescore').textContent=d;$('donetext').textContent=t;$('up').hidden=road===2;$('donescore').focus({preventScroll:true});$('done').scrollIntoView({block:'nearest'})}
+function start(quiet){S={q:0,turn:0,miss:0,open:0,fresh:true,seed:Math.floor(Math.random()*5),p:[{right:0,streak:0,top:0},{right:0,streak:0,top:0}]};makePlan();
+ $('done').style.display='none';$('game').style.display='block';$('ring').style.display=road===2?'flex':'none';$('twowrap').hidden=road===2;ask(quiet)}
+function setRoad(r,quiet){road=r;[].forEach.call($('roads').children,function(b){var on=+b.dataset.r===r;b.className=on?'on':'';b.setAttribute('aria-pressed',on)});start(quiet)}
+$('next').onclick=function(){S.q++;if(two())S.turn=1-S.turn;if((road<2&&S.q>=10)||(road===2&&S.miss>=3)){finish();return}ask()};
+$('again').onclick=function(){start()};$('up').onclick=function(){setRoad(Math.min(2,road+1))};
+[].forEach.call($('roads').children,function(b){b.onclick=function(){setRoad(+b.dataset.r,true)}});
+$('two').onchange=function(){start(true)};
+$('ftb').onclick=function(){var o=$('ft').hidden;$('ft').hidden=!o;$('ftb').setAttribute('aria-expanded',o);$('ftx').textContent=o?'Close':'Open'};
+document.addEventListener('keydown',function(e){if(locked||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;var b=$('ch').children[+e.key-1];if(b)b.click()});
+window.__lpp={cur:function(){return cur},state:function(){return S}};
+var qr=/[?&]road=([012])/.exec(location.search);setRoad(qr?+qr[1]:0,true);
+})();
+</script>
+<script src="/return-bar.js" defer></script>
+<script src="/gsu-footer.js" defer></script>
+<div id="gsu-lesson-plan-strip" style="max-width:760px;width:calc(100% - 32px);box-sizing:border-box;margin:28px auto 8px;padding:16px 18px;border:1px solid #c9a227;border-radius:10px;background:#000;color:#f2f2f2;font:16px/1.5 system-ui,sans-serif;text-align:center"><strong style="color:#e3c15a">Teaching this game?</strong> The free lesson plan for <i>Modern Counterculture</i> helps parents, teachers and mentors teach others. <a style="color:#e3c15a;font-weight:600" href="/modern-counterculture-lesson-plan.pdf">Download the free lesson plan (PDF)</a></div>
+</body></html>
