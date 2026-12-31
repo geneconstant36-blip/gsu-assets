@@ -104,7 +104,7 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function ev(n,p){try{gtag('event',n,p||{})}catch(e){}}
 function mark(){if(!used){used=true;try{document.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'karaoke-hubs'}}))}catch(e){}}}
 const box=$('#songs');SONGS.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='song';
- b.innerHTML=(s.cover?'<img src="'+s.cover+'" alt="" width="52" height="83" loading="lazy">':'<i class="num">'+(i+1)+'</i>')+'<span class="t"><b>'+(s.cover?(i+1)+'. ':'')+esc(s.title)+'</b><span>'+esc(s.for)+'. Sung, about '+Math.max(1,Math.round(s.secs/60))+' minutes</span></span>';
+ b.innerHTML=(s.cover?'<img src="'+s.cover+'" alt="" width="52" height="83" loading="lazy">':'<i class="num">'+(i+1)+'</i>')+'<span class="t"><b>'+(s.cover?(i+1)+'. ':'')+esc(s.title)+'</b><span>'+esc(s.for)+'. Sung, about '+(s.secs<135?'2':s.secs<=165?'2\u00bd':'3')+' minutes</span></span>';
  b.onclick=()=>load(i,true);box.appendChild(b)});
 function stick(){const st=$('#stage');const pt=parseFloat(getComputedStyle(document.documentElement).paddingTop)||0;st.style.top=pt+'px'}
 function load(i,go){cur=SONGS[i];[...box.children].forEach((b,k)=>b.classList.toggle('on',k==i));au.src=cur.mp3;au.playbackRate=$('#slow').getAttribute('aria-pressed')=='true'?0.8:1;au.preservesPitch=true;au._last=null;
