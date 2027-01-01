@@ -133,7 +133,7 @@ function openBuf(buf,file,fromShelf){
    if(fromShelf) touch(b.id); else keep(b,buf,file);
   }).catch(function(e){
    msg(String(e&&e.message)==='old browser'?'This browser is too old to open the book here. Please update it, or try another browser.':
-    'This file could not be opened as an EPUB book. Workbooks and puzzle books are sold as PDF and are not for this reader.',true);
+    'This file could not be opened as an EPUB book. A book sold only as a PDF is not for this reader.',true);
   });
  }
 }
