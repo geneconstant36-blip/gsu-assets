@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- GSU Walk the Site v1.0.0, Jan 1 2027. The game of The Jobsite Safety Technician: OSHA for Every Trade (ISBN 979-8-1696-9936-4,
+     The Practical Trades Series Book 33). The book's printed QR codes open this page. Sort a job-site moment into GO, FIX IT or STOP.
+     Good (63 clear-cut cards, hands of 10), Better (33 closer calls, hands of 10), Best (all 96 shuffled, a neutral setting and sometimes a
+     distraction added to the cards marked x; no setting or distraction changes an answer; never ends, Ouroboros). Every answer comes from
+     the book's own chapters, and a doubtful card takes the safer call. Pass-the-phone two-player mode. Measured with gsu:tool-used
+     (tool 'walk-the-site'). Page frame and engine from the-paper-job-site.html v1.0.0. -->
+<title>Walk the Site: Free OSHA Safety Game for Every Trade | GSU</title>
+<meta name="description" content="Free OSHA safety game for every trade. Read a job-site moment and make the call: go, fix it or stop. Three roads, one or two players, no signup, no login.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/walk-the-site.html">
+<meta property="og:title" content="Walk the Site: Free OSHA Safety Game for Every Trade">
+<meta property="og:description" content="Read a job-site moment and make the call: go, fix it, or stop. One or two players, shuffled fresh every time. Free from Global Sovereign University.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://read.globalsovereignuniversity.org/walk-the-site.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18179257989"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-18179257989');
+document.addEventListener('gsu:tool-used',function(e){if(window.__gsuTU)return;window.__gsuTU=1;try{gtag('event','conversion',{send_to:'AW-18179257989/GvyZCKqGyLcdEIXtxdxD'})}catch(x){}});</script>
+<style>
+:root{--g:#D4AF37;--gl:#FFE7A8;--r:#C8102E;--t:#F3EEE3;--m:#CFC6B4;--ok:#3fb950}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:var(--t);font:18px/1.6 Georgia,serif}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+h1{font:800 40px/1.08 Arial,sans-serif;color:var(--gl);text-align:center;margin:8px 0 6px}
+h2{color:#fff;font:800 25px/1.25 Arial,sans-serif;margin:30px 0 8px}
+h3{color:var(--gl);font:800 19px/1.3 Arial,sans-serif;margin:16px 0 4px}
+p{margin:8px 0} a{color:var(--gl)}
+.tag{text-align:center;color:var(--m);margin:0 0 12px}
+.small{font-size:15px;color:var(--m)}
+.roads{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.roads button{background:#000;color:var(--t);border:2px solid #5a4a1e;border-radius:12px;padding:10px 6px;font:800 18px Arial,sans-serif;cursor:pointer}
+.roads button small{display:block;font:600 13px Arial,sans-serif;color:var(--m);margin-top:2px}
+.roads button.on{border-color:var(--g);background:#1a1405;color:var(--gl)}
+.toggle{display:block;margin:6px 0 10px;font:16px Arial,sans-serif;color:var(--m)}
+.box{border:2px solid var(--g);border-radius:14px;padding:12px;margin:12px 0;background:#000}
+.score{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;font:700 15px Arial,sans-serif;color:var(--m)}
+.score b{color:var(--gl)}
+canvas{width:100%;height:auto;display:block;background:#000;border-radius:10px;margin:8px 0}
+.q{font:700 19px/1.4 Arial,sans-serif;color:#fff;margin:6px 0}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0;font:700 18px Arial,sans-serif}
+.ans input,.ans select{font:800 22px Arial,sans-serif;background:#111;color:var(--gl);border:2px solid var(--g);border-radius:10px;padding:6px 8px}
+.ans input{width:130px;text-align:center}
+html,body{overflow-x:hidden}
+.btn{background:var(--g);color:#000;border:0;border-radius:10px;padding:10px 18px;font:800 18px Arial,sans-serif;cursor:pointer;margin:4px}
+.btn.alt{background:#000;color:var(--gl);border:2px solid var(--g)}
+.fb{min-height:28px;font:600 17px/1.5 Arial,sans-serif;margin:6px 0}
+.fb.good{color:var(--ok)} .fb.bad{color:#ff8b97}
+.steps{font:15px/1.6 Arial,sans-serif;color:var(--m);white-space:pre-line}
+.ring{display:none;gap:12px;align-items:center;margin-top:10px;border-top:1px solid #4a3f22;padding-top:10px}
+.ring img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--g)}
+.done{display:none;text-align:center} .done .big{font:900 44px Arial,sans-serif;color:var(--gl)}
+.host{display:flex;gap:14px;align-items:center;border:2px solid var(--g);border-radius:14px;padding:12px;margin:14px 0}
+.host img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:0 0 84px;border:2px solid var(--g)}
+.host b{color:var(--gl);font:800 15px Arial,sans-serif;letter-spacing:.06em}
+table.t{width:100%;border-collapse:collapse;margin:10px 0;font:16px/1.4 Arial,sans-serif}
+table.t td,table.t th{border:1px solid #4a3f22;padding:7px;text-align:left}
+table.t th{color:var(--g)}
+.quick{border-left:5px solid var(--r);padding:8px 14px;margin:14px 0}
+@media(max-width:560px){h1{font-size:31px}.roads button{font-size:15px}.q{font-size:17px}}
+.acts{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0}
+.acts button{background:#000;color:var(--t);border:3px solid var(--t);border-radius:12px;padding:12px 8px;font:800 19px/1.25 Arial,sans-serif;cursor:pointer}
+.acts button small{display:block;font:600 14px Arial,sans-serif;color:var(--m);margin-top:3px}
+.acts .a1{border-color:var(--g);color:var(--gl)} .acts .a2{border-color:#ff5c6c;color:#ffb3bb}
+.acts button:disabled{cursor:default;opacity:.55}
+.acts button.best{opacity:1;background:#12300f;border-color:var(--ok);color:#fff} .acts button.miss{opacity:1;background:#3a0d14}
+@media(min-width:640px){.acts{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body><main>
+<h1>Walk the Site</h1>
+<p class="tag">You are walking a job site. Read the moment, then make the call: go, fix it, or stop. Every right call puts one more floor on the building. Free. No signup.</p>
+<p class="small" id="notice" style="border:1px solid var(--g);border-radius:10px;padding:10px 14px;text-align:center">This game is education. It is not an OSHA card course, and it makes no one a competent person. OSHA did not write or endorse it. On a real job, your employer and the current rules govern. When you are not sure and somebody could be hurt, the call is STOP.</p>
+
+<h2>Pick your road</h2>
+<p class="small">Good is the clear-cut calls. Better is the closer ones. Best mixes all 96 cards, adds a setting and sometimes a distraction, and it never ends.</p>
+<div class="roads" id="roads">
+ <button data-r="0" class="on">Good<small>clear-cut, 10 cards</small></button>
+ <button data-r="1">Better<small>closer calls, 10 cards</small></button>
+ <button data-r="2">Best<small>everything, never ends</small></button>
+</div>
+<label class="toggle"><input type="checkbox" id="two"> Pass the phone: two players take turns</label>
+
+<div class="box" id="game">
+ <div class="score"><span id="who"></span><span>Card <b id="qn">1</b><span id="qof"> of 10</span></span><span>Right <b id="right">0</b></span><span>Streak <b id="streak">0</b></span><span>Floors <b id="run">0</b></span></div>
+ <canvas id="cv" width="1000" height="700" role="img" aria-label="A building going up. It gains one floor for each right call. Yellow guardrails close off every open edge, and a worker stands behind the rail on the top deck. Below: See it, say it, fix it, write it down."></canvas>
+ <div class="q" id="q" aria-live="polite"></div>
+ <div class="acts" id="acts">
+  <button data-a="0" class="a0">GO<small>controls are in place, work on</small></button>
+  <button data-a="1" class="a1">FIX IT<small>correct it before work goes on</small></button>
+  <button data-a="2" class="a2">STOP<small>people out, get the right person</small></button>
+ </div>
+ <div class="fb" id="fb" aria-live="polite"></div>
+ <div class="steps" id="steps"></div>
+ <div style="text-align:center"><button class="btn" id="next" style="display:none">Next card</button></div>
+ <div class="ring" id="ring"><img src="/img/ouroboros-ring.jpg" alt="The Ouroboros: the Best road never ends"><div><b id="bestline">Best streak: 0</b><br><span class="small">The Best road never ends. How many right calls can you make in a row? Your best streak stays on this device.</span></div></div>
+</div>
+<div class="done box" id="done"><div class="big" id="donescore"></div><p id="donetext"></p>
+ <button class="btn" id="again">Go again</button><button class="btn alt" id="up">Take the next road</button></div>
+
+<div class="host"><img src="/img/geen-frankensteen-head-160.png" alt="GEEN FRANKENSTEEN, GSU's trades spokesperson" width="84" height="84">
+<div><b>GEEN FRANKENSTEEN SAYS</b><br>You do not need to know the answer to call STOP. You only need to know that somebody could be badly hurt before the answer arrives. Move the people first. Explain second.</div></div>
+
+<h2>The three calls</h2>
+<div class="quick"><b>GO.</b> The controls are in place and work goes on. You looked, and it is right.</div>
+<div class="quick"><b>FIX IT.</b> There is a hazard you can correct before the work goes on, and nobody is exposed to it yet. The task waits, the fix happens, and then you look again.</div>
+<div class="quick"><b>STOP.</b> Somebody is in danger now. People out, work stopped, and get the competent person or the supervisor. A competent person is someone your employer has named who can spot the hazard and has the authority to fix it right away.</div>
+<p>The running rule goes with all three: <b>See it, say it, fix it, write it down.</b></p>
+
+<h2>From the book</h2>
+<p>This game comes with <i>The Jobsite Safety Technician: OSHA for Every Trade</i> by Dr. Gene A Constant, Book 33 of The Practical Trades Series. Every answer comes from its 24 chapters, and the card tells you which one. Some states run their own safety programs with stricter rules, so check yours. <a href="/jobsite-safety-technician.html">Read Chapter 1 free</a>.</p>
+</main><script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var used=false;function tu(){if(used)return;used=true;try{document.dispatchEvent(new CustomEvent('gsu:tool-used',{bubbles:true,detail:{tool:'walk-the-site'}}))}catch(e){}}
+function store(k,v){try{if(v===undefined)return +localStorage.getItem(k)||0;localStorage.setItem(k,v)}catch(e){return 0}}
+var BEST='gsuWalkTheSiteBest';
+var ACT=['GO','FIX IT','STOP'];
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+/* The cards. t = the moment, a = the call (0 GO, 1 FIX IT, 2 STOP), w = why, c = chapter of the book,
+   r = road pool (0 Good, 1 Better), x = 1 when the Best road may add a setting and a twist. */
+var C=[
+{"t":"A loose, unmarked sheet of plywood covers a hole 13 feet above the next floor, and a crew is walking toward it.","a":2,"w":"People are about to step on it. Hold the crew, block the area, and get the competent person.","c":1,"r":0,"x":1},
+{"t":"A floor-hole cover is fastened and checked for load, but its painted word has worn off. Nobody is in the room yet.","a":1,"w":"OSHA requires a cover to be marked or color coded. Repaint HOLE before work starts.","c":1,"r":0,"x":1},
+{"t":"Every floor hole here has a cover sized for twice the load, screwed down, marked HOLE, and checked today by the competent person. The crew asks to start.","a":0,"w":"Strength, fastening, and marking are all in place, and the right person checked them.","c":1,"r":0,"x":1},
+{"t":"Workers are in a trench and the wall is cracking. The foreman says he must phone the office before he may pull them out.","a":2,"w":"The crew is in danger now. Get them out first. A competent person must have authority to act.","c":1,"r":1,"x":1},
+{"t":"You are told to enter a deep, unprotected trench with a cracked edge. You asked for a trench box and were refused.","a":2,"w":"The danger of death is real, and you already asked for the fix. Stay out until it is protected.","c":2,"r":0,"x":1},
+{"t":"The rule page on the trailer wall has no date, and you teach from it in half an hour. Nobody is exposed.","a":1,"w":"Rules change. Check the current text, print it, date it, and replace the old page before you teach.","c":2,"r":1,"x":1},
+{"t":"A scaffold platform is 12 feet up, fully planked, with a proper ladder and guardrails on all open sides. The competent person inspected it before this shift.","a":0,"w":"Protection is required above 10 feet on a scaffold, and it is in place and inspected.","c":2,"r":0,"x":1},
+{"t":"Four workers stand at an open floor edge, 8 feet up, with no protection. The foreman says the trigger is 10 feet.","a":2,"w":"Ten feet is the scaffold number. At an open floor edge, protection is required at 6 feet or more.","c":2,"r":1,"x":1},
+{"t":"A barricade was moved, and a painter is walking under a duct section that is raised but not fastened.","a":2,"w":"Someone is under an unsecured load. Clear people out first, then put the barricade back.","c":3,"r":0,"x":1},
+{"t":"Today’s pre-task plan is a copy of yesterday’s, and a new crew is working beside you. Your work has not begun.","a":1,"w":"No one is exposed yet. Gather the crew at the work and do the plan over.","c":3,"r":0,"x":1},
+{"t":"After lunch you recheck the duct plan. Corridor closed at both ends, lift rated for the load, wiring made safe, same crew, same neighbors, nothing changed.","a":0,"w":"You looked again, and every control on the plan is still in place.","c":3,"r":1,"x":1},
+{"t":"A line on the job hazard analysis reads, “Hazard: falling. Control: be careful.” The crew has not started the job.","a":1,"w":"“Be careful” is a wish. Write a real control, with a name beside it, before work starts.","c":3,"r":0,"x":1},
+{"t":"Stitches closed a worker’s cut. The foreman asks you to log it as first aid because the worker went right back to work.","a":1,"w":"Stitches are medical treatment. Correct the paperwork and enter the case on the log within seven days.","c":4,"r":1,"x":1},
+{"t":"Today’s walk finds a worn cord on a saw nobody is using. A good spare saw hangs in the gang box.","a":1,"w":"Tag the bad one out, hand over the good one, and write it down before anyone plugs in.","c":4,"r":0,"x":1},
+{"t":"A citation is posted beside the stair. The missing rail has been installed and checked, and the photo and date are on file. The crew wants to use the stair.","a":0,"w":"The hazard is corrected and recorded, and the posting stays up as required.","c":4,"r":1,"x":1},
+{"t":"An auditor finds workers under a slab edge with no support. The plan is to note it and raise it at next week’s meeting.","a":2,"w":"People are exposed now. Clear them out and call the competent person. The note can wait.","c":4,"r":0,"x":1},
+{"t":"A worker at an open edge 12 feet up hooks his lanyard to the top rail of a guardrail.","a":2,"w":"Tying off to a guardrail is barred. Get him back from the edge and find a rated anchor.","c":5,"r":0,"x":1},
+{"t":"A plywood hole cover is strong enough, but it is loose and blank. No one is on the floor yet.","a":1,"w":"Fasten it and mark it HOLE or COVER before work begins.","c":5,"r":0,"x":1},
+{"t":"Electricians work on a finished deck 12 feet up. Every hole has a strong, fastened, marked cover, and a tight 42-inch guardrail with a midrail closes off every open edge.","a":0,"w":"At 12 feet the crew needs protection, and a complete guardrail provides it.","c":5,"r":0,"x":1},
+{"t":"A lanyard’s shock pack is torn open. The worker wearing it wants to finish one last sheet of decking at the edge.","a":2,"w":"That gear may already have stopped a fall. Get him off the edge and take it out of service.","c":5,"r":0,"x":1},
+{"t":"Before the first hole, a worker presses the GFCI test button and the drill keeps running. A new, tested GFCI is in the truck.","a":1,"w":"A unit that fails the test goes in the trash. Install the good one before the drill is used.","c":6,"r":0,"x":1},
+{"t":"Two workers carry an upright 28-foot aluminum ladder toward an overhead power line.","a":2,"w":"The ladder conducts, and every line is live until its owner says it is dead and it is grounded.","c":6,"r":0,"x":1},
+{"t":"A qualified electrician locked and tagged the only source, proved the meter, found every wire dead, proved the meter again, and grounded the circuit.","a":0,"w":"The only source is controlled, and the circuit was tested dead by a method you can trust.","c":6,"r":1,"x":1},
+{"t":"A painter is taking the cover off a live panel so he can paint behind it.","a":2,"w":"He is not qualified for that equipment. Move him away and get a qualified person.","c":6,"r":0,"x":1},
+{"t":"A truck with a blocked rear view starts backing while a laborer stands behind it with his back turned.","a":2,"w":"A person is in the path right now. Stop the truck, clear him out, then post a spotter.","c":7,"r":0,"x":1},
+{"t":"Block is stacked higher than the toeboard. The area below is roped off and empty, and it opens to other crews after lunch.","a":1,"w":"Nobody is exposed yet. Lower the pile, move it back, or screen it before the area opens.","c":7,"r":1,"x":1},
+{"t":"The crane’s checks are done. Its swing area is barricaded all around, the crew is trained, and nobody is inside the line or under the load.","a":0,"w":"The hazard area is marked, people are trained, and everyone is clear.","c":7,"r":0,"x":1},
+{"t":"A worker walks under a load of pipe hanging from a crane hook.","a":2,"w":"He is in the fall zone, where the load would land. Get him out before anything else happens.","c":7,"r":0,"x":1},
+{"t":"A worker reaches into a jammed mixer that is switched off but still plugged in.","a":2,"w":"His arm is in a machine that could start. Get it out, lock out the power, then clear the jam.","c":8,"r":0,"x":1},
+{"t":"A parked excavator’s tail will sweep within 18 inches of a wall. The machine is off and nobody is near.","a":1,"w":"That gap can crush a person. Move the machine and block the gap before it turns.","c":8,"r":1,"x":1},
+{"t":"The guard is missing from a saw that nobody is using.","a":1,"w":"Tag it or lock it out now. It runs again only with the guard on.","c":8,"r":0,"x":1},
+{"t":"The rigging is checked, the landing blocks are already set, the load hangs level, and everyone stands clear with a way out. The crew asks to land it.","a":0,"w":"The landing is ready, and nobody stands between the load and something solid.","c":8,"r":1,"x":1},
+{"t":"A worker reaches toward a live panel wearing leather gloves with a high cut rating.","a":2,"w":"A cut rating is not a voltage rating. Get his hands away from the live parts.","c":9,"r":0,"x":1},
+{"t":"Before work starts, you find a helmet with a crack in the shell. Nobody is wearing it.","a":1,"w":"Retire it, destroy it, and hand over a new one at no cost to the worker.","c":9,"r":0,"x":1},
+{"t":"Ready to grind bare steel: Z87+ glasses with side protection, a face shield over them, hearing protection, a guarded and rated wheel, and nothing nearby that can burn.","a":0,"w":"The gear fits the hazard, and the machine is guarded.","c":9,"r":1,"x":1},
+{"t":"Her harness is two sizes too big. She is still on the ground.","a":1,"w":"Protective gear must fit the person. Get the right size before she climbs.","c":9,"r":0,"x":1},
+{"t":"A worker climbs the scaffold’s cross braces because the ladder is at the far end.","a":2,"w":"OSHA does not allow cross braces as a way up. Bring him down and send him to the ladder.","c":10,"r":0,"x":1},
+{"t":"A boom lift operator is 40 feet up with his lanyard clipped to the building’s steel.","a":2,"w":"He must tie off to the boom or basket. When the boom moves, the steel will not move with him.","c":10,"r":1,"x":1},
+{"t":"A scaffold deck is about to open, but one toeboard is loose above a walkway. Nobody is on it or under it.","a":1,"w":"Fasten the toeboard first, then open the scaffold.","c":10,"r":0,"x":1},
+{"t":"The competent person inspected this scaffold before this shift. Footing is firm, legs are plumb, ties are in, rails, toeboards, and deck are complete, and a ladder is set.","a":0,"w":"The controls are in place, and today’s inspection was done.","c":10,"r":0,"x":1},
+{"t":"Small clumps of dirt trickle down a trench wall while two pipe layers work below.","a":2,"w":"Trickling soil is a warning sign. Get them out, then the competent person decides what changes.","c":11,"r":0,"x":1},
+{"t":"An empty, boxed trench is 5 feet deep and has no ladder. The crew is waiting to go in.","a":1,"w":"At 4 feet or more, a way out must be within 25 feet of every worker. Set it first.","c":11,"r":0,"x":1},
+{"t":"Workers are inside a trench box while the excavator lifts it to the next spot.","a":2,"w":"Nobody may be inside a shield while it is moved up or down. Get them out.","c":11,"r":0,"x":1},
+{"t":"The box matches its data sheet, its ladder is within 25 feet of everyone, spoil is 3 feet back, the trench is dry, and today’s inspection is done.","a":0,"w":"Protection, a way out, setback, and inspection are all in place.","c":11,"r":1,"x":1},
+{"t":"A worker is cutting with a saw that turns at 5,500 RPM. The wheel on it is marked 4,400 RPM.","a":2,"w":"The saw is faster than the wheel’s limit, and the wheel can burst. Shut it down.","c":12,"r":1,"x":1},
+{"t":"A chisel in the tool bag has a mushroomed head. Nobody is using it yet.","a":1,"w":"Dress or replace it first. The curled edges can break off and fly.","c":12,"r":0,"x":1},
+{"t":"A worker is firing pins into a thin partition, and people are working in the next room.","a":2,"w":"The pin can pass through like a bullet. Stop, clear the far side, and avoid thin material without solid backing.","c":12,"r":0,"x":1},
+{"t":"Grinding bare steel: guard shields the worker, the wheel is sound and rated faster than the tool, glasses, face shield, and hearing protection are on, and nothing nearby can burn.","a":0,"w":"Guard, wheel, speed, and protective gear are all right.","c":12,"r":1,"x":1},
+{"t":"A crane pad sinks two inches into the mud while a load is in the air.","a":2,"w":"The ground is failing under the crane. Stop the lift, keep people clear, and get the competent person.","c":13,"r":0,"x":1},
+{"t":"Before the lift, you find a cut across a web sling. Good tagged slings are in the box.","a":1,"w":"A cut sling comes out of service. Use a sound, tagged one before anything is hooked.","c":13,"r":0,"x":1},
+{"t":"The crane, ground, chart, slings, and overhead wires all check out. Operator, rigger, and signal person are qualified, and the fall zone is clear.","a":0,"w":"Every control is in place, so the lift can go ahead while the crew keeps watching.","c":13,"r":0,"x":1},
+{"t":"A crane is lifting. Its boom could swing within 20 feet of a power line, and nobody has a plan or knows the voltage.","a":2,"w":"OSHA requires a power line plan before the crane works that close. Stop until there is one.","c":13,"r":1,"x":1},
+{"t":"A worker fills a blank spray bottle with glass cleaner and sets it on a sill for the crew to share.","a":1,"w":"A bottle others will use must be labeled. The contents are known, so label it now.","c":14,"r":1,"x":1},
+{"t":"A crew is pouring acid cleaner, and the nearest eyewash is two floors down.","a":2,"w":"Corrosive work needs flushing equipment within the work area. Stop until a unit is there.","c":14,"r":0,"x":1},
+{"t":"Labels are readable. Data sheets open on the crew’s tablet. Ventilation, storage, gloves, and eye protection all match the sheet, and no flames or sparks are near.","a":0,"w":"The hazards are known and the controls are in place.","c":14,"r":0,"x":1},
+{"t":"Solvent sealer is being rolled in a closed room while a stove’s pilot light burns.","a":2,"w":"Flammable vapor and a flame share the room. Get everyone out and call for help.","c":14,"r":0,"x":0},
+{"t":"A grinder is raising a white cloud of concrete dust with its dust collector unplugged. Three people are nearby.","a":2,"w":"People are breathing silica dust. The tool stops until its dust control works.","c":15,"r":0,"x":1},
+{"t":"Before cleanup starts, a helper picks up a dry broom for the concrete dust. A HEPA vacuum is in the next room.","a":1,"w":"Dry sweeping raises silica dust. Swap the broom for the vacuum first.","c":15,"r":0,"x":1},
+{"t":"In a 1960s building, a scraper hits old pipe wrap that is not on the asbestos survey.","a":2,"w":"Old pipe insulation is treated as asbestos until proven otherwise. Leave it, clear out, and report it.","c":15,"r":0,"x":0},
+{"t":"A walk-behind saw cuts concrete outdoors with steady water, wet slurry, and no visible dust. The area is clear, and hearing protection is on.","a":0,"w":"The water is doing its job. OSHA’s table lists no respirator for this saw outdoors.","c":15,"r":1,"x":1},
+{"t":"A worker in the sun is confused and slurring his words. His shirt is soaked with sweat.","a":2,"w":"Call 911, cool him fast, and stay with him. Sweating does not rule out heat stroke.","c":16,"r":0,"x":1},
+{"t":"It will be 93 degrees. The plan puts a brand-new hire in the sun for all 8 hours. The shift has not begun.","a":1,"w":"Good practice is no more than 20 percent on day one. Change the schedule and assign someone to watch her.","c":16,"r":1,"x":1},
+{"t":"A laborer stuffs plain cotton in his ears. The chipping hammer has not started yet.","a":1,"w":"Plain cotton is not acceptable as ear protection. Get him fitted plugs or muffs first.","c":16,"r":0,"x":1},
+{"t":"A worker’s measured noise adds up to 0.50 for the day. His plugs fit well, and the rest of the shift is quiet.","a":0,"w":"The total is under the limit of 1, and he is wearing protection that fits.","c":16,"r":1,"x":1},
+{"t":"A worker collapses in a manhole. His partner starts down the ladder to get him.","a":2,"w":"Would-be rescuers die in the same air. Hold the partner back, call rescue, and crank the winch.","c":17,"r":0,"x":1},
+{"t":"Two workers are in a vault when the meter drops to 18.9 percent oxygen.","a":2,"w":"Below 19.5 percent is oxygen deficient. Everyone comes out until the cause is found and the air tests acceptable.","c":17,"r":0,"x":1},
+{"t":"At a manhole, the blower’s intake sits beside a running generator. Nobody has entered yet.","a":1,"w":"The blower would push exhaust into the space. Move the generator away and the intake to clean air, then test again.","c":17,"r":1,"x":1},
+{"t":"Vault entry: air tests acceptable, meter on, blower running, power and lines isolated, opening guarded, harness hooked to a tested winch, attendant posted, rescue confirmed, permit signed and posted.","a":0,"w":"Every control is in place. Keep testing the air, and keep the attendant at the opening.","c":17,"r":0,"x":1},
+{"t":"A concrete pump line is plugged. Two workers pick up the end hose to shake it loose.","a":2,"w":"Trapped pressure can whip the hose and kill. Clear everyone back at least one full hose length and get the operator.","c":18,"r":0,"x":1},
+{"t":"Upright rebar beside a walkway wears small plastic mushroom caps. Someone could fall on it. The area has not opened yet.","a":1,"w":"Those caps mostly stop scratches. Use caps made for impalement protection, or a built trough, before people work there.","c":18,"r":1,"x":1},
+{"t":"A handheld saw is cutting block outdoors. A white dust cloud hides the operator’s boots.","a":2,"w":"People are breathing silica. Shut off the saw and clear people out until the water holds the dust down.","c":18,"r":0,"x":1},
+{"t":"A block wall will be 10 feet tall, braced to plan, with the wind watched. The no-entry zone is 14 feet wide, full length, and only masons are inside.","a":0,"w":"The zone is the wall’s height plus 4 feet, the bracing is in, and only the wall crew is inside.","c":18,"r":1,"x":1},
+{"t":"A brace cable on the steel frame snapped overnight, and one column leans. The crew is climbing up to start.","a":2,"w":"The frame may be unstable. Clear everyone until the competent person finds out why.","c":19,"r":0,"x":1},
+{"t":"Before roofers start, you see a flag missing from the warning line. That leaves 12 feet bare. The rest of the line is right.","a":1,"w":"The line must be flagged at least every 6 feet. Add the flag before the crew goes up.","c":19,"r":1,"x":1},
+{"t":"A crane starts to hoist six beams rigged one below another on a single multiple lift.","a":2,"w":"Five is the most OSHA allows on one multiple lift. Stop the hoist, and have it rigged again.","c":19,"r":1,"x":1},
+{"t":"A solid beam is steady, with two wrench-tight bolts at each end, all the size and strength on the drawings. The ironworker signals the crane to let go.","a":0,"w":"At least two bolts at each connection, wrench-tight and as drawn, must be in before release.","c":19,"r":1,"x":1},
+{"t":"A fitter is tightening a leaking coupling with a wrench while the line holds 90 pounds of test air.","a":2,"w":"Never wrench on a joint under pressure. Stop, bring the line down, vent it, then repair.","c":20,"r":0,"x":1},
+{"t":"Two spare ceiling tiles lean inside the clear space in front of a closed, covered electrical panel. Nobody is working there.","a":1,"w":"That working space may not be used for storage. Move the tiles and keep it clear.","c":20,"r":0,"x":1},
+{"t":"A new rooftop skylight has a rated cover, fastened down and marked HOLE. An HVAC crew works beside it, and guardrails close off every roof edge.","a":0,"w":"The cover is strong enough, secured, and marked, and guardrails protect the roof edge.","c":20,"r":1,"x":1},
+{"t":"A plumber has not lit his torch yet. The stud wall has no extinguisher beside it, and nobody has looked in the room behind.","a":1,"w":"Bring an extinguisher, shield the wood, and check the other side before the torch is lit.","c":20,"r":1,"x":1},
+{"t":"Lacquer sealer is going down in a closed room, and a water heater’s pilot light burns in the next closet.","a":2,"w":"Solvent vapor can travel to the flame. Stop, get people out, and call for help from outside.","c":21,"r":0,"x":1},
+{"t":"A finisher is about to strap on stilts, and two extension cords cross the swept floor.","a":1,"w":"Stilts need a floor clear of trip hazards. Move the cords before anyone straps in.","c":21,"r":0,"x":1},
+{"t":"Workers have started tearing out walls in an old two-story building. Nobody can produce a written engineering survey.","a":2,"w":"OSHA requires the survey, with written evidence, before demolition starts. Bring everyone out until it is done.","c":21,"r":1,"x":0},
+{"t":"A finisher sands silica-free compound with a vacuum sander that has a high-efficiency filter. The door is sealed, and cleanup is by filtered vacuum.","a":0,"w":"The vacuum catches the dust at the tool, and the room is closed off.","c":21,"r":1,"x":1},
+{"t":"Permit signed, 35 feet cleared, far side of the wall checked, extinguisher ready, and a named fire watch standing by. The welder asks to start.","a":0,"w":"The controls are in place. Work can start, and the watch stays on afterward.","c":22,"r":0,"x":1},
+{"t":"Before cutting begins, you spot a cardboard box 20 feet from the torch.","a":1,"w":"Move the box before the first spark, then start.","c":22,"r":0,"x":1},
+{"t":"A torch is cutting and the fire watch has left to answer a phone call.","a":2,"w":"No one is watching for fire while sparks are falling. Stop the torch.","c":22,"r":0,"x":1},
+{"t":"A worker has lit his torch to cut an old fuel drum in half. It was never cleaned or tested.","a":2,"w":"Leftover vapor can explode. It must be filled with water, or cleaned, ventilated, and tested, and it must be vented.","c":22,"r":0,"x":1},
+{"t":"A close call was reported. The hazard has been fixed, checked, and written down, and the crew has been told. They ask to start.","a":0,"w":"The cause was corrected and confirmed, so work can go on.","c":23,"r":1,"x":1},
+{"t":"Before the shift, you find that 911 cannot automatically locate callers here, and the site’s location is not posted.","a":1,"w":"Post the location where everyone can read it, then start.","c":23,"r":1,"x":1},
+{"t":"A worker was just hurt by a saw, and a helper is about to keep cutting with it.","a":2,"w":"Care for the person and leave the saw alone. It is evidence, and it may be defective.","c":23,"r":0,"x":1},
+{"t":"The weekly check finds the first aid kit missing supplies that were used. The shift has not started, and refills are in the trailer.","a":1,"w":"The kit must be checked at least weekly and used items replaced. Restock it before work begins.","c":23,"r":0,"x":1},
+{"t":"The safety talk is done, the ladder is tied and checked, and the crew can tell you the setup in their own words.","a":0,"w":"The controls are in place, and the crew understands them.","c":24,"r":0,"x":1},
+{"t":"Before anyone climbs, a worker points out that the ladder’s base is set too close to the wall.","a":1,"w":"Reset the base one foot out for every 4 feet of working length, then climb.","c":24,"r":0,"x":1},
+{"t":"A new laborer yells stop because a load overhead looks loose. Nobody has checked it yet.","a":2,"w":"Hold the lift and clear people out until it is checked. Then thank the laborer.","c":24,"r":0,"x":1},
+{"t":"An engineer says by phone that a growing crack is fine. People are working under it.","a":2,"w":"Get people out from under it until someone qualified has checked it and answered in writing.","c":24,"r":1,"x":1}
+];
+/* Settings and twists are neutral on purpose: no weather, height, age, indoors or outdoors, people exposed, or authority. */
+var WHERE=['The job is a new office building.','The job is a new warehouse.','The job is a new clinic.','The job is a new school.','The job is a new store.'];
+var TWIST=['The owner is friendly.','It is Friday.','The job is two days behind schedule.','The company is buying lunch today.','The general contractor is well liked in town.'];
+var road=0,S,cur,locked=false,deck=[];
+var ROADS=[{n:10},{n:10},{n:0}];
+function two(){return $('two').checked}
+function pool(r,a){return C.filter(function(k){return k.r===r&&k.a===a})}
+function hand(r){return shuffle(shuffle(pool(r,2)).slice(0,4).concat(shuffle(pool(r,1)).slice(0,3),shuffle(pool(r,0)).slice(0,3)))}
+function plain(k){return {t:k.t,a:k.a,w:k.w,c:k.c}}
+function twisted(k){if(!k.x)return plain(k);var t=pick(WHERE)+' '+k.t,w=k.w;
+ if(Math.random()<.6){t+=' '+pick(TWIST);w+=' The extra detail does not change the call.'}
+ return {t:t,a:k.a,w:w,c:k.c}}
+function deal(){if(road<2){if(!deck.length)deck=hand(road);return plain(deck.shift())}
+ if(!deck.length)deck=shuffle(C);return twisted(deck.shift())}
+/* the picture: one floor for each right call; a new building starts after ten so the drawing never runs out of room */
+var cv=$('cv'),cx=cv.getContext('2d');
+function lab(t,x,y,s,col){cx.fillStyle=col;cx.textAlign='center';cx.font='800 '+s+'px Arial,sans-serif';cx.fillText(t,x,y)}
+function box(x,y,w,h,c){cx.fillStyle=c;cx.fillRect(x,y,w,h)}
+function line(a,b,c,d,w,col){cx.strokeStyle=col;cx.lineWidth=w;cx.beginPath();cx.moveTo(a,b);cx.lineTo(c,d);cx.stroke()}
+function rail(x1,x2,y,h){var i,n=6;for(i=0;i<=n;i++)box(x1+(x2-x1-6)*i/n,y-h,6,h,'#FFD23F');box(x1,y-h,x2-x1,6,'#FFD23F');box(x1,y-h*.55,x2-x1,5,'#FFD23F');box(x1,y-7,x2-x1,7,'#FFD23F')}
+function worker(x,y){box(x-11,y-34,9,34,'#31465e');box(x+2,y-34,9,34,'#31465e');box(x-14,y-70,28,38,'#FF7A1A');box(x-14,y-54,28,6,'#F5F5C8');
+ cx.fillStyle='#C99368';cx.beginPath();cx.arc(x,y-81,10,0,7);cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.arc(x,y-84,13,Math.PI,0);cx.fill();box(x-16,y-85,32,4,'#fff')}
+function draw(){var m=S?S.run:0,n=m?(m-1)%10+1:0,b=m?Math.floor((m-1)/10)+1:1,G=600,H=44,L=330,W=340,i,j,y;box(0,0,1000,700,'#000');
+ /* ground and the crane, its hook held over an empty, barricaded landing zone */
+ box(20,G,960,10,'#6b5a2c');
+ line(800,G,800,90,14,'#8d6b1e');for(i=0;i<12;i++)line(793,G-i*42,807,G-42-i*42,3,'#D4AF37');
+ line(730,110,975,110,10,'#8d6b1e');line(800,70,975,110,4,'#8d6b1e');line(800,70,730,110,4,'#8d6b1e');line(800,110,800,66,10,'#8d6b1e');box(726,110,34,30,'#777');
+ line(905,112,905,330,3,'#CFC6B4');line(905,330,870,366,3,'#CFC6B4');line(905,330,940,366,3,'#CFC6B4');box(850,366,110,14,'#B5532A');
+ rail(840,976,G,44);
+ /* the building: open floors keep their guardrails, lower floors are closed in */
+ box(L-20,G-8,W+40,8,'#8c9197');
+ for(i=0;i<n;i++){y=G-8-i*H;
+  for(j=0;j<5;j++)box(L+4+j*(W-18)/4,y-H,10,H,'#7d868f');
+  if(i<n-2)for(j=0;j<4;j++)box(L+18+j*(W-18)/4,y-H+12,67,H-16,(i+j)%3?'#27506e':'#E9C46A');else if(i>0)rail(L,L+W,y,24);
+  box(L-8,y-H,W+16,9,i===n-1?'#D4AF37':'#A9AEB4')}
+ y=G-8-n*H;if(n){worker(L+110,y);worker(L+226,y);rail(L-4,L+W+4,y,46)}else{worker(L+170,y)}
+ lab(String(m),150,330,150,'#FFE7A8');lab(m===1?'floor up':'floors up',150,390,46,'#F3EEE3');lab('Building '+b,150,450,46,'#CFC6B4');
+ lab('See it, say it, fix it, write it down.',500,672,48,'#FFE7A8')}
+function ask(){cur=deal();locked=false;$('q').textContent=cur.t;
+ [].forEach.call($('acts').children,function(b){b.disabled=false;b.className='a'+b.dataset.a});
+ $('fb').textContent='';$('fb').className='fb';$('steps').textContent='';$('next').style.display='none';
+ $('qn').textContent=S.q+1;$('qof').textContent=ROADS[road].n?' of '+ROADS[road].n:'';$('who').textContent=two()?'Player '+(S.turn+1)+'’s turn':'';
+ $('ring').style.display=road===2?'flex':'none';$('bestline').textContent='Best streak: '+store(BEST);draw()}
+function answer(v){if(locked||!cur)return;tu();locked=true;var ok=v===cur.a,p=two()?S.turn:0;
+ if(ok){S.right[p]++;S.streak++;S.run++}else S.streak=0;
+ if(road===2&&S.streak>store(BEST))store(BEST,S.streak);
+ [].forEach.call($('acts').children,function(b){b.disabled=true;var a=+b.dataset.a;b.className='a'+a+(a===cur.a?' best':(a===v?' miss':''))});
+ $('fb').className='fb '+(ok?'good':'bad');$('fb').textContent=ok?'Right. '+ACT[cur.a]+'. One more floor goes up.':'Not this time. The best call is: '+ACT[cur.a]+'.';
+ $('steps').textContent=cur.w+'\nFrom Chapter '+cur.c+' of the book.';
+ $('right').textContent=two()?S.right[0]+' to '+S.right[1]:S.right[0];$('streak').textContent=S.streak;$('run').textContent=S.run;
+ $('bestline').textContent='Best streak: '+store(BEST);$('next').style.display='inline-block';draw()}
+function reset(){S={q:0,right:[0,0],streak:0,turn:0,run:0};deck=[];$('right').textContent=two()?'0 to 0':'0';$('streak').textContent=0;$('run').textContent=0;
+ $('game').style.display='block';$('done').style.display='none';ask()}
+function finish(){$('game').style.display='none';$('done').style.display='block';var R=ROADS[road];
+ if(two()){var a=S.right[0],b=S.right[1];$('donescore').textContent=a+' to '+b;$('donetext').textContent=a===b?'A tie. Run it again.':'Player '+(a>b?1:2)+' wins this road.'}
+ else{$('donescore').textContent=S.right[0]+' of '+R.n;$('donetext').textContent=S.right[0]>=9?'Sharp eyes. Take the next road.':S.right[0]>=6?'Good work. Go again and beat it.':'Read the three calls below the game, then run it again.'}
+ $('up').style.display=road<2?'inline-block':'none'}
+[].forEach.call($('acts').children,function(b){b.onclick=function(){answer(+b.dataset.a)}});
+$('next').onclick=function(){S.q++;if(two())S.turn=1-S.turn;var R=ROADS[road];if(R.n&&S.q>=R.n){finish();return}ask()};
+$('again').onclick=reset;$('up').onclick=function(){setRoad(Math.min(2,road+1))};
+function setRoad(r){road=r;[].forEach.call($('roads').children,function(b){b.className=(+b.dataset.r===r)?'on':''});cur=null;reset()}
+[].forEach.call($('roads').children,function(b){b.onclick=function(){setRoad(+b.dataset.r)}});
+$('two').onchange=reset;
+window.__walkSite={cards:C,cur:function(){return cur},answer:answer};
+var qr=/[?&]road=([012])/.exec(location.search);if(qr)setRoad(+qr[1]);else reset();
+})();
+</script>
+<script src="/return-bar.js" defer></script>
+<script src="/gsu-footer.js" defer></script>
+<div id="gsu-lesson-plan-strip" style="max-width:760px;width:calc(100% - 32px);box-sizing:border-box;margin:28px auto 8px;padding:16px 18px;border:1px solid #c9a227;border-radius:10px;background:#000;color:#f2f2f2;font:16px/1.7 system-ui,sans-serif;text-align:center"><strong style="color:#e3c15a">Teaching this game?</strong> The free lesson plan for <i>The Jobsite Safety Technician</i> helps teachers, crew leaders, homeschool families and learners teach others.<br><a style="color:#e3c15a;font-weight:600" href="/jobsite-safety-technician-lesson-plan.pdf">Download the free lesson plan (PDF)</a> &middot; <a style="color:#e3c15a" href="/jobsite-safety-technician.html">Read Chapter 1 free</a> &middot; <a style="color:#e3c15a" href="/osha-10-practice-test.html">OSHA 10 practice test</a> &middot; <a style="color:#e3c15a" href="/teach-it.html">Teach It</a></div>
+</body>
+</html>
