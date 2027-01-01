@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- GSU The Paper Job Site v1.0.0, Dec 31 2026. The game of Trades Law (ISBN 979-8-1696-9661-5, The Practical Trades Series Book 34).
+     The book's printed QR codes open this page. Sort a job-site moment into Keep working, Paper it or Get help (the book's three calls).
+     Good (30 clear-cut cards, hands of 10), Better (30 closer calls, hands of 10), Best (all 60 shuffled, a setting and a twist added to
+     the cards marked x; cards marked p take private settings only, so a lien card never lands on a public job; never ends, Ouroboros).
+     Every answer comes from the book's own chapters. Pass-the-phone two-player mode. Measured with gsu:tool-used (tool 'the-paper-job-site').
+     Page frame and engine from pull-over-or-drive-on.html v1.0.0. -->
+<title>The Paper Job Site: Free Contract and Payment Game for the Trades | GSU</title>
+<meta name="description" content="Free contract and payment game for the trades. Read a job-site moment and make the call: keep working, paper it or get help. One or two players. No signup.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/the-paper-job-site.html">
+<meta property="og:title" content="The Paper Job Site: Free Contract and Payment Game for the Trades">
+<meta property="og:description" content="Read a job-site moment and make the call: keep working, paper it, or get help. One or two players, shuffled fresh every time. Free from Global Sovereign University.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://read.globalsovereignuniversity.org/the-paper-job-site.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18179257989"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-18179257989');
+document.addEventListener('gsu:tool-used',function(e){if(window.__gsuTU)return;window.__gsuTU=1;try{gtag('event','conversion',{send_to:'AW-18179257989/GvyZCKqGyLcdEIXtxdxD'})}catch(x){}});</script>
+<style>
+:root{--g:#D4AF37;--gl:#FFE7A8;--r:#C8102E;--t:#F3EEE3;--m:#CFC6B4;--ok:#3fb950}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:var(--t);font:18px/1.6 Georgia,serif}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+h1{font:800 40px/1.08 Arial,sans-serif;color:var(--gl);text-align:center;margin:8px 0 6px}
+h2{color:#fff;font:800 25px/1.25 Arial,sans-serif;margin:30px 0 8px}
+h3{color:var(--gl);font:800 19px/1.3 Arial,sans-serif;margin:16px 0 4px}
+p{margin:8px 0} a{color:var(--gl)}
+.tag{text-align:center;color:var(--m);margin:0 0 12px}
+.small{font-size:15px;color:var(--m)}
+.roads{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.roads button{background:#000;color:var(--t);border:2px solid #5a4a1e;border-radius:12px;padding:10px 6px;font:800 18px Arial,sans-serif;cursor:pointer}
+.roads button small{display:block;font:600 13px Arial,sans-serif;color:var(--m);margin-top:2px}
+.roads button.on{border-color:var(--g);background:#1a1405;color:var(--gl)}
+.toggle{display:block;margin:6px 0 10px;font:16px Arial,sans-serif;color:var(--m)}
+.box{border:2px solid var(--g);border-radius:14px;padding:12px;margin:12px 0;background:#000}
+.score{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;font:700 15px Arial,sans-serif;color:var(--m)}
+.score b{color:var(--gl)}
+canvas{width:100%;height:auto;display:block;background:#000;border-radius:10px;margin:8px 0}
+.q{font:700 19px/1.4 Arial,sans-serif;color:#fff;margin:6px 0}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0;font:700 18px Arial,sans-serif}
+.ans input,.ans select{font:800 22px Arial,sans-serif;background:#111;color:var(--gl);border:2px solid var(--g);border-radius:10px;padding:6px 8px}
+.ans input{width:130px;text-align:center}
+html,body{overflow-x:hidden}
+.btn{background:var(--g);color:#000;border:0;border-radius:10px;padding:10px 18px;font:800 18px Arial,sans-serif;cursor:pointer;margin:4px}
+.btn.alt{background:#000;color:var(--gl);border:2px solid var(--g)}
+.fb{min-height:28px;font:600 17px/1.5 Arial,sans-serif;margin:6px 0}
+.fb.good{color:var(--ok)} .fb.bad{color:#ff8b97}
+.steps{font:15px/1.6 Arial,sans-serif;color:var(--m);white-space:pre-line}
+.ring{display:none;gap:12px;align-items:center;margin-top:10px;border-top:1px solid #4a3f22;padding-top:10px}
+.ring img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--g)}
+.done{display:none;text-align:center} .done .big{font:900 44px Arial,sans-serif;color:var(--gl)}
+.host{display:flex;gap:14px;align-items:center;border:2px solid var(--g);border-radius:14px;padding:12px;margin:14px 0}
+.host img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:0 0 84px;border:2px solid var(--g)}
+.host b{color:var(--gl);font:800 15px Arial,sans-serif;letter-spacing:.06em}
+table.t{width:100%;border-collapse:collapse;margin:10px 0;font:16px/1.4 Arial,sans-serif}
+table.t td,table.t th{border:1px solid #4a3f22;padding:7px;text-align:left}
+table.t th{color:var(--g)}
+.quick{border-left:5px solid var(--r);padding:8px 14px;margin:14px 0}
+@media(max-width:560px){h1{font-size:31px}.roads button{font-size:15px}.q{font-size:17px}}
+.acts{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0}
+.acts button{background:#000;color:var(--t);border:3px solid var(--t);border-radius:12px;padding:12px 8px;font:800 19px/1.25 Arial,sans-serif;cursor:pointer}
+.acts button small{display:block;font:600 14px Arial,sans-serif;color:var(--m);margin-top:3px}
+.acts .a1{border-color:var(--g);color:var(--gl)} .acts .a2{border-color:#ff5c6c;color:#ffb3bb}
+.acts button:disabled{cursor:default;opacity:.55}
+.acts button.best{opacity:1;background:#12300f;border-color:var(--ok);color:#fff} .acts button.miss{opacity:1;background:#3a0d14}
+@media(min-width:640px){.acts{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body><main>
+<h1>The Paper Job Site</h1>
+<p class="tag">Every job has two sites: the one you build with your hands and the one made of paper. Read the moment, then make the call: keep working, paper it, or get help. Free. No signup.</p>
+<p class="small" id="notice" style="border:1px solid var(--g);border-radius:10px;padding:10px 14px;text-align:center">This game teaches habits from the book <i>Trades Law</i>. It is education, not legal advice. Construction law differs from state to state.</p>
+
+<h2>Pick your road</h2>
+<p class="small">Good is the clear-cut calls. Better is the closer ones. Best mixes all sixty cards, adds a setting and sometimes a distraction, and it never ends.</p>
+<div class="roads" id="roads">
+ <button data-r="0" class="on">Good<small>clear-cut, 10 cards</small></button>
+ <button data-r="1">Better<small>closer calls, 10 cards</small></button>
+ <button data-r="2">Best<small>everything, never ends</small></button>
+</div>
+<label class="toggle"><input type="checkbox" id="two"> Pass the phone: two players take turns</label>
+
+<div class="box" id="game">
+ <div class="score"><span id="who"></span><span>Card <b id="qn">1</b><span id="qof"> of 10</span></span><span>Right <b id="right">0</b></span><span>Streak <b id="streak">0</b></span><span>Courses <b id="run">0</b></span></div>
+ <canvas id="cv" width="1000" height="560" role="img" aria-label="Two job sites side by side. On the left, a block wall gains one course for each right answer. On the right, a file box gains one folder for each right answer. Below: Build your case while you build the project."></canvas>
+ <div class="q" id="q" aria-live="polite"></div>
+ <div class="acts" id="acts">
+  <button data-a="0" class="a0">Keep working<small>routine, paper already in place</small></button>
+  <button data-a="1" class="a1">Paper it<small>put it in writing today</small></button>
+  <button data-a="2" class="a2">Get help<small>call the right professional first</small></button>
+ </div>
+ <div class="fb" id="fb" aria-live="polite"></div>
+ <div class="steps" id="steps"></div>
+ <div style="text-align:center"><button class="btn" id="next" style="display:none">Next card</button></div>
+ <div class="ring" id="ring"><img src="/img/ouroboros-ring.jpg" alt="The Ouroboros: the Best road never ends"><div><b id="bestline">Best streak: 0</b><br><span class="small">The Best road never ends. How many right calls can you make in a row? Your best streak stays on this device.</span></div></div>
+</div>
+<div class="done box" id="done"><div class="big" id="donescore"></div><p id="donetext"></p>
+ <button class="btn" id="again">Go again</button><button class="btn alt" id="up">Take the next road</button></div>
+
+<div class="host"><img src="/img/geen-frankensteen-head-160.png" alt="GEEN FRANKENSTEEN, GSU's trades spokesperson" width="84" height="84">
+<div><b>GEEN FRANKENSTEEN SAYS</b><br>Before you do the work, ask one question: “Who is authorizing this, and how do you want it documented?” It starts no fight. It lets the paper catch up with the job.</div></div>
+
+<h2>The three calls</h2>
+<div class="quick"><b>Keep working.</b> This is normal friction. The routine paperwork is already in place, and nothing new is needed.</div>
+<div class="quick"><b>Paper it.</b> Put it in writing today: a signed change order, a notice, a dated photo, an email that confirms, or an entry on the calendar.</div>
+<div class="quick"><b>Get help.</b> Stop and call the right professional before you act: a construction attorney licensed in your state, your insurance agent or carrier, your licensing board, or a CPA.</div>
+
+<h2>From the book</h2>
+<p>This game comes with <i>Trades Law</i> by Dr. Gene A. Constant, Book 34 of The Practical Trades Series. Every answer comes from its ten chapters, and the card tells you which one. <a href="/trades-law.html">Read Chapter 1 free</a>.</p>
+</main><script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var used=false;function tu(){if(used)return;used=true;try{document.dispatchEvent(new CustomEvent('gsu:tool-used',{bubbles:true,detail:{tool:'the-paper-job-site'}}))}catch(e){}}
+function store(k,v){try{if(v===undefined)return +localStorage.getItem(k)||0;localStorage.setItem(k,v)}catch(e){return 0}}
+var BEST='gsuPaperJobSiteBest';
+var ACT=['Keep working','Paper it','Get help'];
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+/* The cards. t = the moment, a = the call (0 keep working, 1 paper it, 2 get help), w = why, c = chapter of the book,
+   r = road pool (0 Good, 1 Better), x = 1 when the Best road may add a setting and a twist, p = 1 when that setting must be a private job. */
+var C=[
+{"t":"Everyone on the job is paid up. Your supplier mails you a copy of its routine preliminary notice.","a":0,"w":"A supplier’s preliminary notice is routine. It preserves rights and accuses nobody.","c":1,"r":0,"x":1,"p":1},
+{"t":"The GC grumbles that you want everything in writing. Your contract, notices and signed change order are already in the file.","a":0,"w":"Grumbling is normal friction. A signed change order is a sign of professionalism, not distrust.","c":1,"r":1,"x":1,"p":1},
+{"t":"Your contract is with the GC. The owner asks you for extra work and says, “I’ll make sure you’re taken care of.”","a":1,"w":"The GC owes you under your contract, so get the GC’s written approval before you do the work.","c":1,"r":0,"x":1,"p":1},
+{"t":"The architect hands you a revised sketch that adds a soffit you never priced. Nobody has approved the cost.","a":1,"w":"An architect can change the design, but someone your contract names must approve the price.","c":1,"r":1,"x":1},
+{"t":"You are unpaid, your state’s lien deadline is close, and you are not sure how the days are counted.","a":2,"w":"A missed lien deadline is a missed flight, so ask a construction attorney before it leaves.","c":1,"r":0,"x":1,"p":1},
+{"t":"The GC owes you for finished work and has filed for bankruptcy. A court notice with a response date arrives.","a":2,"w":"When a trustee steps in, customs vanish and only laws and contracts remain. Call an attorney before that date.","c":1,"r":1},
+{"t":"The person your contract names has signed your change order. Scope, price and time are all on it. Your daily records are set up.","a":0,"w":"The change has a scope, a price, a time and the right signature, so go build it.","c":2,"r":0,"x":1,"p":1},
+{"t":"The GC asks whether the base trim is in your price. Your signed contract lists it by name, and you priced it.","a":0,"w":"The contract lists the work and you priced it. That is your scope, not a change.","c":2,"r":1,"x":1,"p":1},
+{"t":"The superintendent says, “Move that wall. We’ll sort it out later.” Your contract requires the project manager’s written approval first.","a":1,"w":"A superintendent can direct the work, but only the person your contract names can approve the money.","c":2,"r":0,"x":1},
+{"t":"The answer to a plan question adds blocking you never priced. The GC says it was “implied.”","a":1,"w":"Stop arguing about what was implied. Write down what you carried, what changed and what it costs.","c":2,"r":1,"x":1},
+{"t":"A new subcontract makes you defend and pay for the GC’s own negligence. You do not know if your insurance would cover it.","a":2,"w":"Ask a construction attorney and your insurance agent before you sign. Coverage may not match the promise.","c":2,"r":0,"x":1,"p":1},
+{"t":"Your signed contract says you are paid only if the owner pays the GC. The owner has stopped paying, and you are owed plenty.","a":2,"w":"That clause tries to put the owner’s nonpayment on you, so ask a construction attorney where you stand.","c":2,"r":1,"x":1,"p":1},
+{"t":"Your invoice was confirmed in writing, the backup is attached, your notices are out, and the contract payment date has not arrived.","a":0,"w":"You cleared the gates and nothing is late, so watch the date and keep working.","c":3,"r":0,"x":1,"p":1},
+{"t":"Accounting asks for another copy of your delivery tickets. They are in your invoice packet, and payment is not due yet.","a":0,"w":"A request for backup is routine, and yours is ready. Send the copy and carry on.","c":3,"r":1,"x":1,"p":1},
+{"t":"You are working by time and materials. The superintendent is off site, and nobody can sign your ticket before you leave.","a":1,"w":"A same-day email listing hours, tasks and materials gives you a timestamped record of the work.","c":3,"r":0,"x":1},
+{"t":"The office asks you to sign an unconditional waiver today. The check, they say, will be mailed next week.","a":1,"w":"Match the waiver to the money. Ask in writing for a conditional waiver until the funds clear.","c":3,"r":1,"x":1,"p":1},
+{"t":"You are long past due, you never sent a preliminary notice, and you do not know whether you still have lien rights.","a":2,"w":"Lien rights differ by state, so ask a construction attorney what you still have before the clock runs out.","c":3,"r":0,"x":1,"p":1},
+{"t":"You think the lien deadline has passed. You made one small touch-up visit since then and wonder if it restarted the clock.","a":2,"w":"Whether a touch-up visit counts depends on the state. Ask a construction attorney; do not guess.","c":3,"r":1,"x":1,"p":1},
+{"t":"You are paid up to date on a private job. Your notices are out, with receipts, and your work dates are logged.","a":0,"w":"Your rights are protected and nothing is overdue, so there is no reason to file.","c":4,"r":0,"x":1,"p":1},
+{"t":"Your lien payment has cleared, the release is recorded, and copies are in the file. The GC is still sour about it.","a":0,"w":"The money is real and the paperwork matches it. A sour mood is only normal friction.","c":4,"r":1,"x":1,"p":1},
+{"t":"Today was your last day of real work on a slow-paying job. Nobody has written the date down.","a":1,"w":"Your last day of work often starts the lien clock, so record it today, with proof.","c":4,"r":0,"x":1,"p":1},
+{"t":"Your lien is recorded and served, with proof in the file. The enforcement deadline is months away and on nobody’s calendar.","a":1,"w":"You file and calendar. A recorded lien can expire quietly if nobody is watching the second clock.","c":4,"r":1,"x":1,"p":1},
+{"t":"The GC’s lawyer writes that your recorded lien is invalid. The enforcement deadline is next month.","a":2,"w":"Enforcement turns on local rules and a hard deadline, so call a construction attorney now.","c":4,"r":0,"x":1,"p":1},
+{"t":"The owner posted a bond that takes your lien off the property. You have the bond papers but cannot tell what deadlines now apply.","a":2,"w":"The fight has moved to the bond and its own deadlines, so ask a construction attorney for the next step.","c":4,"r":1,"x":1,"p":1},
+{"t":"The GC asks for a copy of your license. It is active, the name matches your contract, and a copy is in your file.","a":0,"w":"This is a routine gate, and your paperwork is already in order.","c":5,"r":0,"x":1,"p":1},
+{"t":"The permit office asks who your license qualifier is. She is active, she oversees the work, and her role is documented in your file.","a":0,"w":"The qualifier’s role is real and on record, so this is a routine question.","c":5,"r":1,"x":1,"p":1},
+{"t":"Your license renewal is months away. The board’s website shows that the continuing education rule has changed since last time.","a":1,"w":"Put the new hours and the renewal date on a shared calendar. Dates kept in one head get missed.","c":5,"r":0},
+{"t":"Your license, contracts and bank account all show your company’s new name. Your invoice form still prints the old one.","a":1,"w":"Correct the invoice form today. Mismatched names give others an excuse to delay or deny.","c":5,"r":1},
+{"t":"A letter from the licensing board says a customer filed a complaint against you, and it gives a date to respond.","a":2,"w":"Your answer goes on an official record, and your license is your income. Talk to an attorney first.","c":5,"r":0},
+{"t":"The one person who qualifies your company’s license quits. You have jobs under way and do not know if you may keep working.","a":2,"w":"Your legal authority can change when a qualifier leaves, so call the licensing board or an attorney right away.","c":5,"r":1},
+{"t":"The GC wants a new certificate because last year’s expired. Your policy renewed on time, and the new certificate is in your file.","a":0,"w":"A certificate request is a routine gate, and yours is ready to send.","c":6,"r":0,"x":1,"p":1},
+{"t":"Your insurance carrier asks for payroll records for its yearly audit. Your books are clean and the records are ready to send.","a":0,"w":"The audit is part of the system, and clean records in a current file answer it.","c":6,"r":1},
+{"t":"A subcontract is ready to sign. The signature line shows only your own name, with no company name and no title.","a":1,"w":"Have the company named and your title added before you sign, or the contract may bind you personally.","c":6,"r":0,"x":1},
+{"t":"The GC takes a small cleanup charge off your check. He gives no date, no photos and no invoice.","a":1,"w":"Ask in writing for the basis, the photos and the invoice. A vague charge has to become specific.","c":6,"r":1,"x":1},
+{"t":"A visitor trips over your crew’s material and leaves in an ambulance. Nobody has made a claim yet.","a":2,"w":"Most policies require prompt notice, even of a possible claim, so call your insurance agent or carrier now.","c":6,"r":0,"x":1},
+{"t":"Your carrier sends a reservation of rights letter. It will defend you for now but may decide later that you are not covered.","a":2,"w":"That letter brings its own deadlines and leverage, so get professional advice before you answer it.","c":6,"r":1,"x":1},
+{"t":"Your painting sub picks his own crew and hours. The signed subcontract, fixed price and insurance are in the file, and he is on schedule.","a":0,"w":"Running his own work is what a real subcontractor does, and your file already proves it.","c":7,"r":0,"x":1,"p":1},
+{"t":"A joint check arrives for you and your supplier. The signed agreement covers the project, the invoices and the releases, and the check matches.","a":0,"w":"The joint check agreement is specific and the payment follows it. This is process, not drama.","c":7,"r":1,"x":1,"p":1},
+{"t":"A sub you want to hire says his insurance is current but has not sent proof. He wants to start tomorrow.","a":1,"w":"Get proof of insurance, and the license if the trade needs one, into your file before he starts.","c":7,"r":0,"x":1},
+{"t":"You are starting work on a new public library. Nobody has told you whether the prime contractor posted a payment bond.","a":1,"w":"Ask for a copy of the bond in writing now, while the request is still routine.","c":7,"r":1},
+{"t":"A man you paid as a sub, by the hour, is hurt using your tools. He now says he was your employee.","a":2,"w":"Taxes, wages and injury coverage may all be in play. Call your carrier and an attorney before you respond.","c":7,"r":0,"x":1},
+{"t":"You are unpaid on a public job. The surety has denied your payment bond claim and says your notice was late.","a":2,"w":"A denial can turn on eligibility, timing or notice, so take it to a construction attorney.","c":7,"r":1},
+{"t":"No scope changed today. Your log is filled in, photos are labeled and filed, and your last invoice was paid on time.","a":0,"w":"The record is being built in real time and the money is moving, so nothing new is needed.","c":8,"r":0,"x":1,"p":1},
+{"t":"A new project manager asks who approved an old change. The signed approval and your recap email are in the job file.","a":0,"w":"A clean file survives when people leave. Point to the page and go on with the work.","c":8,"r":1,"x":1,"p":1},
+{"t":"The drywall crew closes your walls tomorrow, and nobody has photographed your rough-in.","a":1,"w":"Photograph hidden work today and label it. Once it is covered, people argue about what is inside.","c":8,"r":0,"x":1},
+{"t":"A project manager approves your price for extra work out loud during a walkthrough. Nothing is written down yet.","a":1,"w":"Send an email recap the same day, and get the form, number or signature their system requires.","c":8,"r":1,"x":1},
+{"t":"You get a notice that the GC has started arbitration against you over a large backcharge.","a":2,"w":"Arbitration can be costly and its decision is hard to undo, so see a construction attorney before you respond.","c":8,"r":0,"x":1},
+{"t":"You plan to file in small claims court. Then you find an arbitration clause in your contract that you do not understand.","a":2,"w":"An arbitration clause can block small claims, so have an attorney read it before you file.","c":8,"r":1,"x":1,"p":1},
+{"t":"A customer pays your LLC’s invoice with a check to the LLC. You deposit it in the company account and file the receipt.","a":0,"w":"The right name was paid, into the right account, and the record is already in the file.","c":9,"r":0},
+{"t":"You open a supply account in the company’s exact legal name. You read every line, and there is no personal guarantee. A copy is filed.","a":0,"w":"The name matches and you promised nothing personally, so this is routine business.","c":9,"r":1},
+{"t":"A customer hands you a check made out to you personally. The invoice came from your LLC.","a":1,"w":"Ask in writing for a new check to the company, so nobody can argue later about who was paid.","c":9,"r":0},
+{"t":"You bought job materials on your personal credit card because the company card was declined. The receipt is on your dashboard.","a":1,"w":"Pay yourself back from the business with a clear memo and attach the receipt, so the money stays separate.","c":9,"r":1},
+{"t":"A lawyer’s letter about a serious injury on your job names both your LLC and you personally. It demands a reply.","a":2,"w":"Someone is reaching for you personally, so call your insurance carrier and an attorney before you answer.","c":9,"r":0,"x":1,"p":1},
+{"t":"A friend says having your LLC taxed as an S corporation always saves money. You are ready to file the form this week.","a":2,"w":"It can save taxes, or add payroll and bookkeeping duties that cost you. Ask a CPA before you file.","c":9,"r":1},
+{"t":"Your invoice went in on time with its backup. You saved the confirmation, and payment is not due until next week.","a":0,"w":"The routine paperwork is in place and nothing is late, so follow the calendar and do the work.","c":10,"r":0,"x":1,"p":1},
+{"t":"The GC asks if you sent your waiver. You did. It names the right company, covers only money that cleared, and is on file.","a":0,"w":"The name, the amount and the money all match. Answer the question and get back to work.","c":10,"r":1,"x":1,"p":1},
+{"t":"The GC tells you in the hallway to add two fans that are not on the plan. He says he will sort out the price later.","a":1,"w":"Confirm the change by email the same day, because extra work with no record turns into free work.","c":10,"r":0,"x":1},
+{"t":"The job is finished, but you go back for five minutes to swap one trim piece. Nobody asks you to sign anything.","a":1,"w":"Log even a short return trip and say what it was for, so nobody can rewrite your timeline.","c":10,"r":1,"x":1,"p":1},
+{"t":"A process server hands you lawsuit papers. You think the claim is nonsense, and the GC says to ignore it.","a":2,"w":"Formal papers carry deadlines, so calendar the date and call an attorney before you answer anyone.","c":10,"r":0,"x":1},
+{"t":"Your insurance carrier sends a letter denying coverage for serious water damage on your job.","a":2,"w":"A denial on a large claim is a signal to get professional guidance before you say anything more.","c":10,"r":1,"x":1}
+];
+var WHERE=['The job is a kitchen remodel.','The job is a tenant fit-out.','The job is a new house.','The job is a small office building.','The job is an apartment remodel.'];
+var PUBLIC=['The job is a public school.','The job is a town library.'];
+var TWIST=['The owner is friendly.','It is Friday afternoon.','You have worked with this GC for years.','The crew wants to get moving.','Rain is in the forecast.'];
+var road=0,S,cur,locked=false,deck=[];
+var ROADS=[{n:10},{n:10},{n:0}];
+function two(){return $('two').checked}
+function pool(r,a){return C.filter(function(k){return k.r===r&&k.a===a})}
+function hand(r){return shuffle(shuffle(pool(r,2)).slice(0,3).concat(shuffle(pool(r,1)).slice(0,4),shuffle(pool(r,0)).slice(0,3)))}
+function plain(k){return {t:k.t,a:k.a,w:k.w,c:k.c}}
+function twisted(k){if(!k.x)return plain(k);var t=pick(k.p?WHERE:WHERE.concat(PUBLIC))+' '+k.t,w=k.w;
+ if(Math.random()<.6){t+=' '+pick(TWIST);w+=' The extra detail does not change the call.'}
+ return {t:t,a:k.a,w:w,c:k.c}}
+function deal(){if(road<2){if(!deck.length)deck=hand(road);return plain(deck.shift())}
+ if(!deck.length)deck=shuffle(C);return twisted(deck.shift())}
+/* the picture: the block wall and the file box; both restart after ten so the drawing never runs out of room */
+var cv=$('cv'),cx=cv.getContext('2d');
+function lab(t,x,y,s,col){cx.fillStyle=col;cx.textAlign='center';cx.font='800 '+s+'px Arial,sans-serif';cx.fillText(t,x,y)}
+function draw(){var m=S?S.run:0,n=m?(m-1)%10+1:0,i,j,y;cx.fillStyle='#000';cx.fillRect(0,0,1000,560);
+ lab('THE PHYSICAL',250,44,42,'#FFE7A8');lab('JOB SITE',250,90,42,'#FFE7A8');lab('THE PAPER',750,44,42,'#FFE7A8');lab('JOB SITE',750,90,42,'#FFE7A8');
+ cx.strokeStyle='#5a4a1e';cx.lineWidth=3;cx.beginPath();cx.moveTo(500,16);cx.lineTo(500,484);cx.stroke();
+ /* the wall: one course for each right answer */
+ cx.fillStyle='#6b5a2c';cx.fillRect(40,416,420,10);
+ for(i=0;i<n;i++){y=416-(i+1)*30;cx.save();cx.beginPath();cx.rect(70,y,360,30);cx.clip();
+  for(j=-1;j<6;j++){cx.fillStyle=i===n-1?'#D9A441':(j+i)%2?'#A9AEB4':'#969CA3';cx.fillRect(70+j*72+(i%2?36:0)+2,y+2,68,26)}cx.restore()}
+ /* the file box: one folder for each right answer */
+ for(i=0;i<n;i++){y=330-(n-1-i)*20;var tx=592+(i%4)*80;cx.fillStyle=i===n-1?'#D9A441':i%2?'#E9DDBB':'#D8C998';
+  cx.strokeStyle='#000';cx.lineWidth=4;cx.beginPath();cx.moveTo(580,y+96);cx.lineTo(580,y);cx.lineTo(tx,y);cx.lineTo(tx+8,y-16);cx.lineTo(tx+68,y-16);cx.lineTo(tx+76,y);cx.lineTo(920,y);cx.lineTo(920,y+96);cx.closePath();cx.fill();cx.stroke()}
+ cx.fillStyle='#1d2733';cx.fillRect(560,340,380,86);cx.strokeStyle='#D4AF37';cx.lineWidth=5;cx.strokeRect(560,340,380,86);lab('JOB FILE',750,398,42,'#F3EEE3');
+ lab(m+(m===1?' course':' courses'),250,474,42,'#F3EEE3');lab(m+(m===1?' folder':' folders'),750,474,42,'#F3EEE3');
+ lab('Build your case while you build the project.',500,536,42,'#FFE7A8')}
+function ask(){cur=deal();locked=false;$('q').textContent=cur.t;
+ [].forEach.call($('acts').children,function(b){b.disabled=false;b.className='a'+b.dataset.a});
+ $('fb').textContent='';$('fb').className='fb';$('steps').textContent='';$('next').style.display='none';
+ $('qn').textContent=S.q+1;$('qof').textContent=ROADS[road].n?' of '+ROADS[road].n:'';$('who').textContent=two()?'Player '+(S.turn+1)+'’s turn':'';
+ $('ring').style.display=road===2?'flex':'none';$('bestline').textContent='Best streak: '+store(BEST);draw()}
+function answer(v){if(locked||!cur)return;tu();locked=true;var ok=v===cur.a,p=two()?S.turn:0;
+ if(ok){S.right[p]++;S.streak++;S.run++}else S.streak=0;
+ if(road===2&&S.streak>store(BEST))store(BEST,S.streak);
+ [].forEach.call($('acts').children,function(b){b.disabled=true;var a=+b.dataset.a;b.className='a'+a+(a===cur.a?' best':(a===v?' miss':''))});
+ $('fb').className='fb '+(ok?'good':'bad');$('fb').textContent=ok?'Right. '+ACT[cur.a]+'. One more course on the wall, one more folder in the box.':'Not this time. The best call is: '+ACT[cur.a]+'.';
+ $('steps').textContent=cur.w+'\nFrom Chapter '+cur.c+' of the book.';
+ $('right').textContent=two()?S.right[0]+' to '+S.right[1]:S.right[0];$('streak').textContent=S.streak;$('run').textContent=S.run;
+ $('bestline').textContent='Best streak: '+store(BEST);$('next').style.display='inline-block';draw()}
+function reset(){S={q:0,right:[0,0],streak:0,turn:0,run:0};deck=[];$('right').textContent=two()?'0 to 0':'0';$('streak').textContent=0;$('run').textContent=0;
+ $('game').style.display='block';$('done').style.display='none';ask()}
+function finish(){$('game').style.display='none';$('done').style.display='block';var R=ROADS[road];
+ if(two()){var a=S.right[0],b=S.right[1];$('donescore').textContent=a+' to '+b;$('donetext').textContent=a===b?'A tie. Run it again.':'Player '+(a>b?1:2)+' wins this road.'}
+ else{$('donescore').textContent=S.right[0]+' of '+R.n;$('donetext').textContent=S.right[0]>=9?'You run both job sites. Take the next road.':S.right[0]>=6?'Good work. Go again and beat it.':'Read the three calls below the game, then run it again.'}
+ $('up').style.display=road<2?'inline-block':'none'}
+[].forEach.call($('acts').children,function(b){b.onclick=function(){answer(+b.dataset.a)}});
+$('next').onclick=function(){S.q++;if(two())S.turn=1-S.turn;var R=ROADS[road];if(R.n&&S.q>=R.n){finish();return}ask()};
+$('again').onclick=reset;$('up').onclick=function(){setRoad(Math.min(2,road+1))};
+function setRoad(r){road=r;[].forEach.call($('roads').children,function(b){b.className=(+b.dataset.r===r)?'on':''});cur=null;reset()}
+[].forEach.call($('roads').children,function(b){b.onclick=function(){setRoad(+b.dataset.r)}});
+$('two').onchange=reset;
+window.__paperJob={cards:C,cur:function(){return cur},answer:answer};
+var qr=/[?&]road=([012])/.exec(location.search);if(qr)setRoad(+qr[1]);else reset();
+})();
+</script>
+<script src="/return-bar.js" defer></script>
+<script src="/gsu-footer.js" defer></script>
+<div id="gsu-lesson-plan-strip" style="max-width:760px;width:calc(100% - 32px);box-sizing:border-box;margin:28px auto 8px;padding:16px 18px;border:1px solid #c9a227;border-radius:10px;background:#000;color:#f2f2f2;font:16px/1.7 system-ui,sans-serif;text-align:center"><strong style="color:#e3c15a">Teaching this game?</strong> The free lesson plan for <i>Trades Law</i> helps teachers, crew leaders, homeschool families and learners teach others.<br><a style="color:#e3c15a;font-weight:600" href="/trades-law-lesson-plan.pdf">Download the free lesson plan (PDF)</a> &middot; <a style="color:#e3c15a" href="/trades-law.html">Read Chapter 1 free</a> &middot; <a style="color:#e3c15a" href="/change-order-lab.html">Change Order Lab</a> &middot; <a style="color:#e3c15a" href="/teach-it.html">Teach It</a></div>
+</body>
+</html>
