@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- GSU Hold the Load v1.0.0, Jan 2 2027. The game of Data Center Power and Cooling (ISBN 979-8-2955-1373-2, The Practical Trades Series Book 40).
+     The book's printed QR codes open this page. Two kinds of card. Plant calls: a moment in the plant, answered PROCEED, ESCALATE or STOP
+     (96 cards, from the book's own notes). Number cards: made fresh each time from the book's formulas, so they never run out.
+     The plant picture keeps score: a wrong call spends battery time or warms the chilled water, a right call steadies it.
+     Good and Better are hands of 10, or 5 each for 2 to 4 players. Best never ends (Ouroboros).
+     Built by web/build/mkgame.py from game.template.html, cards.json and numbers.js. Number cards proved by prove_numbers.py.
+     Measured with gsu:tool-used (tool 'hold-the-load'). -->
+<title>Hold the Load: Free Data Center Operations Game | GSU</title>
+<meta name="description" content="Free data center power and cooling game. Read the moment and call it: proceed, escalate or stop. Work fresh amps, tons and battery sums. One to four players.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/hold-the-load.html">
+<meta property="og:title" content="Hold the Load: Free Data Center Operations Game">
+<meta property="og:description" content="The plant is yours for the shift. Proceed, escalate or stop? Make the call, work the numbers, and keep the load up. One to four players. Free from Global Sovereign University.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://read.globalsovereignuniversity.org/hold-the-load.html">
+<meta property="og:image" content="https://read.globalsovereignuniversity.org/covers/data-center-power-and-cooling-cover-1280.jpg">
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18179257989"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-18179257989');
+document.addEventListener('gsu:tool-used',function(e){if(window.__gsuTU)return;window.__gsuTU=1;try{gtag('event','conversion',{send_to:'AW-18179257989/GvyZCKqGyLcdEIXtxdxD'})}catch(x){}});</script>
+<style>
+:root{--g:#D4AF37;--gl:#FFE7A8;--t:#F3EEE3;--m:#CFC6B4;--ok:#57c765;--red:#ff6b78;--amb:#ffb02e;--cold:#58b8ff}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:#000;color:var(--t);font:18px/1.6 Georgia,serif}
+main{max-width:980px;margin:0 auto;padding:14px 14px 50px}
+.read{max-width:760px;margin:0 auto}
+h1{font:800 42px/1.05 Arial,sans-serif;color:var(--gl);text-align:center;margin:6px 0 4px}
+h2{color:#fff;font:800 25px/1.25 Arial,sans-serif;margin:30px 0 8px}
+p{margin:8px 0} a{color:var(--gl)}
+.read p a,.read dd a{display:inline-block;padding:9px 0}
+.tag{text-align:center;color:var(--m);margin:0 auto 10px;max-width:700px}
+.pickers{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;align-items:end;margin:8px 0 10px}
+.pickers fieldset{border:0;margin:0;padding:0;min-width:0}
+.pickers legend{font:700 14px Arial,sans-serif;color:var(--m);padding:0 0 4px}
+.seg{display:flex}
+button{touch-action:manipulation}
+.seg button{background:#000;color:var(--t);border:2px solid #6a581f;margin-left:-2px;padding:7px 14px;min-height:48px;font:800 17px/1.15 Arial,sans-serif;cursor:pointer}
+.seg button:first-child{border-radius:12px 0 0 12px;margin-left:0}.seg button:last-child{border-radius:0 12px 12px 0}
+.seg button small{display:block;font:600 13px Arial,sans-serif;color:var(--m)}
+.seg button.on{background:#2a210a;color:var(--gl);border-color:var(--g);position:relative;z-index:1}
+#players button{min-width:48px}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.bench{scroll-margin-top:50px;border-radius:16px;padding:12px;background:linear-gradient(#10141a,#050505 60%);border:2px solid var(--g)}
+.score{display:flex;flex-wrap:wrap;gap:4px 18px;font:700 15px Arial,sans-serif;color:var(--m);padding-bottom:8px;align-items:center}
+.score b{color:var(--gl)}
+.score .pl{border:2px solid #4a3f22;border-radius:9px;padding:2px 8px}.score .pl.now{border-color:var(--g);color:#fff;background:#2a210a}
+/* the plant */
+.plant{background:#0b1016;border:1px solid #2c3947;border-radius:12px;overflow:hidden}
+.plant svg{display:block;width:100%;height:auto;max-height:290px}
+.meters{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 0}
+.meter{background:#05080b;border:2px solid #2c3947;border-radius:10px;padding:6px 10px;font:600 13px/1.25 Arial,sans-serif;color:var(--m);min-width:0}
+.meter b{display:block;font:800 22px/1.2 "Courier New",monospace;color:#fff;white-space:nowrap}
+.meter i{display:block;height:7px;border-radius:4px;background:#26303a;margin-top:4px;overflow:hidden}
+.meter u{display:block;height:100%;border-radius:4px;background:var(--ok);transition:width .5s}
+.meter.warn{border-color:var(--amb)}.meter.warn u{background:var(--amb)}
+.meter.low{border-color:var(--red)}.meter.low u{background:var(--red)}
+.meter.hit{background:#3d0e15;border-color:var(--red)}
+.meter.back{background:#0f2b12;border-color:var(--ok)}
+.kind{font:800 14px/1.3 Arial,sans-serif;letter-spacing:.05em;color:var(--g);margin:12px 0 4px}
+.q{font:700 21px/1.38 Arial,sans-serif;color:#fff;margin:0;min-height:58px;outline:0}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 0}
+.acts button{--c:var(--g);background:linear-gradient(#26221a,#0d0c09);color:#fff;border:2px solid var(--c);border-bottom-width:5px;border-radius:12px;padding:8px 6px;min-height:64px;font:800 20px/1.15 Arial,sans-serif;cursor:pointer}
+.acts button small{display:block;font:600 14px/1.2 Arial,sans-serif;color:var(--m);margin-top:3px}
+.acts button.c0{--c:#57c765}.acts button.c1{--c:#ffb02e}.acts button.c2{--c:#ff5c6c}
+@media(hover:hover){.acts button:not(:disabled):hover{background:#33290f}}
+.acts button:disabled{cursor:default;opacity:.5}
+.acts button.best{opacity:1;background:#14360f;border-color:var(--ok)} .acts button.miss{opacity:1;background:#3d0e15;border-color:#ff5c6c}
+.out{min-height:150px;padding-top:10px;scroll-margin:60px 0 14px}
+.fb{font:800 19px/1.35 Arial,sans-serif;margin:0}
+.fb.good{color:var(--ok)} .fb.bad{color:var(--red)}
+.why{font:17px/1.45 Arial,sans-serif;color:var(--t);margin:3px 0 0}
+.sum{display:none;margin:8px 0 0;padding:8px 12px;border-left:4px solid var(--g);background:#14120c;font:600 16px/1.6 Arial,sans-serif;color:#fff;overflow-wrap:anywhere}
+.sum div+div{border-top:1px solid #3a321c}
+.fx{font:700 15px/1.4 Arial,sans-serif;color:var(--m);margin:6px 0 0}
+.fx span{display:block;font-weight:400;font-size:14px;color:var(--m)}
+.btn{background:var(--g);color:#000;border:0;border-radius:10px;padding:10px 18px;min-height:48px;font:800 17px Arial,sans-serif;cursor:pointer;margin:4px}
+.btn.alt{background:#000;color:var(--gl);border:2px solid var(--g)}
+#next{display:none;margin:10px 0 0;min-width:180px;font-size:19px}
+.ring{display:none;gap:12px;align-items:center;margin:12px 0 0;border-top:1px solid #4a3f22;padding-top:10px;font:700 15px/1.3 Arial,sans-serif}
+.ring img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--g);flex:0 0 64px}
+.ring .btn{font-size:16px;padding:8px 12px;margin:6px 0 0}
+.done{display:none;text-align:center;border:2px solid var(--g);border-radius:16px;padding:22px 14px;background:#0b0a07;outline:0}
+.done .big{font:900 44px/1.1 Arial,sans-serif;color:var(--gl)}
+.host{display:flex;gap:14px;align-items:center;border-top:1px solid var(--g);border-bottom:1px solid var(--g);padding:14px 4px;margin:22px 0}
+.host img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:0 0 84px;border:2px solid var(--g)}
+.host b{color:var(--gl);font:800 15px Arial,sans-serif;letter-spacing:.06em}
+dl{margin:8px 0;display:grid;grid-template-columns:max-content 1fr;gap:8px 16px}
+dt{font:800 16px/1.7 Arial,sans-serif;color:var(--gl)}dd{margin:0}
+.safe{border:2px solid #c8102e;border-radius:12px;padding:10px 14px;font-size:16px;line-height:1.5;margin:16px 0}
+/* picture parts */
+svg text{font-family:Arial,sans-serif;font-weight:700}
+.wire{fill:none;stroke:#5d4b12;stroke-width:6;stroke-linejoin:round}
+.wire2{fill:none;stroke:#ffd34d;stroke-width:3;stroke-dasharray:7 7;stroke-linejoin:round}
+.pipe{fill:none;stroke:#2a3541;stroke-width:9;stroke-linejoin:round}
+.pipe2{fill:none;stroke-width:5;stroke-dasharray:10 5;stroke-linejoin:round}
+.dead .wire{stroke:#33383d}.dead .wire2,.dead .pipe2{display:none}
+.lamp{fill:#57c765}.exh,.zap{opacity:0}
+.sel{fill:none;stroke:none;stroke-width:2.5}
+.st.at .sel{stroke:#FFE7A8;fill:#FFE7A81c}.st.at .lab{fill:#FFE7A8}
+.st.good .sel{stroke:#57c765;fill:#57c76522}.st.bad .sel{stroke:#ff6b78;fill:#ff6b7822}
+.lab{fill:#dfe6ee}
+.idle .run{fill:#5b6670}.led{fill:#62e07a}
+.dark .led{fill:#31363b}.dark .lamp{fill:#31363b}
+.ongen .exh{opacity:.7}.ongen .run{fill:#57c765}
+.out1 .zap{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ .wire2,.pipe2{animation:flow 1s linear infinite}.pipe2.slow{animation-duration:1.5s}
+ .fan{animation:spin 1.6s linear infinite;transform-box:fill-box;transform-origin:center}
+ .vap{animation:puff 3s ease-out infinite}.vap.b{animation-delay:1s}.vap.c{animation-delay:2s}
+ .ongen .exh{animation:puff 1.1s ease-out infinite}.ongen .exh.b{animation-delay:.5s}
+ .led.k{animation:blink 1.3s steps(2) infinite}.led.j{animation:blink .9s steps(2) infinite}
+ .meter.hit{animation:hit .5s ease-out}
+ .hot .fan{animation-duration:.8s}.dark .fan,.dark .vap,.dark .led{animation:none}
+}
+@keyframes flow{to{stroke-dashoffset:-30}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:.35}}
+@keyframes puff{0%{opacity:.6;transform:translate(0,0)}100%{opacity:0;transform:translate(7px,-16px)}}
+@keyframes hit{0%,60%{transform:translateX(-4px)}30%,80%{transform:translateX(4px)}}
+@media(max-width:560px){
+ h1{font-size:34px}main{padding:8px 10px 40px}.tag{font-size:16px;line-height:1.45}
+ .bench{padding:9px}.score{gap:3px 12px;font-size:14px;padding-bottom:6px}
+ .meters{gap:6px;margin-top:6px}.meter{padding:5px 7px;font-size:12.5px}.meter b{font-size:18px}
+ .kind{margin-top:9px;font-size:13px}.q{font-size:17.5px;line-height:1.35}
+ .acts{gap:6px}.acts button{min-height:60px;font-size:16px;padding:6px 2px}.acts button small{font-size:12.5px}
+ .pickers{gap:8px 14px}.pickers legend{text-align:center;width:100%}.seg{justify-content:center}.seg button{padding:6px 10px;font-size:16px}
+ .why{font-size:16px}.sum{font-size:15px;padding:6px 10px}#next{width:100%}
+ dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}
+}
+@media(max-width:359px){.acts button{font-size:13.5px}.acts button small{font-size:12px}.meter{padding:5px}.meter b{font-size:15px}.plant svg text{font-size:15.6px}.plant svg .lab{letter-spacing:-.3px}}
+</style></head>
+<body><main>
+<h1>Hold the Load</h1>
+<p class="tag">Power in. Heat out. Nobody hurt. The plant is yours for this shift. Make the call, work the numbers, and keep the racks running. Free.</p>
+
+<div class="pickers">
+<fieldset><legend>Pick your road</legend><div class="seg" id="roads">
+ <button type="button" data-r="0">Good<small>clear calls</small></button><button type="button" data-r="1">Better<small>closer calls</small></button><button type="button" data-r="2">Best<small>never ends</small></button></div></fieldset>
+<fieldset><legend>Cards</legend><div class="seg" id="decks">
+ <button type="button" data-d="0">Both<small>mixed</small></button><button type="button" data-d="1">Calls<small>make the call</small></button><button type="button" data-d="2">Numbers<small>always new</small></button></div></fieldset>
+<fieldset><legend>Players, one device</legend><div class="seg" id="players">
+ <button type="button" data-p="1" aria-label="1 player">1</button><button type="button" data-p="2" aria-label="2 players">2</button><button type="button" data-p="3" aria-label="3 players">3</button><button type="button" data-p="4" aria-label="4 players">4</button></div></fieldset>
+</div>
+
+<div class="bench" id="game">
+ <div class="score" id="score"></div>
+ <div class="plant" id="plant"></div>
+ <div class="meters">
+  <div class="meter" id="mL">IT load<b id="vL"></b><i><u id="bL"></u></i></div>
+  <div class="meter" id="mW">Chilled water<b id="vW"></b><i><u id="bW"></u></i></div>
+  <div class="meter" id="mB">Battery time<b id="vB"></b><i><u id="bB"></u></i></div>
+ </div>
+ <p class="kind" id="kind"></p><p class="q" id="q" tabindex="-1"></p>
+ <div class="acts" id="acts" role="group" aria-label="Your answers"></div>
+ <div class="out" id="out"><div aria-live="polite"><p class="fb" id="fb"></p><p class="why" id="why"></p><div class="sum" id="sum"></div><p class="fx" id="fx"></p></div>
+  <button type="button" class="btn" id="next">Next</button>
+  <div class="ring" id="ring"><img src="/img/ouroboros-ring.jpg" alt="The Ouroboros: the Best road never ends" width="64" height="64"><div><span id="bestline"></span><br><button type="button" class="btn alt" id="stophere">End my shift and see the score</button></div></div></div>
+</div>
+<div class="done" id="done" tabindex="-1"><div class="big" id="donescore"></div><p id="donetext"></p>
+ <button type="button" class="btn" id="again">Take another shift</button><button type="button" class="btn alt" id="up">Take the next road</button></div>
+
+<div class="read">
+<p class="safe"><b>This game is education.</b> It does not qualify anyone to open, rack, switch or test electrical equipment. Qualified people do that work under the site’s written procedure, with lockout/tagout, a test for absence of voltage, and an energized work permit where the work calls for one. Every sum here is a first check, not a design.</p>
+
+<div class="host"><img src="/img/geen-frankensteen-head-160.png" alt="GEEN FRANKENSTEEN, GSU's trades spokesperson" width="84" height="84">
+<div><b>GEEN FRANKENSTEEN SAYS</b><br>Holding still is real work. When the page and the panel do not match, keep your hands off, keep others back, and pick up the phone.</div></div>
+
+<h2>The three calls</h2>
+<dl>
+<dt>PROCEED</dt><dd>What you see matches the approved procedure. Do the next step.</dd>
+<dt>ESCALATE</dt><dd>Something does not match, or the decision is not yours. Hold where you are and call it up before anything is touched.</dd>
+<dt>STOP</dt><dd>People could be hurt, or your own hand is about to drop the load. Hands off, people clear, make it safe.</dd>
+</dl>
+
+<h2>How to play</h2>
+<p>Read the moment and tap your answer, or press 1, 2 or 3. Then read why, and press Next or the Enter key. Good and Better are shifts of 10 cards, or 5 each for two to four players. Each player has a plant of their own. Best never ends.</p>
+<p>The plant keeps score. It starts with 5 minutes of battery and 55°F chilled water. A wrong call on the power side spends battery time. A wrong call on the cooling side warms the water. A right call wins a little back. If the battery empties or the water reaches 67°F, the load is lost and the plant has to be brought back.</p>
+<p>The readings under the picture belong to the game’s own made-up plant. Each card stands by itself, so use the numbers on the card.</p>
+
+<h2>The number cards never run out</h2>
+<p>Each number card is made new when it is dealt: <span id="nk">37</span> kinds of sum from the book, with fresh figures every time. They cover amps, kVA, N+1 sets, the load on the survivor, battery minutes, tons, water flow, airflow, PUE, tank time and more. Answers are rounded. The worked sum comes after you choose, so keep a calculator beside you.</p>
+
+<h2>From the book</h2>
+<p>This game comes with <i>Data Center Power and Cooling</i> by Dr. Gene A Constant, Book 40 of The Practical Trades Series. Every call and every formula comes from its chapters, and each card tells you which one. <a href="/data-center-power-and-cooling.html">Read Chapter 1 free</a></p>
+</div>
+</main><script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var used=false;function tu(){if(used)return;used=true;try{document.dispatchEvent(new CustomEvent('gsu:tool-used',{bubbles:true,detail:{tool:'hold-the-load'}}))}catch(e){}}
+function store(k,v){try{if(v===undefined)return +localStorage.getItem(k)||0;localStorage.setItem(k,v)}catch(e){return 0}}
+var BEST='gsuHoldTheLoadBest';
+var ACT=['PROCEED','ESCALATE','STOP'],SUB=['it matches','hold, call it up','hands off'];
+function calm(){return window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+/* Plant calls. t = the moment, a = the call (index in ACT), w = why, c = chapter, r = road (0 Good, 1 Better), s = place in the plant,
+   x = 1 when the Best road may add a distraction. */
+var C=[
+{"t":"The step says Generator 2 shows “Ready in Auto.” The panel shows exactly that, with no warnings.","a":0,"w":"What you see matches the approved procedure, so do the next step.","c":1,"r":0,"s":"G","x":1},
+{"t":"Generator 3’s switch is in “Off.” There is no tag and nobody on shift knows why.","a":1,"w":"Someone may be working on it. Leave the switch alone and call it up.","c":1,"r":0,"s":"G","x":1},
+{"t":"A contractor is unbolting a switchgear cover. You see no lock, no tag and no permit.","a":2,"w":"It must be treated as live. Get people clear first and ask questions after.","c":1,"r":0,"s":"S","x":1},
+{"t":"Panels A and B are each rated 400 amps. A reads 240, B reads 200, and the next step opens B.","a":1,"w":"The sum is 440 amps, more than A can carry. The step does not match the plan.","c":1,"r":1,"s":"S","x":1},
+{"t":"Your hand is on a breaker handle. You see that the number on the door is not the number on the page.","a":2,"w":"You are about to drop the wrong load. Hands off, then call.","c":1,"r":1,"s":"S","x":1},
+{"t":"The procedure calls for three chillers available. Three are available, clear of alarms, and the work order is for today.","a":0,"w":"Every condition is met and recorded, so go to the next step.","c":1,"r":0,"s":"C","x":1},
+{"t":"The PUE fell from 1.45 to 1.28 overnight, and nobody changed anything in the plant.","a":1,"w":"A sudden gift is often a bad meter. Have qualified people check the metering.","c":2,"r":0,"s":"U","x":1},
+{"t":"Your load sheet procedure asks for contracted load under 4,000 kW. The signed total is 3,850 kW.","a":0,"w":"The number is inside the limit and the paperwork matches, so enter it.","c":2,"r":0,"s":"I","x":1},
+{"t":"A floor tile cracks under a moving rack, and two people jump in front to hold it up.","a":2,"w":"People are in the path of a falling load. Clear them first.","c":2,"r":0,"s":"I","x":1},
+{"t":"A 3,300 lb rack is steady on the dock. Nobody can find the floor rating for the hall.","a":1,"w":"No rating means no match with the plan. An engineer decides, so hold it there.","c":2,"r":1,"s":"I","x":1},
+{"t":"An approved drawing review asks you to list each feed’s substation. The utility’s own diagram names two, and both match your form.","a":0,"w":"The records agree, so note it and go on to the next question.","c":2,"r":1,"s":"U","x":1},
+{"t":"Power meters show 3,000 kW in the hall. The chilled water shows 2,200 kW leaving it.","a":1,"w":"Heat does not vanish. A meter is wrong or something is changing, so call it up.","c":2,"r":1,"s":"H","x":1},
+{"t":"You hear crackling and smell ozone at a closed 13.8 kV cubicle.","a":2,"w":"Insulation may be failing; clear people out and never open the door.","c":3,"r":0,"s":"S","x":1},
+{"t":"The switchgear’s dc control power alarm has been on since yesterday.","a":1,"w":"Without control power the breaker may not trip on a fault.","c":3,"r":0,"s":"S","x":1},
+{"t":"Flag, lamp, relay and one-line all match the approved switching step.","a":0,"w":"Every sign agrees with the procedure, so the next step is due.","c":3,"r":0,"s":"S","x":1},
+{"t":"A trapped key will not turn and the crew wants to force it.","a":2,"w":"Something upstream is not where you think; defeating an interlock can injure people.","c":3,"r":1,"s":"S","x":1},
+{"t":"The relay reads 250 A, and the utility meter shows a third less at the same moment.","a":1,"w":"One reading is wrong, and protection may depend on it.","c":3,"r":1,"s":"S","x":1},
+{"t":"The replacement transformer has the same kVA but a lower percent impedance.","a":1,"w":"Lower impedance means more fault current; the studies must be checked first.","c":3,"r":1,"s":"S","x":1},
+{"t":"UPS A reads 540 kW and UPS B reads 510 kW. Each is rated 1,000 kW.","a":1,"w":"The sum is 1,050 kW, so neither unit can carry the other.","c":4,"r":1,"s":"B","x":1},
+{"t":"A feeder breaker tripped on short circuit, and someone reaches to close it.","a":2,"w":"The fault may still be there; find it before anyone re-energizes.","c":4,"r":0,"s":"S","x":1},
+{"t":"The UPS has gone to bypass by itself, and the servers are still running.","a":1,"w":"The load is on raw utility power with no battery behind it.","c":4,"r":0,"s":"B","x":1},
+{"t":"Bus loads total 2,400 A, the limit is 2,900 A, and every position matches the approved step.","a":0,"w":"The sum is under the limit and the gear matches the procedure.","c":4,"r":0,"s":"S","x":1},
+{"t":"Someone wants to plug in a busway tap-off box live without checking the maker’s manual.","a":2,"w":"Some busway forbids live plug-in, and an arc overhead can injure people.","c":4,"r":1,"s":"I","x":1},
+{"t":"The utility is back, but the transfer switch is still on generator and its return timer is counting.","a":0,"w":"It is waiting for a settled source, as designed; keep watching.","c":4,"r":1,"s":"S","x":1},
+{"t":"A lockout relay has operated on the main bus. A coworker reaches to reset it and see if it holds.","a":2,"w":"Resetting it could re-energize a fault; find out why it operated first.","c":5,"r":1,"s":"S","x":1},
+{"t":"A breaker’s trip setting does not match the coordination study.","a":1,"w":"One of the two is wrong, and the engineer decides which.","c":5,"r":1,"s":"S","x":1},
+{"t":"The maintenance switch light is on, exactly as the signed procedure says, before the next step.","a":0,"w":"The fast trip is proven in service and matches the procedure.","c":5,"r":0,"s":"S","x":1},
+{"t":"The maintenance switch is still on, and its job closed last week.","a":1,"w":"Selectivity is reduced; confirm no one is exposed, then restore by procedure.","c":5,"r":1,"s":"S","x":1},
+{"t":"A worker is about to spray cleaner into a cubicle nobody has tested for voltage.","a":2,"w":"Until tested for absence of voltage, every conductor is live.","c":5,"r":0,"s":"S","x":1},
+{"t":"On rounds, the ground detector, surge device and trip unit lights are all normal and match the log sheet.","a":0,"w":"Everything agrees with the record; log it and continue the round.","c":5,"r":0,"s":"S","x":1},
+{"t":"Before a start test, someone is reaching past the fan guard of a set in automatic.","a":2,"w":"It can start without warning; get the person clear first.","c":6,"r":0,"s":"G","x":1},
+{"t":"One set failed to start. The other three are carrying the load within rating.","a":1,"w":"Load is held; report the alarm text, avoid repeated reset attempts.","c":6,"r":0,"s":"G","x":1},
+{"t":"UPS modules are ramping on in turn and frequency recovers after every step, as the sequence says.","a":0,"w":"The walk-in matches the procedure, and the engines are keeping up.","c":6,"r":1,"s":"B","x":1},
+{"t":"On rounds you find a generator selector in OFF with no tag or log entry.","a":1,"w":"Someone may be working on it; find out before it is returned.","c":6,"r":1,"s":"G","x":1},
+{"t":"A coworker with no permit opens the output terminal box on a running generator.","a":2,"w":"The terminals are live whenever it turns; get people clear.","c":6,"r":0,"s":"G","x":1},
+{"t":"Pre-start round: heater warm, charger normal, louvers clear, selector in automatic, all matching the checklist.","a":0,"w":"Every item matches the checklist; log it and continue.","c":6,"r":0,"s":"G","x":1},
+{"t":"Utility is out. All four breakers closed in the written order, 60 Hz, loads even, no alarms.","a":0,"w":"What you see matches the procedure, so record the readings and do the next step.","c":7,"r":0,"s":"G","x":1},
+{"t":"A lockout relay, device 86, has operated. Nobody is near it, and nobody knows why.","a":1,"w":"A fault relay has acted. Nobody resets it until the cause is known.","c":7,"r":1,"s":"S","x":1},
+{"t":"Someone is holding a jumper wire, ready to bypass the sync-check on a generator breaker.","a":2,"w":"Closing out of step can wreck machines and hurt everyone near the gear.","c":7,"r":1,"s":"G","x":1},
+{"t":"Kilowatts match on two generators, but one shows leading kilovars and the other lagging.","a":1,"w":"Current is circulating between alternators, and the setting is not yours to change.","c":7,"r":1,"s":"G","x":1},
+{"t":"Accounting asks you to run the emergency generators through this afternoon’s peak price.","a":1,"w":"Federal rules bar emergency engines from peak shaving. The permit holder must answer.","c":7,"r":0,"s":"G","x":1},
+{"t":"A mechanic reaches into generator terminals. The engine is off but its start signal is not locked out.","a":2,"w":"It can start by itself. Clear the person, then lock out every source.","c":7,"r":1,"s":"G","x":1},
+{"t":"Bottom fuel sample is clear and bright, gauge and stick agree, alarms are clear.","a":0,"w":"Everything matches the log and the procedure, so record it and go on.","c":8,"r":0,"s":"G","x":1},
+{"t":"The bulk tank is down 200 gallons since yesterday, and no engine has run.","a":1,"w":"Fuel is going somewhere. Report it before anything is reset or moved.","c":8,"r":0,"s":"G","x":1},
+{"t":"Fuel mist is spraying beside a hot turbocharger during a test.","a":2,"w":"Mist ignites easily. People out, emergency stop if safe, then alarm.","c":8,"r":0,"s":"G","x":1},
+{"t":"A dark layer sits under the fuel in your sample jar. A coworker offers to pour in biocide now.","a":1,"w":"Killed growth heads for the filters. Treatment needs a plan and a trained person.","c":8,"r":1,"s":"G","x":1},
+{"t":"During an outage, a worker in the room next to the generators has a headache and smells exhaust.","a":2,"w":"It may be carbon monoxide. Get people to fresh air and call for help.","c":8,"r":1,"s":"G","x":1},
+{"t":"A manager wants to add six unplanned test hours and the yearly permit count is unknown.","a":1,"w":"Test hours are limited. The permit holder checks the count first.","c":8,"r":1,"s":"G","x":1},
+{"t":"A hot aisle sensor reads 26 percent RH and the cold aisle 50. Dew points match. The next approved step is to log the readings.","a":0,"w":"Same dew point means the same water in the air; only the temperature differs.","c":9,"r":1,"s":"H","x":1},
+{"t":"A cooling unit is pouring water into its drain while the unit beside it runs its humidifier.","a":1,"w":"They are fighting. A sensor or control needs correcting, and the setpoints are not yours to change.","c":9,"r":0,"s":"H","x":1},
+{"t":"You are about to shut a cooling unit for service when its neighbor trips and inlets start rising.","a":2,"w":"Your next action would remove cooling the hall cannot spare. Leave it running and call it up.","c":9,"r":1,"s":"H","x":1},
+{"t":"A 10 kW rack is planned for a spot measured at 500 cfm. The servers warm the air 20°F.","a":1,"w":"That spot cools about 3.2 kW. The rack would breathe its own exhaust.","c":9,"r":1,"s":"H","x":1},
+{"t":"The approved checklist says fit blanking panels in empty rack spaces. Panels are on hand and the rack number matches.","a":0,"w":"The step is approved and matches what you see. Panels stop hot air coming through.","c":9,"r":0,"s":"H","x":1},
+{"t":"Coolant pipes in the AI hall are sweating and water is dripping toward an energized rack. You have a towel in hand.","a":2,"w":"Water near live equipment can hurt people. Keep clear, keep others clear, and report it at once.","c":9,"r":1,"s":"H","x":1},
+{"t":"The refrigerant alarm sounds as you reach the chiller room door. Your tool bag is inside.","a":2,"w":"Refrigerant can push out the oxygen. Nobody enters until trained responders say so.","c":10,"r":0,"s":"C","x":1},
+{"t":"A chiller rumbles in a repeating whoosh and its motor amps are swinging.","a":1,"w":"That is surge. Report it at once, because repeated surging can damage the compressor.","c":10,"r":0,"s":"C","x":1},
+{"t":"Approaches, flows and pressures all match the approved step for starting the standby chiller. The checklist is signed.","a":0,"w":"Everything you see matches the procedure. Take the next step and log it.","c":10,"r":1,"s":"C","x":1},
+{"t":"A flow switch keeps tripping the chiller. Someone hands you a jumper wire to get through the night.","a":2,"w":"Without proven flow the tubes can freeze and split. Never defeat a safety.","c":10,"r":1,"s":"C","x":1},
+{"t":"Condenser approach has risen from 2°F to 5°F in two months at the same load. No alarm.","a":1,"w":"The trend points to fouled tubes or air in the condenser. Report it before the hot day.","c":10,"r":1,"s":"C","x":1},
+{"t":"A delivery note for a new data center chiller says R-134a. Installation is set for next week.","a":1,"w":"Its GWP is 1,430. New data center cooling must be under 700 since January 1, 2027.","c":10,"r":1,"s":"C","x":1},
+{"t":"Load is steady, but delta T has dropped from 12°F to 8°F and flow is up by half.","a":1,"w":"Water is returning without doing its work; report it before starting another chiller.","c":11,"r":0,"s":"C","x":1},
+{"t":"A tower fan is stopped on automatic, its door is open, and there is no lock on the disconnect.","a":2,"w":"It can start without warning; clear people and have it locked out.","c":11,"r":0,"s":"T","x":1},
+{"t":"The approved checklist calls for 55°F supply. You read 55°F, and every valve matches the page.","a":0,"w":"What you see matches the procedure, so do the next step.","c":11,"r":0,"s":"C","x":1},
+{"t":"Someone wants to jump out a flow switch so a chiller will restart.","a":2,"w":"Without proven flow the tubes can freeze and burst.","c":11,"r":1,"s":"C","x":1},
+{"t":"Conductivity says 6 cycles, but makeup over blowdown works out to 3.","a":1,"w":"The two should agree; water is leaking away or a meter is wrong.","c":11,"r":1,"s":"T","x":1},
+{"t":"You smell chlorine at the chemical feed skid, and a helper is pouring from an unlabeled drum.","a":2,"w":"Mixed chemicals can release poison gas; get people out first.","c":11,"r":0,"s":"T","x":1},
+{"t":"Coolant drips from a fitting inside an energized rack, and your wrench fits it.","a":2,"w":"Liquid near live parts is an electrical hazard; clear people and have the rack made safe.","c":12,"r":0,"s":"H","x":1},
+{"t":"A coolant reservoir is two inches lower than yesterday, and no work was logged.","a":1,"w":"Missing fluid is a leak until proven otherwise; report it before topping up.","c":12,"r":0,"s":"H","x":1},
+{"t":"An approved filter change calls for the standby in service and steady flow. Both are true, and the tags match.","a":0,"w":"Conditions match the procedure, so do the next step and recheck flow.","c":12,"r":0,"s":"H","x":1},
+{"t":"A jug in the closet is the same color as the loop’s coolant, but it is another brand.","a":1,"w":"Only the approved fluid goes in; inhibitors may not mix.","c":12,"r":1,"s":"H","x":1},
+{"t":"You are about to close a valve feeding loaded cold plates, and its label does not match the procedure.","a":2,"w":"Chips may have about 30 seconds without flow; take your hands off.","c":12,"r":1,"s":"H","x":1},
+{"t":"Coolant supply is below the room’s dew point, but nothing is wet yet.","a":1,"w":"Hoses may soon sweat inside live racks; call it up now.","c":12,"r":1,"s":"H","x":1},
+{"t":"Screen, local gauge and procedure all agree, and the entry conditions are signed.","a":0,"w":"Matching evidence and an approved step are what you need; record the readings.","c":13,"r":0,"s":"C","x":1},
+{"t":"The chilled water reading has not changed by a tenth in three hours. The pipe gauge is seven degrees higher.","a":1,"w":"The data is probably stale; give both readings before anyone touches the plant.","c":13,"r":0,"s":"C","x":1},
+{"t":"A breaker shows green and open on the screen. Someone starts unbolting a cover because of it.","a":2,"w":"A screen is not proof; qualified people must lock out and test for absence of voltage.","c":13,"r":0,"s":"S","x":1},
+{"t":"A vendor calls and asks you to switch on remote access. There is no work order.","a":1,"w":"Access needs a stated, approved job; it is not your decision alone.","c":13,"r":1,"s":"C","x":1},
+{"t":"A mechanic has his hand in a fan that the BMS shows as off, with no lock on it.","a":2,"w":"A schedule can start it; clear the person, then lock out.","c":13,"r":0,"s":"H","x":1},
+{"t":"The sequence calls for a pump rotation now. Flow is proven on the new pump, as written.","a":0,"w":"The result matches the approved sequence, so go to the next step.","c":13,"r":1,"s":"C","x":1},
+{"t":"The step gave the written result, all rooms report normal, and the director reads the next step.","a":0,"w":"The result matches the approved script, so the next step is yours to do.","c":14,"r":0,"s":"S","x":1},
+{"t":"A transfer took 9 seconds. The sheet says 6. The load stayed up.","a":1,"w":"Outside the written limit is a fail; hold and let the director and engineer decide.","c":14,"r":0,"s":"S","x":1},
+{"t":"An unknown person walks into the switchgear room just before a planned breaker operation.","a":2,"w":"A person in the wrong place is a stop condition; clear the room first.","c":14,"r":1,"s":"S","x":1},
+{"t":"You find a jumper in a control panel two days after testing ended. It has no tag.","a":1,"w":"You do not know what it holds up; report it and leave it.","c":14,"r":1,"s":"S","x":1},
+{"t":"Smoke rises from a load bank cable during the test.","a":2,"w":"People clear first; qualified people take the load bank off by procedure.","c":14,"r":0,"s":"G","x":1},
+{"t":"The approved drawing shows a tie breaker in one section. You find it in another.","a":1,"w":"Nothing gets switched from a wrong drawing; mark the copy and report it.","c":14,"r":1,"s":"S","x":1},
+{"t":"The MOP says expect 1,520 A after the transfer. The meter reads 1,515 A, and the breaker flag and screen match the page.","a":0,"w":"The expected results appeared; initial the step and do the next one.","c":15,"r":1,"s":"S","x":1},
+{"t":"The breaker label reads 52-3A. The step in your hand says 52-3B.","a":1,"w":"Equipment and page do not match; hold, touch nothing, and call it up.","c":15,"r":0,"s":"S","x":1},
+{"t":"A contractor reaches into an open switchboard with no lock, no tag and no voltage test.","a":2,"w":"Someone could be hurt now; people clear first, questions after.","c":15,"r":0,"s":"S","x":1},
+{"t":"A scan shows one joint 30°F hotter than its twins at 45 percent load.","a":1,"w":"Heat rises with the square of current; qualified people must plan a de-energized repair.","c":15,"r":1,"s":"S","x":1},
+{"t":"Monthly generator run: approved procedure, 800 kW on a 2,500 kW set, all temperatures normal, twelve minutes done.","a":0,"w":"It is above 30 percent; finish the full 30 minutes and log it.","c":15,"r":1,"s":"G","x":1},
+{"t":"Your next step would open the only breaker still feeding the racks, because the other side just lost power.","a":2,"w":"Your own hand would drop the load; hands off and make it safe.","c":15,"r":1,"s":"S","x":1},
+{"t":"Your site went to generators after three dips. Utility looks normal, but no one has called the grid operator.","a":1,"w":"The load is safe; the return needs the call and an agreed rate.","c":16,"r":1,"s":"U","x":1},
+{"t":"Faint smoke and a popping sound come from a lithium battery container.","a":2,"w":"Thermal runaway can burn or explode; clear people, call the fire department, keep the door shut.","c":16,"r":0,"s":"B","x":1},
+{"t":"The utility has agreed to your return. The next 5 MW step is due, and all readings match the procedure.","a":0,"w":"Approved, agreed and matching the page; take the next step and log it.","c":16,"r":1,"s":"U","x":1},
+{"t":"Someone asks you to run the emergency diesels tonight to lower the power bill.","a":1,"w":"The air permit and federal limits decide; the permit holder answers in writing.","c":16,"r":0,"s":"G","x":1},
+{"t":"A mate is about to pull an 800 V DC connector under load, and it is not rated for that.","a":2,"w":"A DC arc holds on; hands off and people clear.","c":16,"r":1,"s":"I","x":1},
+{"t":"The heat customer closes its valve. Your dry coolers pick up the load on automatic, as the SOP says they should.","a":0,"w":"The plant can reject its full heat alone; confirm temperatures and log it.","c":16,"r":1,"s":"T","x":1}
+];
+/* Number cards: fresh numbers every time, so they never run out. Each kind follows a rule in the book.
+   f() returns t the question, a the answer, u its unit, w the worked lines, d the wrong answers as [value, what went wrong], e=1 for exact whole numbers.
+   Every wrong answer shown is at least 12 percent away from the right one and from the other. */
+var NUM=(function(){
+function ri(a,b,s){s=s||1;return a+s*Math.floor(Math.random()*(Math.floor((b-a)/s+1e-9)+1))}
+function pk(a){return a[Math.floor(Math.random()*a.length)]}
+function cm(v,d){var p=v.toFixed(d||0).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');return p.join('.')}
+/* answers: whole hundreds or tens when big, decimals when small */
+function F(v,e){if(e)return cm(v);if(v>=10000){var k=Math.pow(10,Math.floor(Math.log(v)/Math.LN10+1e-9)-2);return cm(Math.round(v/k)*k)}if(v>=1000)return cm(Math.round(v/10)*10);return cm(v,v>=99.95?0:v>=9.995?1:2)}
+/* steps on the way: enough figures that the reader's own calculator lands on the same answer */
+function G(v){var s=cm(v,v>=1000?1:v>=100?2:v>=10?3:v>=1?4:5);return s.replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'')}
+/* the last step: the full figure, then the rounded answer */
+function Z(v){return v>=1000&&F(v)!==cm(v)?cm(v)+', about '+F(v):F(v)}
+function D(v,n){return String(+v.toFixed(n===undefined?4:n))}
+var R3='1.732',K=[];
+function add(id,c,r,s,f){K.push({id:id,c:c,r:r,s:s,f:f})}
+add('nplus1',1,0,'G',function(){var s=ri(1000,3000,500),l=ri(1000,12000,100),q=l/s,N=Math.ceil(q);if(N<2||N>6||Math.abs(q-Math.round(q))<.05)return;
+ return{t:'A plant must carry '+cm(l)+' kW. Each generator set can carry '+cm(s)+' kW. How many sets does N+1 call for?',a:N+1,u:' sets',e:1,w:[cm(l)+' / '+cm(s)+' = '+D(q,2)+', so N = '+N,N+' + 1 = '+(N+1)+' sets'],
+ d:[[N,'That is N. It leaves no spare.'],[2*N,'That is 2N, a full second group of sets.'],[N+2,'That is N+2, one spare more than asked.']]}});
+add('panelpair',1,0,'S',function(){var R=pk([100,200,400,600,800]),a=ri(R*.2,R*.7,5),b=ri(R*.2,R*.7,5),p=(a+b)/R*100;if(Math.abs(p-100)<1)return;
+ return{t:'Panels A and B feed the same racks. Each is rated '+R+' A. A reads '+a+' A and B reads '+b+' A. If A is lost, what percent of its rating will B carry?',a:p,u:'%',w:[a+' + '+b+' = '+(a+b)+' A','100 x '+(a+b)+' / '+R+' = '+Z(p)+'%'],
+ d:[[(a+b)/2/R*100,'That divides by two ratings. Only one panel is left.'],[b/R*100,'That is B’s own load. It must also pick up A’s.']]}});
+add('pue',2,0,'U',function(){var i=ri(5e6,1e8,1e5),t=Math.round(i*ri(110,195)/100/1e4)*1e4,p=t/i;
+ return{t:'In one year the site used '+cm(t)+' kWh. The IT equipment used '+cm(i)+' kWh of it. What is the PUE?',a:p,u:'',w:[cm(t)+' / '+cm(i)+' = '+Z(p)],
+ d:[[1/p,'That is upside down. Site energy goes on top.'],[p-1,'That is only the energy beyond the IT load, as a share of it.'],[1+2*(p-1),'That counts the overhead twice.']]}});
+add('makeup1',2,1,'T',function(){var e=ri(100,2000,5)/10,c=ri(3,8),b=e/(c-1);
+ return{t:'A cooling tower evaporates '+D(e)+' gpm and runs at '+c+' cycles of concentration. Ignoring drift, how much makeup water does it need?',a:e+b,u:' gpm',w:[D(e)+' / ('+c+' - 1) = '+G(b)+' gpm of blowdown',D(e)+' + '+G(b)+' = '+Z(e+b)+' gpm'],
+ d:[[e,'That is evaporation alone. Blowdown must be replaced too.'],[b,'That is the blowdown alone.'],[e*c,'Cycles do not multiply evaporation.']]}});
+add('kva',2,0,'U',function(){var k=ri(500,8000,100),p=ri(80,95)/100,a=k/p;
+ return{t:'A site draws '+cm(k)+' kW at a power factor of '+p.toFixed(2)+'. How many kVA must the utility supply?',a:a,u:' kVA',w:[cm(k)+' / '+p.toFixed(2)+' = '+Z(a)+' kVA'],
+ d:[[k*p,'That multiplies by power factor. Divide. The kVA is never less than the kW.'],[a*1.732,'The 1.732 belongs in the sum for amps.'],[a/1.732,'The 1.732 belongs in the sum for amps.']]}});
+add('mvamps',3,1,'U',function(){var k=ri(500,20000,100),v=pk([4.16,12.47,13.8,24.9,34.5]),p=ri(85,100)/100,a=k/(1.732*v*p);if(a>2000)return;
+ return{t:'A three-phase feeder carries '+cm(k)+' kW at '+v+' kV and a power factor of '+p.toFixed(2)+'. What is the current?',a:a,u:' A',w:[R3+' x '+v+' x '+p.toFixed(2)+' = '+G(1.732*v*p),cm(k)+' / '+G(1.732*v*p)+' = '+Z(a)+' A'],
+ d:[[k/(v*p),'That leaves out the 1.732 for three-phase.'],[k/(3*v*p),'Three-phase uses 1.732 with line-to-line volts, not 3.']]}});
+add('fla',3,0,'S',function(){var k=pk([500,750,1000,1250,1500,1750,2000,2250,2500,2750,3000]),a=k*1000/(1.732*480);
+ return{t:'A three-phase transformer is rated '+cm(k)+' kVA with a 480 V secondary. What is its full-load current on the 480 V side?',a:a,u:' A',w:[cm(k)+' x 1,000 / ('+R3+' x 480) = '+Z(a)+' A'],
+ d:[[k*1000/480,'That leaves out the 1.732 for three-phase.'],[k*1000/(3*480),'Three-phase uses 1.732 with line-to-line volts, not 3.']]}});
+add('fault',5,1,'S',function(){var k=pk([500,750,1000,1500,2000,2500,3000]),z=ri(450,800,25)/100,f=k*1000/(1.732*480),a=f/(z/100);
+ return{t:'A desk estimate: a '+cm(k)+' kVA transformer, 480 V three-phase secondary, '+z+' percent impedance, an unlimited utility and no motors. How much short-circuit current could it deliver?',a:a,u:' A',w:[cm(k)+' x 1,000 / ('+R3+' x 480) = '+G(f)+' A at full load',G(f)+' / '+D(z/100)+' = '+Z(a)+' A','The short-circuit study has the last word.'],
+ d:[[f,'That is full-load current. Divide it by the impedance.'],[k*1000/480/(z/100),'That leaves out the 1.732 for three-phase.'],[a/1.732,'That uses the 1.732 twice.'],[a*2,'That is nearer to two transformers tied together.']]}});
+add('upsroom',4,1,'B',function(){var R=ri(500,2000,250),a=ri(R*.25/10,R*.6/10)*10,b=ri(R*.25/10,R*.6/10)*10;a=Math.round(a/10)*10;b=Math.round(b/10)*10;var m=R-a-b;if(m<R*.06)return;
+ return{t:'UPS A carries '+cm(a)+' kW and UPS B carries '+cm(b)+' kW. Each is rated '+cm(R)+' kW. If A is lost, how many kW of room will B have left?',a:m,u:' kW',e:1,w:[cm(a)+' + '+cm(b)+' = '+cm(a+b)+' kW',cm(R)+' - '+cm(a+b)+' = '+cm(m)+' kW'],
+ d:[[R-b,'That is B’s room today. It must also pick up A’s load.'],[2*R-a-b,'That counts both ratings. One unit is gone.']]}});
+add('battkwh',4,1,'B',function(){var k=ri(100,2000,50),e=ri(92,97)/100,m=ri(2,15),i=k/e,a=i*m/60;
+ return{t:'A UPS must hold '+cm(k)+' kW for '+m+' minutes. The battery-to-load path is '+Math.round(e*100)+' percent efficient. How much energy must the battery give, before any allowance for aging?',a:a,u:' kWh',w:[cm(k)+' / '+e.toFixed(2)+' = '+G(i)+' kW from the battery',G(i)+' x '+m+' / 60 = '+Z(a)+' kWh'],
+ d:[[i*m/100,'An hour has 60 minutes, not 100.'],[i*m,'That is kilowatt-minutes. Divide by 60.'],[i/m,'That divides by the minutes. Multiply by minutes over 60.']]}});
+add('upsheat',4,1,'B',function(){var k=ri(200,2000,50),e=ri(92,97)/100,i=k/e,a=i-k;
+ return{t:'A UPS delivers '+cm(k)+' kW and is '+Math.round(e*100)+' percent efficient. How much heat does it add to its room?',a:a,u:' kW',w:[cm(k)+' / '+e.toFixed(2)+' = '+G(i)+' kW in',G(i)+' - '+cm(k)+' = '+Z(a)+' kW of heat'],
+ d:[[i,'That is the input. The heat is input minus output.'],[a*3.412,'That is thousands of BTU per hour, not kW.']]}});
+add('arc',5,0,'S',function(){var E=ri(5,40),o=ri(20,50,5)/100,n=ri(5,10)/100,a=E*n/o;
+ return{t:'A study estimates '+E+' cal/cm² with a clearing time of '+o.toFixed(2)+' s. A faster setting clears in '+n.toFixed(2)+' s, with the same arcing current and distance. What is the new estimate?',a:a,u:' cal/cm²',w:[E+' x '+n.toFixed(2)+' / '+o.toFixed(2)+' = '+Z(a)+' cal/cm²','An estimate only. The study sets the label.'],
+ d:[[E-a,'That is the part taken away, not the part left.'],[E*Math.sqrt(n/o),'Energy falls in step with clearing time, not with its square root.'],[E/2,'Half is a guess. Use new time over old time.']]}});
+add('genpct',6,1,'G',function(){var n=ri(3,8),s=ri(1500,3000,250),c=(n-1)*s,l=Math.round(c*ri(40,95)/100/10)*10,p=l/c*100;
+ return{t:cm(l)+' kW is shared by '+n+' generator sets rated '+cm(s)+' kW each. One set drops out. What percent of their rating do the others carry?',a:p,u:'%',w:[n+' - 1 = '+(n-1)+' sets left',(n-1)+' x '+cm(s)+' = '+cm(c)+' kW','100 x '+cm(l)+' / '+cm(c)+' = '+Z(p)+'%'],
+ d:[[l/(n*s)*100,'That still counts the set that dropped out.'],[l/((n-2)*s)*100,'That takes away two sets. Only one is out.']]}});
+add('kvar',6,1,'G',function(){var k=ri(1000,3000,100),f=pk([10,12,15,18,20])/100,va=k/.8,a=va*.6*f;
+ return{t:'A generator is rated '+cm(k)+' kW at 0.8 power factor. Its maker’s curve lets it absorb '+Math.round(f*100)+' percent of rated kVAR in reverse. How many kVAR is that?',a:a,u:' kVAR',w:[cm(k)+' / 0.8 = '+cm(va)+' kVA',cm(va)+' x 0.6 = '+cm(va*.6)+' kVAR rated',cm(va*.6)+' x '+f.toFixed(2)+' = '+Z(a)+' kVAR'],
+ d:[[k*f,'That takes the share of the kW. Find the rated kVAR first.'],[va*f,'That takes the share of the kVA. Find the rated kVAR first.']]}});
+add('shed',7,0,'G',function(){var n=ri(1,5),s=ri(1000,3000,250),c=ri(2000,12000,100),x=c-n*s;if(x<200||x>s*.95)return;
+ return{t:cm(c)+' kW is connected. Only '+(n===1?'1 generator is':n+' generators are')+' running, rated '+cm(s)+' kW each. How much load must be shed, before any margin?',a:x,u:' kW',e:1,w:[n+' x '+cm(s)+' = '+cm(n*s)+' kW available',cm(c)+' - '+cm(n*s)+' = '+cm(x)+' kW'],
+ d:[[n*s,'That is what the running sets can carry, not what must come off.'],[x+s,'That counts one running set too few.'],[c,'That sheds everything. The running sets can hold part of it.']]}});
+add('daytank',8,0,'G',function(){var g=ri(100,1000,10),b=ri(50,200),a=g/b;
+ return{t:'A day tank holds '+cm(g)+' usable gallons. The engine burns '+b+' gallons an hour. How long will it run with no refill?',a:a,u:' hours',w:[cm(g)+' / '+b+' = '+Z(a)+' hours'],
+ d:[[b/g,'That is upside down. Gallons in the tank go on top.']]}});
+add('fueltank',8,1,'G',function(){var b=ri(50,700),h=pk([12,24,48,72,96]),f=pk([.85,.9,.95]),o=h===48?24:48,a=b*h/f;
+ return{t:'The engines burn '+b+' gallons an hour and must run '+h+' hours. Only '+Math.round(f*100)+' percent of the tank is usable. How big must the tank be?',a:a,u:' gallons',w:[b+' x '+h+' = '+cm(b*h)+' gallons burned',cm(b*h)+' / '+f.toFixed(2)+' = '+Z(a)+' gallons'],
+ d:[[b*o/f,'That is the tank for '+o+' hours.'],[b*h*f,'That multiplies by the usable share. Divide, so the tank comes out bigger than the burn.'],[b*h/(1-f),'That divides by the share you cannot use.']]}});
+add('rackcfm',9,1,'H',function(){var k=ri(2,30),d=ri(10,40),a=k*3412/(1.08*d);
+ return{t:'A rack makes '+k+' kW of heat. Its servers warm the air by '+d+'°F, near sea level. How much airflow does it need?',a:a,u:' cfm',w:[k+' x 3,412 = '+cm(k*3412)+' BTU per hour',cm(k*3412)+' / (1.08 x '+d+') = '+Z(a)+' cfm'],
+ d:[[k*1000/(1.08*d),'A kilowatt is 3,412 BTU per hour, not 1,000.'],[k*3412/(500*d),'The 500 is for water. Air uses 1.08.']]}});
+add('tilekw',9,1,'H',function(){var q=ri(300,2000,50),d=ri(12,35),a=1.08*q*d/3412;
+ return{t:'A spot in the cold aisle delivers '+cm(q)+' cfm, near sea level. The servers warm the air by '+d+'°F. How many kilowatts can that air carry away?',a:a,u:' kW',w:['1.08 x '+cm(q)+' x '+d+' = '+cm(1.08*q*d)+' BTU per hour',cm(1.08*q*d)+' / 3,412 = '+Z(a)+' kW'],
+ d:[[1.08*q*d/1000,'A kilowatt is 3,412 BTU per hour, not 1,000.'],[1.08*q*d/12000,'That is tons of cooling, not kilowatts.']]}});
+add('tons',9,0,'C',function(){var k=ri(100,10000,50),a=k/3.517;
+ return{t:'The chilled water must carry away '+cm(k)+' kW of heat. How many tons of cooling is that?',a:a,u:' tons',w:[cm(k)+' / 3.517 = '+Z(a)+' tons'],
+ d:[[k*3.517,'That multiplies. One ton is 3.517 kW, so divide.'],[k/12,'A ton is 12,000 BTU per hour, not 12 kW.'],[k/1.732,'The 1.732 is for three-phase amps.']]}});
+add('leak',10,1,'C',function(){var c=ri(200,3000,50),p=Math.max(2,Math.round(c*ri(10,100)/1000)),d=ri(30,300),s=p/c,y=d/365,a=s/y*100;
+ return{t:'A chiller holds '+cm(c)+' pounds of refrigerant. A certified technician added '+cm(p)+' pounds, '+d+' days after the last addition. By the annualizing method, what is the leak rate in percent a year?',a:a,u:'%',w:[p+' / '+cm(c)+' = '+s.toFixed(6)+' of the charge',d+' / 365 = '+y.toFixed(5)+' of a year','100 x '+s.toFixed(6)+' / '+y.toFixed(5)+' = '+Z(a)+'% a year'],
+ d:[[s*100,'That is the share added. It leaves out the time.'],[s*y*100,'That multiplies by the share of a year. Divide.']]}});
+add('gwp',10,1,'C',function(){var s=ri(5,95,5)/100,g=ri(1,600),h=ri(1000,3500,10),a=s*g+(1-s)*h;if(s===.5)return;
+ return{t:'A refrigerant blend is '+Math.round(s*100)+' percent part one, with a GWP of '+g+', and '+Math.round((1-s)*100)+' percent part two, with a GWP of '+cm(h)+'. What is the GWP of the blend?',a:a,u:'',w:[s.toFixed(2)+' x '+g+' = '+G(s*g),(1-s).toFixed(2)+' x '+cm(h)+' = '+G((1-s)*h),G(s*g)+' + '+G((1-s)*h)+' = '+Z(a)],
+ d:[[(g+h)/2,'That is a plain average. Weigh each part by its share.'],[(1-s)*g+s*h,'That swaps the shares.'],[g+h,'That adds both in full. Use each part’s share.']]}});
+add('gpmkw',11,1,'C',function(){var k=ri(100,5000,50),d=ri(8,20),a=k*3412/(500*d);
+ return{t:'Plain chilled water must carry '+cm(k)+' kW with a delta T of '+d+'°F. What flow does it need?',a:a,u:' gpm',w:[cm(k)+' x 3,412 = '+cm(k*3412)+' BTU per hour',cm(k*3412)+' / (500 x '+d+') = '+Z(a)+' gpm'],
+ d:[[k*1000/(500*d),'A kilowatt is 3,412 BTU per hour, not 1,000.'],[k*24/d,'That treats kilowatts as tons.']]}});
+add('gpmtons','A',0,'C',function(){var t=ri(100,2000,10),d=ri(8,20),a=t*24/d;
+ return{t:'A plain water loop must carry '+cm(t)+' tons with a delta T of '+d+'°F. What flow does it need?',a:a,u:' gpm',w:[cm(t)+' x 24 / '+d+' = '+Z(a)+' gpm'],
+ d:[[t*12/d,'Use 24. It is 12,000 BTU per hour divided by 500.'],[t*d/24,'That is upside down. A bigger delta T needs less flow.'],[t*24/(d/2),'That uses half the delta T.']]}});
+add('approach',11,0,'T',function(){var w=ri(45,80),p=ri(4,12),r=ri(7,16),l=w+p,e=l+r;
+ return{t:'Water enters the tower at '+e+'°F and leaves at '+l+'°F. The wet-bulb is '+w+'°F. What is the approach?',a:p,u:'°F',e:1,w:[l+' - '+w+' = '+p+'°F'],
+ d:[[r,'That is the range: water in minus water out.'],[r+p,'That is water in minus wet-bulb. Use the water leaving.'],[p*2,'That is double. Take wet-bulb from the leaving water.']]}});
+add('makeup2',11,1,'T',function(){var q=ri(500,6000,50),r=ri(8,15),c=ri(3,7),e=.001*q*r,b=e/(c-1);
+ return{t:'A tower circulates '+cm(q)+' gpm at a '+r+'°F range and '+c+' cycles. Count evaporation as 1 percent of flow for each 10°F of range, and ignore drift. How much makeup water does it need?',a:e+b,u:' gpm',w:['0.001 x '+cm(q)+' x '+r+' = '+G(e)+' gpm evaporated',G(e)+' / ('+c+' - 1) = '+G(b)+' gpm of blowdown',G(e)+' + '+G(b)+' = '+Z(e+b)+' gpm'],
+ d:[[e,'That is evaporation alone. Blowdown must be replaced too.'],[b,'That is the blowdown alone.'],[e*c,'Cycles do not multiply evaporation.']]}});
+add('coldplate',12,1,'H',function(){var k=ri(40,150,5),s=ri(65,90,5)/100,d=ri(14,22),B=k*s*3412,a=B/(480*d);
+ return{t:'A '+k+' kW rack gives '+Math.round(s*100)+' percent of its heat to cold plates. The coolant is 25 percent glycol, so use 480, and it warms by '+d+'°F. What flow does it need?',a:a,u:' gpm',w:[k+' x '+s.toFixed(2)+' x 3,412 = '+cm(B)+' BTU per hour',cm(B)+' / (480 x '+d+') = '+Z(a)+' gpm'],
+ d:[[k*3412/(480*d),'That counts all the heat. The air takes the rest.'],[k*(1-s)*3412/(480*d),'That is the share the air takes, not the liquid.'],[k*s*1000/(480*d),'A kilowatt is 3,412 BTU per hour, not 1,000.']]}});
+add('kwamps',13,0,'S',function(){var i=ri(200,4000,20),p=ri(85,100)/100,a=1.732*480*i*p/1000;
+ return{t:'A three-phase meter shows 480 V, '+cm(i)+' A and a power factor of '+p.toFixed(2)+'. How many kilowatts is that?',a:a,u:' kW',w:[R3+' x 480 x '+cm(i)+' x '+p.toFixed(2)+' / 1,000 = '+Z(a)+' kW'],
+ d:[[480*i*p/1000,'That leaves out the 1.732 for three-phase.'],[3*480*i*p/1000,'Three-phase uses 1.732 with line-to-line volts, not 3.']]}});
+add('poll',13,0,'S',function(){var m=ri(5,60),r=ri(2,8),s=ri(50,300,10),a=m*r*s/1000;
+ return{t:'A gateway polls '+m+' meters, one after another. Each meter needs '+r+' requests of '+s+' milliseconds. How long does one full round take?',a:a,u:' s',w:[m+' x '+r+' x '+s+' / 1,000 = '+Z(a)+' seconds'],
+ d:[[m*s/1000,'That counts one request for each meter.'],[r*s/1000,'That is the time for one meter only.'],[m*r*s/100,'1,000 milliseconds make a second, not 100.']]}});
+add('bankcfm',14,1,'H',function(){var k=ri(50,500,10),d=ri(15,40),a=k*3412/(1.08*d);
+ return{t:'For a test, load banks put '+k+' kW of heat into an aisle. The air may warm by '+d+'°F, near sea level. How much airflow is needed?',a:a,u:' cfm',w:[k+' x 3,412 = '+cm(k*3412)+' BTU per hour',cm(k*3412)+' / (1.08 x '+d+') = '+Z(a)+' cfm'],
+ d:[[k*1000/(1.08*d),'A kilowatt is 3,412 BTU per hour, not 1,000.'],[k*3412/(500*d),'The 500 is for water. Air uses 1.08.']]}});
+add('tank',14,1,'C',function(){var g=ri(2000,50000,500),d=ri(8,20),k=ri(500,10000,50),S=g*8.33*d,m=k*3412/60,a=S/m;if(a<1.5||a>60)return;
+ return{t:'The chillers stop. A tank holds '+cm(g)+' usable gallons of cold water that may warm by '+d+'°F. The whole cooling load is '+cm(k)+' kW, and the pumps and fans keep running. How long can the tank carry it?',a:a,u:' min',w:[cm(g)+' x 8.33 x '+d+' = '+cm(S)+' BTU stored',cm(k)+' x 3,412 / 60 = '+cm(m)+' BTU a minute',cm(S)+' / '+cm(m)+' = '+Z(a)+' minutes'],
+ d:[[S/(k*1000/60),'A kilowatt is 3,412 BTU per hour, not 1,000.'],[g*d/m,'That leaves out the 8.33 pounds in a gallon.']]}});
+add('sideamps',15,1,'S',function(){var a=ri(200,900,10),b=ri(200,900,10),p=ri(90,100)/100,v=1.732*480*p,I=(a+b)*1000/v;
+ return{t:'Side A carries '+a+' kW and side B carries '+b+' kW at 480 V three-phase, power factor '+p.toFixed(2)+'. If B is lost, how many amps will A carry?',a:I,u:' A',w:[a+' + '+b+' = '+cm(a+b)+' kW',R3+' x 480 x '+p.toFixed(2)+' = '+G(v),cm(a+b)+' x 1,000 / '+G(v)+' = '+Z(I)+' A'],
+ d:[[a*1000/v,'That is side A before it picks up side B.'],[(a+b)*1000/(480*p),'That leaves out the 1.732 for three-phase.'],[(a+b)*500/v,'That splits the load between two sides. Only one is left.']]}});
+add('loadbank',15,0,'G',function(){var n=ri(500,3000,250),b=Math.round(n*ri(5,27)/100/10)*10,f=n*.3,a=f-b;if(a<20)return;
+ return{t:'A '+cm(n)+' kW generator should run its monthly test at 30 percent of nameplate or more. The building gives it '+cm(b)+' kW. How much load bank is needed to reach 30 percent?',a:a,u:' kW',e:1,w:[cm(n)+' x 0.30 = '+cm(f)+' kW',cm(f)+' - '+cm(b)+' = '+cm(a)+' kW'],
+ d:[[f,'That is the 30 percent itself. The building already gives part of it.'],[f+b,'That adds the building load. Take it away.'],[n-b,'That loads the set to 100 percent. The sum asks for 30.']]}});
+add('battmin',16,1,'U',function(){var E=ri(1000,40000,500),s=ri(70,95,5)/100,e=ri(90,97)/100,k=ri(1000,20000,100),u=E*s*e,a=u/k*60;if(a<5||a>600)return;
+ return{t:'A site battery is rated '+cm(E)+' kWh. You may use '+Math.round(s*100)+' percent of it, the inverter is '+Math.round(e*100)+' percent efficient, and the load is '+cm(k)+' kW. How long will it last?',a:a,u:' min',w:[cm(E)+' x '+s.toFixed(2)+' x '+e.toFixed(2)+' = '+G(u)+' kWh at the load',G(u)+' / '+cm(k)+' x 60 = '+Z(a)+' minutes'],
+ d:[[u/k*100,'An hour has 60 minutes, not 100.'],[E/k*60,'That uses the full nameplate. Take the usable share and the efficiency first.'],[u/k,'That is hours, not minutes.']]}});
+add('dcamps',16,0,'I',function(){var k=ri(50,1000,10),v=pk([54,800]),o=v===54?800:54,a=k*1000/v;
+ return{t:'A rack draws '+cm(k)+' kW from a '+v+' V DC supply. What current is that?',a:a,u:' A',w:[cm(k)+' x 1,000 / '+v+' = '+Z(a)+' A'],
+ d:[[k*1000/o,'That is the current at '+o+' V.'],[k*1000/(1.732*v),'The 1.732 is for three-phase AC. This is DC.']]}});
+add('chillerkw',13,0,'C',function(){var t=ri(100,2000,10),e=ri(45,75)/100,a=t*e;
+ return{t:'The chillers make '+cm(t)+' tons of cooling and draw '+e.toFixed(2)+' kW per ton. How much electric power do they use?',a:a,u:' kW',w:[cm(t)+' x '+e.toFixed(2)+' = '+Z(a)+' kW'],
+ d:[[t/e,'That divides. Multiply tons by kW per ton.'],[t*3.517,'That is the heat they move, not the power they draw.']]}});
+add('fanlaw','A',1,'H',function(){var p=ri(10,200,5),s=ri(50,90,5)/100,a=p*s*s*s,S=s.toFixed(2);
+ return{t:'A fan draws '+p+' kW at full speed. By the fan laws, what does it draw at '+Math.round(s*100)+' percent speed?',a:a,u:' kW',w:[p+' x '+S+' x '+S+' x '+S+' = '+Z(a)+' kW'],
+ d:[[p*s,'That is how flow changes. Power follows the cube of speed.'],[p*s*s,'That is how pressure changes. Power follows the cube of speed.']]}});
+/* deal one card of kind k: three answers in random order, the right one among them */
+function far(x,y){return x>0&&y>0&&Math.max(x,y)/Math.min(x,y)>=1.12}
+function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var PL=[[2,'That is double what the sum gives.'],[.5,'That is half what the sum gives.'],[1.5,'That is half again too much.'],[2/3,'That is a third too little.'],[1.25,'That is a quarter too much.'],[.75,'That is a quarter too little.']];
+function make(k){for(var n=0;n<500;n++){var q=k.f();if(!q)continue;var got=[{v:q.a}],c=sh(q.d.slice()).filter(function(x){return x[0]/q.a<=6&&q.a/x[0]<=6});
+  if(!q.e)c=(Math.random()<.35?c.slice(0,1):c).concat(sh(PL.slice()).map(function(x){return[q.a*x[0],x[1]]}));
+  if(q.e&&q.u===' kW'&&q.a%2===0&&Math.random()<.5)c.unshift([q.a/2,PL[1][1]]);
+  c.forEach(function(x){if(got.length<3&&got.every(function(g){return far(g.v,x[0])&&F(g.v,q.e)!==F(x[0],q.e)}))got.push({v:x[0],n:x[1]})});
+  if(got.length<3)continue;var o=sh(got.slice());
+  return{num:1,id:k.id,t:q.t,o:o.map(function(g){return F(g.v,q.e)+q.u}),note:o.map(function(g){return g.n||''}),a:o.indexOf(got[0]),w:q.w,c:k.c,s:k.s}}throw new Error('no card for '+k.id)}
+return{kinds:K,make:make}})();
+/* Distractions are neutral on purpose: nothing about the plant, the people near it, or the time of the event. */
+var TWIST=['Your coffee is getting cold in the break room.','Your phone is buzzing in your pocket.','You are running behind schedule.','It is a Sunday.','Your shift is nearly over.'];
+var PLACE={U:['UTILITY','u'],S:['SWITCHGEAR','s'],G:['GENERATORS','g'],B:['UPS','b'],I:['IT LOAD','i'],H:['DATA HALL COOLING','i'],C:['CHILLED WATER PLANT','c'],T:['COOLING TOWER','t']};
+var WET={H:1,C:1,T:1};
+var road=0,np=1,kindsOf=0,S,cur,locked=false,at=0,deck=[],bins={},nb=[[],[],[]];
+
+/* ---------- dealing ---------- */
+function from(r,a,h){var k=r+'-'+a;if(!bins[k]||!bins[k].length)bins[k]=shuffle(C.filter(function(c){return c.r===r&&c.a===a}));var c=bins[k].pop();return h.indexOf(c)<0?c:from(r,a,h)}
+function num(r){if(!nb[r].length)nb[r]=shuffle(NUM.kinds.filter(function(k){return r===2||k.r===r}));return NUM.make(nb[r].pop())}
+function size(){return road===2?0:np===1?10:5*np}
+/* A hand: with both decks on, six calls to four sums in every ten. Every kind of call comes up. */
+function hand(r,n){var calls=kindsOf===2?0:kindsOf===1?n:Math.round(n*.6),h=[],i;nb[r]=[];for(i=0;i<calls;i++)h.push(from(r,i%3,h));for(i=calls;i<n;i++)h.push(num(r));return shuffle(h)}
+function bestBlock(){var b=[],i;if(kindsOf!==2){var all=shuffle(C);for(i=0;i<all.length;i++){b.push(all[i]);if(kindsOf===0&&i%3!==2)b.push(null)}}else b=[null];return b.reverse()}
+function deal(){var k;if(road<2){if(!deck.length)deck=hand(road,size());k=deck.pop()}else{if(!deck.length)deck=bestBlock();k=deck.pop()||num(2)}
+ if(k.num)return k;var tw=road===2&&k.x&&Math.random()<.4;
+ return{t:k.t+(tw?' '+pick(TWIST):''),a:k.a,w:k.w+(tw?' The extra detail changes nothing.':''),c:k.c,s:k.s}}
+
+/* ---------- the plant picture: drawn in solid blocks, each station standing on its own base line (x = middle, y = base) ---------- */
+function R(x,y,w,h,f,o){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'" '+(o||'')+'/>'}
+function box(x,w,h,d,f,t,s){return '<path d="M'+x+' '+(-h)+'l'+d+' '+(-d)+'h'+w+'l'+(-d)+' '+d+'z" fill="'+t+'"/><path d="M'+(x+w)+' '+(-h)+'l'+d+' '+(-d)+'v'+h+'l'+(-d)+' '+d+'z" fill="'+s+'"/>'+R(x,-h,w,h,f)}
+var ART={
+u:function(){var s='<path d="M-15 0L-5 -64H5L15 0M-13 -12L10 -30M13 -12L-10 -30M-10 -30L7 -46M10 -30L-7 -46M-13 -12H13M-10 -30H10" fill="none" stroke="#aeb8c2" stroke-width="2.4"/><path d="M-27 -52H27M-22 -38H22" stroke="#aeb8c2" stroke-width="3"/>';
+ [-25,0,25].forEach(function(x){s+=R(x-1.5,-52,3,7,'#7fc8c0')});[-20,20].forEach(function(x){s+=R(x-1.5,-38,3,7,'#7fc8c0')});
+ return s+'<path class="zap" d="M4 -74l-9 12h7l-5 11 14 -15h-7l6 -8z" fill="#ff6b78" stroke="#000"/>'},
+s:function(){var s=box(-33,60,56,6,'#56616c','#8a96a2','#38414a'),i,x;for(i=0;i<3;i++){x=-33+i*20;s+=R(x+1.5,-54,17,52,'#67737f','stroke="#2b333b"')+'<circle cx="'+(x+10)+'" cy="-44" r="4.6" fill="#f1eede" stroke="#222"/><path d="M'+(x+10)+' -44l2.6 -2.8" stroke="#b00" stroke-width="1.3"/>'+R(x+5,-34,10,3,'#1d242b')+'<circle class="lamp" cx="'+(x+10)+'" cy="-26" r="2.3"/>'+R(x+14,-20,2,9,'#22292f')}return s},
+g:function(){function one(x,y,k){return '<g transform="translate('+x+' '+y+')">'+box(-30,54,32,6,'#4c6b57','#7c9b86','#31473a')+'<path d="M-26 -26v20M-22 -26v20M-18 -26v20M-14 -26v20M-10 -26v20" stroke="#22332a" stroke-width="2"/>'+R(0,-27,20,23,'#587a65','stroke="#2b3f33"')+'<circle class="run" cx="15" cy="-22" r="2.6"/>'+R(-32,-3,60,4,'#2a2f34')+R(14,-49,6,14,'#9aa4ad')+R(12,-51,10,3,'#c4ccd3')+'<circle class="exh" cx="18" cy="-57" r="5" fill="#b9bec3"/><circle class="exh b" cx="23" cy="-62" r="6" fill="#9ba1a7"/></g>'}
+ return one(5,-9,0)+one(-4,0,1)},
+b:function(f){var h=34*f;return box(-28,50,58,6,'#3f4f66','#7488a3','#293548')+R(-25,-55,22,53,'#4c5f7a','stroke="#222c3b"')+R(-1,-55,20,53,'#4c5f7a','stroke="#222c3b"')+R(-20,-49,12,7,'#0d1a12')+'<path class="lamp" d="M-18 -46h8v1.5h-8z"/><path d="M-20 -32h12M-20 -27h12M-20 -22h12" stroke="#26303f" stroke-width="2"/>'+
+ R(5,-50,8,3,'#dfe6ee')+R(2,-47,14,38,'#0d1116','rx="2" stroke="#dfe6ee" stroke-width="1.5"')+R(4,-11-h,10,h,f>.6?'#57c765':f>.3?'#ffb02e':'#ff6b78')},
+i:function(){var s='',i,j,x;for(i=0;i<3;i++){x=-32+i*20;s+=box(x,18,58,5,'#15191e','#434b54','#0a0d10');for(j=0;j<7;j++)s+=R(x+2,-55+j*7.6,14,5.6,'#2b333b')+'<rect class="led'+((i+j)%3===0?' k':(i*2+j)%4===1?' j':'')+'" x="'+(x+3.5)+'" y="'+(-53.4+j*7.6)+'" width="'+(5+(i*5+j*3)%5)+'" height="2.2"/>'}return s},
+c:function(){function b(y,f,g){return '<ellipse cx="28" cy="'+y+'" rx="5" ry="9" fill="'+g+'"/>'+R(-32,y-9,60,18,f)+'<ellipse cx="-32" cy="'+y+'" rx="5" ry="9" fill="'+g+'"/>'+R(-22,y-9,3,18,g)+R(16,y-9,3,18,g)}
+ return R(-26,-4,6,5,'#2a2f34')+R(14,-4,6,5,'#2a2f34')+b(-13,'#4f83ad','#35607f')+b(-32,'#a8774b','#79522f')+R(-16,-51,22,11,'#6f7b87','rx="3"')+'<circle cx="12" cy="-46" r="7.5" fill="#8d99a5" stroke="#39434d" stroke-width="1.5"/>'+R(-29,-53,9,14,'#dfe6ee','stroke="#333"')+'<circle class="lamp" cx="-24.5" cy="-43" r="2"/>'},
+t:function(){var s='<ellipse class="vap" cx="-6" cy="-67" rx="8" ry="5" fill="#cfd8e0" opacity=".45"/><ellipse class="vap b" cx="4" cy="-69" rx="9" ry="5" fill="#cfd8e0" opacity=".35"/><ellipse class="vap c" cx="0" cy="-66" rx="7" ry="4" fill="#cfd8e0" opacity=".4"/>'+box(-30,54,44,6,'#8b9a90','#b9c6bd','#5d6a62'),j;for(j=0;j<5;j++)s+=R(-27,-40+j*6.4,48,3.4,'#5a675f');
+ return s+R(-30,-7,54,7,'#4d86b0')+'<path d="M-20 -46l4 -14h26l4 14z" fill="#707d75"/><ellipse cx="-3" cy="-60" rx="13" ry="3.4" fill="#1b211d"/><g class="fan"><ellipse cx="-3" cy="-60" rx="11" ry="1.5" fill="#cfd8d2"/><ellipse cx="-3" cy="-60" rx="1.6" ry="2.6" fill="#cfd8d2"/></g>'}};
+var LAB={u:'Utility',s:'Switchgear',g:'Generators',b:'UPS',i:'IT load',c:'Chillers',t:'Tower'};
+/* two layouts: one long chain on a wide screen, a loop on a phone */
+var WIDE={box:'0 0 940 232',fs:15,z:1.14,u:[72,94],g:[72,208],s:[232,150],b:[376,150],i:[520,150],c:[692,150],t:[862,150],
+ feed:'M104 44H150V104H192',gen:'M108 180H150V124H192',sb:'M268 114H342',bi:'M406 114H480',
+ warm:'M560 92H650',cold:'M650 132H560',hw:'M730 92H824',cw:'M824 132H730',
+ words:[[104,30,'start','Power in','#ffd34d'],[596,80,'middle','warm water','#ff9a5c'],[596,152,'middle','cold water','#58b8ff'],[862,44,'middle','Heat out','#ff9a5c']]};
+var SLIM={box:'0 0 360 236',fs:13,z:1,u:[36,86],g:[46,212],s:[134,86],b:[226,86],i:[314,86],c:[296,212],t:[184,212],
+ feed:'M62 38H100',gen:'M82 190H87V58H100',sb:'M168 48H197',bi:'M255 48H281',
+ warm:'M350 40H355V180H333',cold:'M274 158V132H268V64H281',hw:'M258 180H216',cw:'M216 200H258',
+ words:[[264,128,'end','cold','#58b8ff'],[350,128,'end','warm','#ff9a5c'],[182,130,'middle','Heat out','#ff9a5c']]};
+var L=null,view={bat:300,wat:55,it:3500,ev:'',s:'',mark:'at'};
+function mix(f){var a=[88,184,255],b=[255,122,61];return 'rgb('+a.map(function(x,i){return Math.round(x+(b[i]-x)*f)}).join(',')+')'}
+function wire(d,id){return '<g id="'+id+'"><path class="wire" d="'+d+'"/><path class="wire2" d="'+d+'"/></g>'}
+function pipe(d,c){return '<path class="pipe" d="'+d+'"/><path class="pipe2" d="'+d+'" stroke="'+c+'"/>'}
+function draw(){L=$('plant').clientWidth<600?SLIM:WIDE;var v=view,hot=Math.max(0,Math.min(1,(v.wat-55)/12)),s='',k,dark=v.ev==='drop',gen=v.ev==='bat',p=PLACE[v.s]?PLACE[v.s][1]:'';
+ s+='<svg viewBox="'+L.box+'" role="img" aria-label="'+say()+'" class="'+(dark?'dark':gen?'ongen out1':'')+(v.ev==='wat'?' hot':'')+'">';
+ s+='<g class="'+(gen||dark?'dead':'')+'">'+wire(L.feed,'wU')+'</g><g class="'+(gen?'':'dead')+'">'+wire(L.gen,'wG')+'</g><g class="'+(dark?'dead':'')+'">'+wire(L.sb,'wS')+wire(L.bi,'wB')+pipe(L.warm,mix(Math.min(1,.75+hot*.25)))+pipe(L.cold,mix(hot*.8))+pipe(L.hw,'#ff7a3d')+pipe(L.cw,'#8fc7a8')+'</g>';
+ for(k in LAB){s+='<g class="st '+(k==='g'&&!gen?'idle ':'')+(k===p?v.mark:'')+'" transform="translate('+L[k]+')"><rect class="sel" x="'+(-40*L.z)+'" y="'+(-72*L.z)+'" width="'+80*L.z+'" height="'+(72*L.z+L.fs+8)+'" rx="8"/><g transform="scale('+L.z+')">'+ART[k](v.bat/300)+'</g><text class="lab" x="0" y="'+(L.fs+2)+'" text-anchor="middle" font-size="'+L.fs+'">'+LAB[k]+'</text></g>'}
+ L.words.forEach(function(w){s+='<text x="'+w[0]+'" y="'+w[1]+'" text-anchor="'+w[2]+'" font-size="'+L.fs+'" fill="'+w[4]+'">'+w[3]+'</text>'});
+ $('plant').innerHTML=s+'</svg>'}
+function mmss(t){return Math.floor(t/60)+':'+('0'+Math.round(t%60)).slice(-2)}
+function say(){var v=view;return 'The plant. Power runs from the utility through the switchgear and the UPS to the IT load, with generators standing by. Heat leaves through the chillers and the tower. IT load '+(v.ev==='drop'?0:v.it)+' kilowatts, chilled water '+v.wat.toFixed(1)+' degrees, battery time '+mmss(v.bat)+'.'+(v.ev==='bat'?' The utility feed is off and the generators are running.':v.ev==='drop'?' The racks are dark.':'')}
+function cls(id,w,hit){$(id).className='meter'+(w===2?' low':w===1?' warn':'')+(hit?' '+hit:'')}
+function meters(hb,hw){var v=view,d=v.ev==='drop',b=v.bat/300,w=(v.wat-55)/12;
+ $('vL').textContent=(d?'0':v.it.toLocaleString('en-US'))+' kW';$('bL').style.width=(d?0:v.it/40)+'%';cls('mL',0,d?'hit':'');
+ $('vW').textContent=v.wat.toFixed(1)+'°F';$('bW').style.width=Math.max(4,w*100)+'%';cls('mW',w>=.66?2:w>.1?1:0,hw);
+ $('vB').textContent=mmss(v.bat);$('bB').style.width=b*100+'%';cls('mB',b<=.34?2:b<.9?1:0,hb)}
+
+/* ---------- the round ---------- */
+function plant(){return S.p[S.turn]}
+function score(){var h='',n=size(),i;h+='<span>Card <b id="qn">'+(S.q+1)+'</b>'+(n?' of '+n:'')+'</span>';
+ if(np===1)h+='<span>Right <b id="right">'+S.right[0]+'</b></span>';else for(i=0;i<np;i++)h+='<span class="pl'+(i===S.turn?' now':'')+'">Player '+(i+1)+' <b>'+S.right[i]+'</b></span>';
+ h+='<span>In a row <b id="streak">'+S.streak+'</b></span>';if(plant().drops)h+='<span>Load lost <b>'+plant().drops+'</b></span>';$('score').innerHTML=h}
+function best(){$('bestline').textContent='Best run on this device: '+store(BEST)+' in a row'}
+function ask(f){cur=deal();locked=false;var P=plant(),n=!!cur.num;
+ view={bat:P.bat,wat:P.wat,it:3000+10*Math.floor(Math.random()*101),ev:'',s:cur.s,mark:'at'};
+ $('kind').textContent=(np>1?'PLAYER '+(S.turn+1)+'. ':'')+PLACE[cur.s][0]+(n?'. WORK THE NUMBER.':'. MAKE THE CALL.');$('q').textContent=cur.t;
+ $('acts').innerHTML=(n?cur.o:ACT).map(function(o,i){return '<button type="button" class="'+(n?'':'c'+i)+'" data-a="'+i+'">'+o+(n?'':'<small>'+SUB[i]+'</small>')+'</button>'}).join('');
+ $('fb').textContent='';$('fb').className='fb';$('why').textContent='';$('fx').textContent='';$('sum').style.display='none';$('sum').innerHTML='';$('next').style.display='none';
+ $('ring').style.display=road===2?'flex':'none';best();draw();meters();score();
+ if(f)try{$('q').focus({preventScroll:true})}catch(e){}}
+function answer(v){if(locked||!cur||v<0||v>2)return;tu();locked=true;at=Date.now();var ok=v===cur.a,P=plant(),n=!!cur.num,wet=!!WET[cur.s],fx,hb='',hw='';
+ if(ok){S.right[S.turn]++;S.streak++;var was=[P.bat,P.wat];P.bat=Math.min(300,P.bat+30);P.wat=Math.max(55,P.wat-1);
+  hb=P.bat>was[0]?'back':'';hw=P.wat<was[1]?'back':'';
+  fx=hb&&hw?'The battery recharges and the water cools.':hb?'The battery recharges. '+mmss(P.bat)+' ready.':hw?'The water cools to '+P.wat.toFixed(1)+'°F.':'The plant is steady. The load is held.'}
+ else{S.streak=0;if(wet){P.wat+=4;hw='hit';fx='The chillers fall behind. The water warms 4 degrees, to '+P.wat.toFixed(1)+'°F.'}else{P.bat-=100;hb='hit';fx='The plant rides its battery for 1:40 before the generators take the load. '+mmss(P.bat)+' is left.'}}
+ view.bat=Math.max(0,P.bat);view.wat=Math.min(67,P.wat);view.mark=ok?'good':'bad';view.ev=ok?'':wet?'wat':'bat';
+ if(P.bat<=0||P.wat>=67){view.ev='drop';P.drops++;fx=(wet?'The water reaches 67°F.':'The battery is empty.')+' The load is lost. The crew brings the plant back, and you start again with 5:00 of battery and 55°F water.';P.bat=300;P.wat=55}
+ if(road===2&&S.streak>store(BEST))store(BEST,S.streak);
+ [].forEach.call($('acts').children,function(b,i){b.disabled=true;if(i===cur.a)b.classList.add('best');else if(i===v)b.classList.add('miss')});
+ var A=n?cur.o[cur.a]:ACT[cur.a];$('fb').className='fb '+(ok?'good':'bad');$('fb').textContent=ok?'Right. '+A+'.':'Not this time. '+(n?'It is ':'The call is ')+A+'.';
+ $('why').textContent=n?(ok?'':'You chose '+cur.o[v]+'. '+cur.note[v]):cur.w;
+ if(n){$('sum').innerHTML=cur.w.map(function(l){return '<div>'+l+'</div>'}).join('');$('sum').style.display='block'}
+ $('fx').textContent=fx;var s=document.createElement('span');s.textContent='From '+(cur.c==='A'?'Appendix A':'Chapter '+cur.c)+' of the book.';$('fx').appendChild(s);
+ var last=size()&&S.q+1>=size();$('next').textContent=last?'See the score':'Next card';$('next').style.display='inline-block';
+ best();draw();meters(hb,hw);score();
+ try{$('next').focus({preventScroll:true})}catch(e){}
+ var r=$('next').getBoundingClientRect();if(r.bottom>innerHeight-8)window.scrollBy({top:r.bottom-innerHeight+20,behavior:calm()?'auto':'smooth'})}
+/* a held key or a double tap must not skip the reason */
+function next(){if(!locked||Date.now()-at<350)return;S.q++;S.turn=(S.turn+1)%np;if(size()&&S.q>=size()){S.q--;finish();return}ask(true);show()}
+function reset(f){S={q:0,right:[0,0,0,0],streak:0,turn:0,p:[0,1,2,3].map(function(){return{bat:300,wat:55,drops:0}})};deck=[];$('game').style.display='';$('done').style.display='none';ask(f)}
+function finish(){$('game').style.display='none';$('done').style.display='block';var n=road===2?S.seen:size(),r=S.right.slice(0,np),m=Math.max.apply(null,r),w=[],i,d=S.p[0].drops,x;
+ if(np>1){for(i=0;i<np;i++)if(r[i]===m)w.push(i+1);$('donescore').textContent=r.join(' to ');$('donetext').textContent=w.length>1?'A tie between players '+(w.slice(0,-1).join(', ')+' and '+w[w.length-1])+'. Take another shift.':'Player '+w[0]+' wins this road.'}
+ else{x=d?'The load was lost '+(d===1?'once':d+' times')+'. ':'You held the load all shift. ';$('donescore').textContent=r[0]+' of '+n;
+  $('donetext').textContent=!n?'No cards played yet.':x+(road===2?'The Best road is still there when you want it. Your best run on this device is '+store(BEST)+' in a row.':r[0]>=9?'That is a shift worth handing over.'+(road<2?' Take the next road.':''):r[0]>=6?'Good work. Go again and beat it.':'Read the three calls below, then take another shift.')}
+ $('up').style.display=road<2?'inline-block':'none';$('done').focus({preventScroll:true});var t=$('done').getBoundingClientRect().top;if(t<50||t>innerHeight-200)$('done').scrollIntoView({block:'center'})}
+$('acts').addEventListener('click',function(e){var b=e.target.closest('button');if(b&&!b.disabled)answer(+b.dataset.a)});
+$('next').onclick=next;
+document.addEventListener('keydown',function(e){if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||/INPUT|SELECT|TEXTAREA/.test((e.target||{}).tagName||'')||$('game').style.display==='none')return;
+ var n=+e.key;if(n>=1&&n<=3&&!locked)answer(n-1);else if(e.key==='Enter'&&locked&&!(e.target.closest&&e.target.closest('button,a')))next()});
+$('stophere').onclick=function(){S.seen=S.q+(locked?1:0);finish()};
+$('again').onclick=function(){reset(true);show()};$('up').onclick=function(){setRoad(Math.min(2,road+1),true);show()};
+function mark(id,k,v){[].forEach.call($(id).children,function(b){var on=+b.dataset[k]===v;b.className=on?'on':'';b.setAttribute('aria-pressed',on)})}
+function show(){var g=$('game').getBoundingClientRect(),a=$('acts').getBoundingClientRect();if(g.top<44||a.bottom>innerHeight)$('game').scrollIntoView({block:'start',behavior:calm()?'auto':'smooth'})}
+function setRoad(r,f){road=r;mark('roads','r',r);reset(f)}
+[].forEach.call($('roads').children,function(b){b.onclick=function(){setRoad(+b.dataset.r);show()}});
+[].forEach.call($('decks').children,function(b){b.onclick=function(){kindsOf=+b.dataset.d;mark('decks','d',kindsOf);reset();show()}});
+[].forEach.call($('players').children,function(b){b.onclick=function(){np=+b.dataset.p;mark('players','p',np);reset();show()}});
+window.addEventListener('resize',function(){if(L!==($('plant').clientWidth<600?SLIM:WIDE)&&$('plant').clientWidth)draw()});
+window.__holdTheLoad={cards:C,num:NUM,cur:function(){return cur},state:function(){return S},answer:answer};
+$('nk').textContent=NUM.kinds.length;
+mark('players','p',1);mark('decks','d',0);var qr=/[?&]road=([012])/.exec(location.search);setRoad(qr?+qr[1]:0);
+})();
+</script>
+<script src="/return-bar.js" defer></script>
+<script src="/gsu-footer.js" defer></script>
+<div id="gsu-lesson-plan-strip" style="max-width:760px;width:calc(100% - 32px);box-sizing:border-box;margin:28px auto 8px;padding:16px 18px;border:1px solid #c9a227;border-radius:10px;background:#000;color:#f2f2f2;font:16px/1.7 system-ui,sans-serif;text-align:center"><strong style="color:#e3c15a">Teaching this game?</strong> The free lesson plan for <i>Data Center Power and Cooling</i> helps teachers, homeschool families, and learners teach others.<br><a style="color:#e3c15a;font-weight:600;display:inline-block;padding:8px 0" href="/data-center-power-and-cooling-lesson-plan.pdf">Download the free lesson plan (PDF)</a> &middot; <a style="color:#e3c15a;display:inline-block;padding:8px 0" href="/data-center-power-and-cooling.html">Read Chapter 1 free</a> &middot; <a style="color:#e3c15a;display:inline-block;padding:8px 0" href="/teach-it.html">Teach It</a></div>
+</body>
+</html>
