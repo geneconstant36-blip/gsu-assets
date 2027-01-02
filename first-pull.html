@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- GSU First Pull v1.0.0, Jan 1 2027. The game of Lawn and Garden Equipment (ISBN 979-8-1695-1019-5, The Practical Trades Series Book 36).
+     The book's printed QR codes open this page. A machine's symptom is shown. Engine faults are answered FUEL, AIR, SPARK or COMPRESSION;
+     everything else is answered RUN IT, FIX IT or STOP. The player drags the starter handle to an answer, taps it, or presses keys 1 to 4,
+     then pulls the cord for the next machine. Good (clear clues) and Better (closer calls) are hands of 10, or 5 each for 2 to 4 players.
+     Best is all 96 cards shuffled, sometimes with a distraction that never changes the answer, and it never ends (Ouroboros).
+     Every answer comes from the book's own chapters. Measured with gsu:tool-used (tool 'first-pull'). -->
+<title>First Pull: Free Small Engine Troubleshooting Game | GSU</title>
+<meta name="description" content="Free small engine troubleshooting game. Read the symptom and make the call: fuel, air, spark or compression. Three roads, one to four players, no signup.">
+<link rel="canonical" href="https://read.globalsovereignuniversity.org/first-pull.html">
+<meta property="og:title" content="First Pull: Free Small Engine Troubleshooting Game">
+<meta property="og:description" content="The mower will not start. Is it fuel, air, spark or compression? Read the clue, pull the cord, make the call. One to four players. Free from Global Sovereign University.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://read.globalsovereignuniversity.org/first-pull.html">
+<meta property="og:image" content="https://read.globalsovereignuniversity.org/covers/lawn-and-garden-equipment-cover-1280.jpg">
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18179257989"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-18179257989');
+document.addEventListener('gsu:tool-used',function(e){if(window.__gsuTU)return;window.__gsuTU=1;try{gtag('event','conversion',{send_to:'AW-18179257989/GvyZCKqGyLcdEIXtxdxD'})}catch(x){}});</script>
+<style>
+:root{--g:#D4AF37;--gl:#FFE7A8;--t:#F3EEE3;--m:#CFC6B4;--ok:#57c765;--red:#ff6b78}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:#000;color:var(--t);font:18px/1.6 Georgia,serif}
+main{max-width:980px;margin:0 auto;padding:14px 14px 50px}
+.read{max-width:760px;margin:0 auto}
+h1{font:800 42px/1.05 Arial,sans-serif;color:var(--gl);text-align:center;margin:6px 0 4px}
+h2{color:#fff;font:800 25px/1.25 Arial,sans-serif;margin:30px 0 8px}
+p{margin:8px 0} a{color:var(--gl)}
+.tag{text-align:center;color:var(--m);margin:0 auto 10px;max-width:700px}
+.small{font-size:15px;color:var(--m)}
+.pickers{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;align-items:end;margin:8px 0 10px}
+.pickers fieldset{border:0;margin:0;padding:0;min-width:0}
+.pickers legend{font:700 14px Arial,sans-serif;color:var(--m);padding:0 0 4px}
+.seg{display:flex}
+.seg button{background:#000;color:var(--t);border:2px solid #6a581f;margin-left:-2px;padding:7px 14px;min-height:48px;font:800 17px/1.15 Arial,sans-serif;cursor:pointer}
+.seg button:first-child{border-radius:12px 0 0 12px;margin-left:0}.seg button:last-child{border-radius:0 12px 12px 0}
+.seg button small{display:block;font:600 13px Arial,sans-serif;color:var(--m)}
+.seg button.on{background:#2a210a;color:var(--gl);border-color:var(--g);position:relative;z-index:1}
+#players button{min-width:48px}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* the bench: clue and answers beside (or around) the engine */
+.bench{scroll-margin-top:52px;position:relative;border-radius:16px;padding:12px;background:linear-gradient(#15130d,#050505 60%);border:2px solid var(--g);display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-areas:"s s" "q e" "a e" "f e";grid-template-rows:auto auto auto 1fr;column-gap:22px}
+.score{grid-area:s;display:flex;flex-wrap:wrap;gap:4px 18px;font:700 15px Arial,sans-serif;color:var(--m);border-bottom:1px solid #4a3f22;padding-bottom:8px;margin-bottom:10px;align-items:center}
+.score b{color:var(--gl)}
+.score .pl{border:2px solid #4a3f22;border-radius:9px;padding:2px 8px}.score .pl.now{border-color:var(--g);color:#fff;background:#2a210a}
+.clue{grid-area:q}
+.kind{font:800 14px/1.3 Arial,sans-serif;letter-spacing:.05em;color:var(--g);margin:0 0 4px}
+.q{font:700 20px/1.38 Arial,sans-serif;color:#fff;margin:0;min-height:84px}
+.acts{grid-area:a;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}
+.acts.three{grid-template-columns:repeat(3,1fr)}
+.acts button{--c:var(--g);background:linear-gradient(#26221a,#0d0c09);color:#fff;border:2px solid var(--c);border-bottom-width:5px;border-radius:12px;padding:8px 6px;min-height:62px;font:800 18px/1.15 Arial,sans-serif;cursor:pointer}
+.acts button small{display:block;font:600 13px/1.2 Arial,sans-serif;color:var(--m);margin-top:3px}
+.acts button.r4{--c:#57c765}.acts button.r5{--c:#ffb02e}.acts button.r6{--c:#ff5c6c}
+.acts button.hot{background:#4a3a0c;outline:3px solid #fff}
+.acts button:disabled{cursor:default;opacity:.5}
+.acts button.best{opacity:1;background:#14360f;border-color:var(--ok)} .acts button.miss{opacity:1;background:#3d0e15;border-color:#ff5c6c}
+.out{grid-area:f;min-height:104px;padding-top:8px}
+.fb{font:800 18px/1.35 Arial,sans-serif;margin:0}
+.fb.good{color:var(--ok)} .fb.bad{color:var(--red)}
+.why{font:16px/1.45 Arial,sans-serif;color:var(--t);margin:3px 0 0}.why span{color:var(--m);font-size:14px;display:block;margin-top:2px}
+.eng{grid-area:e;position:relative;align-self:start;max-width:400px;width:100%;margin:0 auto}
+.eng svg{display:block;width:100%;height:auto;overflow:visible;user-select:none;-webkit-user-select:none}
+.hint{font:700 15px/1.3 Arial,sans-serif;color:var(--gl);text-align:center;margin:4px 0 0}
+#cord{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
+#grip{position:absolute;left:1%;top:50.5%;width:30%;height:52px;z-index:4;touch-action:none;cursor:grab;background:none;border:0;padding:0;border-radius:14px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#grip svg{width:100%;height:100%;overflow:visible;pointer-events:none}
+#grip.drag{cursor:grabbing}
+#grip.back{transition:transform .28s cubic-bezier(.2,1.5,.5,1)}
+/* engine parts */
+.pl3 .f{fill:#4b4d50}.pl3 .tp{fill:#6a6d71}.pl3 .sd{fill:#2e3032}.pl3 text{fill:#e9e4d6}
+.pl3.ok .f{fill:#7f868c}.pl3.ok .tp{fill:#a7aeb4}.pl3.ok .sd{fill:#565b60}.pl3.ok text{fill:#000}
+.pl3.lit .f{fill:#f2c230}.pl3.lit .tp{fill:#ffeb9c}.pl3.lit .sd{fill:#a97f10}.pl3.lit text{fill:#000}
+.pl3.lit{filter:drop-shadow(0 0 7px #ffd24a)}
+.part.lit{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #ffc928)}
+.off{display:none}
+.stop .on1{display:none}.stop .off{display:block}
+.spark{opacity:0}.run .spark,.lit .spark{opacity:1}
+.puff{opacity:0}
+#sign .pt{fill:#1b1a16;stroke:#8d7a3a}#sign text{fill:#cfc6b4}
+#sign.s0 .pt{fill:#f2c230;stroke:#fff}#sign.s0 text{fill:#000}
+#sign.s4 .pt{fill:#2f9e44;stroke:#fff}#sign.s4 text{fill:#fff}
+#sign.s5 .pt{fill:#ffb02e;stroke:#fff}#sign.s5 text{fill:#000}
+#sign.s6 .pt{fill:#c8102e;stroke:#fff}#sign.s6 text{fill:#fff}
+@media(prefers-reduced-motion:no-preference){
+ .run #rotor{animation:spin .55s linear 4;transform-box:fill-box;transform-origin:center}
+ .run #motor{animation:shake .11s linear 20}
+ .run .puff{animation:puff .8s ease-out 3}.run .puff.b{animation-delay:.27s}
+ .ready #grip svg{animation:tug 1.5s ease-in-out infinite}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shake{0%,100%{transform:translate(0,0)}25%{transform:translate(.8px,-.9px)}75%{transform:translate(-.8px,.7px)}}
+@keyframes puff{0%{opacity:.75;transform:translate(0,0)}100%{opacity:0;transform:translate(-26px,-22px)}}
+@keyframes tug{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.ring{display:none;gap:12px;align-items:center;margin:10px 0 0}
+.ring img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--g);flex:0 0 64px}
+.btn{background:var(--g);color:#000;border:0;border-radius:10px;padding:10px 18px;min-height:46px;font:800 17px Arial,sans-serif;cursor:pointer;margin:4px}
+.ring .btn{font-size:16px;padding:8px 12px;margin:4px 0 0}
+.btn.alt{background:#000;color:var(--gl);border:2px solid var(--g)}
+.done{display:none;text-align:center;border:2px solid var(--g);border-radius:16px;padding:22px 14px;background:#0b0a07}
+.done .big{font:900 44px/1.1 Arial,sans-serif;color:var(--gl)}
+.host{display:flex;gap:14px;align-items:center;border-top:1px solid var(--g);border-bottom:1px solid var(--g);padding:14px 4px;margin:22px 0}
+.host img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:0 0 84px;border:2px solid var(--g)}
+.host b{color:var(--gl);font:800 15px Arial,sans-serif;letter-spacing:.06em}
+dl{margin:8px 0;display:grid;grid-template-columns:max-content 1fr;gap:8px 16px}
+dt{font:800 16px/1.7 Arial,sans-serif;color:var(--gl)}dd{margin:0}
+.safe{border:2px solid #c8102e;border-radius:12px;padding:10px 14px;font-size:16px;line-height:1.5;margin:14px 0}
+@media(max-width:800px){
+ .bench{grid-template-columns:minmax(0,1fr);grid-template-areas:"s" "q" "e" "a" "f";grid-template-rows:none;padding:10px}
+ .eng{max-width:340px}
+}
+@media(max-width:560px){
+ h1{font-size:34px}main{padding:8px 10px 40px}.tag{font-size:16px;line-height:1.45}
+ .q{font-size:17px;line-height:1.35;min-height:92px}.score{gap:3px 12px;font-size:14px;margin-bottom:7px;padding-bottom:6px}
+ .eng{max-width:300px}.acts{margin-top:6px;gap:6px}.acts button{min-height:54px;font-size:16px;padding:6px 3px}.acts button small{font-size:12.5px}
+ .pickers{gap:8px}.seg button{padding:6px 10px;font-size:16px}.hint{font-size:14px;margin-top:2px}
+ .why{font-size:15.5px} dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}
+}
+</style></head>
+<body><main>
+<h1>First Pull</h1>
+<p class="tag">A machine lands on your bench with one clue. Read it, pull the cord to your answer, and see what was missing. Free. No signup.</p>
+
+<div class="pickers">
+<fieldset><legend>Pick your road</legend><div class="seg" id="roads">
+ <button type="button" data-r="0">Good<small>clear clues</small></button><button type="button" data-r="1">Better<small>closer calls</small></button><button type="button" data-r="2">Best<small>never ends</small></button></div></fieldset>
+<fieldset><legend>Players, one device</legend><div class="seg" id="players">
+ <button type="button" data-p="1" aria-label="1 player">1</button><button type="button" data-p="2" aria-label="2 players">2</button><button type="button" data-p="3" aria-label="3 players">3</button><button type="button" data-p="4" aria-label="4 players">4</button></div></fieldset>
+</div>
+
+<div class="bench" id="game">
+ <div class="score" id="score"></div>
+ <div class="clue"><p class="kind" id="kind"></p><p class="q" id="q" aria-live="polite"></p></div>
+ <div class="acts" id="acts" role="group" aria-label="Your answers"></div>
+ <div class="eng" id="eng">
+  <svg id="pic" viewBox="0 0 360 272" role="img" aria-label="A small engine standing on four pillars named fuel, air, spark and compression."></svg>
+  <button type="button" id="grip" aria-label="Starter cord"><svg viewBox="0 0 108 52" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a6"/><stop offset=".45" stop-color="#e0b02e"/><stop offset="1" stop-color="#8a6410"/></linearGradient></defs><rect x="3" y="9" width="102" height="36" rx="17" fill="#5d430a"/><rect x="3" y="5" width="102" height="36" rx="17" fill="url(#gg)"/><text id="griptext" x="54" y="30" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="19" fill="#000">PULL</text></svg></button>
+  <p class="hint" id="hint"></p>
+ </div>
+ <div class="out" aria-live="polite"><p class="fb" id="fb"></p><p class="why" id="why"></p>
+  <div class="ring" id="ring"><img src="/img/ouroboros-ring.jpg" alt="The Ouroboros: the Best road never ends"><div><b id="bestline"></b><br><button type="button" class="btn alt" id="stophere">Stop and see the score</button></div></div></div>
+ <svg id="cord" aria-hidden="true"><path id="cord2" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round"/><path id="cord1" fill="none" stroke="#e8dfc8" stroke-width="4" stroke-linecap="round"/></svg>
+</div>
+<div class="done" id="done" tabindex="-1"><div class="big" id="donescore"></div><p id="donetext"></p>
+ <button type="button" class="btn" id="again">Go again</button><button type="button" class="btn alt" id="up">Take the next road</button></div>
+
+<div class="read">
+<p class="safe"><b>This game is education.</b> Before your hands go on a real machine: engine off, everything stopped, spark plug wire off and secured or the battery out, and everything cool. Run engines outdoors only. Follow the manual for your own machine.</p>
+
+<div class="host"><img src="/img/geen-frankensteen-head-160.png" alt="GEEN FRANKENSTEEN, GSU's trades spokesperson" width="84" height="84">
+<div><b>GEEN FRANKENSTEEN SAYS</b><br>A neighbor will tell you it is always the carburetor. Maybe. Ask all four questions before you buy the part. A spark tester costs a lot less than a guess.</div></div>
+
+<h2>An engine fault: which pillar?</h2>
+<p>A gasoline small engine needs four things. When it will not start or will not run right, at least one of them is missing, weak, or mistimed.</p>
+<dl>
+<dt>FUEL</dt><dd>Is fresh, correct fuel getting into the cylinder? On a two-stroke, that includes the oil in the mix.</dd>
+<dt>AIR</dt><dd>Can the engine breathe in and out? A clogged filter, a leaking gasket, and a plugged exhaust screen all belong here.</dd>
+<dt>SPARK</dt><dd>Is the mixture being lit at the right time? Use a spark tester, and follow its directions.</dd>
+<dt>COMPRESSION</dt><dd>Can the cylinder seal and squeeze? The tug of the starter rope is your first gauge.</dd>
+</dl>
+<h2>Not an engine fault: make the call</h2>
+<dl>
+<dt>RUN IT</dt><dd>You checked, and it passed. The machine is ready to use or ready to put away.</dd>
+<dt>FIX IT</dt><dd>Something is wrong or due, and it is a job you can do. Make the machine safe, do the job, then run it.</dd>
+<dt>STOP</dt><dd>Somebody could be hurt, or the machine could be ruined. Shut it off or leave it off until the danger is gone.</dd>
+</dl>
+
+<h2>How to play</h2>
+<p>Drag the gold handle onto an answer and let go. You can also tap an answer, or press keys 1 to 4. When you have read the reason, pull or tap the handle for the next machine. Good and Better are hands of 10, or 5 machines each for two to four players. Best shuffles all 96 machines, sometimes adds a detail that changes nothing, and never ends.</p>
+
+<h2>From the book</h2>
+<p>This game comes with <i>Lawn and Garden Equipment</i> by Dr. Gene A Constant, Book 36 of The Practical Trades Series. Every answer comes from its 12 chapters, and each card tells you which one. <a href="/lawn-and-garden-equipment.html">Read Chapter 1 free</a>.</p>
+</div>
+</main><script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var used=false;function tu(){if(used)return;used=true;try{document.dispatchEvent(new CustomEvent('gsu:tool-used',{bubbles:true,detail:{tool:'first-pull'}}))}catch(e){}}
+function store(k,v){try{if(v===undefined)return +localStorage.getItem(k)||0;localStorage.setItem(k,v)}catch(e){return 0}}
+var BEST='gsuFirstPullBest';
+var ACT=['FUEL','AIR','SPARK','COMPRESSION','RUN IT','FIX IT','STOP'];
+var SUB=['fresh, and arriving?','breathing in and out?','lit at the right time?','sealed and squeezed?','checked, and it passed','a job you can do','danger: leave it off'];
+function calm(){return window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+/* The cards. t = the clue, a = the answer (index in ACT), w = why, c = chapter of the book, r = road (0 Good, 1 Better),
+   x = 1 when the Best road may add a distraction. */
+var C=[
+{"t":"A mower stored all winter with last fall’s gas in it fires for two seconds and dies, again and again.","a":0,"w":"It has spark and compression; old fuel or a varnished jet is starving it.","c":1,"r":0,"x":1},
+{"t":"A mower starts easily, then blows black smoke and stumbles. The plug is sooty, and nobody has ever changed the filter.","a":1,"w":"A clogged filter cuts the air and makes the mixture rich.","c":1,"r":1,"x":1},
+{"t":"The engine never coughs, the plug comes out wet, and the tester stays dark.","a":2,"w":"Fuel is arriving, but nothing is lighting it.","c":1,"r":0,"x":1},
+{"t":"The rope suddenly pulls through with almost no resistance, and the engine will not fire.","a":3,"w":"The cylinder is not sealing; look at valves, rings, and gasket.","c":1,"r":0,"x":1},
+{"t":"A two-stroke trimmer loses power, and its muffler screen is packed with carbon.","a":1,"w":"Exhaust is part of breathing; a blocked screen chokes the engine.","c":1,"r":1,"x":1},
+{"t":"A mower begins to shake hard after hitting a stump.","a":6,"w":"A bent blade shakes the bearings and can hurt someone; shut it off and find the cause.","c":1,"r":0,"x":1},
+{"t":"A friend wants to run the mower in the closed garage to test it.","a":6,"w":"Exhaust carries carbon monoxide; run engines outdoors only.","c":1,"r":0,"x":1},
+{"t":"A trimmer starts cleanly on fresh 50:1 mix, as its manual asks, and idles steadily.","a":4,"w":"All four pillars are standing, and the mix matches the manual.","c":1,"r":0,"x":1},
+{"t":"The pump label says E15, and you are filling the mower can.","a":6,"w":"Federal rules do not allow E15 in small engines; use fuel with no more than 10 percent ethanol.","c":2,"r":0,"x":1},
+{"t":"The mower fires and dies every time after a winter on untreated gas.","a":0,"w":"Stale gas and varnish are starving it.","c":2,"r":0,"x":1},
+{"t":"The trimmer manual says 50:1, and you have fresh, measured, labeled mix.","a":4,"w":"The ratio matches and the fuel is fresh.","c":2,"r":0,"x":1},
+{"t":"A borrowed saw ran one minute on straight gas and locked up. Now it has the right mix and good spark, but the rope pulls too easily and it will not fire.","a":3,"w":"With no oil, the piston and cylinder scored and no longer seal. Fresh mix cannot undo that.","c":2,"r":1,"x":1},
+{"t":"You need to refuel, and the muffler is still hot.","a":6,"w":"Let it cool first; gasoline vapor can catch fire from a hot engine.","c":2,"r":0,"x":1},
+{"t":"The mower is going into storage with last summer’s dark oil in it.","a":5,"w":"Used oil holds acids; change it before winter.","c":2,"r":1,"x":0},
+{"t":"The paper filter is dark and oily, and the engine smokes black.","a":1,"w":"A blocked filter makes the mixture rich; replace it.","c":2,"r":0,"x":1},
+{"t":"A friend offers a cup of gasoline to scrub a greasy part.","a":6,"w":"Gasoline is never a cleaner; the vapor can ignite.","c":2,"r":0,"x":1},
+{"t":"Black smoke, a dull sound, and a filter packed with grass dust.","a":1,"w":"The engine cannot breathe in; replace the paper filter.","c":3,"r":0,"x":1},
+{"t":"The plug is wet after ten pulls, and the spark tester stays dark.","a":2,"w":"Fuel is there but nothing lights it; check the plug, boot, and kill wire.","c":3,"r":0,"x":1},
+{"t":"The plug is dry and clean after many pulls, and the tester flashes.","a":0,"w":"Spark is good, but no fuel is reaching the cylinder.","c":3,"r":1,"x":1},
+{"t":"A mower ran two summers with no air filter. It has a new one now, but the rope pulls too easily and the engine has no power.","a":3,"w":"Dust has worn the rings and the cylinder wall.","c":3,"r":1,"x":1},
+{"t":"The blade is bent from a stump, and a friend offers to hammer it straight.","a":6,"w":"A bent blade is replaced, never straightened.","c":3,"r":0,"x":1},
+{"t":"The blade is dull but straight, and its edge is still thick.","a":5,"w":"With the plug wire off, sharpen it, balance it, and tighten it to the manual’s torque.","c":3,"r":0,"x":1},
+{"t":"The filter seats flat, the plug is new and gapped, and the oil is at the mark.","a":4,"w":"The basics are in known good condition.","c":3,"r":1,"x":1},
+{"t":"A riding mower is held up by one jack, and someone is reaching under it.","a":6,"w":"A jack can slip; use solid blocks or stands on firm ground.","c":3,"r":0,"x":1},
+{"t":"The blade has a crack near the center hole. The owner says it still cuts and wants to mow.","a":6,"w":"A cracked blade can break at speed; replace it, never sharpen it.","c":4,"r":1,"x":1},
+{"t":"The mower bogs and tears the grass, and the blade edge is rounded and dull.","a":5,"w":"A dull blade overloads the engine; sharpen and balance it first.","c":4,"r":0,"x":1},
+{"t":"The self-propel spins the wheels in the air but slips on the lawn, and the belt is shiny.","a":5,"w":"A glazed belt moves parts only with no load; replace it.","c":4,"r":1,"x":1},
+{"t":"The wash port fitting on the deck is missing and you want to mow.","a":6,"w":"Objects can be thrown out through the hole; replace the fitting first.","c":4,"r":1,"x":1},
+{"t":"The blade is sharp, balanced, and torqued, and the mower runs smoothly.","a":4,"w":"Every check passed and nothing is shaking.","c":4,"r":0,"x":1},
+{"t":"The mower smokes and the air filter is soaked with oil after it was tipped the wrong way.","a":1,"w":"Oil has flooded the intake side; replace the filter and clean up before running.","c":4,"r":1,"x":1},
+{"t":"A mower with no blade brake clutch will not start, and its handle cable is slack so the bail never fully releases the kill switch.","a":2,"w":"The engine is being told not to spark; adjust the cable.","c":4,"r":1,"x":1},
+{"t":"The blade coasts for seven seconds after you release the control.","a":6,"w":"It should stop within three seconds; the brake is not protecting you.","c":4,"r":1,"x":1},
+{"t":"The key does nothing, the battery tests full, and the blade switch is still on.","a":5,"w":"The interlock is refusing permission; turn the blade switch off and try again.","c":5,"r":1,"x":1},
+{"t":"The engine cranks slowly and the battery terminals are covered in blue-green fuzz.","a":5,"w":"Corrosion chokes the current; clean and tighten the connections first.","c":5,"r":0,"x":1},
+{"t":"The engine cranks fast but will not fire, and last fall’s gasoline is still in the tank.","a":0,"w":"Brisk cranking clears the battery; stale fuel is the first suspect.","c":5,"r":0,"x":1},
+{"t":"A friend suggests a jumper wire across the seat switch.","a":6,"w":"The blades would keep turning if you fell off; replace the switch.","c":5,"r":0,"x":1},
+{"t":"Oil mist shows near a hydraulic hose, and you want to feel for the leak.","a":6,"w":"Fluid under pressure can go through skin; shut down and use cardboard.","c":5,"r":1,"x":1},
+{"t":"Tires are at the manual’s pressure, the deck is level and pitched, and the blades are sharp.","a":4,"w":"The setup is right, so the cut should be even.","c":5,"r":1,"x":1},
+{"t":"The blades spin well in the air but slow in thick grass, and the deck belt is shiny.","a":5,"w":"A glazed belt slips under load; match the part number and replace it.","c":5,"r":1,"x":1},
+{"t":"The battery is dead every weekend, and voltage does not rise with the engine running.","a":5,"w":"The charging system is not putting power back; check the regulator plug.","c":5,"r":1,"x":1},
+{"t":"The engine dies when the choke opens, and the bowl is coated with amber varnish.","a":0,"w":"A plugged jet or idle passage starves it; clean every fuel path.","c":6,"r":1,"x":1},
+{"t":"The engine surges, and the carburetor mounting gasket is torn.","a":1,"w":"Unmeasured air leans the mixture; replace the gasket before touching a screw.","c":6,"r":1,"x":1},
+{"t":"The dipstick smells of gasoline and the oil level has risen.","a":6,"w":"Do not start it; fix the leaking needle and change the oil.","c":6,"r":1,"x":1},
+{"t":"Someone wants to spray carburetor cleaner on a running engine to find a leak.","a":6,"w":"The spray is extremely flammable near a hot muffler and spark.","c":6,"r":0,"x":1},
+{"t":"A chainsaw chain keeps creeping at idle after the idle speed is lowered.","a":6,"w":"The chain must stand still at idle; have the saw repaired.","c":6,"r":1,"x":1},
+{"t":"Fuel and air are right, but the plug has no spark at all.","a":2,"w":"No carburetor work can light a mixture without spark.","c":6,"r":0,"x":1},
+{"t":"Clean carburetor, clean filter, fresh fuel, good spark, but the rope pulls with almost no resistance and the engine will not start.","a":3,"w":"The best carburetor cannot make up for low compression.","c":6,"r":1,"x":1},
+{"t":"It starts easily, idles smoothly, takes throttle, and the plug is tan.","a":4,"w":"Jets and float are doing their job; leave the screws alone.","c":6,"r":0,"x":1},
+{"t":"The trimmer quits after five minutes. You let it cool, loosen the fuel cap, and hear air rush into the tank. Then it runs again.","a":0,"w":"The cap vent is stuck, so the tank pulls a vacuum and fuel stops flowing.","c":7,"r":1,"x":1},
+{"t":"The bulb collapses and will not pop back.","a":0,"w":"The supply side is blocked; check the filter and the supply line first.","c":7,"r":1,"x":1},
+{"t":"It idles but will not rev, and the spark arrestor screen is black with carbon.","a":1,"w":"The engine cannot breathe out; clean or replace the cold screen.","c":7,"r":1,"x":1},
+{"t":"Lines, filter, primer, and cap are all good. Fuel is fresh, air is clean, and the rope pulls with its usual firmness. It will not fire at all.","a":2,"w":"Fuel delivery and air are proven, so the plug and ignition are next.","c":7,"r":1,"x":1},
+{"t":"The trimmer head keeps spinning at idle, and the owner wants to trim now and adjust it later.","a":6,"w":"The attachment must not turn at idle. Do not trim until the idle speed is corrected.","c":7,"r":1,"x":1},
+{"t":"A neighbor offers you a trimmer head that swings metal chain.","a":6,"w":"A link can break off like a bullet; heads like this were recalled.","c":7,"r":0,"x":1},
+{"t":"New thick line makes a good trimmer bog and smell hot.","a":5,"w":"The load is too big for the clutch; go back to the line size on the label.","c":7,"r":1,"x":1},
+{"t":"The head is still at idle, feeds line on a bump, the guard is on, and the note changes under load.","a":4,"w":"The cutting end, clutch, and throttle are all doing their jobs.","c":7,"r":1,"x":1},
+{"t":"The chain creeps when you open the throttle with the brake set.","a":6,"w":"The brake cannot protect you; get it serviced before any cut.","c":8,"r":1,"x":1},
+{"t":"The saw throws dust and needs pushing.","a":5,"w":"The cutters are dull; sharpen them and check the depth gauges.","c":8,"r":0,"x":1},
+{"t":"No oil line appears on the cardboard, and you want to finish just one more cut.","a":6,"w":"A dry bar and chain are ruined fast. Shut the saw off, then check the tank, vent, port, and holes.","c":8,"r":1,"x":1},
+{"t":"You have shut the saw off after ten minutes of cutting, and the chain sags below the bar.","a":5,"w":"Heat stretched it; let it cool, hold the nose up, and reset the tension.","c":8,"r":1,"x":1},
+{"t":"The cut you want is above your shoulders.","a":6,"w":"You lose control of the saw at that height; change the setup or the tool.","c":8,"r":0,"x":1},
+{"t":"Bar oil is flowing, the brake is off, the chain is sharp, and the saw bogs with a filter packed with sawdust.","a":1,"w":"The engine cannot breathe; clean or replace the filter.","c":8,"r":1,"x":1},
+{"t":"The bar is pinched tight in a log and the engine is running.","a":6,"w":"Shut the saw off before you do anything to free it.","c":8,"r":0,"x":1},
+{"t":"Sharp chain, good tension, brake proven, oil flowing, gear on, log flat and supported.","a":4,"w":"Every check is passed; keep two hands on it and watch the tip.","c":8,"r":0,"x":1},
+{"t":"A vibrating blower turns out to have a missing chunk of impeller.","a":6,"w":"A blade section can break off at speed; do not run it until it is replaced.","c":9,"r":0,"x":1},
+{"t":"The washer pulses, and the inlet screen is packed with grit.","a":5,"w":"The pump is starved for water; rinse the screen and check the hose.","c":9,"r":0,"x":1},
+{"t":"A gas pressure washer is running in a barn with the doors open.","a":6,"w":"Carbon monoxide can kill even with doors open; move it outdoors.","c":9,"r":0,"x":1},
+{"t":"The high-pressure hose has a bulge near one end, and the owner wants to finish the driveway first.","a":6,"w":"The reinforcement has failed; replace the hose and never patch it.","c":9,"r":1,"x":1},
+{"t":"The foam filter is packed, the plug is sooty, and the blower smokes.","a":1,"w":"The engine is running rich because it cannot breathe.","c":9,"r":0,"x":1},
+{"t":"The blower’s air path is clean, its air filter is clean, and it dies with fuel left over from last fall.","a":0,"w":"Stale fuel leaves varnish; drain it and start with fresh.","c":9,"r":1,"x":1},
+{"t":"It is November and the washer is going into an unheated shed with only its hoses drained.","a":5,"w":"Drained is not dry; push pump saver through the pump first.","c":9,"r":1,"x":0},
+{"t":"Water is flowing smoothly from the wand, the tip is clean, your eye protection is on, and the washer is outdoors, at least 20 feet from any door, window, or vent.","a":4,"w":"The pump has water, the air is purged, and you are protected.","c":9,"r":1,"x":1},
+{"t":"The tiller starts on choke and dies when the choke opens after a winter with old fuel in the bowl.","a":0,"w":"Varnish is blocking the small passages in the carburetor.","c":10,"r":1,"x":1},
+{"t":"The engine is losing power in dry soil, the plug is sooty, and the filter is packed with dust.","a":1,"w":"A clogged filter makes the engine run rich and weak.","c":10,"r":0,"x":1},
+{"t":"The engine will not fire, the fuel is fresh, and the plug wire is still hanging loose from yesterday’s tine work.","a":2,"w":"No connection means no spark; reconnect it with everyone clear of the tines.","c":10,"r":0,"x":1},
+{"t":"The starter rope pulls with almost no resistance, and the engine will not start with good fuel and spark.","a":3,"w":"The tug you feel on the rope is compression, and it is missing.","c":10,"r":0,"x":1},
+{"t":"The transmission is cool and level, the oil is at the mark, and the case is dry.","a":4,"w":"The gearbox is full and not leaking.","c":10,"r":1,"x":0},
+{"t":"A tine has a crack near its mounting hole, and there is one more bed to till.","a":6,"w":"A cracked tine can break under load; replace it before the tiller runs again.","c":10,"r":0,"x":1},
+{"t":"The tiller skates across hard ground and leaves only scratches.","a":5,"w":"Stop the engine and adjust the depth bar the way the manual says, then take a shallow first pass.","c":10,"r":1,"x":1},
+{"t":"Someone has tied down the drive lever so the tiller keeps going by itself.","a":6,"w":"The lever must stop the machine when you let go.","c":10,"r":0,"x":1},
+{"t":"A pack has swollen in the middle and will not slide into the tool easily.","a":6,"w":"A change in shape is a warning sign; do not charge or use it.","c":11,"r":0,"x":1},
+{"t":"The charger rejects an undamaged pack that just came in from a freezing shed.","a":5,"w":"Let it warm up slowly at room temperature, then try again.","c":11,"r":1,"x":1},
+{"t":"The mower shuts off in tall wet grass but restarts after a rest in the shade, and the blade is dull.","a":5,"w":"It hit a heat limit; remove the battery, then sharpen the blade and clear the deck.","c":11,"r":1,"x":1},
+{"t":"The pack is cool and undamaged, the maker’s charger sits on a hard surface, and you are awake nearby.","a":4,"w":"The pack, the charger, and the place are all right.","c":11,"r":0,"x":1},
+{"t":"A bargain universal charger fits your pack and the lights come on.","a":6,"w":"Use only the charger made for your platform; a mismatch can start a fire.","c":11,"r":0,"x":1},
+{"t":"The plastic around the tool’s battery contacts is brown and soft.","a":6,"w":"That is overheating; do not use the tool or pack until the cause is known.","c":11,"r":1,"x":1},
+{"t":"Trimmer run time has dropped, and grass is wound around the shaft.","a":5,"w":"Take the battery out and clear the drag before blaming the pack.","c":11,"r":0,"x":1},
+{"t":"Packs sit indoors at half charge, out of the tools, for the winter.","a":4,"w":"This is the right way to store them.","c":11,"r":1,"x":0},
+{"t":"The mower will not start on the first day of spring, and last year’s untreated gas is still in the tank.","a":0,"w":"Old E10 is suspect; drain it outdoors and start fresh.","c":12,"r":0,"x":1},
+{"t":"A mouse nest is packed inside the mower’s air box.","a":1,"w":"The engine cannot breathe; clear the nest and replace the filter.","c":12,"r":0,"x":1},
+{"t":"Fresh fuel and a clean filter are in, but the old plug is cracked and fouled.","a":2,"w":"A bad plug cannot light the fuel; replace it.","c":12,"r":1,"x":1},
+{"t":"The mower starts on the second pull after oil, blade, filter, plug, and fresh fuel were checked.","a":4,"w":"The basics are proved, so start the season.","c":12,"r":0,"x":0},
+{"t":"During the brake test, the chain keeps moving with the brake on.","a":6,"w":"The saw does not cut until the brake is repaired.","c":12,"r":0,"x":1},
+{"t":"The rider cranks only if you hold down a switch that has been taped.","a":6,"w":"Never bypass an interlock; find the fault.","c":12,"r":1,"x":1},
+{"t":"The idler pulley feels gritty when you spin it with the key out and plug wire off.","a":5,"w":"A dry bearing will heat up and ruin the belt.","c":12,"r":1,"x":1},
+{"t":"The gas can sits beside the water heater for the winter.","a":6,"w":"Vapor can travel to the flame; move the can now.","c":12,"r":0,"x":0}
+];
+/* Distractions are neutral on purpose: nothing about the machine, the weather, the place, or anyone in danger. */
+var TWIST=['Your neighbor is watching.','You are already running late.','It is Saturday morning.','Your phone is ringing.','Lunch is almost ready.'];
+/* One hand of ten: every pillar at least once, and every call at least once. */
+var MIX=[0,6,1,5,2,4,3,6,0,5];
+var road=0,np=1,S,cur,locked=false,deck=[],bins={};
+function from(r,a,h){var k=r+'-'+a;if(!bins[k]||!bins[k].length)bins[k]=shuffle(C.filter(function(c){return c.r===r&&c.a===a}));var c=bins[k].pop();return h.indexOf(c)<0?c:from(r,a,h)}
+function hand(r,n){var h=[],i;for(i=0;i<n;i++)h.push(from(r,MIX[i%10],h));return shuffle(h)}
+function size(){return road===2?0:np===1?10:5*np}
+function deal(){var k;if(road<2){if(!deck.length)deck=hand(road,size());k=deck.shift();return {t:k.t,a:k.a,w:k.w,c:k.c}}
+ if(!deck.length)deck=shuffle(C);k=deck.shift();var tw=k.x&&Math.random()<.45;
+ return {t:k.t+(tw?' '+pick(TWIST):''),a:k.a,w:k.w+(tw?' The extra detail changes nothing.':''),c:k.c}}
+
+/* ---------- the engine: a generic small four-stroke, drawn as solid blocks, standing on the four pillars ---------- */
+function P(pts,c,x){return '<polygon points="'+pts+'" '+(c?'fill="'+c+'" ':'')+(x||'')+'/>'}
+function B(x,y,w,h,d,f,t,s){return P([x,y,x+d,y-d,x+w+d,y-d,x+w,y].join(' '),t)+P([x+w,y,x+w+d,y-d,x+w+d,y+h-d,x+w,y+h].join(' '),s)+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"/>'}
+function drawEngine(){var s='',i,x;
+ s+='<defs><linearGradient id="ms" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b9197"/><stop offset=".45" stop-color="#d4d8dc"/><stop offset="1" stop-color="#7b8187"/></linearGradient>'+
+  '<linearGradient id="rd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0392f"/><stop offset="1" stop-color="#9c1712"/></linearGradient>'+
+  '<linearGradient id="dk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6268"/><stop offset="1" stop-color="#34383c"/></linearGradient>'+
+  '<radialGradient id="dome" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#8a9097"/><stop offset=".6" stop-color="#4a4f55"/><stop offset="1" stop-color="#26292c"/></radialGradient></defs>';
+ s+='<ellipse cx="182" cy="265" rx="178" ry="7" fill="#1e1a10"/>';
+ ['FUEL','AIR','SPARK','COMPRESSION'].forEach(function(n,i){x=3+i*89;
+  s+='<g class="pl3" id="p'+i+'">'+P([x,216,x+8,208,x+86,208,x+78,216].join(' '),'','class="tp"')+P([x+78,216,x+86,208,x+86,256,x+78,264].join(' '),'','class="sd"')+'<rect class="f" x="'+x+'" y="216" width="78" height="48"/>'+
+   '<text x="'+(x+39)+'" y="245" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="'+(i===3?13:15)+'"'+(i===3?' textLength="73" lengthAdjust="spacingAndGlyphs"':'')+'>'+n+'</text></g>'});
+ s+=B(3,202,342,13,9,'#6b5a2c','#a08a4b','#43381a');
+ s+='<g id="motor">';
+ /* tank post, muffler, exhaust pipe */
+ s+=B(318,52,9,150,4,'#3b3f43','#666','#222');
+ s+='<g class="part" id="gA2">'+B(126,84,18,11,5,'#6a5347','#8d7264','#443329')+B(70,70,58,34,12,'url(#dk)','#80868c','#24272a')+'<path d="M78 79h42M78 87h42M78 95h42" stroke="#17191b" stroke-width="3"/><path class="puff" d="M62 74a8 8 0 1 1 2-15 9 9 0 0 1 2 15z" fill="#aaa"/><path class="puff b" d="M58 84a7 7 0 1 1 2-13 8 8 0 0 1 2 13z" fill="#999"/></g>';
+ /* crankcase and feet */
+ s+=B(106,193,138,9,14,'#3f4449','#6a7076','#24272a')+B(118,132,112,61,18,'url(#dk)','#858b91','#26292c');
+ /* cylinder with fins, cut away to show the piston */
+ s+='<g class="part" id="gC">'+B(146,66,58,66,14,'url(#ms)','#c8ccd0','#666b70');
+ for(i=0;i<6;i++)s+=B(138,70+i*10.5,74,4.5,12,'#a5abb1','#d5d9dd','#6b7075');
+ s+='<rect x="154" y="62" width="42" height="72" fill="#120f0a" stroke="#f2e6c0" stroke-width="1.5"/><rect x="156" y="62" width="38" height="28" fill="#4a2a12"/>'+
+  '<rect x="156" y="90" width="38" height="20" fill="url(#ms)"/><path d="M156 95h38M156 100h38" stroke="#3a3d40" stroke-width="2"/><circle cx="175" cy="105" r="3" fill="#33363a"/><path d="M175 105L183 134" stroke="#c9ced3" stroke-width="7"/>'+
+  B(138,50,74,13,12,'#8f959b','#cfd3d7','#5b6065')+'</g>';
+ /* carburetor, air filter, fuel tank and line */
+ s+='<g class="part" id="gA1">'+B(252,78,48,44,12,'#26292c','#50555a','#131516')+'<path d="M259 84v32M266 84v32M273 84v32M280 84v32M287 84v32M293 84v32" stroke="#e8dcae" stroke-width="3.5"/></g>';
+ s+='<g class="part" id="gF"><path d="M246 50V78" stroke="#e9c46a" stroke-width="5" fill="none"/>'+B(212,90,12,12,5,'#777d83','#a5abb1','#4c5156')+B(223,80,29,23,8,'#b9a06a','#dcc790','#7c6a40')+'<path d="M226 103h24v9q0 7-12 7t-12-7z" fill="#94804f"/><circle cx="238" cy="92" r="4" fill="#5b4d2b"/>'+
+  B(226,20,102,34,14,'url(#rd)','#ff7467','#701009')+'<rect x="272" y="3" width="24" height="9" rx="2" fill="#222" stroke="#777"/><rect x="276" y="10" width="16" height="4" fill="#444"/></g>';
+ /* plug, boot and wire */
+ s+='<g class="part" id="gS"><rect x="170" y="38" width="14" height="8" fill="#9aa0a6"/><rect x="172" y="26" width="10" height="13" fill="#fff"/><rect x="174" y="20" width="6" height="7" fill="#c9ced3"/><path d="M175 63v7h5" stroke="#eee" stroke-width="2.5" fill="none"/><path class="spark" d="M178 66l5 3-3 1 5 7-9-5 3-1-4-5z" fill="#ffe45c"/>'+
+  '<g class="on1"><path d="M172 22C140 0 132 30 132 60V134" stroke="#111" stroke-width="6" fill="none"/><path d="M172 22C140 0 132 30 132 60V134" stroke="#c94b2b" stroke-width="3.5" fill="none"/><rect x="169" y="12" width="16" height="20" rx="5" fill="#1a1a1a" stroke="#999" stroke-width="1.5"/></g>'+
+  '<g class="off"><path d="M120 46C128 62 132 70 132 92V134" stroke="#111" stroke-width="6" fill="none"/><path d="M120 46C128 62 132 70 132 92V134" stroke="#c94b2b" stroke-width="3.5" fill="none"/><rect x="109" y="27" width="16" height="21" rx="5" fill="#1a1a1a" stroke="#fff" stroke-width="1.5" transform="rotate(-25 117 38)"/></g></g>';
+ /* recoil starter */
+ s+='<circle cx="181" cy="160" r="35" fill="#17191b"/><circle cx="175" cy="164" r="35" fill="url(#dome)" stroke="#111" stroke-width="2"/><g id="rotor">';
+ for(i=0;i<8;i++)s+='<rect x="172" y="134" width="6" height="15" rx="3" fill="#0c0d0e" transform="rotate('+i*45+' 175 164)"/>';
+ s+='<circle cx="175" cy="164" r="35" fill="none"/></g><circle cx="175" cy="164" r="10" fill="#D4AF37" stroke="#5d430a" stroke-width="2"/><rect x="134" y="158" width="11" height="12" rx="3" fill="#111" stroke="#999"/>';
+ s+='</g>';
+ /* the repair tag */
+ s+='<g id="sign"><path d="M52 0V11" stroke="#8d7a3a" stroke-width="2"/><rect class="pt" x="3" y="10" width="98" height="36" rx="6" stroke-width="2.5"/><text id="signt" x="52" y="33.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="17">?</text></g>';
+ $('pic').innerHTML=s}
+function paint(a,ran){var i,f=a<4;$('pic').setAttribute('class',(a===6?'stop ':'')+(ran&&a<5?'run':''));
+ for(i=0;i<4;i++)$('p'+i).setAttribute('class','pl3'+(a<0?'':a===4||(f&&i===a)?' lit':f?' ok':''));
+ $('gF').classList.toggle('lit',a===0);$('gA1').classList.toggle('lit',a===1);$('gA2').classList.toggle('lit',a===1);$('gS').classList.toggle('lit',a===2);$('gC').classList.toggle('lit',a===3);
+ $('sign').setAttribute('class',a<0?'':'s'+(f?0:a));$('signt').textContent=a<0?'?':ACT[a];
+ if(a===3){$('signt').setAttribute('textLength','89');$('signt').setAttribute('lengthAdjust','spacingAndGlyphs')}else{$('signt').removeAttribute('textLength');$('signt').removeAttribute('lengthAdjust')}
+ $('pic').setAttribute('aria-label','A small engine standing on four pillars named fuel, air, spark and compression. '+(a<0?'':f?'The '+ACT[a].toLowerCase()+' pillar is lit.':a===4?'All four pillars are lit.':a===5?'A tag on it says FIX IT.':'A tag on it says STOP, and the spark plug wire is off.'))}
+
+/* ---------- the cord ---------- */
+var grip=$('grip'),pos=[0,0];
+function cord(){var g=$('game').getBoundingClientRect(),p=$('pic').getBoundingClientRect(),h=grip.getBoundingClientRect(),k=p.width/360;
+ var b=$('game').clientLeft,x1=p.left-g.left-b+139*k,y1=p.top-g.top-b+164*k,x2=h.left-g.left-b+h.width/2,y2=h.top-g.top-b+h.height/2-2,sag=Math.max(0,20-Math.hypot(pos[0],pos[1])*.25);
+ var d='M'+x1+' '+y1+'Q'+(x1+x2)/2+' '+((y1+y2)/2+sag)+' '+x2+' '+y2;$('cord1').setAttribute('d',d);$('cord2').setAttribute('d',d)}
+function put(x,y){pos=[x,y];grip.style.transform=x||y?'translate('+x+'px,'+y+'px)':'';cord()}
+function follow(ms){var t0=performance.now();(function f(){cord();if(performance.now()-t0<ms)requestAnimationFrame(f)})()}
+function home(){if(calm()||(!pos[0]&&!pos[1])){grip.classList.remove('back');put(0,0);return}grip.classList.add('back');put(0,0);follow(340);setTimeout(function(){grip.classList.remove('back');cord()},330)}
+function tug(){if(calm())return;grip.classList.add('back');put(0,34);follow(200);setTimeout(home,150)}
+function tile(x,y){var f=null;[].forEach.call($('acts').children,function(b){var r=b.getBoundingClientRect();if(!b.disabled&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom)f=b});return f}
+var D=null,up=-1e4;
+function hot(b){[].forEach.call($('acts').children,function(k){k.classList.toggle('hot',k===b)})}
+grip.addEventListener('pointerdown',function(e){if(e.button)return;D={x:e.clientX,y:e.clientY,far:0};try{grip.setPointerCapture(e.pointerId)}catch(x){}grip.classList.remove('back');grip.classList.add('drag')});
+grip.addEventListener('pointermove',function(e){if(!D)return;var x=e.clientX-D.x,y=e.clientY-D.y;D.far=Math.max(D.far,Math.hypot(x,y));if(D.far<6)return;put(x,y);if(!locked)hot(tile(e.clientX,e.clientY))});
+function drop(e,ok){if(!D)return;up=e.timeStamp;var d=D,f=Math.hypot(e.clientX-d.x,e.clientY-d.y);D=null;grip.classList.remove('drag');hot(null);if(d.far<6){if(ok)tap();return}
+ if(ok){if(locked){if(f>40){home();next();return}$('hint').textContent='A little harder. Pull it all the way.'}
+  else{var b=tile(e.clientX,e.clientY);if(b){home();answer(+b.dataset.a);return}$('hint').textContent='Let go on top of an answer.'}}
+ home()}
+grip.addEventListener('pointerup',function(e){drop(e,true)});grip.addEventListener('pointercancel',function(e){drop(e,false)});
+/* a tap is taken on pointerup, because a phone may drop the click that follows a quick drag; click serves keyboards and screen readers */
+grip.addEventListener('click',function(e){if(e.detail===0||e.timeStamp-up>600)tap()});
+function tap(){if(locked){tug();next()}else{tug();$('hint').textContent='Drag me onto an answer, or tap the answer.'}}
+window.addEventListener('resize',cord);window.addEventListener('load',cord);
+
+/* ---------- the round ---------- */
+function score(){var h='',n=size(),i;h+='<span>Machine <b id="qn">'+(S.q+1)+'</b>'+(n?' of '+n:'')+'</span>';
+ if(np===1)h+='<span>Right <b id="right">'+S.right[0]+'</b></span>';else for(i=0;i<np;i++)h+='<span class="pl'+(i===S.turn?' now':'')+'">Player '+(i+1)+' <b>'+S.right[i]+'</b></span>';
+ h+='<span>In a row <b id="streak">'+S.streak+'</b></span>';$('score').innerHTML=h}
+function ask(){cur=deal();locked=false;var e=cur.a<4,l=e?[0,1,2,3]:[4,5,6];
+ $('kind').textContent=(np>1?'PLAYER '+(S.turn+1)+'. ':'')+(e?'ENGINE FAULT. WHICH PILLAR?':'NOT AN ENGINE FAULT. MAKE THE CALL.');$('q').textContent=cur.t;
+ $('acts').className='acts'+(e?'':' three');$('acts').innerHTML=l.map(function(a){return '<button type="button" class="r'+a+'" data-a="'+a+'">'+ACT[a]+'<small>'+SUB[a]+'</small></button>'}).join('');
+ $('fb').textContent='';$('fb').className='fb';$('why').textContent='';$('griptext').textContent='PULL';$('eng').classList.remove('ready');
+ grip.setAttribute('aria-label','Starter cord. Choose an answer first.');$('hint').textContent='Pull the cord to your answer, or tap it.';
+ $('ring').style.display=road===2?'flex':'none';$('bestline').textContent='Best run on this device: '+store(BEST)+' in a row';paint(-1);score();cord()}
+function answer(v){if(locked||!cur)return;tu();locked=true;var ok=v===cur.a,p=S.turn;
+ if(ok){S.right[p]++;S.streak++}else S.streak=0;
+ if(road===2&&S.streak>store(BEST))store(BEST,S.streak);
+ [].forEach.call($('acts').children,function(b){b.disabled=true;var a=+b.dataset.a;if(a===cur.a)b.classList.add('best');else if(a===v)b.classList.add('miss')});
+ $('fb').className='fb '+(ok?'good':'bad');
+ $('fb').textContent=ok?'Right. '+ACT[cur.a]+(cur.a<4?'. That is the missing pillar.':'. Good call.'):(cur.a<4?'Not this time. The missing pillar is ':'Not this time. The call is ')+ACT[cur.a]+'.';
+ $('why').textContent=cur.w;var s=document.createElement('span');s.textContent='From Chapter '+cur.c+' of the book.';$('why').appendChild(s);
+ var last=size()&&S.q+1>=size();$('griptext').textContent=last?'SCORE':'NEXT';$('hint').textContent=last?'Pull the cord to see the score.':'Pull the cord for the next machine.';
+ grip.setAttribute('aria-label',last?'Pull the cord to see the score':'Pull the cord for the next machine');
+ $('bestline').textContent='Best run on this device: '+store(BEST)+' in a row';paint(cur.a,ok);score();$('eng').classList.add('ready');
+ try{grip.focus({preventScroll:true})}catch(e){}cord()}
+function next(){if(!locked)return;S.q++;S.turn=(S.turn+1)%np;if(size()&&S.q>=size()){S.q--;finish();return}ask()}
+function reset(){S={q:0,right:[0,0,0,0],streak:0,turn:0};deck=[];$('game').style.display='';$('done').style.display='none';ask()}
+function finish(){$('game').style.display='none';$('done').style.display='block';var n=road===2?S.seen:size(),r=S.right.slice(0,np),m=Math.max.apply(null,r),w=[],i;
+ if(np>1){for(i=0;i<np;i++)if(r[i]===m)w.push(i+1);$('donescore').textContent=r.join(' to ');$('donetext').textContent=w.length>1?'A tie between players '+(w.slice(0,-1).join(', ')+' and '+w[w.length-1])+'. Run it again.':'Player '+w[0]+' wins this road.'}
+ else{$('donescore').textContent=r[0]+' of '+n;$('donetext').textContent=road===2?'The Best road is still there when you want it. Your best run on this device is '+store(BEST)+' in a row.':r[0]>=9?'You are not guessing. You are diagnosing. Take the next road.':r[0]>=6?'Good work. Go again and beat it.':'Read the four pillars and the three calls below, then run it again.'}
+ $('up').style.display=road<2?'inline-block':'none';$('done').focus({preventScroll:true});var t=$('done').getBoundingClientRect().top;if(t<50||t>innerHeight-200)$('done').scrollIntoView({block:'center'})}
+var press=null;
+$('acts').addEventListener('pointerdown',function(e){press=e.button?null:{b:e.target.closest('button'),x:e.clientX,y:e.clientY}});
+$('acts').addEventListener('pointerup',function(e){var d=press;press=null;if(d&&d.b&&d.b===e.target.closest('button')&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<12)choose(d.b)});
+$('acts').addEventListener('click',function(e){choose(e.target.closest('button'))});
+function choose(b){if(!b||b.disabled||locked)return;
+ if(!calm()){var r=b.getBoundingClientRect(),h=grip.getBoundingClientRect();grip.classList.add('back');put(r.left+r.width/2-h.left-h.width/2,r.top+r.height/2-h.top-h.height/2);follow(200);setTimeout(home,170)}answer(+b.dataset.a)}
+document.addEventListener('keydown',function(e){if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test((e.target||{}).tagName||'')||$('game').style.display==='none')return;
+ var n=+e.key;if(n>=1&&n<=4&&!locked&&$('acts').children[n-1])choose($('acts').children[n-1])});
+$('stophere').onclick=function(){S.seen=S.q+(locked?1:0);finish()};
+$('again').onclick=function(){reset();grip.focus({preventScroll:true})};$('up').onclick=function(){setRoad(Math.min(2,road+1));grip.focus({preventScroll:true})};
+function mark(id,k,v){[].forEach.call($(id).children,function(b){var on=+b.dataset[k]===v;b.className=on?'on':'';b.setAttribute('aria-pressed',on)})}
+function show(){var g=$('game').getBoundingClientRect();if(g.bottom>innerHeight)$('game').scrollIntoView({block:'start',behavior:calm()?'auto':'smooth'})}
+function setRoad(r){road=r;mark('roads','r',r);reset()}
+[].forEach.call($('roads').children,function(b){b.onclick=function(){setRoad(+b.dataset.r);show()}});
+[].forEach.call($('players').children,function(b){b.onclick=function(){np=+b.dataset.p;mark('players','p',np);reset();show()}});
+window.__firstPull={cards:C,cur:function(){return cur},answer:answer};
+drawEngine();mark('players','p',1);
+var qr=/[?&]road=([012])/.exec(location.search);setRoad(qr?+qr[1]:0);
+})();
+</script>
+<script src="/return-bar.js" defer></script>
+<script src="/gsu-footer.js" defer></script>
+<div id="gsu-lesson-plan-strip" style="max-width:760px;width:calc(100% - 32px);box-sizing:border-box;margin:28px auto 8px;padding:16px 18px;border:1px solid #c9a227;border-radius:10px;background:#000;color:#f2f2f2;font:16px/1.7 system-ui,sans-serif;text-align:center"><strong style="color:#e3c15a">Teaching this game?</strong> The free lesson plan for <i>Lawn and Garden Equipment</i> helps teachers, homeschool families, and learners teach others.<br><a style="color:#e3c15a;font-weight:600" href="/lawn-and-garden-equipment-lesson-plan.pdf">Download the free lesson plan (PDF)</a> &middot; <a style="color:#e3c15a" href="/lawn-and-garden-equipment.html">Read Chapter 1 free</a> &middot; <a style="color:#e3c15a" href="/teach-it.html">Teach It</a></div>
+</body>
+</html>
