@@ -35,14 +35,13 @@ footer{text-align:center;font-size:14px;color:var(--dim);margin-top:20px}
 </style>
 </head>
 <body>
-<div class="bar" id="bar"><button id="pause">Pause</button><button id="stop">Stop</button></div>
 <main>
   <div class="lab" style="text-align:center">The Little Economist Trilogy, Book Three</div>
   <h1>The Little Economy</h1>
   <p class="sub">How One Classroom Built a Town with Its Own Money</p>
   <p class="by">Dr. Gene A Constant</p>
   <div class="doors">
-    <button class="door" id="listen"><b>Listen</b><span>Hear Chapter 1 read aloud, paragraph by paragraph.</span></button>
+    <button class="door" id="listen"><b>Listen</b><span>Each word lights up in gold as your device reads it aloud. Read along, then say it back.</span></button>
     <a class="door" href="https://read.globalsovereignuniversity.org/class-bank.html"><b>Play</b><span>The Class Bank, a money game for two to six players on one screen.</span></a>
     <a class="door" href="https://www.globalsovereignuniversity.org/geno"><b>Ask GENO</b><span>Talk through any idea in this book, in your language.</span></a>
   </div>
@@ -314,18 +313,8 @@ footer{text-align:center;font-size:14px;color:var(--dim);margin-top:20px}
   </div>
   <footer>Global Sovereign University · free, no login, no ads · <a href="https://www.globalsovereignuniversity.org">globalsovereignuniversity.org</a></footer>
 </main>
-<script>
-(function(){var ps=[].slice.call(document.querySelectorAll('#ch h2,#ch h3,#ch p')),i=0,on=false,v=null;
-function pv(){var a=speechSynthesis.getVoices();v=a.filter(function(x){return /^en[-_]US/i.test(x.lang)})[0]||null}
-if(!window.speechSynthesis){document.getElementById('listen').querySelector('span').textContent='This browser cannot read aloud. Try Chrome, Edge or Safari.';return}
-pv();speechSynthesis.onvoiceschanged=pv;
-function mark(){ps.forEach(function(p,k){p.classList.toggle('now',k===i&&on)})}
-function go(){if(!on||i>=ps.length){stop();return}mark();ps[i].scrollIntoView({block:'center',behavior:'smooth'});var u=new SpeechSynthesisUtterance(ps[i].textContent);u.rate=.95;if(v)u.voice=v;u.onend=function(){if(on){i++;go()}};speechSynthesis.speak(u)}
-function stop(){on=false;speechSynthesis.cancel();i=0;mark();document.getElementById('bar').style.display='none'}
-document.getElementById('listen').onclick=function(){try{window.dispatchEvent(new CustomEvent('gsu:tool-used',{detail:{tool:'the-little-economy-listen'}}))}catch(e){}speechSynthesis.cancel();on=true;i=0;document.getElementById('bar').style.display='flex';go()};
-document.getElementById('pause').onclick=function(){if(speechSynthesis.paused){speechSynthesis.resume();this.textContent='Pause'}else{speechSynthesis.pause();this.textContent='Resume'}};
-document.getElementById('stop').onclick=stop})();
-</script>
+<!-- Word-by-word chapter reader (Jan 2 2027, Book Standard job R1). Each word lights as it is read; Say It Back practice. TO UNDO: revert the commit that added this line. -->
+<script src="/js/gsu-chapter-reader-1.1.0.js" data-tool="the-little-economy-listen" defer></script>
 <!-- GSU site navbar on every read-site page (return-bar.js v3.0, Dec 10 2026). TO UNDO on this page: delete this line. -->
 <script src="/return-bar.js" defer></script>
 </body>
